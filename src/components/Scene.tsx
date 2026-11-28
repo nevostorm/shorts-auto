@@ -5,7 +5,7 @@ import { Bloom, EffectComposer, N8AO, SMAA, Vignette } from "@react-three/postpr
 import { interpolate, useCurrentFrame, useVideoConfig, Easing } from "remotion";
 import type { Cadrage, PlanCalcule, Script } from "../types";
 import { Personnage, HAUTEUR_TETE } from "./Personnage";
-import { Rue } from "../decors/Rue";
+import { DECORS } from "../decors";
 
 // Position de la caméra par rapport au personnage visé : [hauteur, recul], et hauteur visée.
 const CADRAGES: Record<Cadrage, { y: number; recul: number; vise: number; fov: number }> = {
@@ -40,6 +40,7 @@ const Camera: React.FC<{ cadrage: Cadrage; cible: [number, number, number]; dure
 export const Scene: React.FC<{ plan: PlanCalcule; script: Script }> = ({ plan, script }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
+  const nuit = !!DECORS[plan.decor]?.nuit;
   // Cible de la caméra : le personnage demandé, sinon le centre du groupe.
   const vise = plan.personnages.find((p) => p.id === plan.cible);
   const pos = (p?: { position?: number[] }) => (p?.position ?? [0, 0, 0]) as [number, number, number];
@@ -58,8 +59,7 @@ export const Scene: React.FC<{ plan: PlanCalcule; script: Script }> = ({ plan, s
       camera={{ fov: 50, near: 0.1, far: 300 }}
     >
       <Camera cadrage={plan.cadrage} cible={ciblePos} duree={plan.duree} />
-      {plan.decor === "rue-jour" && <Rue nuit={false} />}
-      {plan.decor === "rue-nuit" && <Rue nuit />}
+      {DECORS[plan.decor]?.rendu(plan.texteDecor)}
       {plan.personnages.map((p) => {
         const opacite = p.fondu
           ? interpolate(frame, [plan.duree * 0.15, plan.duree * 0.75], [p.fondu.de, p.fondu.a], {
@@ -81,9 +81,9 @@ export const Scene: React.FC<{ plan: PlanCalcule; script: Script }> = ({ plan, s
       })}
       {/* Post-traitement : occlusion ambiante (profondeur), halo des lumières, vignette */}
       <EffectComposer multisampling={0}>
-        <N8AO aoRadius={1.6} intensity={2.2} distanceFalloff={1} quality="high" halfRes={false} />
-        <Bloom intensity={plan.decor.endsWith("nuit") ? 0.9 : 0.25} luminanceThreshold={0.75} mipmapBlur />
-        <Vignette offset={0.3} darkness={0.45} />
+        <N8AO aoRadius={1.5} intensity={nuit ? 2.2 : 1.6} distanceFalloff={1} quality="high" halfRes={false} />
+        <Bloom intensity={nuit ? 0.9 : 0.2} luminanceThreshold={0.8} mipmapBlur />
+        <Vignette offset={0.35} darkness={nuit ? 0.45 : 0.22} />
         <SMAA />
       </EffectComposer>
     </ThreeCanvas>

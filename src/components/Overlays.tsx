@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import type { MotCalcule } from "../types";
 
-const POLICE = "'Poppins', 'Montserrat', 'Arial Black', 'DejaVu Sans', sans-serif";
+const POLICE = "Poppins, 'DejaVu Sans', sans-serif";
 
 /** Sous-titre mot par mot, blanc à contour noir, au centre de l'écran. */
 export const SousTitres: React.FC<{ mots: MotCalcule[] }> = ({ mots }) => {

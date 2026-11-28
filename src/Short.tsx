@@ -1,6 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile } from "remotion";
 import type { Script } from "./types";
+import "./lib/polices";
 import { calculerTimeline } from "./lib/timeline";
 import { Scene } from "./components/Scene";
 import { Flash, SousTitres, TexteEcran } from "./components/Overlays";

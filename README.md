@@ -19,10 +19,11 @@ Voir `scripts/demo.json` et `src/types.ts`.
 
 | Champ du plan | Valeurs |
 |---|---|
-| `decor` | `rue-jour`, `rue-nuit` |
+| `decor` | `rue-jour`, `rue-nuit`, `classe`, `cour`, `cantine`, `mairie`, `mairie-nuit`, `boulangerie`, `place`, `place-nuit`, `chambre`, `chambre-nuit`, `salon`, `salon-nuit`, `cinema` (public face caméra), `cinema-ecran` |
+| `texteDecor` | texte peint : tableau de classe, enseigne, menu, écran de cinéma |
 | `cadrage` | `large`, `moyen`, `gros-plan` |
-| `expression` | `neutre`, `content`, `peur`, `colere`, `surpris`, `triste` |
-| `anim` | `idle`, `tremble`, `bras-leves`, `saute` |
+| `expression` | `neutre`, `content`, `peur`, `colere`, `surpris`, `triste`, `rire` |
+| `anim` | `idle`, `tremble`, `bras-leves`, `saute`, `marche` |
 | `opacite` / `fondu` | invisibilité fixe (0 à 1) ou animée (`{ "de": 1, "a": 0 }`) |
 | `texteEcran` | gros texte d'effet (« BOUH », « MINUIT »…) |
 

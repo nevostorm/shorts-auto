@@ -9,11 +9,14 @@ Propriétaire : Pierre. Claude code, teste et pilote ; Pierre crée les comptes,
 - **Rythme** : 3 vidéos par semaine.
 - **Validation** : Pierre valide le **script avant rendu** ET la **vidéo finie avant publication**. Ne jamais publier sans son accord.
 - **Voix** : ElevenLabs par défaut, la voix de Pierre pour certaines vidéos (champ `audio` + horodatage via Whisper dans ce cas).
-- **Qualité avant vitesse** : le temps de rendu n'est pas une contrainte.
+- **Qualité avant vitesse** (confirmé le 29/11) : environ 3 h de rendu par vidéo acceptées, 3 vidéos par semaine. Ne pas sacrifier la qualité pour accélérer.
 
 ## Style visuel visé
 Proche des shorts « Roblox » de référence : blocs arrondis, visages dessinés expressifs, couleurs douces,
 lumière soignée (ombres douces, occlusion ambiante), décors détaillés et vivants.
+
+## Outils de contrôle
+- `bash scripts/galerie.sh [chemin-chrome]` : une image par décor dans `out/g*.png` (props : `out/galerie-props.json`).
 
 ## Règles de travail
 - Toujours demander à Pierre plutôt que supposer quand une décision lui revient.

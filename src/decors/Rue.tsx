@@ -45,12 +45,13 @@ const Fenetre: React.FC<{ p: V3; volet: string; allumee: boolean; nuit: boolean 
   </group>
 );
 
-const Maison: React.FC<{ x: number; z: number; seed: number; nuit: boolean; cote: 1 | -1 }> = ({
+export const Maison: React.FC<{ x: number; z: number; seed: number; nuit: boolean; cote: 1 | -1; rotY?: number }> = ({
   x,
   z,
   seed,
   nuit,
   cote,
+  rotY,
 }) => {
   const W = 7.4;
   const D = 6;
@@ -67,7 +68,7 @@ const Maison: React.FC<{ x: number; z: number; seed: number; nuit: boolean; cote
 
   return (
     // la façade (axe +z local) est tournée vers la rue
-    <group position={[x, 0, z]} rotation={[0, cote === -1 ? Math.PI / 2 : -Math.PI / 2, 0]}>
+    <group position={[x, 0, z]} rotation={[0, rotY ?? (cote === -1 ? Math.PI / 2 : -Math.PI / 2), 0]}>
       <Bloc t={[W, H, D]} p={[0, H / 2, 0]} c={facade} r={0.08} />
       <Bloc t={[W + 0.1, 0.7, D + 0.1]} p={[0, 0.35, 0]} c="#b9b2a8" r={0.05} />
       <Bloc t={[W + 0.35, 0.35, D + 0.35]} p={[0, H, 0]} c="#e9e5df" r={0.06} />

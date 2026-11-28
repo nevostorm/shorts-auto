@@ -2,7 +2,12 @@
 
 export type Expression = "neutre" | "content" | "peur" | "colere" | "surpris" | "triste" | "rire";
 export type Cadrage = "large" | "moyen" | "gros-plan";
-export type DecorId = "rue-jour" | "rue-nuit";
+export type DecorId =
+  | "rue-jour" | "rue-nuit"
+  | "classe" | "cour" | "cantine"
+  | "mairie" | "mairie-nuit" | "boulangerie" | "place" | "place-nuit"
+  | "chambre" | "chambre-nuit" | "salon" | "salon-nuit"
+  | "cinema" | "cinema-ecran";
 export type Anim = "idle" | "tremble" | "bras-leves" | "saute" | "marche";
 
 export type Coiffure = "courte" | "boucles" | "chignon" | "longue" | "aucune";
@@ -37,6 +42,7 @@ export type Plan = {
   cible?: string; // id du personnage visé par la caméra (défaut : le 1er)
   personnages: PersonnageDansPlan[];
   texteEcran?: string; // gros texte d'effet : "BOUH", "MINUIT"...
+  texteDecor?: string; // texte peint dans le décor : tableau, enseigne, écran de cinéma, menu…
   flash?: boolean; // flash blanc au début du plan (défaut : true sauf 1er plan)
 };
 
