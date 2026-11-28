@@ -1,15 +1,23 @@
 // Format du script lu par le pipeline (généré par l'IA puis relu par Pierre).
 
-export type Expression = "neutre" | "content" | "peur" | "colere" | "surpris" | "triste";
+export type Expression = "neutre" | "content" | "peur" | "colere" | "surpris" | "triste" | "rire";
 export type Cadrage = "large" | "moyen" | "gros-plan";
 export type DecorId = "rue-jour" | "rue-nuit";
-export type Anim = "idle" | "tremble" | "bras-leves" | "saute";
+export type Anim = "idle" | "tremble" | "bras-leves" | "saute" | "marche";
+
+export type Coiffure = "courte" | "boucles" | "chignon" | "longue" | "aucune";
+export type Accessoire = "lunettes" | "moustache" | "casquette" | "kepi" | "echarpe-maire";
+export type Haut = "sweat" | "tshirt" | "chemise" | "costume";
 
 export type Tenue = {
   peau?: string;
-  haut?: string;
+  haut?: string; // couleur du haut
+  typeHaut?: Haut;
   bas?: string;
-  cheveux?: string | null; // null = pas de cheveux
+  chaussures?: string;
+  cheveux?: string; // couleur
+  coiffure?: Coiffure;
+  accessoires?: Accessoire[];
 };
 
 export type PersonnageDansPlan = {

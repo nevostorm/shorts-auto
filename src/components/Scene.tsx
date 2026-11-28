@@ -1,6 +1,7 @@
 import React, { useLayoutEffect } from "react";
 import { ThreeCanvas } from "@remotion/three";
 import { useThree } from "@react-three/fiber";
+import { Bloom, EffectComposer, N8AO, SMAA, Vignette } from "@react-three/postprocessing";
 import { interpolate, useCurrentFrame, useVideoConfig, Easing } from "remotion";
 import type { Cadrage, PlanCalcule, Script } from "../types";
 import { Personnage, HAUTEUR_TETE } from "./Personnage";
@@ -49,7 +50,13 @@ export const Scene: React.FC<{ plan: PlanCalcule; script: Script }> = ({ plan, s
       ) as [number, number, number]);
 
   return (
-    <ThreeCanvas width={width} height={height} shadows camera={{ fov: 50, near: 0.1, far: 300 }}>
+    <ThreeCanvas
+      width={width}
+      height={height}
+      shadows
+      gl={{ antialias: true, powerPreference: "high-performance" }}
+      camera={{ fov: 50, near: 0.1, far: 300 }}
+    >
       <Camera cadrage={plan.cadrage} cible={ciblePos} duree={plan.duree} />
       {plan.decor === "rue-jour" && <Rue nuit={false} />}
       {plan.decor === "rue-nuit" && <Rue nuit />}
@@ -72,6 +79,13 @@ export const Scene: React.FC<{ plan: PlanCalcule; script: Script }> = ({ plan, s
           />
         );
       })}
+      {/* Post-traitement : occlusion ambiante (profondeur), halo des lumières, vignette */}
+      <EffectComposer multisampling={0}>
+        <N8AO aoRadius={1.6} intensity={2.2} distanceFalloff={1} quality="high" halfRes={false} />
+        <Bloom intensity={plan.decor.endsWith("nuit") ? 0.9 : 0.25} luminanceThreshold={0.75} mipmapBlur />
+        <Vignette offset={0.3} darkness={0.45} />
+        <SMAA />
+      </EffectComposer>
     </ThreeCanvas>
   );
 };

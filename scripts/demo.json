@@ -1,36 +1,117 @@
 {
   "titre": "Dans cette ville, la peur te rend invisible 👻",
   "personnages": {
-    "heros": { "peau": "#eab892", "haut": "#348ed7", "bas": "#23283c", "cheveux": "#4a2f1d" },
-    "mamie": { "peau": "#f0c9a8", "haut": "#e98bb0", "bas": "#8a2d45", "cheveux": "#e6e6e6" }
+    "heros": {
+      "peau": "#eab892",
+      "haut": "#348ed7",
+      "typeHaut": "sweat",
+      "bas": "#23283c",
+      "cheveux": "#5a3a22",
+      "coiffure": "boucles"
+    },
+    "mamie": {
+      "peau": "#f0c9a8",
+      "haut": "#e98bb0",
+      "typeHaut": "chemise",
+      "bas": "#8a2d45",
+      "cheveux": "#e8e8e8",
+      "coiffure": "chignon",
+      "accessoires": [
+        "lunettes"
+      ]
+    },
+    "maire": {
+      "peau": "#d9a27c",
+      "haut": "#22283a",
+      "typeHaut": "costume",
+      "bas": "#22283a",
+      "cheveux": "#2a2a2a",
+      "coiffure": "courte",
+      "accessoires": [
+        "moustache",
+        "echarpe-maire"
+      ]
+    }
   },
   "plans": [
     {
       "texte": "Dans ma ville, avoir peur est interdit.",
       "decor": "rue-jour",
       "cadrage": "large",
-      "personnages": [{ "id": "heros", "expression": "neutre" }]
+      "personnages": [
+        {
+          "id": "heros",
+          "expression": "neutre"
+        }
+      ]
     },
     {
       "texte": "Parce qu'ici, la peur te rend invisible.",
       "decor": "rue-jour",
       "cadrage": "gros-plan",
-      "personnages": [{ "id": "heros", "expression": "peur", "anim": "tremble" }]
+      "personnages": [
+        {
+          "id": "heros",
+          "expression": "peur",
+          "anim": "tremble"
+        }
+      ]
     },
     {
       "texte": "Et un soir, j'ai eu peur.",
       "decor": "rue-nuit",
       "cadrage": "moyen",
       "texteEcran": "BOUH",
-      "personnages": [{ "id": "heros", "expression": "surpris", "anim": "tremble", "fondu": { "de": 1, "a": 0 } }]
+      "personnages": [
+        {
+          "id": "heros",
+          "expression": "surpris",
+          "anim": "tremble",
+          "fondu": {
+            "de": 1,
+            "a": 0
+          }
+        }
+      ]
     },
     {
       "texte": "Personne ne me voyait plus. Sauf Mamie.",
       "decor": "rue-nuit",
       "cadrage": "large",
       "personnages": [
-        { "id": "heros", "expression": "triste", "position": [-2.2, 0, 0], "opacite": 0.35 },
-        { "id": "mamie", "expression": "content", "position": [2.2, 0, 0], "rotationY": -20 }
+        {
+          "id": "heros",
+          "expression": "triste",
+          "position": [
+            -1.9,
+            0,
+            0
+          ],
+          "opacite": 0.35
+        },
+        {
+          "id": "mamie",
+          "expression": "content",
+          "position": [
+            1.9,
+            0,
+            0
+          ],
+          "rotationY": -20
+        }
+      ]
+    },
+    {
+      "texte": "Même le maire a fini par avoir peur.",
+      "decor": "rue-jour",
+      "cadrage": "moyen",
+      "texteEcran": "AAAAH !",
+      "personnages": [
+        {
+          "id": "maire",
+          "expression": "peur",
+          "anim": "bras-leves"
+        }
       ]
     }
   ]
