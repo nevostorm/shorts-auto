@@ -1,0 +1,20 @@
+import React from "react";
+import { Composition } from "remotion";
+import { Short } from "./Short";
+import { calculerTimeline, FPS } from "./lib/timeline";
+import type { Script } from "./types";
+import demo from "../scripts/demo.json";
+
+export const RemotionRoot: React.FC = () => (
+  <Composition
+    id="Short"
+    component={Short}
+    width={1080}
+    height={1920}
+    fps={FPS}
+    durationInFrames={300}
+    defaultProps={{ script: demo as Script }}
+    // La durée réelle dépend du script (et de la voix) : calculée avant le rendu.
+    calculateMetadata={({ props }) => ({ durationInFrames: calculerTimeline(props.script).total })}
+  />
+);

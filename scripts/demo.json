@@ -1,0 +1,37 @@
+{
+  "titre": "Dans cette ville, la peur te rend invisible 👻",
+  "personnages": {
+    "heros": { "peau": "#eab892", "haut": "#348ed7", "bas": "#23283c", "cheveux": "#4a2f1d" },
+    "mamie": { "peau": "#f0c9a8", "haut": "#e98bb0", "bas": "#8a2d45", "cheveux": "#e6e6e6" }
+  },
+  "plans": [
+    {
+      "texte": "Dans ma ville, avoir peur est interdit.",
+      "decor": "rue-jour",
+      "cadrage": "large",
+      "personnages": [{ "id": "heros", "expression": "neutre" }]
+    },
+    {
+      "texte": "Parce qu'ici, la peur te rend invisible.",
+      "decor": "rue-jour",
+      "cadrage": "gros-plan",
+      "personnages": [{ "id": "heros", "expression": "peur", "anim": "tremble" }]
+    },
+    {
+      "texte": "Et un soir, j'ai eu peur.",
+      "decor": "rue-nuit",
+      "cadrage": "moyen",
+      "texteEcran": "BOUH",
+      "personnages": [{ "id": "heros", "expression": "surpris", "anim": "tremble", "fondu": { "de": 1, "a": 0 } }]
+    },
+    {
+      "texte": "Personne ne me voyait plus. Sauf Mamie.",
+      "decor": "rue-nuit",
+      "cadrage": "large",
+      "personnages": [
+        { "id": "heros", "expression": "triste", "position": [-2.2, 0, 0], "opacite": 0.35 },
+        { "id": "mamie", "expression": "content", "position": [2.2, 0, 0], "rotationY": -20 }
+      ]
+    }
+  ]
+}
