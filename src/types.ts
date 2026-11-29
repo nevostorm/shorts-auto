@@ -4,14 +4,28 @@ export type Expression =
   | "neutre" | "content" | "rire" | "peur" | "terrifie" | "surpris" | "choque"
   | "colere" | "furieux" | "triste" | "pleure" | "degout" | "malicieux" | "gene"
   | "amoureux" | "confus" | "fier" | "endormi" | "etourdi" | "determine" | "ko";
-export type Cadrage = "large" | "moyen" | "gros-plan";
 export type DecorId =
   | "rue-jour" | "rue-nuit"
   | "classe" | "cour" | "cantine"
-  | "mairie" | "mairie-nuit" | "boulangerie" | "place" | "place-nuit"
+  | "mairie" | "mairie-nuit" | "salle-mariage" | "boulangerie" | "place" | "place-nuit"
   | "chambre" | "chambre-nuit" | "salon" | "salon-nuit"
   | "cinema" | "cinema-ecran";
-export type Anim = "idle" | "tremble" | "bras-leves" | "saute" | "marche";
+export type Anim =
+  | "idle" | "marche" | "court" | "pointe" | "tend" | "bras-croises" | "bras-leves" | "victoire"
+  | "salut" | "applaudit" | "haussement" | "mains-hanches" | "reflechit" | "telephone" | "moque"
+  | "agenouille" | "assis" | "allonge" | "tombe" | "essouffle" | "lance" | "danse" | "lit"
+  | "tremble" | "saute";
+
+export type ObjetType =
+  | "cadeau" | "livre" | "ballon" | "basket" | "telephone" | "ecrin" | "diplome"
+  | "bouquet" | "pancarte" | "trophee";
+
+export type Cadrage =
+  | "large" | "moyen" | "gros-plan" | "tres-gros-plan"
+  | "plongee" | "contre-plongee" | "profil" | "trois-quarts" | "dos"
+  | "epaule" | "decor" | "objet";
+
+export type Mouvement = "avant" | "arriere" | "fixe" | "orbite" | "panoramique" | "choc" | "secousse" | "monte";
 
 export type Coiffure = "courte" | "boucles" | "chignon" | "longue" | "aucune";
 export type Accessoire = "lunettes" | "moustache" | "casquette" | "kepi" | "echarpe-maire";
@@ -37,15 +51,31 @@ export type PersonnageDansPlan = {
   opacite?: number; // 1 = visible, 0 = invisible
   fondu?: { de: number; a: number }; // opacité animée sur la durée du plan
   parle?: boolean; // bouche animée au rythme de la narration
-  reaction?: { a: number; expression: Expression }; // change d'expression à `a` (0..1 de la durée du plan)
+  reaction?: { a: number; expression?: Expression; anim?: Anim }; // change d'expression et/ou de geste à `a` (0..1 du plan)
   regard?: number; // direction des yeux : -1 gauche … 1 droite
+  regardeVers?: string; // se tourne vers un autre personnage (id)
+  deplacement?: { vers: [number, number, number]; debut?: number; fin?: number; anim?: Anim }; // marche/court d'un point à un autre
+  tient?: ObjetType; // objet en main
+  couleurObjet?: string;
+};
+
+export type ObjetDansPlan = {
+  type: ObjetType;
+  position: [number, number, number];
+  rotationY?: number; // degrés
+  taille?: number;
+  couleur?: string;
 };
 
 export type Plan = {
   texte: string; // narration lue pendant ce plan
   decor: DecorId;
   cadrage: Cadrage;
-  cible?: string; // id du personnage visé par la caméra (défaut : le 1er)
+  cible?: string; // id du personnage visé par la caméra (défaut : centre du groupe)
+  mouvement?: Mouvement; // mouvement de caméra (défaut : léger travelling avant)
+  epauleDe?: string; // cadrage "epaule" : personnage derrière lequel se place la caméra
+  objets?: ObjetDansPlan[]; // objets posés dans le décor
+  cibleObjet?: number; // cadrage "objet" : index de l'objet filmé en gros plan
   personnages: PersonnageDansPlan[];
   texteEcran?: string; // gros texte d'effet : "BOUH", "MINUIT"...
   texteDecor?: string; // texte peint dans le décor : tableau, enseigne, écran de cinéma, menu…

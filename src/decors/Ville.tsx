@@ -216,3 +216,67 @@ export const Place: React.FC<{ nuit?: boolean; foule?: number; humeurFoule?: Exp
     </>
   );
 };
+
+/* ==================== Salle des mariages (mairie, intérieur) ==================== */
+
+export const SalleMariage: React.FC<{ texte?: string }> = ({ texte = "SALLE DES MARIAGES" }) => (
+  <>
+    <Piece murBas="#e8dcc6" murHaut="#f7f1e6" sol={paves([6, 8], "#d8cbb4")} plinthe="#a88a5a" plafond="#ddd3c2" />
+    <LumiereInterieur soleil={[-14, 14, 10]} />
+    <Panneau texte={texte} t={[8, 1.2]} p={[0, 7.3, -6.85]} fond="#f7f1e6" couleur="#2a3550" police="800" />
+    {/* drapeaux tricolores encadrant le bureau */}
+    {[-4.5, 4.5].map((x) => (
+      <group key={x} position={[x, 3.6, -6.8]}>
+        {["#1f4fb5", "#f6f6f6", "#d32a2a"].map((c, i) => (
+          <Bloc key={c} t={[0.7, 4.6, 0.06]} p={[-0.7 + i * 0.7, 0, 0]} c={c} r={0.02} />
+        ))}
+      </group>
+    ))}
+    {/* bureau du maire */}
+    <Bloc t={[6, 2.1, 1.8]} p={[0, 1.05, -4.2]} c="#7a4a2a" r={0.06} />
+    <Bloc t={[6.2, 0.12, 2.0]} p={[0, 2.16, -4.2]} c="#5e3820" r={0.03} />
+    <Bloc t={[1.6, 0.06, 1.1]} p={[-1.2, 2.25, -4.1]} c="#fbf6e9" r={0.01} ombre={false} />
+    <group position={[2.2, 2.6, -4.2]}>
+      <mesh position={[0, -0.2, 0]}>
+        <cylinderGeometry args={[0.25, 0.2, 0.5, 16]} />
+        <meshStandardMaterial color="#e8f6ff" transparent opacity={0.5} roughness={0.05} />
+      </mesh>
+      {["#e74c3c", "#ffffff", "#e84393", "#f1c40f"].map((c, i) => (
+        <mesh key={c} position={[Math.sin(i * 1.6) * 0.18, 0.25 + (i % 2) * 0.1, Math.cos(i * 1.6) * 0.18]}>
+          <sphereGeometry args={[0.16, 12, 10]} />
+          <meshStandardMaterial color={c} />
+        </mesh>
+      ))}
+    </group>
+    {/* tapis rouge dans l'allée */}
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.015, 3.5]} receiveShadow>
+      <planeGeometry args={[3, 15]} />
+      <meshStandardMaterial color="#b3202e" roughness={1} />
+    </mesh>
+    {/* invités assis de part et d'autre, tournés vers le maire */}
+    {[-7.4, -5.8, -4.2, 4.2, 5.8, 7.4].flatMap((x, i) =>
+      [0.5, 3.2, 5.9].map((z, j) => (
+        <group key={`${i}${j}`} position={[x, 0, z]}>
+          <Bloc t={[1.2, 0.14, 1.1]} p={[0, 1.15, 0]} c="#c9a15a" r={0.04} />
+          <Bloc t={[1.2, 1.4, 0.14]} p={[0, 1.9, 0.5]} c="#c9a15a" r={0.04} />
+          {random(`inv${i}${j}`) > 0.25 && (
+            <group position={[0, -0.9, 0.05]}>
+              <Personnage
+                tenue={figurant(300 + i * 3 + j)}
+                expression={random(`ie${i}${j}`) > 0.5 ? "content" : "neutre"}
+                position={[0, 0, 0]}
+                rotationY={Math.PI}
+                anim="idle"
+                opacite={1}
+                graine={i * 3 + j}
+              />
+            </group>
+          )}
+        </group>
+      ))
+    )}
+    <Plante p={[-8.6, 0, -6]} taille={1.2} />
+    <Plante p={[8.6, 0, -6]} taille={1.2} />
+    {[-4, 4].map((x) => [-2, 6].map((z) => <Plafonnier key={`${x}${z}`} p={[x, 8.4, z]} />))}
+  </>
+);

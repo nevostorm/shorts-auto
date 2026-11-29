@@ -1,0 +1,134 @@
+import React from "react";
+import { RoundedBox } from "@react-three/drei";
+import type { ObjetType } from "../types";
+import { Matiere } from "./Personnage";
+
+// Objets tenus en main ou posés dans le décor (gros plans d'objets).
+// Origine = point de prise (centre de l'objet).
+
+const B: React.FC<{ t: [number, number, number]; p?: [number, number, number]; c: string; r?: number; rot?: [number, number, number]; rug?: number }> = ({
+  t,
+  p = [0, 0, 0],
+  c,
+  r = 0.04,
+  rot,
+  rug = 0.6,
+}) => (
+  <RoundedBox args={t} radius={Math.min(r, Math.min(...t) / 2 - 0.001)} smoothness={3} position={p} rotation={rot} castShadow receiveShadow>
+    <Matiere c={c} rugosite={rug} />
+  </RoundedBox>
+);
+
+const Cadeau: React.FC<{ couleur: string; ruban: string }> = ({ couleur, ruban }) => (
+  <group>
+    <B t={[0.9, 0.75, 0.9]} c={couleur} r={0.06} />
+    <B t={[0.98, 0.18, 0.98]} p={[0, 0.3, 0]} c={couleur} r={0.05} />
+    <B t={[0.18, 0.8, 0.94]} c={ruban} r={0.03} />
+    <B t={[0.94, 0.8, 0.18]} c={ruban} r={0.03} />
+    {/* nœud */}
+    <B t={[0.34, 0.22, 0.14]} p={[-0.16, 0.48, 0]} rot={[0, 0, 0.5]} c={ruban} r={0.08} />
+    <B t={[0.34, 0.22, 0.14]} p={[0.16, 0.48, 0]} rot={[0, 0, -0.5]} c={ruban} r={0.08} />
+  </group>
+);
+
+export const Objet: React.FC<{ type: ObjetType; couleur?: string }> = ({ type, couleur }) => {
+  switch (type) {
+    case "cadeau":
+      return <Cadeau couleur={couleur ?? "#e74c3c"} ruban="#f6d04d" />;
+    case "livre":
+      return (
+        <group>
+          <B t={[0.9, 1.2, 0.22]} c={couleur ?? "#2f6fb5"} r={0.03} />
+          <B t={[0.82, 1.14, 0.18]} p={[0.04, 0, 0]} c="#fbf6e9" r={0.02} />
+        </group>
+      );
+    case "ballon":
+      return (
+        <mesh castShadow>
+          <sphereGeometry args={[0.45, 24, 16]} />
+          <Matiere c={couleur ?? "#fafafa"} rugosite={0.5} />
+        </mesh>
+      );
+    case "basket":
+      return (
+        <mesh castShadow>
+          <sphereGeometry args={[0.5, 24, 16]} />
+          <Matiere c="#e8742a" rugosite={0.6} />
+        </mesh>
+      );
+    case "telephone":
+      return (
+        <group>
+          <B t={[0.42, 0.8, 0.07]} c="#1d1d22" r={0.06} rug={0.3} />
+          <B t={[0.36, 0.68, 0.01]} p={[0, 0, 0.04]} c="#4aa3ff" r={0.02} rug={0.2} />
+        </group>
+      );
+    case "ecrin": // boîte à bague ouverte
+      return (
+        <group>
+          <B t={[0.5, 0.25, 0.45]} c="#8e1b3c" r={0.05} />
+          <B t={[0.5, 0.06, 0.45]} p={[0, 0.3, -0.2]} rot={[-1.1, 0, 0]} c="#8e1b3c" r={0.03} />
+          <mesh position={[0, 0.2, 0.02]} rotation={[0, 0, 0]}>
+            <torusGeometry args={[0.1, 0.025, 8, 24]} />
+            <meshStandardMaterial color="#f4c542" metalness={0.9} roughness={0.2} />
+          </mesh>
+          <mesh position={[0, 0.32, 0.02]}>
+            <octahedronGeometry args={[0.06]} />
+            <meshStandardMaterial color="#e8f8ff" metalness={0.3} roughness={0.05} />
+          </mesh>
+        </group>
+      );
+    case "diplome":
+      return (
+        <group rotation={[0, 0, Math.PI / 2]}>
+          <mesh castShadow>
+            <cylinderGeometry args={[0.13, 0.13, 1.1, 16]} />
+            <Matiere c="#fbf3dc" />
+          </mesh>
+          <B t={[0.3, 0.12, 0.3]} c="#c62d2d" r={0.04} />
+        </group>
+      );
+    case "bouquet":
+      return (
+        <group>
+          <mesh position={[0, -0.35, 0]} castShadow>
+            <coneGeometry args={[0.3, 0.9, 12]} />
+            <Matiere c="#f3e7d3" />
+          </mesh>
+          {[
+            [0, 0.2, 0, "#e74c3c"],
+            [-0.2, 0.12, 0.05, "#f1c40f"],
+            [0.2, 0.12, 0.05, "#e84393"],
+            [0, 0.12, -0.18, "#ffffff"],
+            [0, 0.08, 0.2, "#9b59b6"],
+          ].map(([x, y, z, c]) => (
+            <mesh key={`${x}${z}`} position={[x as number, y as number, z as number]} castShadow>
+              <sphereGeometry args={[0.15, 12, 10]} />
+              <Matiere c={c as string} />
+            </mesh>
+          ))}
+        </group>
+      );
+    case "pancarte":
+      return (
+        <group>
+          <B t={[0.08, 1.6, 0.08]} p={[0, -0.6, 0]} c="#8b5a33" />
+          <B t={[1.4, 0.9, 0.06]} p={[0, 0.4, 0]} c={couleur ?? "#ffffff"} r={0.02} />
+        </group>
+      );
+    case "trophee":
+      return (
+        <group>
+          <B t={[0.5, 0.2, 0.5]} p={[0, -0.4, 0]} c="#3a2a1d" />
+          <mesh position={[0, -0.15, 0]}>
+            <cylinderGeometry args={[0.06, 0.1, 0.3, 12]} />
+            <meshStandardMaterial color="#f4c542" metalness={0.9} roughness={0.25} />
+          </mesh>
+          <mesh position={[0, 0.2, 0]}>
+            <cylinderGeometry args={[0.3, 0.12, 0.45, 20]} />
+            <meshStandardMaterial color="#f4c542" metalness={0.9} roughness={0.25} />
+          </mesh>
+        </group>
+      );
+  }
+};

@@ -17,6 +17,12 @@ lumière soignée (ombres douces, occlusion ambiante), décors détaillés et vi
 
 ## Outils de contrôle
 - `bash scripts/galerie.sh [chemin-chrome]` : une image par décor dans `out/g*.png` (props : `out/galerie-props.json`).
+- Compositions `PlancheExpressions` et `PlanchePoses` : toutes les expressions / tous les gestes sur une image.
+
+## Histoires prévues (Pierre, 29/11)
+1. Pour se marier, il faut deviner le cadeau attribué à l'autre à sa naissance (démo : `scripts/mariage-demo.json`).
+2. Un monde où tout le monde ment sauf le héros ; personne ne le croit, sauf une fille.
+3. Pour obtenir son diplôme, chacun doit choisir un sport ; le héros est intellectuel, pas sportif.
 
 ## Règles de travail
 - Toujours demander à Pierre plutôt que supposer quand une décision lui revient.

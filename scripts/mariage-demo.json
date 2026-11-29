@@ -1,0 +1,266 @@
+{
+  "titre": "Pour se marier, il faut deviner le cadeau 🎁",
+  "personnages": {
+    "heros": {
+      "peau": "#eab892",
+      "haut": "#348ed7",
+      "typeHaut": "sweat",
+      "bas": "#23283c",
+      "cheveux": "#5a3a22",
+      "coiffure": "boucles"
+    },
+    "lea": {
+      "peau": "#d9a27c",
+      "haut": "#e84393",
+      "typeHaut": "tshirt",
+      "bas": "#2c3e50",
+      "cheveux": "#2a1c14",
+      "coiffure": "longue"
+    },
+    "maire": {
+      "peau": "#d9a27c",
+      "haut": "#22283a",
+      "typeHaut": "costume",
+      "bas": "#22283a",
+      "cheveux": "#2a2a2a",
+      "coiffure": "courte",
+      "accessoires": [
+        "moustache",
+        "echarpe-maire"
+      ]
+    }
+  },
+  "plans": [
+    {
+      "texte": "Dans mon monde, pour se marier, il faut deviner un cadeau.",
+      "decor": "place",
+      "cadrage": "decor",
+      "mouvement": "monte",
+      "personnages": [
+        {
+          "id": "heros",
+          "position": [
+            -1.2,
+            0,
+            3
+          ],
+          "regardeVers": "lea",
+          "expression": "amoureux"
+        },
+        {
+          "id": "lea",
+          "position": [
+            1.2,
+            0,
+            3
+          ],
+          "regardeVers": "heros",
+          "expression": "content"
+        }
+      ]
+    },
+    {
+      "texte": "Chacun reçoit un cadeau secret à la naissance.",
+      "decor": "salon",
+      "cadrage": "objet",
+      "mouvement": "orbite",
+      "objets": [
+        {
+          "type": "cadeau",
+          "position": [
+            0,
+            1.35,
+            -1.6
+          ],
+          "couleur": "#8e44ad"
+        }
+      ],
+      "personnages": []
+    },
+    {
+      "texte": "Léa m'a prévenu : si tu te trompes, c'est fini.",
+      "decor": "place",
+      "cadrage": "epaule",
+      "epauleDe": "heros",
+      "cible": "lea",
+      "personnages": [
+        {
+          "id": "heros",
+          "position": [
+            -1.8,
+            0,
+            1
+          ],
+          "regardeVers": "lea",
+          "expression": "gene"
+        },
+        {
+          "id": "lea",
+          "position": [
+            1.8,
+            0,
+            -1
+          ],
+          "regardeVers": "heros",
+          "expression": "malicieux",
+          "anim": "mains-hanches",
+          "parle": true
+        }
+      ]
+    },
+    {
+      "texte": "Trois essais. Pas un de plus.",
+      "decor": "place",
+      "cadrage": "epaule",
+      "epauleDe": "lea",
+      "cible": "heros",
+      "mouvement": "avant",
+      "personnages": [
+        {
+          "id": "heros",
+          "position": [
+            -1.8,
+            0,
+            1
+          ],
+          "regardeVers": "lea",
+          "expression": "gene",
+          "reaction": {
+            "a": 0.5,
+            "expression": "terrifie",
+            "anim": "tremble"
+          }
+        },
+        {
+          "id": "lea",
+          "position": [
+            1.8,
+            0,
+            -1
+          ],
+          "regardeVers": "heros",
+          "expression": "malicieux",
+          "anim": "bras-croises"
+        }
+      ]
+    },
+    {
+      "texte": "Le jour J, toute la ville était là.",
+      "decor": "salle-mariage",
+      "cadrage": "dos",
+      "mouvement": "avant",
+      "personnages": [
+        {
+          "id": "heros",
+          "position": [
+            0,
+            0,
+            9
+          ],
+          "expression": "determine",
+          "deplacement": {
+            "vers": [
+              0,
+              0,
+              0
+            ],
+            "fin": 0.9
+          }
+        }
+      ]
+    },
+    {
+      "texte": "Le maire a demandé : quel est son cadeau ?",
+      "decor": "salle-mariage",
+      "cadrage": "contre-plongee",
+      "mouvement": "avant",
+      "personnages": [
+        {
+          "id": "maire",
+          "position": [
+            0,
+            0,
+            -2.6
+          ],
+          "expression": "fier",
+          "anim": "mains-hanches",
+          "parle": true
+        }
+      ]
+    },
+    {
+      "texte": "J'ai répondu : une bague ?",
+      "decor": "salle-mariage",
+      "cadrage": "moyen",
+      "mouvement": "orbite",
+      "personnages": [
+        {
+          "id": "heros",
+          "position": [
+            -1.6,
+            0,
+            0.5
+          ],
+          "regardeVers": "lea",
+          "anim": "agenouille",
+          "tient": "ecrin",
+          "expression": "content",
+          "parle": true
+        },
+        {
+          "id": "lea",
+          "position": [
+            1.6,
+            0,
+            0
+          ],
+          "regardeVers": "heros",
+          "expression": "neutre",
+          "reaction": {
+            "a": 0.6,
+            "expression": "choque"
+          }
+        }
+      ]
+    },
+    {
+      "texte": "Faux.",
+      "decor": "salle-mariage",
+      "cadrage": "gros-plan",
+      "mouvement": "choc",
+      "texteEcran": "FAUX !",
+      "personnages": [
+        {
+          "id": "lea",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "expression": "furieux",
+          "anim": "bras-croises",
+          "parle": true
+        }
+      ]
+    },
+    {
+      "texte": "Premier essai… raté.",
+      "decor": "salle-mariage",
+      "cadrage": "plongee",
+      "mouvement": "monte",
+      "personnages": [
+        {
+          "id": "heros",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "anim": "tombe",
+          "expression": "ko",
+          "rotationY": 180
+        }
+      ]
+    }
+  ]
+}

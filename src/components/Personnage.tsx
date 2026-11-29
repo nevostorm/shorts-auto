@@ -1,7 +1,9 @@
 import React from "react";
 import { RoundedBox } from "@react-three/drei";
 import { useCurrentFrame } from "remotion";
-import type { Accessoire, Anim, Expression, Tenue } from "../types";
+import type { Accessoire, Anim, Expression, ObjetType, Tenue } from "../types";
+import { poseDe, type Pose } from "./poses";
+import { Objet } from "./Objets";
 import { Visage } from "./Visage";
 
 // Personnage en blocs arrondis (proportions type Roblox).
@@ -19,6 +21,9 @@ type Props = {
   graine?: number; // décale clignements et micro-mouvements
   parole?: number; // 0..1 ouverture de bouche
   pop?: number; // image depuis le dernier changement d'expression (rebond de la tête)
+  pose?: Pose; // pose imposée (fondu entre deux gestes calculé par la scène)
+  tient?: ObjetType;
+  couleurObjet?: string;
 };
 
 type V3 = [number, number, number];
@@ -251,7 +256,21 @@ export const Personnage: React.FC<Props> = (props) => {
   );
 };
 
-const Corps: React.FC<Props> = ({ tenue, expression, position, rotationY, anim, opacite: o, regard, graine = 0, parole = 0, pop = 99 }) => {
+const Corps: React.FC<Props> = ({
+  tenue,
+  expression,
+  position,
+  rotationY,
+  anim,
+  opacite: o,
+  regard,
+  graine = 0,
+  parole = 0,
+  pop = 99,
+  pose: poseForcee,
+  tient,
+  couleurObjet,
+}) => {
   const frame = useCurrentFrame();
 
   const peau = tenue.peau ?? "#eab892";
@@ -259,48 +278,67 @@ const Corps: React.FC<Props> = ({ tenue, expression, position, rotationY, anim, 
   const bas = tenue.bas ?? "#23283c";
   const chaussures = tenue.chaussures ?? "#2b2b2b";
 
-  // Animations procédurales
-  const respire = Math.sin(frame / 12) * 0.025;
-  const tremble = anim === "tremble" ? Math.sin(frame * 2.1) * 0.05 : 0;
-  const saut = anim === "saute" ? Math.abs(Math.sin(frame / 6)) * 0.7 : 0;
-  const pas = anim === "marche" ? Math.sin(frame / 4.5) * 0.55 : 0;
-  const brasX = anim === "bras-leves" ? -2.7 : anim === "tremble" ? -0.35 + Math.sin(frame * 1.7) * 0.08 : -pas;
-  const brasZ = anim === "bras-leves" ? 0.25 : 0.04 + Math.sin(frame / 15) * 0.02;
-  const teteInclin = anim === "tremble" ? Math.sin(frame * 1.3) * 0.04 : Math.sin((frame + graine * 11) / 25) * 0.03;
+  const P = poseForcee ?? poseDe(anim, frame, graine);
+  const respire = Math.sin((frame + graine * 7) / 12) * 0.025;
   // petit rebond de la tête quand l'expression change (lisibilité de la réaction)
   const rebond = pop < 12 ? 1 + Math.sin((pop / 12) * Math.PI) * 0.09 * (1 - pop / 12) : 1;
   const hocheParole = parole * 0.04 * Math.sin(frame * 0.6);
+  const tremble = anim === "tremble" ? Math.sin(frame * 2.1) * 0.05 : 0;
+  const deuxMains = anim === "tend" || anim === "lit";
+
+  // fonction (et non composant) : évite de recréer les maillages à chaque image
+  const bras = (cote: -1 | 1) => {
+    const [avant, ecart, dedans = 0] = cote === -1 ? P.brasG : P.brasD;
+    const objetIci = !!tient && cote === 1;
+    return (
+      <group key={cote} position={[cote * 1.52, 0.86, 0]} rotation={[0, -cote * dedans, cote * ecart]}>
+        <group rotation={[-avant, 0, 0]}>
+          <Bloc t={[0.94, 1.6, 0.94]} p={[0, -0.78, 0]} c={tenue.typeHaut === "tshirt" ? peau : haut} o={o} r={0.14} />
+          {tenue.typeHaut === "tshirt" && <Bloc t={[0.98, 0.6, 0.98]} p={[0, -0.25, 0]} c={haut} o={o} r={0.14} />}
+          <Bloc t={[0.86, 0.42, 0.86]} p={[0, -1.78, 0]} c={peau} o={o} r={0.16} />
+          {objetIci && (
+            // objet tenu dans la main droite ; à deux mains, il est recentré devant le corps
+            <group position={[deuxMains ? -0.75 : 0, -2.15, deuxMains ? 0.25 : 0.15]} rotation={[avant, 0, 0]}>
+              <Objet type={tient!} couleur={couleurObjet} />
+            </group>
+          )}
+        </group>
+      </group>
+    );
+  };
 
   return (
-    <group position={[position[0] + tremble, position[1] + saut, position[2]]} rotation={[0, rotationY, 0]}>
-      {/* Jambes + chaussures (pivot à la hanche) */}
-      {[-0.5, 0.5].map((x, i) => (
-        <group key={x} position={[x, 2.05, 0]} rotation={[i === 0 ? pas : -pas, 0, 0]}>
-          <Bloc t={[0.96, 1.78, 0.96]} p={[0, -0.88, 0]} c={bas} o={o} r={0.14} />
-          <Bloc t={[1.0, 0.34, 1.16]} p={[0, -1.88, 0.08]} c={chaussures} o={o} r={0.13} rugosite={0.5} />
-          <Bloc t={[1.02, 0.09, 1.18]} p={[0, -2.0, 0.08]} c="#f2f2f2" o={o} r={0.04} />
-        </group>
-      ))}
-      {/* Torse */}
-      <group position={[0, 3.02 + respire, 0]}>
-        <Torse tenue={tenue} o={o} />
-      </group>
-      {/* Bras (pivot à l'épaule) */}
-      {[-1.52, 1.52].map((x, i) => (
-        <group key={x} position={[x, 3.88 + respire, 0]} rotation={[0, 0, i === 0 ? -brasZ : brasZ]}>
-          <group rotation={[i === 0 ? brasX : anim === "marche" ? pas : brasX, 0, 0]}>
-            <Bloc t={[0.94, 1.6, 0.94]} p={[0, -0.78, 0]} c={tenue.typeHaut === "tshirt" ? peau : haut} o={o} r={0.14} />
-            {tenue.typeHaut === "tshirt" && <Bloc t={[0.98, 0.6, 0.98]} p={[0, -0.25, 0]} c={haut} o={o} r={0.14} />}
-            <Bloc t={[0.86, 0.42, 0.86]} p={[0, -1.78, 0]} c={peau} o={o} r={0.16} />
+    <group position={[position[0] + tremble, position[1] + P.y, position[2]]} rotation={[0, rotationY, 0]}>
+      <group rotation={[P.couche, 0, 0]} position={[0, 0, P.avance]}>
+        {/* Jambes + chaussures (pivot à la hanche) */}
+        {([-1, 1] as const).map((cote) => (
+          <group key={cote} position={[cote * 0.5, 2.05, 0]} rotation={[-(cote === -1 ? P.jambeG : P.jambeD), 0, 0]}>
+            <Bloc t={[0.96, 1.78, 0.96]} p={[0, -0.88, 0]} c={bas} o={o} r={0.14} />
+            <Bloc t={[1.0, 0.34, 1.16]} p={[0, -1.88, 0.08]} c={chaussures} o={o} r={0.13} rugosite={0.5} />
+            <Bloc t={[1.02, 0.09, 1.18]} p={[0, -2.0, 0.08]} c="#f2f2f2" o={o} r={0.04} />
+          </group>
+        ))}
+        {/* Haut du corps : pivote à la hanche (se pencher, se tourner) */}
+        <group position={[0, 2.05, 0]} rotation={[P.buste[0], P.buste[1], 0]}>
+          <group position={[0, 0.97 + respire, 0]}>
+            <Torse tenue={tenue} o={o} />
+          </group>
+          <group position={[0, 0.97 + respire, 0]}>
+            {bras(-1)}
+            {bras(1)}
+          </group>
+          {/* Tête */}
+          <group
+            position={[0, HAUTEUR_TETE - 2.05 + respire, 0]}
+            rotation={[P.tete[0] + hocheParole, P.tete[1], P.tete[2]]}
+            scale={rebond}
+          >
+            <Bloc t={[1.26, 1.26, 1.26]} c={peau} o={o} r={0.22} rugosite={0.65} />
+            <Visage expression={expression} z={0.632} opacite={o} regard={regard} peau={peau} frame={frame} graine={graine} parole={parole} />
+            <Cheveux tenue={tenue} o={o} />
+            {tenue.accessoires?.map((a) => <AccessoireTete key={a} a={a} o={o} />)}
           </group>
         </group>
-      ))}
-      {/* Tête */}
-      <group position={[0, HAUTEUR_TETE + respire, 0]} rotation={[hocheParole, 0, teteInclin]} scale={rebond}>
-        <Bloc t={[1.26, 1.26, 1.26]} c={peau} o={o} r={0.22} rugosite={0.65} />
-        <Visage expression={expression} z={0.632} opacite={o} regard={regard} peau={peau} frame={frame} graine={graine} parole={parole} />
-        <Cheveux tenue={tenue} o={o} />
-        {tenue.accessoires?.map((a) => <AccessoireTete key={a} a={a} o={o} />)}
       </group>
     </group>
   );

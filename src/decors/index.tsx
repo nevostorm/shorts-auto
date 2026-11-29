@@ -2,7 +2,7 @@ import React from "react";
 import type { DecorId } from "../types";
 import { Rue } from "./Rue";
 import { Classe, Cour, Cantine } from "./Ecole";
-import { Boulangerie, Mairie, Place } from "./Ville";
+import { Boulangerie, Mairie, Place, SalleMariage } from "./Ville";
 import { Chambre, Cinema, CinemaEcran, Salon } from "./Interieurs";
 
 // Registre des décors : un identifiant de script -> un composant 3D.
@@ -17,6 +17,7 @@ export const DECORS: Record<DecorId, Def> = {
   cantine: { rendu: (t) => <Cantine texte={t} /> },
   mairie: { rendu: (t) => <Mairie texte={t} /> },
   "mairie-nuit": { rendu: (t) => <Mairie texte={t} nuit />, nuit: true },
+  "salle-mariage": { rendu: (t) => <SalleMariage texte={t} /> },
   boulangerie: { rendu: (t) => <Boulangerie texte={t} /> },
   place: { rendu: () => <Place /> },
   "place-nuit": { rendu: () => <Place nuit />, nuit: true },

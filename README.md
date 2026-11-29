@@ -21,9 +21,14 @@ Voir `scripts/demo.json` et `src/types.ts`.
 |---|---|
 | `decor` | `rue-jour`, `rue-nuit`, `classe`, `cour`, `cantine`, `mairie`, `mairie-nuit`, `boulangerie`, `place`, `place-nuit`, `chambre`, `chambre-nuit`, `salon`, `salon-nuit`, `cinema` (public face caméra), `cinema-ecran` |
 | `texteDecor` | texte peint : tableau de classe, enseigne, menu, écran de cinéma |
-| `cadrage` | `large`, `moyen`, `gros-plan` |
+| `cadrage` | `large`, `moyen`, `gros-plan`, `tres-gros-plan`, `plongee`, `contre-plongee`, `profil`, `trois-quarts`, `dos`, `epaule` (+ `epauleDe`, `cible`), `decor` (plan d'ensemble), `objet` (+ `cibleObjet`) |
+| `mouvement` | `avant` (défaut), `arriere`, `fixe`, `orbite`, `panoramique`, `choc`, `secousse`, `monte` |
 | `expression` | `neutre`, `content`, `peur`, `colere`, `surpris`, `triste`, `rire` |
-| `anim` | `idle`, `tremble`, `bras-leves`, `saute`, `marche` |
+| `anim` | `idle`, `marche`, `court`, `pointe`, `tend`, `bras-croises`, `bras-leves`, `victoire`, `salut`, `applaudit`, `haussement`, `mains-hanches`, `reflechit`, `telephone`, `moque`, `agenouille`, `assis`, `allonge`, `tombe`, `essouffle`, `lance`, `danse`, `lit`, `tremble`, `saute` |
+| `deplacement` | `{ "vers": [x,y,z], "debut": 0, "fin": 0.85, "anim": "court" }` : marche d'un point à un autre |
+| `regardeVers` | id d'un autre personnage : se tourne vers lui |
+| `tient` / `objets` | objet en main ou posé : `cadeau`, `livre`, `ballon`, `basket`, `telephone`, `ecrin`, `diplome`, `bouquet`, `pancarte`, `trophee` |
+| `parle` / `reaction` | bouche synchronisée ; changement d'expression et/ou de geste en cours de plan |
 | `opacite` / `fondu` | invisibilité fixe (0 à 1) ou animée (`{ "de": 1, "a": 0 }`) |
 | `texteEcran` | gros texte d'effet (« BOUH », « MINUIT »…) |
 
