@@ -105,6 +105,8 @@ export const poseDe = (anim: Anim, f: number, g = 0): Pose => {
     }
     case "lit": // lit un livre tenu à deux mains
       return p({ brasG: [1.1, 0, 0.45], brasD: [1.1, 0, 0.45], tete: [0.28, 0, 0], buste: [0.06, 0] });
+    case "ecoute": // oreille collée à une porte
+      return p({ buste: [0.25, 0], brasD: [2.2, 0, 0.55], brasG: [1.2, 0, 0.2], tete: [0.1, 0, 0.35] });
     case "tremble":
       return p({ brasG: [0.9 + s(1.7, 0.08), 0, 0.6], brasD: [0.9 + s(1.7, 0.08, 1), 0, 0.6], tete: [0, 0, s(1.3, 0.04)], buste: [0.05, 0] });
     case "saute":

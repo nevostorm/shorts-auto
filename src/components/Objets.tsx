@@ -116,6 +116,83 @@ export const Objet: React.FC<{ type: ObjetType; couleur?: string }> = ({ type, c
           <B t={[1.4, 0.9, 0.06]} p={[0, 0.4, 0]} c={couleur ?? "#ffffff"} r={0.02} />
         </group>
       );
+    case "grille-pain":
+      return (
+        <group>
+          <B t={[1.1, 0.75, 0.7]} c={couleur ?? "#d8dde3"} r={0.18} rug={0.25} />
+          <B t={[0.5, 0.05, 0.12]} p={[0, 0.38, -0.14]} c="#2b2b30" r={0.02} />
+          <B t={[0.5, 0.05, 0.12]} p={[0, 0.38, 0.14]} c="#2b2b30" r={0.02} />
+          <B t={[0.45, 0.4, 0.08]} p={[0, 0.5, -0.14]} c="#d99a4e" r={0.05} />
+          <B t={[0.45, 0.4, 0.08]} p={[0, 0.5, 0.14]} c="#c98a3e" r={0.05} />
+          <B t={[0.08, 0.2, 0.08]} p={[0.57, 0.05, 0]} c="#2b2b30" r={0.03} />
+        </group>
+      );
+    case "miroir":
+      return (
+        <group>
+          <mesh rotation={[Math.PI / 2, 0, 0]} castShadow>
+            <cylinderGeometry args={[0.42, 0.42, 0.08, 40]} />
+            <meshStandardMaterial color={couleur ?? "#e84393"} roughness={0.4} />
+          </mesh>
+          <mesh position={[0, 0, 0.045]}>
+            <circleGeometry args={[0.35, 40]} />
+            <meshStandardMaterial color="#dff3ff" metalness={0.6} roughness={0.08} emissive="#bfe6ff" emissiveIntensity={0.6} />
+          </mesh>
+          {/* reflet */}
+          <mesh position={[-0.1, 0.12, 0.05]} rotation={[0, 0, 0.6]}>
+            <planeGeometry args={[0.07, 0.3]} />
+            <meshBasicMaterial color="#ffffff" transparent opacity={0.85} toneMapped={false} />
+          </mesh>
+          <B t={[0.12, 0.6, 0.08]} p={[0, -0.7, 0]} c={couleur ?? "#e84393"} r={0.04} />
+        </group>
+      );
+    case "chaussette":
+      return (
+        <group rotation={[0, 0, 0.15]}>
+          <B t={[0.42, 0.85, 0.3]} p={[0, 0.2, 0]} c={couleur ?? "#e74c3c"} r={0.12} />
+          <B t={[0.65, 0.34, 0.3]} p={[0.13, -0.3, 0]} c={couleur ?? "#e74c3c"} r={0.14} />
+          <B t={[0.46, 0.12, 0.33]} p={[0, 0.55, 0]} c="#ffffff" r={0.04} />
+          <B t={[0.44, 0.1, 0.32]} p={[0, 0.25, 0]} c="#ffffff" r={0.04} />
+          <B t={[0.25, 0.3, 0.31]} p={[0.36, -0.32, 0]} c="#ffffff" r={0.1} />
+        </group>
+      );
+    case "bonbons":
+      return (
+        <group>
+          {[
+            [-0.25, 0, 0, "#e74c3c"],
+            [0.22, 0.04, 0.05, "#3498db"],
+            [0, 0.22, -0.05, "#f1c40f"],
+            [0.05, -0.18, 0.1, "#2ecc71"],
+          ].map(([x, y, z, c], i) => (
+            <group key={i} position={[x as number, y as number, z as number]} rotation={[0, 0, i * 0.7]}>
+              <mesh castShadow>
+                <sphereGeometry args={[0.13, 16, 12]} />
+                <meshStandardMaterial color={c as string} roughness={0.2} />
+              </mesh>
+              {[-1, 1].map((sens) => (
+                <mesh key={sens} position={[sens * 0.18, 0, 0]} rotation={[0, 0, (sens * Math.PI) / 2]}>
+                  <coneGeometry args={[0.09, 0.14, 8]} />
+                  <meshStandardMaterial color={c as string} roughness={0.3} />
+                </mesh>
+              ))}
+            </group>
+          ))}
+        </group>
+      );
+    case "porte":
+      return (
+        <group>
+          <B t={[2.6, 5.4, 0.3]} p={[0, 2.7, 0]} c="#fafafa" r={0.04} />
+          <B t={[2.2, 5.1, 0.2]} p={[0, 2.55, 0.08]} c={couleur ?? "#a0693d"} r={0.04} />
+          <B t={[1.7, 1.8, 0.05]} p={[0, 3.6, 0.2]} c="#8e5a33" r={0.03} />
+          <B t={[1.7, 1.8, 0.05]} p={[0, 1.4, 0.2]} c="#8e5a33" r={0.03} />
+          <mesh position={[0.8, 2.5, 0.25]}>
+            <sphereGeometry args={[0.1, 12, 8]} />
+            <meshStandardMaterial color="#e8b923" metalness={0.7} roughness={0.3} />
+          </mesh>
+        </group>
+      );
     case "trophee":
       return (
         <group>

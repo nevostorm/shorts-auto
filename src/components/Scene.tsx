@@ -64,7 +64,7 @@ const CADRAGES: Record<Exclude<Cadrage, "epaule">, Preset> = {
   large: { dist: 13, h: 3.6, vise: 3.2, az: 0, fov: 55 },
   moyen: { dist: 7.5, h: 4.3, vise: 3.9, az: 0, fov: 50 },
   "gros-plan": { dist: 4.3, h: 4.8, vise: 4.62, az: 0, fov: 45 },
-  "tres-gros-plan": { dist: 2.6, h: 4.75, vise: 4.72, az: 0, fov: 38 },
+  "tres-gros-plan": { dist: 3.2, h: 4.75, vise: 4.7, az: 0, fov: 38 },
   plongee: { dist: 7.5, h: 12, vise: 2.4, az: 0, fov: 50 },
   "contre-plongee": { dist: 5.2, h: 0.8, vise: 4.3, az: 0, fov: 60 },
   profil: { dist: 7.5, h: 4.3, vise: 3.9, az: 90, fov: 50 },
@@ -89,7 +89,8 @@ const Camera: React.FC<{ position: V3; cible: V3; fov: number }> = ({ position, 
 const calculerCamera = (
   plan: PlanCalcule,
   f: number,
-  etats: Map<string, Etat>
+  etats: Map<string, Etat>,
+  tailles: Map<string, number>
 ): { position: V3; cible: V3; fov: number } => {
   const k = borne(f / Math.max(1, plan.duree));
   const mvt: Mouvement = plan.mouvement ?? "avant";
@@ -120,7 +121,8 @@ const calculerCamera = (
     const recul = 5.2 * (1 - 0.06 * lisse(k));
     const cote = 2.3;
     const position: V3 = [de[0] + dx * recul + dz * cote + tremble[0], 5.5 + tremble[1], de[2] + dz * recul - dx * cote];
-    return { position, cible: [vers[0], vers[1] + 4.2, vers[2]], fov: 36 };
+    const tCible = tailles.get(plan.cible ?? "") ?? 1;
+    return { position, cible: [vers[0], vers[1] + 4.2 * tCible, vers[2]], fov: 36 };
   }
 
   const pr = CADRAGES[plan.cadrage];
@@ -138,6 +140,8 @@ const calculerCamera = (
   }
 
   let dist = pr.dist;
+  // personnage visé plus petit (enfant) : la caméra s'abaisse et se rapproche d'autant
+  const echelle = visee ? tailles.get(plan.cible ?? [...etats.keys()][0]) ?? 1 : 1;
   // plusieurs personnages sans cible : on recule assez pour que tout le groupe tienne
   // dans la largeur (étroite) du format vertical
   if (!visee && etats.size > 1 && plan.cadrage !== "objet") {
@@ -146,8 +150,10 @@ const calculerCamera = (
     dist = Math.max(dist, demiLarg / Math.tan(demiFovH));
   }
   let az = pr.az;
-  let h = pr.h;
-  let vise = pr.vise;
+  let h = plan.cadrage === "objet" ? pr.h : pr.h * echelle;
+  let vise = plan.cadrage === "objet" ? pr.vise : pr.vise * echelle;
+  if (echelle < 1 && plan.cadrage !== "decor") dist *= Math.max(0.55, echelle);
+  dist *= plan.zoom ?? 1;
   let decalage = 0;
   switch (mvt) {
     case "avant":
@@ -202,7 +208,8 @@ export const Scene: React.FC<{ plan: PlanCalcule; script: Script; mots: MotCalcu
 
   const etats = new Map<string, Etat>();
   plan.personnages.forEach((p) => etats.set(p.id, etatA(p, frame, plan.duree, plan.personnages)));
-  const cam = calculerCamera(plan, frame, etats);
+  const tailles = new Map(plan.personnages.map((p) => [p.id, script.personnages[p.id]?.taille ?? 1] as [string, number]));
+  const cam = calculerCamera(plan, frame, etats, tailles);
 
   return (
     <ThreeCanvas

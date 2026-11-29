@@ -1,9 +1,10 @@
 import React from "react";
 import { random } from "remotion";
 import { Bloc, type V3 } from "./commun";
-import { Affiche, Chaise, Etagere, FenetreMur, Horloge, LumiereInterieur, Panneau, Piece, Plante, Table } from "./mobilier";
+import { Affiche, Chaise, Etagere, FenetreMur, Horloge, LumiereInterieur, Panneau, Piece, Plafonnier, Plante, Table } from "./mobilier";
 
-import { moquette, parquet } from "./textures";
+import { carrelage, moquette, parquet } from "./textures";
+const carrelageMat = () => carrelage([8, 10], "#eef3f6");
 import { Personnage } from "../components/Personnage";
 import { figurant } from "./figurants";
 
@@ -183,5 +184,66 @@ export const CinemaEcran: React.FC<{ texte?: string }> = ({ texte = "FILM D'HORR
         </group>
       ))
     )}
+  </>
+);
+
+/* ==================== Maternité ==================== */
+
+const LitHopital: React.FC<{ p: V3; rotY?: number }> = ({ p, rotY = 0 }) => (
+  <group position={p} rotation={[0, rotY, 0]}>
+    <Bloc t={[3.2, 0.5, 6]} p={[0, 1.4, 0]} c="#dfe6ec" r={0.08} metal={0.3} rugosite={0.4} />
+    <Bloc t={[3.0, 0.45, 5.8]} p={[0, 1.85, 0]} c="#ffffff" r={0.15} />
+    <Bloc t={[3.1, 0.3, 3.6]} p={[0, 2.15, 1]} c="#9fd3e8" r={0.12} />
+    <Bloc t={[2.0, 0.45, 1.0]} p={[0, 2.25, -2.3]} c="#ffffff" r={0.2} />
+    <Bloc t={[3.2, 2.2, 0.2]} p={[0, 2.2, -3]} c="#c8d3dc" r={0.06} />
+    {[-1, 1].flatMap((sx) => [-1, 1].map((sz) => (
+      <Bloc key={`${sx}${sz}`} t={[0.15, 1.2, 0.15]} p={[sx * 1.4, 0.6, sz * 2.7]} c="#9aa3ad" r={0.04} metal={0.5} rugosite={0.3} />
+    )))}
+    <Bloc t={[0.1, 0.5, 3]} p={[1.6, 2.5, 0.6]} c="#b8c2cc" r={0.03} metal={0.5} rugosite={0.3} />
+  </group>
+);
+
+/** Berceau transparent ; le bébé est un personnage du script (taille ~0.35, geste « allonge »). */
+export const Berceau: React.FC<{ p: V3 }> = ({ p }) => (
+  <group position={p}>
+    {[-1, 1].flatMap((sx) => [-1, 1].map((sz) => (
+      <Bloc key={`${sx}${sz}`} t={[0.12, 1.6, 0.12]} p={[sx * 0.8, 0.8, sz * 1.1]} c="#9aa3ad" r={0.04} metal={0.5} rugosite={0.3} />
+    )))}
+    <Bloc t={[1.8, 0.1, 2.4]} p={[0, 1.6, 0]} c="#9aa3ad" r={0.03} />
+    <mesh position={[0, 2.1, 0]}>
+      <boxGeometry args={[1.7, 1.0, 2.3]} />
+      <meshPhysicalMaterial color="#e8f6ff" transparent opacity={0.25} roughness={0.05} />
+    </mesh>
+    <Bloc t={[1.6, 0.18, 2.2]} p={[0, 1.72, 0]} c="#ffd6e7" r={0.06} />
+  </group>
+);
+
+export const Maternite: React.FC<{ texte?: string }> = ({ texte = "MATERNITÉ" }) => (
+  <>
+    <Piece murBas="#bfe0ef" murHaut="#f4f9fc" sol={carrelageMat()} plinthe="#8fbfd6" plafond="#dfe8ee" />
+    <LumiereInterieur chaude={false} soleil={[-14, 14, 8]} />
+    <Panneau texte={texte} t={[6, 1.1]} p={[0, 7.4, -6.85]} fond="#ffffff" couleur="#3a8fc2" police="800" />
+    <LitHopital p={[-6, 0, -3.2]} />
+    <Berceau p={[3.2, 0, -3.4]} />
+    {/* moniteur sur pied */}
+    <group position={[-8.6, 0, -5.6]}>
+      <Bloc t={[0.15, 4.5, 0.15]} p={[0, 2.25, 0]} c="#9aa3ad" r={0.04} metal={0.4} />
+      <Bloc t={[1.4, 1.0, 0.3]} p={[0, 4.6, 0]} c="#2b2f36" r={0.06} />
+      <Bloc t={[1.2, 0.8, 0.02]} p={[0, 4.6, 0.16]} c="#0f2a1f" emissif="#0b3b26" r={0.02} ombre={false} />
+    </group>
+    {/* ballons et fleurs */}
+    {[["#ff8fb3", -0.5], ["#8fd3ff", 0.4], ["#ffe08f", 0]].map(([c, x], i) => (
+      <group key={i} position={[6.4 + (x as number), 5.6 + i * 0.5, -5.8]}>
+        <mesh castShadow>
+          <sphereGeometry args={[0.55, 20, 16]} />
+          <meshStandardMaterial color={c as string} roughness={0.3} />
+        </mesh>
+        <Bloc t={[0.02, 2.4, 0.02]} p={[0, -1.7, 0]} c="#ffffff" r={0.005} ombre={false} />
+      </group>
+    ))}
+    <Plante p={[8.6, 0, -6]} />
+    <FenetreMur p={[-9.9, 4.8, 1.5]} rot={[0, Math.PI / 2, 0]} />
+    <Horloge p={[1.2, 6.6, -6.88]} r={0.5} heure={3} minute={20} />
+    {[-4, 4].map((x) => [-1, 6].map((z) => <Plafonnier key={`${x}${z}`} p={[x, 8.4, z]} />))}
   </>
 );

@@ -169,6 +169,16 @@ const AccessoireTete: React.FC<{ a: Accessoire; o: number }> = ({ a, o }) => {
       </group>
     );
   }
+  if (a === "coiffe-infirmiere") {
+    return (
+      <group>
+        <Bloc t={[1.1, 0.35, 0.9]} p={[0, 0.78, 0.05]} c="#ffffff" o={o} r={0.1} />
+        <Bloc t={[0.3, 0.22, 0.05]} p={[0, 0.8, 0.52]} c="#e74c3c" o={o} r={0.02} />
+        <Bloc t={[0.08, 0.22, 0.05]} p={[0, 0.8, 0.55]} c="#ffffff" o={o} r={0.01} />
+        <Bloc t={[0.22, 0.08, 0.05]} p={[0, 0.8, 0.55]} c="#ffffff" o={o} r={0.01} />
+      </group>
+    );
+  }
   if (a === "kepi") {
     return (
       <group>
@@ -307,8 +317,9 @@ const Corps: React.FC<Props> = ({
     );
   };
 
+  const echelle = tenue.taille ?? 1;
   return (
-    <group position={[position[0] + tremble, position[1] + P.y, position[2]]} rotation={[0, rotationY, 0]}>
+    <group position={[position[0] + tremble, position[1] + P.y * echelle, position[2]]} rotation={[0, rotationY, 0]} scale={echelle}>
       <group rotation={[P.couche, 0, 0]} position={[0, 0, P.avance]}>
         {/* Jambes + chaussures (pivot à la hanche) */}
         {([-1, 1] as const).map((cote) => (

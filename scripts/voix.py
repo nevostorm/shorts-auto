@@ -14,8 +14,8 @@ import numpy as np
 RACINE = Path(__file__).resolve().parent.parent
 MODELES = RACINE / "voix-modeles"
 SR_SORTIE = 22050
-PAUSE = 0.22          # silence entre deux plans (s)
-DUREE_MIN = 1.25      # durée minimale d'un plan (s), pour laisser l'image respirer
+PAUSE = 0.28          # silence entre deux plans (s)
+DUREE_MIN = 1.6       # durée minimale d'un plan (s), pour laisser l'image respirer
 
 def synthese(texte: str, modele: str, locuteur: int | None, vitesse: float) -> np.ndarray:
     with tempfile.NamedTemporaryFile(suffix=".wav") as f:
@@ -38,6 +38,26 @@ def synthese(texte: str, modele: str, locuteur: int | None, vitesse: float) -> n
         x = x[max(0, actifs[0] - 400) : actifs[-1] + 800]
     return x
 
+def transposer(x: np.ndarray, demi_tons: float) -> np.ndarray:
+    """Voix plus aiguë (et un peu plus rapide) : utile pour les enfants."""
+    if not demi_tons:
+        return x
+    from scipy.signal import resample
+    r = 2 ** (demi_tons / 12)
+    return resample(x, int(len(x) / r)).astype(np.float32)
+
+def voix_de(texte: str, v: dict) -> np.ndarray:
+    """Une voix simple, ou un mélange de plusieurs (foule)."""
+    if "melange" in v:
+        pistes = []
+        for k, sous in enumerate(v["melange"]):
+            a = transposer(synthese(texte, sous["modele"], sous.get("locuteur"), sous.get("vitesse", 1.0)), sous.get("hauteur", 0))
+            decal = np.zeros(int(0.06 * k * SR_SORTIE), dtype=np.float32)  # léger décalage : effet de groupe
+            pistes.append(np.concatenate([decal, a]))
+        n = max(len(a) for a in pistes)
+        return sum(np.pad(a, (0, n - len(a))) for a in pistes) / len(pistes) * 1.6
+    return transposer(synthese(texte, v["modele"], v.get("locuteur"), v.get("vitesse", 1.0)), v.get("hauteur", 0))
+
 def poids(mot: str) -> float:
     lettres = len(re.sub(r"[^\wÀ-ÿ]", "", mot))
     p = 0.6 + lettres
@@ -54,14 +74,15 @@ def main(entree: str, sortie: str) -> None:
     for plan in script["plans"]:
         qui = plan.get("parlant", "narrateur")
         v = voix.get(qui) or voix["narrateur"]
-        audio = synthese(plan["texte"], v["modele"], v.get("locuteur"), v.get("vitesse", 1.0))
+        audio = voix_de(plan["texte"], v)
         duree = len(audio) / SR_SORTIE
         liste = plan["texte"].split()
         w = np.array([poids(m) for m in liste])
         bornes = np.concatenate([[0], np.cumsum(w)]) / w.sum() * duree
         for i, m in enumerate(liste):
             mots.append({"mot": m, "debut": round(t + bornes[i], 3), "fin": round(t + bornes[i + 1], 3)})
-        total = max(duree + PAUSE, DUREE_MIN)
+        # « pauseApres » : temps de réaction après un moment fort (rythme comique)
+        total = max(duree + PAUSE, DUREE_MIN) + plan.get("pauseApres", 0)
         morceaux += [audio, np.zeros(int((total - duree) * SR_SORTIE), dtype=np.float32)]
         t += total
     signal = np.concatenate(morceaux)

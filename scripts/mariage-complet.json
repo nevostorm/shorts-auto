@@ -1,0 +1,1314 @@
+{
+ "titre": "Pour me marier, je dois deviner son cadeau 🎁",
+ "personnages": {
+  "heros": {
+   "peau": "#eab892",
+   "haut": "#348ed7",
+   "typeHaut": "sweat",
+   "bas": "#23283c",
+   "cheveux": "#5a3a22",
+   "coiffure": "boucles"
+  },
+  "lea": {
+   "peau": "#d9a27c",
+   "haut": "#e84393",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#2a1c14",
+   "coiffure": "longue"
+  },
+  "maire": {
+   "peau": "#d9a27c",
+   "haut": "#22283a",
+   "typeHaut": "costume",
+   "bas": "#22283a",
+   "cheveux": "#2a2a2a",
+   "coiffure": "courte",
+   "accessoires": [
+    "moustache",
+    "echarpe-maire"
+   ]
+  },
+  "pere": {
+   "peau": "#eab892",
+   "haut": "#3f9a5a",
+   "typeHaut": "chemise",
+   "bas": "#3b3b3b",
+   "cheveux": "#4a2f1d",
+   "coiffure": "courte",
+   "accessoires": [
+    "moustache"
+   ]
+  },
+  "mere": {
+   "peau": "#f0c9a8",
+   "haut": "#f39c12",
+   "typeHaut": "chemise",
+   "bas": "#5d6d7e",
+   "cheveux": "#7a4a26",
+   "coiffure": "longue"
+  },
+  "tante": {
+   "peau": "#f0c9a8",
+   "haut": "#8e44ad",
+   "typeHaut": "chemise",
+   "bas": "#4a2f5a",
+   "cheveux": "#d8d8d8",
+   "coiffure": "chignon",
+   "accessoires": [
+    "lunettes"
+   ]
+  },
+  "mere-lea": {
+   "peau": "#d9a27c",
+   "haut": "#fafafa",
+   "typeHaut": "chemise",
+   "bas": "#8a2d45",
+   "cheveux": "#2a1c14",
+   "coiffure": "chignon"
+  },
+  "frere-lea": {
+   "peau": "#d9a27c",
+   "haut": "#e67e22",
+   "typeHaut": "tshirt",
+   "bas": "#1f4f7a",
+   "cheveux": "#2a1c14",
+   "coiffure": "courte",
+   "accessoires": [
+    "casquette"
+   ],
+   "taille": 0.72
+  },
+  "frere-heros": {
+   "peau": "#eab892",
+   "haut": "#2ecc71",
+   "typeHaut": "sweat",
+   "bas": "#23283c",
+   "cheveux": "#5a3a22",
+   "coiffure": "boucles",
+   "taille": 0.7
+  },
+  "infirmiere": {
+   "peau": "#b97a56",
+   "haut": "#ffffff",
+   "typeHaut": "tshirt",
+   "bas": "#ffffff",
+   "chaussures": "#ffffff",
+   "cheveux": "#1a1a1a",
+   "coiffure": "chignon",
+   "accessoires": [
+    "coiffe-infirmiere"
+   ]
+  },
+  "bebe": {
+   "peau": "#f6d2b8",
+   "haut": "#ffd6e7",
+   "typeHaut": "tshirt",
+   "bas": "#ffd6e7",
+   "cheveux": "#c9a15a",
+   "coiffure": "aucune",
+   "taille": 0.33
+  }
+ },
+ "voix": {
+  "narrateur": {
+   "modele": "fr_FR-tom-medium",
+   "vitesse": 1.05
+  },
+  "heros": {
+   "modele": "fr_FR-tom-medium",
+   "vitesse": 1.05
+  },
+  "lea": {
+   "modele": "fr_FR-siwis-medium",
+   "vitesse": 1.05
+  },
+  "maire": {
+   "modele": "fr_FR-upmc-medium",
+   "locuteur": 1,
+   "vitesse": 1.1
+  },
+  "pere": {
+   "modele": "fr_FR-upmc-medium",
+   "locuteur": 1
+  },
+  "mere-lea": {
+   "modele": "fr_FR-upmc-medium",
+   "locuteur": 0
+  },
+  "tante": {
+   "modele": "fr_FR-upmc-medium",
+   "locuteur": 0,
+   "vitesse": 1.15
+  },
+  "frere-lea": {
+   "modele": "fr_FR-tom-medium",
+   "hauteur": 5
+  },
+  "foule": {
+   "melange": [
+    {
+     "modele": "fr_FR-tom-medium",
+     "vitesse": 1.6
+    },
+    {
+     "modele": "fr_FR-siwis-medium",
+     "vitesse": 1.7
+    },
+    {
+     "modele": "fr_FR-upmc-medium",
+     "locuteur": 1,
+     "vitesse": 1.5
+    },
+    {
+     "modele": "fr_FR-upmc-medium",
+     "locuteur": 0,
+     "vitesse": 1.65
+    }
+   ]
+  }
+ },
+ "musiques": [
+  {
+   "fichier": "musique/piano-mysterieux.mp3",
+   "dePlan": 1,
+   "aPlan": 36,
+   "volume": 0.14
+  },
+  {
+   "fichier": "musique/revelation.mp3",
+   "dePlan": 37,
+   "volume": 0.17
+  }
+ ],
+ "plans": [
+  {
+   "texte": "Dans mon monde, pour te marier, tu dois deviner un cadeau.",
+   "decor": "place",
+   "cadrage": "decor",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -1.2,
+      0,
+      3
+     ],
+     "regardeVers": "lea",
+     "expression": "amoureux"
+    },
+    {
+     "id": "lea",
+     "position": [
+      1.2,
+      0,
+      3
+     ],
+     "regardeVers": "heros",
+     "expression": "content"
+    }
+   ],
+   "mouvement": "monte",
+   "pauseApres": 0.6
+  },
+  {
+   "texte": "À la naissance, chaque bébé reçoit un cadeau secret.",
+   "decor": "maternite",
+   "cadrage": "moyen",
+   "personnages": [
+    {
+     "id": "infirmiere",
+     "position": [
+      3.2,
+      0,
+      -5.6
+     ],
+     "anim": "tend",
+     "tient": "cadeau",
+     "couleurObjet": "#8e44ad",
+     "expression": "content"
+    },
+    {
+     "id": "bebe",
+     "position": [
+      3.2,
+      1.8,
+      -3.3
+     ],
+     "anim": "allonge",
+     "expression": "content",
+     "rotationY": 180
+    }
+   ],
+   "mouvement": "avant"
+  },
+  {
+   "texte": "Seuls tes parents savent ce qu'il y a dedans. Même pas toi.",
+   "decor": "maternite",
+   "cadrage": "objet",
+   "personnages": [],
+   "objets": [
+    {
+     "type": "cadeau",
+     "position": [
+      0,
+      0.42,
+      1
+     ],
+     "couleur": "#8e44ad",
+     "taille": 1.3
+    }
+   ],
+   "mouvement": "orbite"
+  },
+  {
+   "texte": "Le jour du mariage, tu dois deviner le cadeau de l'autre.",
+   "decor": "salle-mariage",
+   "cadrage": "large",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -1.6,
+      0,
+      0.5
+     ],
+     "rotationY": 180
+    },
+    {
+     "id": "lea",
+     "position": [
+      1.6,
+      0,
+      0.5
+     ],
+     "rotationY": 180
+    },
+    {
+     "id": "maire",
+     "position": [
+      0,
+      0,
+      -5.6
+     ],
+     "expression": "fier"
+    }
+   ],
+   "mouvement": "avant"
+  },
+  {
+   "texte": "Tu as trois essais.",
+   "decor": "salle-mariage",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "heros",
+     "expression": "surpris"
+    }
+   ],
+   "texteEcran": "3 ESSAIS"
+  },
+  {
+   "texte": "Trois erreurs, et le mariage est annulé. Pour toujours.",
+   "decor": "salle-mariage",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "heros",
+     "expression": "terrifie",
+     "anim": "tremble"
+    }
+   ],
+   "mouvement": "choc",
+   "texteEcran": "ANNULÉ",
+   "sons": [
+    {
+     "son": "faux",
+     "a": 0.05,
+     "volume": 0.45
+    }
+   ],
+   "pauseApres": 1.0
+  },
+  {
+   "texte": "Mon père a trouvé du premier coup.",
+   "decor": "salon",
+   "cadrage": "moyen",
+   "personnages": [
+    {
+     "id": "pere",
+     "position": [
+      -1.6,
+      0,
+      0
+     ],
+     "expression": "fier",
+     "anim": "mains-hanches"
+    },
+    {
+     "id": "mere",
+     "position": [
+      1.6,
+      0,
+      -0.3
+     ],
+     "expression": "content",
+     "regardeVers": "pere"
+    }
+   ]
+  },
+  {
+   "texte": "Un grille-pain !",
+   "decor": "salon",
+   "cadrage": "moyen",
+   "personnages": [
+    {
+     "id": "pere",
+     "anim": "victoire",
+     "tient": "grille-pain",
+     "expression": "rire"
+    }
+   ],
+   "parlant": "pere",
+   "mouvement": "choc",
+   "sons": [
+    {
+     "son": "vrai",
+     "volume": 0.35
+    }
+   ],
+   "pauseApres": 0.6
+  },
+  {
+   "texte": "Ma mère était… un peu déçue.",
+   "decor": "salon",
+   "cadrage": "moyen",
+   "personnages": [
+    {
+     "id": "mere",
+     "anim": "tend",
+     "tient": "grille-pain",
+     "expression": "gene",
+     "reaction": {
+      "a": 0.5,
+      "expression": "triste"
+     }
+    }
+   ],
+   "sons": [
+    {
+     "son": "boing",
+     "a": 0.5,
+     "volume": 0.4
+    }
+   ],
+   "pauseApres": 0.8
+  },
+  {
+   "texte": "Ma tante, elle, cherche depuis vingt ans.",
+   "decor": "salon-nuit",
+   "cadrage": "moyen",
+   "personnages": [
+    {
+     "id": "tante",
+     "anim": "reflechit",
+     "expression": "confus"
+    }
+   ],
+   "mouvement": "avant"
+  },
+  {
+   "texte": "Un parapluie ? Une poule ?",
+   "decor": "salon-nuit",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "tante",
+     "anim": "haussement",
+     "expression": "confus"
+    }
+   ],
+   "parlant": "tante"
+  },
+  {
+   "texte": "Elle est toujours célibataire.",
+   "decor": "salon-nuit",
+   "cadrage": "plongee",
+   "personnages": [
+    {
+     "id": "tante",
+     "anim": "assis",
+     "expression": "triste"
+    }
+   ],
+   "mouvement": "monte",
+   "sons": [
+    {
+     "son": "boing",
+     "a": 0.6,
+     "volume": 0.35
+    }
+   ],
+   "pauseApres": 1.2
+  },
+  {
+   "texte": "Et puis il y a Léa.",
+   "decor": "cour",
+   "cadrage": "epaule",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -1.8,
+      0,
+      1
+     ],
+     "regardeVers": "lea",
+     "expression": "amoureux"
+    },
+    {
+     "id": "lea",
+     "position": [
+      1.8,
+      0,
+      -1
+     ],
+     "regardeVers": "heros",
+     "anim": "salut",
+     "expression": "content"
+    }
+   ],
+   "epauleDe": "heros",
+   "cible": "lea"
+  },
+  {
+   "texte": "On se connaît depuis la maternelle.",
+   "decor": "cour",
+   "cadrage": "moyen",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -1.6,
+      0,
+      0
+     ],
+     "regardeVers": "lea",
+     "expression": "rire"
+    },
+    {
+     "id": "lea",
+     "position": [
+      1.6,
+      0,
+      0
+     ],
+     "regardeVers": "heros",
+     "expression": "rire"
+    }
+   ],
+   "mouvement": "orbite"
+  },
+  {
+   "texte": "Un jour, je lui ai demandé :",
+   "decor": "cour",
+   "cadrage": "epaule",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -1.8,
+      0,
+      1
+     ],
+     "regardeVers": "lea",
+     "expression": "gene"
+    },
+    {
+     "id": "lea",
+     "position": [
+      1.8,
+      0,
+      -1
+     ],
+     "regardeVers": "heros",
+     "expression": "neutre"
+    }
+   ],
+   "epauleDe": "lea",
+   "cible": "heros"
+  },
+  {
+   "texte": "Tu veux te marier avec moi ?",
+   "decor": "cour",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "heros",
+     "expression": "gene",
+     "rotationY": 20
+    }
+   ],
+   "parlant": "heros",
+   "pauseApres": 0.7
+  },
+  {
+   "texte": "Si tu trouves mon cadeau.",
+   "decor": "cour",
+   "cadrage": "epaule",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -1.8,
+      0,
+      1
+     ],
+     "regardeVers": "lea",
+     "expression": "gene"
+    },
+    {
+     "id": "lea",
+     "position": [
+      1.8,
+      0,
+      -1
+     ],
+     "regardeVers": "heros",
+     "anim": "mains-hanches",
+     "expression": "malicieux"
+    }
+   ],
+   "epauleDe": "heros",
+   "cible": "lea",
+   "parlant": "lea"
+  },
+  {
+   "texte": "Trois essais. Pas un de plus.",
+   "decor": "cour",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "lea",
+     "anim": "bras-croises",
+     "expression": "fier"
+    }
+   ],
+   "parlant": "lea",
+   "mouvement": "avant",
+   "pauseApres": 0.8
+  },
+  {
+   "texte": "Alors j'ai mené l'enquête.",
+   "decor": "chambre-nuit",
+   "cadrage": "large",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      1
+     ],
+     "anim": "lit",
+     "tient": "livre",
+     "expression": "determine"
+    }
+   ],
+   "mouvement": "avant"
+  },
+  {
+   "texte": "J'ai interrogé sa mère.",
+   "decor": "boulangerie",
+   "cadrage": "trois-quarts",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -1.6,
+      0,
+      -0.8
+     ],
+     "regardeVers": "mere-lea",
+     "expression": "determine"
+    },
+    {
+     "id": "mere-lea",
+     "position": [
+      1.4,
+      0,
+      -4.7
+     ],
+     "regardeVers": "heros",
+     "expression": "neutre"
+    }
+   ]
+  },
+  {
+   "texte": "Je ne dirai rien. C'est la loi.",
+   "decor": "boulangerie",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "mere-lea",
+     "position": [
+      0,
+      0,
+      -4.7
+     ],
+     "anim": "bras-croises",
+     "expression": "colere"
+    }
+   ],
+   "parlant": "mere-lea",
+   "pauseApres": 0.6
+  },
+  {
+   "texte": "Mais son petit frère écoute aux portes.",
+   "decor": "salon",
+   "cadrage": "profil",
+   "personnages": [
+    {
+     "id": "frere-lea",
+     "position": [
+      0.7,
+      0,
+      0
+     ],
+     "rotationY": -90,
+     "anim": "ecoute",
+     "expression": "malicieux"
+    }
+   ],
+   "objets": [
+    {
+     "type": "porte",
+     "position": [
+      -0.9,
+      0,
+      0
+     ],
+     "rotationY": 90
+    }
+   ],
+   "zoom": 1.7
+  },
+  {
+   "texte": "Pour dix bonbons, il a parlé.",
+   "decor": "cour",
+   "cadrage": "moyen",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -1.5,
+      0,
+      0.4
+     ],
+     "regardeVers": "frere-lea",
+     "anim": "tend",
+     "tient": "bonbons",
+     "expression": "malicieux"
+    },
+    {
+     "id": "frere-lea",
+     "position": [
+      1.4,
+      0,
+      0
+     ],
+     "regardeVers": "heros",
+     "expression": "content",
+     "reaction": {
+      "a": 0.5,
+      "expression": "rire",
+      "anim": "saute"
+     }
+    }
+   ]
+  },
+  {
+   "texte": "C'est un truc qui brille.",
+   "decor": "cour",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "frere-lea",
+     "expression": "malicieux"
+    }
+   ],
+   "parlant": "frere-lea",
+   "pauseApres": 0.6
+  },
+  {
+   "texte": "Un truc qui brille ?",
+   "decor": "cour",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "heros",
+     "expression": "confus",
+     "anim": "reflechit"
+    }
+   ]
+  },
+  {
+   "texte": "Une bague ? Une étoile ? Une boule à facettes ?",
+   "decor": "chambre-nuit",
+   "cadrage": "moyen",
+   "personnages": [
+    {
+     "id": "heros",
+     "anim": "reflechit",
+     "expression": "confus",
+     "reaction": {
+      "a": 0.65,
+      "expression": "etourdi"
+     }
+    }
+   ],
+   "mouvement": "orbite",
+   "pauseApres": 0.6
+  },
+  {
+   "texte": "Le jour J, toute la ville était là.",
+   "decor": "salle-mariage",
+   "cadrage": "dos",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      9
+     ],
+     "expression": "determine",
+     "deplacement": {
+      "vers": [
+       0,
+       0,
+       0.5
+      ],
+      "fin": 0.9
+     }
+    }
+   ],
+   "pauseApres": 0.8
+  },
+  {
+   "texte": "Le maire a ouvert la séance.",
+   "decor": "salle-mariage",
+   "cadrage": "contre-plongee",
+   "personnages": [
+    {
+     "id": "maire",
+     "position": [
+      0,
+      0,
+      -2.6
+     ],
+     "anim": "mains-hanches",
+     "expression": "fier"
+    }
+   ]
+  },
+  {
+   "texte": "Premier essai. Quel est son cadeau ?",
+   "decor": "salle-mariage",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "maire",
+     "position": [
+      0,
+      0,
+      -2.6
+     ],
+     "expression": "fier"
+    }
+   ],
+   "parlant": "maire",
+   "mouvement": "avant"
+  },
+  {
+   "texte": "Une bague ?",
+   "decor": "salle-mariage",
+   "cadrage": "moyen",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -1.6,
+      0,
+      0.5
+     ],
+     "regardeVers": "lea",
+     "anim": "agenouille",
+     "tient": "ecrin",
+     "expression": "content"
+    },
+    {
+     "id": "lea",
+     "position": [
+      1.6,
+      0,
+      0
+     ],
+     "regardeVers": "heros",
+     "expression": "neutre"
+    }
+   ],
+   "parlant": "heros"
+  },
+  {
+   "texte": "Faux.",
+   "decor": "salle-mariage",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "lea",
+     "expression": "furieux",
+     "anim": "bras-croises"
+    }
+   ],
+   "parlant": "lea",
+   "mouvement": "choc",
+   "texteEcran": "FAUX !",
+   "sons": [
+    {
+     "son": "faux",
+     "volume": 0.5
+    }
+   ],
+   "pauseApres": 1.3
+  },
+  {
+   "texte": "Toute la salle a fait :",
+   "decor": "salle-mariage",
+   "cadrage": "decor",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -1.6,
+      0,
+      0.5
+     ],
+     "rotationY": 180
+    },
+    {
+     "id": "lea",
+     "position": [
+      1.6,
+      0,
+      0
+     ],
+     "rotationY": 180
+    }
+   ],
+   "mouvement": "arriere"
+  },
+  {
+   "texte": "Ooooh.",
+   "decor": "salle-mariage",
+   "cadrage": "decor",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -1.6,
+      0,
+      0.5
+     ],
+     "rotationY": 180
+    },
+    {
+     "id": "lea",
+     "position": [
+      1.6,
+      0,
+      0
+     ],
+     "rotationY": 180
+    }
+   ],
+   "parlant": "foule",
+   "mouvement": "fixe",
+   "texteEcran": "OOOOH",
+   "pauseApres": 1.0
+  },
+  {
+   "texte": "Deuxième essai.",
+   "decor": "salle-mariage",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "maire",
+     "position": [
+      0,
+      0,
+      -2.6
+     ],
+     "expression": "determine"
+    }
+   ],
+   "parlant": "maire"
+  },
+  {
+   "texte": "Une boule à facettes ?",
+   "decor": "salle-mariage",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "heros",
+     "expression": "gene"
+    }
+   ],
+   "parlant": "heros",
+   "mouvement": "avant"
+  },
+  {
+   "texte": "Faux !",
+   "decor": "salle-mariage",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "lea",
+     "expression": "furieux",
+     "anim": "mains-hanches"
+    }
+   ],
+   "parlant": "lea",
+   "mouvement": "choc",
+   "texteEcran": "FAUX !",
+   "sons": [
+    {
+     "son": "faux",
+     "volume": 0.5
+    }
+   ],
+   "pauseApres": 1.3
+  },
+  {
+   "texte": "Plus qu'un seul essai.",
+   "decor": "salle-mariage",
+   "cadrage": "tres-gros-plan",
+   "personnages": [
+    {
+     "id": "heros",
+     "expression": "terrifie"
+    }
+   ],
+   "mouvement": "secousse",
+   "sons": [
+    {
+     "son": "roulement",
+     "volume": 0.45
+    }
+   ],
+   "pauseApres": 1.2
+  },
+  {
+   "texte": "J'ai regardé Léa. Et là, j'ai compris.",
+   "decor": "salle-mariage",
+   "cadrage": "epaule",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -1.8,
+      0,
+      1
+     ],
+     "regardeVers": "lea",
+     "expression": "determine"
+    },
+    {
+     "id": "lea",
+     "position": [
+      1.8,
+      0,
+      -1
+     ],
+     "regardeVers": "heros",
+     "expression": "neutre",
+     "regard": -0.6
+    }
+   ],
+   "epauleDe": "heros",
+   "cible": "lea"
+  },
+  {
+   "texte": "Depuis la maternelle, elle vérifie sa coiffure partout.",
+   "decor": "cour",
+   "cadrage": "moyen",
+   "personnages": [
+    {
+     "id": "lea",
+     "anim": "lit",
+     "tient": "telephone",
+     "expression": "fier"
+    }
+   ],
+   "mouvement": "orbite"
+  },
+  {
+   "texte": "Un truc qui brille…",
+   "decor": "salle-mariage",
+   "cadrage": "tres-gros-plan",
+   "personnages": [
+    {
+     "id": "heros",
+     "expression": "determine"
+    }
+   ],
+   "mouvement": "avant",
+   "pauseApres": 0.8
+  },
+  {
+   "texte": "Un miroir !",
+   "decor": "salle-mariage",
+   "cadrage": "moyen",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -1.6,
+      0,
+      0.5
+     ],
+     "regardeVers": "lea",
+     "anim": "pointe",
+     "expression": "determine"
+    },
+    {
+     "id": "lea",
+     "position": [
+      1.6,
+      0,
+      0
+     ],
+     "regardeVers": "heros",
+     "expression": "surpris"
+    }
+   ],
+   "parlant": "heros",
+   "mouvement": "choc",
+   "pauseApres": 0.6
+  },
+  {
+   "texte": "Silence total.",
+   "decor": "salle-mariage",
+   "cadrage": "decor",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -1.6,
+      0,
+      0.5
+     ],
+     "regardeVers": "lea",
+     "anim": "pointe",
+     "expression": "determine"
+    },
+    {
+     "id": "lea",
+     "position": [
+      1.6,
+      0,
+      0
+     ],
+     "regardeVers": "heros",
+     "expression": "surpris"
+    }
+   ],
+   "mouvement": "fixe",
+   "pauseApres": 1.6
+  },
+  {
+   "texte": "Vrai !",
+   "decor": "salle-mariage",
+   "cadrage": "moyen",
+   "personnages": [
+    {
+     "id": "lea",
+     "anim": "victoire",
+     "expression": "rire"
+    }
+   ],
+   "parlant": "lea",
+   "mouvement": "choc",
+   "texteEcran": "VRAI !",
+   "sons": [
+    {
+     "son": "vrai",
+     "volume": 0.5
+    },
+    {
+     "son": "applaudissements",
+     "a": 0.1,
+     "volume": 0.45
+    }
+   ],
+   "pauseApres": 2.2
+  },
+  {
+   "texte": "À vous, Léa. Quel est son cadeau ?",
+   "decor": "salle-mariage",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "maire",
+     "position": [
+      0,
+      0,
+      -2.6
+     ],
+     "expression": "fier"
+    }
+   ],
+   "parlant": "maire"
+  },
+  {
+   "texte": "Là, j'ai paniqué. Même moi, je ne connais pas mon cadeau.",
+   "decor": "salle-mariage",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "heros",
+     "anim": "tremble",
+     "expression": "peur"
+    }
+   ],
+   "mouvement": "secousse",
+   "pauseApres": 0.5
+  },
+  {
+   "texte": "Facile. Une chaussette.",
+   "decor": "salle-mariage",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "lea",
+     "anim": "mains-hanches",
+     "expression": "malicieux"
+    }
+   ],
+   "parlant": "lea"
+  },
+  {
+   "texte": "… Vrai.",
+   "decor": "salle-mariage",
+   "cadrage": "objet",
+   "personnages": [],
+   "parlant": "maire",
+   "objets": [
+    {
+     "type": "chaussette",
+     "position": [
+      0,
+      2.7,
+      -4.2
+     ],
+     "couleur": "#e74c3c",
+     "taille": 1.3
+    }
+   ],
+   "mouvement": "choc",
+   "texteEcran": "VRAI…",
+   "sons": [
+    {
+     "son": "vrai",
+     "volume": 0.35
+    }
+   ],
+   "pauseApres": 1.2
+  },
+  {
+   "texte": "Quoi ?! Comment tu sais ?",
+   "decor": "salle-mariage",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "heros",
+     "expression": "choque"
+    }
+   ],
+   "parlant": "heros",
+   "mouvement": "choc",
+   "pauseApres": 0.4
+  },
+  {
+   "texte": "Ton petit frère aussi écoute aux portes. Pour cinq bonbons.",
+   "decor": "salle-mariage",
+   "cadrage": "moyen",
+   "personnages": [
+    {
+     "id": "lea",
+     "position": [
+      1.3,
+      0,
+      0
+     ],
+     "expression": "malicieux",
+     "anim": "mains-hanches"
+    },
+    {
+     "id": "frere-heros",
+     "position": [
+      -1.3,
+      0,
+      0.6
+     ],
+     "anim": "tend",
+     "tient": "bonbons",
+     "expression": "rire"
+    }
+   ],
+   "parlant": "lea"
+  },
+  {
+   "texte": "Cinq ?!",
+   "decor": "salle-mariage",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "heros",
+     "expression": "furieux"
+    }
+   ],
+   "parlant": "heros",
+   "mouvement": "choc",
+   "texteEcran": "CINQ ?!",
+   "sons": [
+    {
+     "son": "faux",
+     "volume": 0.4
+    }
+   ],
+   "pauseApres": 1.0
+  },
+  {
+   "texte": "Moi, j'en avais donné dix.",
+   "decor": "salle-mariage",
+   "cadrage": "plongee",
+   "personnages": [
+    {
+     "id": "heros",
+     "anim": "assis",
+     "expression": "triste"
+    }
+   ],
+   "mouvement": "monte",
+   "sons": [
+    {
+     "son": "boing",
+     "a": 0.7,
+     "volume": 0.4
+    }
+   ],
+   "pauseApres": 2.0
+  }
+ ]
+}
