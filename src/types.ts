@@ -94,6 +94,7 @@ export type Script = {
   audio?: string; // chemin dans public/ (voix off), optionnel
   musiques?: { fichier: string; dePlan: number; aPlan?: number; volume?: number; depuis?: number }[]; // plans numérotés à partir de 1
   voix?: Record<string, { modele: string; locuteur?: number; vitesse?: number }>; // voix Piper par personnage (+ "narrateur")
+  dureeAudio?: number; // durée totale de la voix off (s), pauses comprises
   mots?: MotHorodate[]; // horodatage mot par mot (fourni par ElevenLabs), optionnel
 };
 

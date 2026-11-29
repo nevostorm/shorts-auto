@@ -93,6 +93,7 @@ def main(entree: str, sortie: str) -> None:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR_SORTIE); w.writeframes(signal.tobytes())
     script["audio"] = f"audio/{nom}.wav"
     script["mots"] = mots
+    script["dureeAudio"] = round(t, 3)  # la dernière pause compte aussi
     Path(sortie).write_text(json.dumps({"script": script}, ensure_ascii=False, indent=1))
     print(f"{len(mots)} mots, {t:.1f} s -> public/audio/{nom}.wav, {sortie}")
 

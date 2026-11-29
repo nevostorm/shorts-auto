@@ -19,7 +19,7 @@ if (s.mots?.length) {
     const n = p.texte.split(/\s+/).filter(Boolean).length;
     const debut = Math.round(s.mots[i].debut * FPS);
     i += n;
-    const fin = k === s.plans.length - 1 ? Math.round((s.mots[i - 1].fin + 0.6) * FPS) : Math.round(s.mots[i].debut * FPS);
+    const fin = k === s.plans.length - 1 ? Math.round(Math.max(s.mots[i - 1].fin + 0.6, s.dureeAudio ?? 0) * FPS) : Math.round(s.mots[i].debut * FPS);
     reperes.push(Math.round(debut + (fin - debut) * 0.65));
   });
 } else {

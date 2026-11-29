@@ -25,7 +25,7 @@ export const calculerTimeline = (script: Script): Timeline => {
       i += n;
       const derniere = p === script.plans.length - 1;
       const finSec = derniere
-        ? (tranche.at(-1)?.fin ?? 0) + 0.6
+        ? Math.max((tranche.at(-1)?.fin ?? 0) + 0.6, script.dureeAudio ?? 0)
         : script.mots![i]?.debut ?? (tranche.at(-1)?.fin ?? 0);
       const fin = Math.round(finSec * FPS);
       plans.push({ ...plan, debut: curseur, duree: Math.max(1, fin - curseur) });

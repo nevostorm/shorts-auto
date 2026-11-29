@@ -19,6 +19,13 @@ lumière soignée (ombres douces, occlusion ambiante), décors détaillés et vi
 - `bash scripts/galerie.sh [chemin-chrome]` : une image par décor dans `out/g*.png` (props : `out/galerie-props.json`).
 - Compositions `PlancheExpressions` et `PlanchePoses` : toutes les expressions / tous les gestes sur une image.
 
+## Production d'une vidéo (procédure validée le 29/11)
+1. `python3 scripts/voix.py scripts/<histoire>.json out/<histoire>-props.json` (voix Piper, modèles dans voix-modeles/)
+2. `node scripts/planche.mjs out/<histoire>-props.json out/planche 0.3 [chrome]` puis vérifier chaque plan (PLANS=1,5 pour un sous-ensemble)
+3. Audio : `npx remotion render Short out/audio.wav --codec=wav --props=...`
+4. Image en morceaux < 2 h : `bash scripts/rendu-morceaux.sh props debut fin out/mN.mp4 [chrome]` (~45 min pour 35 s)
+5. Assemblage : concat ffmpeg des morceaux + piste audio
+
 ## Histoires prévues (Pierre, 29/11)
 1. Pour se marier, il faut deviner le cadeau attribué à l'autre à sa naissance (démo : `scripts/mariage-demo.json`).
 2. Un monde où tout le monde ment sauf le héros ; personne ne le croit, sauf une fille.
