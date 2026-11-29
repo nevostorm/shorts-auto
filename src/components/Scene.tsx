@@ -3,7 +3,7 @@ import { ThreeCanvas } from "@remotion/three";
 import { useThree } from "@react-three/fiber";
 import { Bloom, EffectComposer, N8AO, SMAA, Vignette } from "@react-three/postprocessing";
 import { interpolate, useCurrentFrame, useVideoConfig, Easing } from "remotion";
-import type { Cadrage, PlanCalcule, Script } from "../types";
+import type { Cadrage, MotCalcule, PlanCalcule, Script } from "../types";
 import { Personnage, HAUTEUR_TETE } from "./Personnage";
 import { DECORS } from "../decors";
 
@@ -37,10 +37,14 @@ const Camera: React.FC<{ cadrage: Cadrage; cible: [number, number, number]; dure
   return null;
 };
 
-export const Scene: React.FC<{ plan: PlanCalcule; script: Script }> = ({ plan, script }) => {
+export const Scene: React.FC<{ plan: PlanCalcule; script: Script; mots: MotCalcule[] }> = ({ plan, script, mots }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const nuit = !!DECORS[plan.decor]?.nuit;
+  // ouverture de bouche : suit les mots prononcés pendant ce plan (frame relative au plan)
+  const abs = plan.debut + frame;
+  const motActif = mots.find((m) => abs >= m.debut && abs < m.debut + m.duree);
+  const parole = motActif ? 0.35 + 0.65 * Math.abs(Math.sin(((abs - motActif.debut) / Math.max(4, motActif.duree)) * Math.PI)) : 0;
   // Cible de la caméra : le personnage demandé, sinon le centre du groupe.
   const vise = plan.personnages.find((p) => p.id === plan.cible);
   const pos = (p?: { position?: number[] }) => (p?.position ?? [0, 0, 0]) as [number, number, number];
@@ -67,11 +71,19 @@ export const Scene: React.FC<{ plan: PlanCalcule; script: Script }> = ({ plan, s
               extrapolateRight: "clamp",
             })
           : p.opacite ?? 1;
+        const bascule = p.reaction ? Math.round(p.reaction.a * plan.duree) : null;
+        const expression = bascule !== null && frame >= bascule ? p.reaction!.expression : p.expression ?? "neutre";
+        const pop = bascule !== null && frame >= bascule ? frame - bascule : frame;
+        const graine = [...p.id].reduce((s, c) => s + c.charCodeAt(0), 0);
         return (
           <Personnage
             key={p.id}
+            graine={graine}
+            parole={p.parle ? parole : 0}
+            pop={pop}
+            regard={p.regard}
             tenue={script.personnages[p.id] ?? {}}
-            expression={p.expression ?? "neutre"}
+            expression={expression}
             position={(p.position ?? [0, 0, 0]) as [number, number, number]}
             rotationY={((p.rotationY ?? 0) * Math.PI) / 180}
             anim={p.anim ?? "idle"}

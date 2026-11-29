@@ -16,6 +16,9 @@ type Props = {
   anim: Anim;
   opacite: number;
   regard?: number; // -1 gauche … 1 droite
+  graine?: number; // décale clignements et micro-mouvements
+  parole?: number; // 0..1 ouverture de bouche
+  pop?: number; // image depuis le dernier changement d'expression (rebond de la tête)
 };
 
 type V3 = [number, number, number];
@@ -248,7 +251,7 @@ export const Personnage: React.FC<Props> = (props) => {
   );
 };
 
-const Corps: React.FC<Props> = ({ tenue, expression, position, rotationY, anim, opacite: o, regard }) => {
+const Corps: React.FC<Props> = ({ tenue, expression, position, rotationY, anim, opacite: o, regard, graine = 0, parole = 0, pop = 99 }) => {
   const frame = useCurrentFrame();
 
   const peau = tenue.peau ?? "#eab892";
@@ -263,7 +266,10 @@ const Corps: React.FC<Props> = ({ tenue, expression, position, rotationY, anim, 
   const pas = anim === "marche" ? Math.sin(frame / 4.5) * 0.55 : 0;
   const brasX = anim === "bras-leves" ? -2.7 : anim === "tremble" ? -0.35 + Math.sin(frame * 1.7) * 0.08 : -pas;
   const brasZ = anim === "bras-leves" ? 0.25 : 0.04 + Math.sin(frame / 15) * 0.02;
-  const teteInclin = anim === "tremble" ? Math.sin(frame * 1.3) * 0.04 : Math.sin(frame / 25) * 0.03;
+  const teteInclin = anim === "tremble" ? Math.sin(frame * 1.3) * 0.04 : Math.sin((frame + graine * 11) / 25) * 0.03;
+  // petit rebond de la tête quand l'expression change (lisibilité de la réaction)
+  const rebond = pop < 12 ? 1 + Math.sin((pop / 12) * Math.PI) * 0.09 * (1 - pop / 12) : 1;
+  const hocheParole = parole * 0.04 * Math.sin(frame * 0.6);
 
   return (
     <group position={[position[0] + tremble, position[1] + saut, position[2]]} rotation={[0, rotationY, 0]}>
@@ -290,9 +296,9 @@ const Corps: React.FC<Props> = ({ tenue, expression, position, rotationY, anim, 
         </group>
       ))}
       {/* Tête */}
-      <group position={[0, HAUTEUR_TETE + respire, 0]} rotation={[0, 0, teteInclin]}>
+      <group position={[0, HAUTEUR_TETE + respire, 0]} rotation={[hocheParole, 0, teteInclin]} scale={rebond}>
         <Bloc t={[1.26, 1.26, 1.26]} c={peau} o={o} r={0.22} rugosite={0.65} />
-        <Visage expression={expression} z={0.632} opacite={o} regard={regard} />
+        <Visage expression={expression} z={0.632} opacite={o} regard={regard} peau={peau} frame={frame} graine={graine} parole={parole} />
         <Cheveux tenue={tenue} o={o} />
         {tenue.accessoires?.map((a) => <AccessoireTete key={a} a={a} o={o} />)}
       </group>

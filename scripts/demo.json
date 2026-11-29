@@ -36,37 +36,74 @@
   "plans": [
     {
       "texte": "Dans ma ville, avoir peur est interdit.",
-      "decor": "rue-jour",
+      "decor": "classe",
       "cadrage": "large",
+      "texteDecor": "RÈGLE N°1 :\nAVOIR PEUR\nEST INTERDIT",
       "personnages": [
         {
           "id": "heros",
-          "expression": "neutre"
+          "expression": "neutre",
+          "parle": true
         }
       ]
     },
     {
       "texte": "Parce qu'ici, la peur te rend invisible.",
-      "decor": "rue-jour",
+      "decor": "classe",
       "cadrage": "gros-plan",
       "personnages": [
         {
           "id": "heros",
-          "expression": "peur",
-          "anim": "tremble"
+          "expression": "surpris",
+          "reaction": {
+            "a": 0.45,
+            "expression": "terrifie"
+          }
         }
       ]
     },
     {
-      "texte": "Et un soir, j'ai eu peur.",
-      "decor": "rue-nuit",
-      "cadrage": "moyen",
-      "texteEcran": "BOUH",
+      "texte": "Et un soir, au cinéma, tout le monde a eu peur.",
+      "decor": "cinema",
+      "cadrage": "large",
       "personnages": [
         {
           "id": "heros",
-          "expression": "surpris",
+          "expression": "peur",
           "anim": "tremble",
+          "fondu": {
+            "de": 1,
+            "a": 0.3
+          }
+        }
+      ]
+    },
+    {
+      "texte": "Sauf Mamie. Elle, elle n'a jamais peur.",
+      "decor": "boulangerie",
+      "cadrage": "moyen",
+      "personnages": [
+        {
+          "id": "mamie",
+          "expression": "fier",
+          "parle": true,
+          "reaction": {
+            "a": 0.6,
+            "expression": "rire"
+          }
+        }
+      ]
+    },
+    {
+      "texte": "Même le maire a fini par disparaître.",
+      "decor": "mairie",
+      "cadrage": "moyen",
+      "texteEcran": "AAAAH !",
+      "personnages": [
+        {
+          "id": "maire",
+          "expression": "terrifie",
+          "anim": "bras-leves",
           "fondu": {
             "de": 1,
             "a": 0
@@ -75,42 +112,29 @@
       ]
     },
     {
-      "texte": "Personne ne me voyait plus. Sauf Mamie.",
-      "decor": "rue-nuit",
+      "texte": "Toute la ville était invisible… sauf nous.",
+      "decor": "place",
       "cadrage": "large",
       "personnages": [
         {
           "id": "heros",
-          "expression": "triste",
+          "expression": "malicieux",
           "position": [
             -1.9,
             0,
-            0
+            2
           ],
-          "opacite": 0.35
+          "parle": true
         },
         {
           "id": "mamie",
-          "expression": "content",
+          "expression": "rire",
           "position": [
             1.9,
             0,
-            0
+            2
           ],
-          "rotationY": -20
-        }
-      ]
-    },
-    {
-      "texte": "Même le maire a fini par avoir peur.",
-      "decor": "rue-jour",
-      "cadrage": "moyen",
-      "texteEcran": "AAAAH !",
-      "personnages": [
-        {
-          "id": "maire",
-          "expression": "peur",
-          "anim": "bras-leves"
+          "rotationY": -15
         }
       ]
     }

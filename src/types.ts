@@ -1,6 +1,9 @@
 // Format du script lu par le pipeline (généré par l'IA puis relu par Pierre).
 
-export type Expression = "neutre" | "content" | "peur" | "colere" | "surpris" | "triste" | "rire";
+export type Expression =
+  | "neutre" | "content" | "rire" | "peur" | "terrifie" | "surpris" | "choque"
+  | "colere" | "furieux" | "triste" | "pleure" | "degout" | "malicieux" | "gene"
+  | "amoureux" | "confus" | "fier" | "endormi" | "etourdi" | "determine" | "ko";
 export type Cadrage = "large" | "moyen" | "gros-plan";
 export type DecorId =
   | "rue-jour" | "rue-nuit"
@@ -33,6 +36,9 @@ export type PersonnageDansPlan = {
   anim?: Anim;
   opacite?: number; // 1 = visible, 0 = invisible
   fondu?: { de: number; a: number }; // opacité animée sur la durée du plan
+  parle?: boolean; // bouche animée au rythme de la narration
+  reaction?: { a: number; expression: Expression }; // change d'expression à `a` (0..1 de la durée du plan)
+  regard?: number; // direction des yeux : -1 gauche … 1 droite
 };
 
 export type Plan = {

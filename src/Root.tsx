@@ -1,11 +1,14 @@
 import React from "react";
 import { Composition } from "remotion";
 import { Short } from "./Short";
+import { PlancheExpressions } from "./PlancheExpressions";
 import { calculerTimeline, FPS } from "./lib/timeline";
 import type { Script } from "./types";
 import demo from "../scripts/demo.json";
 
 export const RemotionRoot: React.FC = () => (
+  <>
+  <Composition id="PlancheExpressions" component={PlancheExpressions} width={1080} height={1920} fps={FPS} durationInFrames={60} />
   <Composition
     id="Short"
     component={Short}
@@ -17,4 +20,5 @@ export const RemotionRoot: React.FC = () => (
     // La durée réelle dépend du script (et de la voix) : calculée avant le rendu.
     calculateMetadata={({ props }) => ({ durationInFrames: calculerTimeline(props.script).total })}
   />
+  </>
 );

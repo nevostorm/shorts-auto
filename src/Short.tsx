@@ -12,7 +12,7 @@ export const Short: React.FC<{ script: Script }> = ({ script }) => {
     <AbsoluteFill style={{ backgroundColor: "black" }}>
       {plans.map((plan, i) => (
         <Sequence key={i} from={plan.debut} durationInFrames={plan.duree} name={`Plan ${i + 1}`}>
-          <Scene plan={plan} script={script} />
+          <Scene plan={plan} script={script} mots={mots} />
           {plan.texteEcran && <TexteEcran texte={plan.texteEcran} />}
           {(plan.flash ?? i > 0) && <Flash />}
         </Sequence>
