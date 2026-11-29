@@ -360,8 +360,9 @@
       "modele": "fr_FR-siwis-medium"
     },
     "maire": {
-      "modele": "fr_FR-mls-medium",
-      "locuteur": 36
+      "modele": "fr_FR-upmc-medium",
+      "locuteur": 1,
+      "vitesse": 1.1
     }
   }
 }
