@@ -80,6 +80,7 @@ export type Plan = {
   texteEcran?: string; // gros texte d'effet : "BOUH", "MINUIT"...
   texteDecor?: string; // texte peint dans le décor : tableau, enseigne, écran de cinéma, menu…
   flash?: boolean; // flash blanc au début du plan (défaut : true sauf 1er plan)
+  parlant?: string; // qui lit ce texte (id de personnage) ; défaut : le narrateur. Sa bouche bouge.
 };
 
 export type Script = {
@@ -87,6 +88,7 @@ export type Script = {
   personnages: Record<string, Tenue>;
   plans: Plan[];
   audio?: string; // chemin dans public/ (voix off), optionnel
+  voix?: Record<string, { modele: string; locuteur?: number; vitesse?: number }>; // voix Piper par personnage (+ "narrateur")
   mots?: MotHorodate[]; // horodatage mot par mot (fourni par ElevenLabs), optionnel
 };
 

@@ -78,7 +78,7 @@
       "personnages": []
     },
     {
-      "texte": "Léa m'a prévenu : si tu te trompes, c'est fini.",
+      "texte": "Léa m'a prévenu :",
       "decor": "place",
       "cadrage": "epaule",
       "epauleDe": "heros",
@@ -103,10 +103,41 @@
           ],
           "regardeVers": "heros",
           "expression": "malicieux",
-          "anim": "mains-hanches",
-          "parle": true
+          "anim": "mains-hanches"
         }
       ]
+    },
+    {
+      "texte": "Si tu te trompes, c'est fini.",
+      "decor": "place",
+      "cadrage": "epaule",
+      "epauleDe": "heros",
+      "cible": "lea",
+      "personnages": [
+        {
+          "id": "heros",
+          "position": [
+            -1.8,
+            0,
+            1
+          ],
+          "regardeVers": "lea",
+          "expression": "gene"
+        },
+        {
+          "id": "lea",
+          "position": [
+            1.8,
+            0,
+            -1
+          ],
+          "regardeVers": "heros",
+          "expression": "malicieux",
+          "anim": "mains-hanches"
+        }
+      ],
+      "parlant": "lea",
+      "flash": false
     },
     {
       "texte": "Trois essais. Pas un de plus.",
@@ -142,7 +173,8 @@
           "expression": "malicieux",
           "anim": "bras-croises"
         }
-      ]
+      ],
+      "parlant": "lea"
     },
     {
       "texte": "Le jour J, toute la ville était là.",
@@ -170,7 +202,7 @@
       ]
     },
     {
-      "texte": "Le maire a demandé : quel est son cadeau ?",
+      "texte": "Le maire a demandé :",
       "decor": "salle-mariage",
       "cadrage": "contre-plongee",
       "mouvement": "avant",
@@ -183,13 +215,32 @@
             -2.6
           ],
           "expression": "fier",
-          "anim": "mains-hanches",
-          "parle": true
+          "anim": "mains-hanches"
         }
       ]
     },
     {
-      "texte": "J'ai répondu : une bague ?",
+      "texte": "Quel est son cadeau ?",
+      "decor": "salle-mariage",
+      "cadrage": "contre-plongee",
+      "mouvement": "choc",
+      "personnages": [
+        {
+          "id": "maire",
+          "position": [
+            0,
+            0,
+            -2.6
+          ],
+          "expression": "fier",
+          "anim": "mains-hanches"
+        }
+      ],
+      "parlant": "maire",
+      "flash": false
+    },
+    {
+      "texte": "J'ai répondu :",
       "decor": "salle-mariage",
       "cadrage": "moyen",
       "mouvement": "orbite",
@@ -204,8 +255,7 @@
           "regardeVers": "lea",
           "anim": "agenouille",
           "tient": "ecrin",
-          "expression": "content",
-          "parle": true
+          "expression": "content"
         },
         {
           "id": "lea",
@@ -224,6 +274,42 @@
       ]
     },
     {
+      "texte": "Une bague ?",
+      "decor": "salle-mariage",
+      "cadrage": "moyen",
+      "mouvement": "orbite",
+      "personnages": [
+        {
+          "id": "heros",
+          "position": [
+            -1.6,
+            0,
+            0.5
+          ],
+          "regardeVers": "lea",
+          "anim": "agenouille",
+          "tient": "ecrin",
+          "expression": "content"
+        },
+        {
+          "id": "lea",
+          "position": [
+            1.6,
+            0,
+            0
+          ],
+          "regardeVers": "heros",
+          "expression": "neutre",
+          "reaction": {
+            "a": 0.6,
+            "expression": "choque"
+          }
+        }
+      ],
+      "parlant": "heros",
+      "flash": false
+    },
+    {
       "texte": "Faux.",
       "decor": "salle-mariage",
       "cadrage": "gros-plan",
@@ -238,10 +324,10 @@
             0
           ],
           "expression": "furieux",
-          "anim": "bras-croises",
-          "parle": true
+          "anim": "bras-croises"
         }
-      ]
+      ],
+      "parlant": "lea"
     },
     {
       "texte": "Premier essai… raté.",
@@ -262,5 +348,20 @@
         }
       ]
     }
-  ]
+  ],
+  "voix": {
+    "narrateur": {
+      "modele": "fr_FR-tom-medium"
+    },
+    "heros": {
+      "modele": "fr_FR-tom-medium"
+    },
+    "lea": {
+      "modele": "fr_FR-siwis-medium"
+    },
+    "maire": {
+      "modele": "fr_FR-mls-medium",
+      "locuteur": 36
+    }
+  }
 }

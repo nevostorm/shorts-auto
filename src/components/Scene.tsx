@@ -248,7 +248,7 @@ export const Scene: React.FC<{ plan: PlanCalcule; script: Script; mots: MotCalcu
           <Personnage
             key={p.id}
             graine={graine}
-            parole={p.parle ? parole : 0}
+            parole={p.parle || plan.parlant === p.id ? parole : 0}
             pop={pop}
             regard={p.regard}
             tenue={script.personnages[p.id] ?? {}}
