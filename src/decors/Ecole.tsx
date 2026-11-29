@@ -97,7 +97,7 @@ const Grillage: React.FC<{ x: number }> = ({ x }) => (
   </group>
 );
 
-export const Cour: React.FC<{ texte?: string }> = ({ texte = "ÉCOLE" }) => (
+export const Cour: React.FC<{ texte?: string; foule?: number }> = ({ texte = "ÉCOLE", foule = 0 }) => (
   <>
     <Ciel haut="#4d9fea" horizon="#d4ebfa" brouillard={[50, 140]} />
     <LumiereJour />
@@ -136,6 +136,23 @@ export const Cour: React.FC<{ texte?: string }> = ({ texte = "ÉCOLE" }) => (
     <Arbre p={[12, 0, 6]} seed={6} />
     <Banc p={[-12.5, 0, 2]} rotY={Math.PI / 2} />
     <Banc p={[12.5, 0, -1]} rotY={-Math.PI / 2} />
+    {/* foule d'élèves en arc (scènes « devant toute l'école ») */}
+    {Array.from({ length: foule }).map((_, i) => {
+      const a = -1.15 + (2.3 * i) / Math.max(1, foule - 1) + (random(`ca${i}`) - 0.5) * 0.1;
+      const r = 7.5 + random(`cr${i}`) * 4;
+      return (
+        <Personnage
+          key={`f${i}`}
+          tenue={figurant(400 + i)}
+          expression={(["surpris", "choque", "surpris", "content"] as const)[Math.floor(random(`ce${i}`) * 4)]}
+          position={[Math.sin(a) * r, 0, -Math.cos(a) * r + 1]}
+          rotationY={-a}
+          anim="idle"
+          opacite={1}
+          graine={i}
+        />
+      );
+    })}
     {/* quelques élèves au loin */}
     {[
       [-6, -9],

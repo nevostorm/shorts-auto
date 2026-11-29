@@ -2,6 +2,7 @@ import React from "react";
 import { RoundedBox } from "@react-three/drei";
 import type { ObjetType } from "../types";
 import { Matiere } from "./Personnage";
+import { Arbre } from "../decors/commun";
 
 // Objets tenus en main ou posés dans le décor (gros plans d'objets).
 // Origine = point de prise (centre de l'objet).
@@ -193,6 +194,23 @@ export const Objet: React.FC<{ type: ObjetType; couleur?: string }> = ({ type, c
           </mesh>
         </group>
       );
+    case "baguette":
+      return (
+        <group rotation={[0, 0, Math.PI / 2]}>
+          <mesh castShadow>
+            <capsuleGeometry args={[0.16, 1.8, 6, 14]} />
+            <meshStandardMaterial color={couleur ?? "#b9773a"} roughness={0.8} />
+          </mesh>
+          {[-0.5, 0, 0.5].map((y) => (
+            <mesh key={y} position={[0.13, y, 0]} rotation={[0, 0, 0.5]}>
+              <boxGeometry args={[0.05, 0.25, 0.12]} />
+              <meshStandardMaterial color="#e3b27a" roughness={0.9} />
+            </mesh>
+          ))}
+        </group>
+      );
+    case "arbre":
+      return <Arbre p={[0, 0, 0]} seed={9} />;
     case "trophee":
       return (
         <group>

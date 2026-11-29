@@ -14,6 +14,7 @@ export const DECORS: Record<DecorId, Def> = {
   "rue-nuit": { rendu: () => <Rue nuit />, nuit: true },
   classe: { rendu: (t) => <Classe texte={t} /> },
   cour: { rendu: (t) => <Cour texte={t} /> },
+  "cour-foule": { rendu: (t) => <Cour texte={t} foule={18} /> },
   cantine: { rendu: (t) => <Cantine texte={t} /> },
   mairie: { rendu: (t) => <Mairie texte={t} /> },
   "mairie-nuit": { rendu: (t) => <Mairie texte={t} nuit />, nuit: true },

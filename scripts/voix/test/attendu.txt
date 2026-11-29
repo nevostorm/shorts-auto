@@ -1,8 +1,4 @@
-dir-c|Personne n'est puni ! Rentrez chez vous !
-dir-d|Personne n'est puni ! Rentrez chez vous !
-dir-e|Personne n'est puni ! Rentrez chez vous !
-hugo-b|T'es vraiment méchant ! Ta coupe est ratée.
-hugo-c|T'es vraiment méchant ! Ta coupe est ratée.
-ines-a|Parce que toi, tu ne mens jamais. Je t'observe depuis longtemps.
-mere-a|Tu es le plus beau garçon du monde.
-prof-a|Pas d'interro aujourd'hui ! Nul ! Zéro !
+prof-b|Pas d'interro aujourd'hui ! Nul ! Zéro !
+prof-c|Pas d'interro aujourd'hui ! Nul ! Zéro !
+mere-b|Tu es le plus beau garçon du monde.
+mere-c|Tu es le plus beau garçon du monde.

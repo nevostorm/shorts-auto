@@ -6,7 +6,7 @@ on:
   push:
     paths:
       - ".github/workflows/voix-piper.yml"
-      - "scripts/voix/**"
+      - "scripts/voix/*.txt"
 
 permissions:
   contents: write

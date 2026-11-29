@@ -6,7 +6,7 @@ export type Expression =
   | "amoureux" | "confus" | "fier" | "endormi" | "etourdi" | "determine" | "ko";
 export type DecorId =
   | "rue-jour" | "rue-nuit"
-  | "classe" | "cour" | "cantine"
+  | "classe" | "cour" | "cour-foule" | "cantine"
   | "mairie" | "mairie-nuit" | "salle-mariage" | "boulangerie" | "place" | "place-nuit"
   | "chambre" | "chambre-nuit" | "salon" | "salon-nuit"
   | "cinema" | "cinema-ecran" | "maternite";
@@ -18,7 +18,7 @@ export type Anim =
 
 export type ObjetType =
   | "cadeau" | "livre" | "ballon" | "basket" | "telephone" | "ecrin" | "diplome"
-  | "bouquet" | "pancarte" | "trophee" | "grille-pain" | "miroir" | "chaussette" | "bonbons" | "porte";
+  | "bouquet" | "pancarte" | "trophee" | "grille-pain" | "miroir" | "chaussette" | "bonbons" | "porte" | "baguette" | "arbre";
 
 export type Cadrage =
   | "large" | "moyen" | "gros-plan" | "tres-gros-plan"

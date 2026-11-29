@@ -1,0 +1,949 @@
+{
+ "titre": "Dans mon monde, tout le monde ment… sauf moi 🤥",
+ "personnages": {
+  "heros": {
+   "peau": "#eab892",
+   "haut": "#348ed7",
+   "typeHaut": "sweat",
+   "bas": "#23283c",
+   "cheveux": "#5a3a22",
+   "coiffure": "boucles"
+  },
+  "mere": {
+   "peau": "#f0c9a8",
+   "haut": "#f39c12",
+   "typeHaut": "chemise",
+   "bas": "#5d6d7e",
+   "cheveux": "#7a4a26",
+   "coiffure": "longue"
+  },
+  "prof": {
+   "peau": "#d9a27c",
+   "haut": "#7f8c8d",
+   "typeHaut": "chemise",
+   "bas": "#34495e",
+   "cheveux": "#3b3b3b",
+   "coiffure": "courte",
+   "accessoires": [
+    "lunettes"
+   ]
+  },
+  "hugo": {
+   "peau": "#f6d2b8",
+   "haut": "#e74c3c",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#e2c27a",
+   "coiffure": "boucles"
+  },
+  "directeur": {
+   "peau": "#eab892",
+   "haut": "#4a4f5c",
+   "typeHaut": "costume",
+   "bas": "#4a4f5c",
+   "cheveux": "#bdbdbd",
+   "coiffure": "courte",
+   "accessoires": [
+    "moustache",
+    "lunettes"
+   ]
+  },
+  "ines": {
+   "peau": "#b97a56",
+   "haut": "#f1c40f",
+   "typeHaut": "tshirt",
+   "bas": "#5b4fa0",
+   "cheveux": "#1a1a1a",
+   "coiffure": "longue"
+  }
+ },
+ "voix": {
+  "narrateur": {
+   "modele": "fr_FR-tom-medium",
+   "vitesse": 1.05
+  },
+  "heros": {
+   "modele": "fr_FR-tom-medium",
+   "vitesse": 1.05
+  },
+  "mere": {
+   "modele": "fr_FR-upmc-medium",
+   "locuteur": 0
+  },
+  "prof": {
+   "modele": "fr_FR-upmc-medium",
+   "locuteur": 1
+  },
+  "hugo": {
+   "modele": "fr_FR-siwis-medium",
+   "hauteur": -3
+  },
+  "directeur": {
+   "modele": "fr_FR-tom-medium",
+   "vitesse": 1.12,
+   "hauteur": -4
+  },
+  "ines": {
+   "modele": "fr_FR-siwis-medium",
+   "vitesse": 1.05
+  },
+  "foule": {
+   "melange": [
+    {
+     "modele": "fr_FR-tom-medium",
+     "vitesse": 1.6
+    },
+    {
+     "modele": "fr_FR-siwis-medium",
+     "vitesse": 1.7
+    },
+    {
+     "modele": "fr_FR-upmc-medium",
+     "locuteur": 1,
+     "vitesse": 1.5
+    },
+    {
+     "modele": "fr_FR-upmc-medium",
+     "locuteur": 0,
+     "vitesse": 1.65
+    }
+   ]
+  }
+ },
+ "plans": [
+  {
+   "texte": "Dans mon monde, tout le monde ment. Tout le temps.",
+   "decor": "place",
+   "cadrage": "decor",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      3
+     ],
+     "expression": "neutre"
+    }
+   ],
+   "mouvement": "monte",
+   "pauseApres": 0.5
+  },
+  {
+   "texte": "Ce matin, ma mère m'a dit :",
+   "decor": "salon",
+   "cadrage": "moyen",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -1.6,
+      0,
+      0.5
+     ],
+     "regardeVers": "mere",
+     "expression": "neutre"
+    },
+    {
+     "id": "mere",
+     "position": [
+      1.6,
+      0,
+      0
+     ],
+     "regardeVers": "heros",
+     "expression": "content"
+    }
+   ]
+  },
+  {
+   "texte": "Tu es le plus beau garçon du monde.",
+   "decor": "salon",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "mere",
+     "expression": "content",
+     "anim": "tend"
+    }
+   ],
+   "parlant": "mere",
+   "pauseApres": 0.4
+  },
+  {
+   "texte": "Traduction : je suis moche.",
+   "decor": "salon",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "heros",
+     "expression": "triste"
+    }
+   ],
+   "mouvement": "choc",
+   "texteEcran": "TRADUCTION",
+   "sons": [
+    {
+     "son": "boing",
+     "a": 0.6,
+     "volume": 0.4
+    }
+   ],
+   "pauseApres": 0.6
+  },
+  {
+   "texte": "À la boulangerie, le panneau dit \"pain frais\".",
+   "decor": "boulangerie",
+   "cadrage": "large",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      0.5
+     ],
+     "rotationY": 180
+    }
+   ],
+   "texteDecor": "PAIN FRAIS",
+   "mouvement": "avant"
+  },
+  {
+   "texte": "Il date de mardi dernier.",
+   "decor": "boulangerie",
+   "cadrage": "objet",
+   "personnages": [],
+   "objets": [
+    {
+     "type": "baguette",
+     "position": [
+      0,
+      2.6,
+      -3.1
+     ],
+     "taille": 1.2,
+     "couleur": "#7a4a22"
+    }
+   ],
+   "mouvement": "orbite",
+   "pauseApres": 0.6
+  },
+  {
+   "texte": "À l'école, le prof a annoncé :",
+   "decor": "classe",
+   "cadrage": "large",
+   "personnages": [
+    {
+     "id": "prof",
+     "position": [
+      0,
+      0,
+      -3.6
+     ],
+     "expression": "fier"
+    }
+   ],
+   "texteDecor": "Contrôle de maths"
+  },
+  {
+   "texte": "Pas d'interro aujourd'hui !",
+   "decor": "classe",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "prof",
+     "position": [
+      0,
+      0,
+      -3.6
+     ],
+     "expression": "content",
+     "anim": "salut"
+    }
+   ],
+   "parlant": "prof"
+  },
+  {
+   "texte": "Tout le monde a sorti une feuille.",
+   "decor": "classe",
+   "cadrage": "plongee",
+   "personnages": [
+    {
+     "id": "prof",
+     "position": [
+      0,
+      0,
+      -3.6
+     ],
+     "expression": "fier"
+    }
+   ],
+   "texteEcran": "INTERRO",
+   "mouvement": "monte",
+   "pauseApres": 0.5
+  },
+  {
+   "texte": "Ici, tout le monde comprend tout à l'envers. Sauf moi.",
+   "decor": "cour",
+   "cadrage": "moyen",
+   "personnages": [
+    {
+     "id": "heros",
+     "expression": "neutre",
+     "anim": "haussement"
+    }
+   ],
+   "mouvement": "orbite"
+  },
+  {
+   "texte": "Moi, je dis toujours la vérité. Et c'est un énorme problème.",
+   "decor": "cour",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "heros",
+     "expression": "determine",
+     "reaction": {
+      "a": 0.55,
+      "expression": "gene"
+     }
+    }
+   ],
+   "mouvement": "choc",
+   "pauseApres": 0.5
+  },
+  {
+   "texte": "J'ai dit au prof :",
+   "decor": "classe",
+   "cadrage": "moyen",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -1.8,
+      0,
+      1
+     ],
+     "regardeVers": "prof",
+     "expression": "gene"
+    },
+    {
+     "id": "prof",
+     "position": [
+      1.8,
+      0,
+      -1
+     ],
+     "regardeVers": "heros",
+     "expression": "neutre"
+    }
+   ]
+  },
+  {
+   "texte": "J'ai pas fait mes devoirs.",
+   "decor": "classe",
+   "cadrage": "epaule",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -1.8,
+      0,
+      1
+     ],
+     "regardeVers": "prof",
+     "expression": "gene"
+    },
+    {
+     "id": "prof",
+     "position": [
+      1.8,
+      0,
+      -1
+     ],
+     "regardeVers": "heros",
+     "expression": "neutre"
+    }
+   ],
+   "epauleDe": "prof",
+   "cible": "heros",
+   "parlant": "heros"
+  },
+  {
+   "texte": "Nul ! Zéro !",
+   "decor": "classe",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "prof",
+     "expression": "rire",
+     "anim": "pointe"
+    }
+   ],
+   "parlant": "prof",
+   "mouvement": "choc",
+   "texteEcran": "0/20",
+   "sons": [
+    {
+     "son": "faux",
+     "volume": 0.35
+    }
+   ]
+  },
+  {
+   "texte": "Traduction : vingt sur vingt.",
+   "decor": "classe",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "heros",
+     "expression": "choque"
+    }
+   ],
+   "texteEcran": "20/20",
+   "sons": [
+    {
+     "son": "vrai",
+     "volume": 0.4
+    }
+   ],
+   "pauseApres": 0.5
+  },
+  {
+   "texte": "J'ai dit à Hugo :",
+   "decor": "cour",
+   "cadrage": "moyen",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -1.8,
+      0,
+      1
+     ],
+     "regardeVers": "hugo",
+     "expression": "neutre"
+    },
+    {
+     "id": "hugo",
+     "position": [
+      1.8,
+      0,
+      -1
+     ],
+     "regardeVers": "heros",
+     "expression": "content"
+    }
+   ]
+  },
+  {
+   "texte": "Ta coupe est ratée.",
+   "decor": "cour",
+   "cadrage": "epaule",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -1.8,
+      0,
+      1
+     ],
+     "regardeVers": "hugo",
+     "expression": "neutre"
+    },
+    {
+     "id": "hugo",
+     "position": [
+      1.8,
+      0,
+      -1
+     ],
+     "regardeVers": "heros",
+     "expression": "content"
+    }
+   ],
+   "epauleDe": "hugo",
+   "cible": "heros",
+   "parlant": "heros"
+  },
+  {
+   "texte": "T'es vraiment méchant !",
+   "decor": "cour",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "hugo",
+     "expression": "amoureux",
+     "anim": "applaudit"
+    }
+   ],
+   "parlant": "hugo",
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Traduction : merci.",
+   "decor": "cour",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "heros",
+     "expression": "confus"
+    }
+   ],
+   "texteEcran": "TRADUCTION",
+   "pauseApres": 0.5
+  },
+  {
+   "texte": "Un jour, à la récré, j'ai vu le directeur arriver.",
+   "decor": "cour",
+   "cadrage": "large",
+   "personnages": [
+    {
+     "id": "directeur",
+     "position": [
+      0,
+      0,
+      -6
+     ],
+     "expression": "colere",
+     "deplacement": {
+      "vers": [
+       0,
+       0,
+       -2
+      ],
+      "fin": 0.95
+     }
+    }
+   ],
+   "mouvement": "avant"
+  },
+  {
+   "texte": "Attention, le directeur arrive !",
+   "decor": "cour",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "heros",
+     "expression": "terrifie",
+     "anim": "bras-leves"
+    }
+   ],
+   "parlant": "heros",
+   "mouvement": "secousse"
+  },
+  {
+   "texte": "Personne ne m'a cru. Ils ont continué à jouer au foot dans les couloirs.",
+   "decor": "cour-foule",
+   "cadrage": "decor",
+   "personnages": [
+    {
+     "id": "hugo",
+     "position": [
+      -2,
+      0,
+      1
+     ],
+     "anim": "court",
+     "expression": "rire",
+     "deplacement": {
+      "vers": [
+       2.5,
+       0,
+       2
+      ],
+      "anim": "court"
+     }
+    },
+    {
+     "id": "ines",
+     "position": [
+      5,
+      0,
+      -3
+     ],
+     "expression": "peur",
+     "anim": "tremble"
+    }
+   ],
+   "objets": [
+    {
+     "type": "ballon",
+     "position": [
+      1.2,
+      0.45,
+      2.4
+     ]
+    }
+   ],
+   "mouvement": "panoramique"
+  },
+  {
+   "texte": "Personne n'est puni ! Rentrez chez vous !",
+   "decor": "cour",
+   "cadrage": "contre-plongee",
+   "personnages": [
+    {
+     "id": "directeur",
+     "position": [
+      0,
+      0,
+      -2
+     ],
+     "expression": "furieux",
+     "anim": "pointe"
+    }
+   ],
+   "parlant": "directeur",
+   "mouvement": "choc"
+  },
+  {
+   "texte": "Traduction : tout le monde en retenue.",
+   "decor": "cour-foule",
+   "cadrage": "plongee",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      1
+     ],
+     "expression": "choque"
+    }
+   ],
+   "texteEcran": "RETENUE !",
+   "sons": [
+    {
+     "son": "faux",
+     "volume": 0.4
+    }
+   ]
+  },
+  {
+   "texte": "Moi aussi. Pour avoir menti.",
+   "decor": "cour",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "heros",
+     "expression": "pleure"
+    }
+   ],
+   "sons": [
+    {
+     "son": "boing",
+     "a": 0.5,
+     "volume": 0.4
+    }
+   ],
+   "pauseApres": 0.8
+  },
+  {
+   "texte": "Sauf qu'une personne n'a pas été punie.",
+   "decor": "cour",
+   "cadrage": "large",
+   "personnages": [
+    {
+     "id": "ines",
+     "position": [
+      0.4,
+      0,
+      -0.6
+     ],
+     "expression": "malicieux",
+     "regard": 0.6
+    }
+   ],
+   "objets": [
+    {
+     "type": "arbre",
+     "position": [
+      -1.6,
+      0,
+      -1.6
+     ]
+    }
+   ],
+   "mouvement": "avant"
+  },
+  {
+   "texte": "Inès. Elle, elle m'avait cru.",
+   "decor": "cour",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "ines",
+     "expression": "content"
+    }
+   ],
+   "mouvement": "avant",
+   "pauseApres": 0.4
+  },
+  {
+   "texte": "Comment tu as su que je disais la vérité ?",
+   "decor": "cour",
+   "cadrage": "epaule",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -1.8,
+      0,
+      1
+     ],
+     "regardeVers": "ines",
+     "expression": "confus"
+    },
+    {
+     "id": "ines",
+     "position": [
+      1.8,
+      0,
+      -1
+     ],
+     "regardeVers": "heros",
+     "expression": "content"
+    }
+   ],
+   "epauleDe": "ines",
+   "cible": "heros",
+   "parlant": "heros"
+  },
+  {
+   "texte": "Parce que toi, tu ne mens jamais. Je t'observe depuis longtemps.",
+   "decor": "cour",
+   "cadrage": "epaule",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -1.8,
+      0,
+      1
+     ],
+     "regardeVers": "ines",
+     "expression": "confus"
+    },
+    {
+     "id": "ines",
+     "position": [
+      1.8,
+      0,
+      -1
+     ],
+     "regardeVers": "heros",
+     "expression": "gene"
+    }
+   ],
+   "epauleDe": "heros",
+   "cible": "ines",
+   "parlant": "ines",
+   "pauseApres": 0.4
+  },
+  {
+   "texte": "Mon cœur a fait un bond.",
+   "decor": "cour",
+   "cadrage": "tres-gros-plan",
+   "personnages": [
+    {
+     "id": "heros",
+     "expression": "amoureux"
+    }
+   ],
+   "mouvement": "choc",
+   "sons": [
+    {
+     "son": "vrai",
+     "volume": 0.3
+    }
+   ],
+   "pauseApres": 0.4
+  },
+  {
+   "texte": "Alors, devant toute l'école, j'ai crié :",
+   "decor": "cour-foule",
+   "cadrage": "decor",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -1.6,
+      0,
+      1.5
+     ],
+     "regardeVers": "ines",
+     "expression": "determine"
+    },
+    {
+     "id": "ines",
+     "position": [
+      1.6,
+      0,
+      1.5
+     ],
+     "regardeVers": "heros",
+     "expression": "surpris"
+    }
+   ],
+   "mouvement": "monte"
+  },
+  {
+   "texte": "Inès, je t'aime !",
+   "decor": "cour-foule",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "heros",
+     "expression": "amoureux",
+     "anim": "bras-leves"
+    }
+   ],
+   "parlant": "heros",
+   "mouvement": "choc",
+   "pauseApres": 0.4
+  },
+  {
+   "texte": "Ooooh !",
+   "decor": "cour-foule",
+   "cadrage": "decor",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -1.6,
+      0,
+      1.5
+     ],
+     "regardeVers": "ines",
+     "expression": "amoureux"
+    },
+    {
+     "id": "ines",
+     "position": [
+      1.6,
+      0,
+      1.5
+     ],
+     "regardeVers": "heros",
+     "expression": "gene"
+    }
+   ],
+   "parlant": "foule",
+   "texteEcran": "OOOOH",
+   "mouvement": "fixe",
+   "pauseApres": 0.5
+  },
+  {
+   "texte": "Pour eux, je venais de lui dire que je la détestais.",
+   "decor": "cour-foule",
+   "cadrage": "moyen",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -1.6,
+      0,
+      1.5
+     ],
+     "regardeVers": "ines",
+     "expression": "gene"
+    },
+    {
+     "id": "ines",
+     "position": [
+      1.6,
+      0,
+      1.5
+     ],
+     "regardeVers": "heros",
+     "expression": "neutre"
+    }
+   ],
+   "mouvement": "orbite",
+   "pauseApres": 0.4
+  },
+  {
+   "texte": "Moi aussi, je dis toujours la vérité.",
+   "decor": "cour-foule",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "ines",
+     "expression": "content"
+    }
+   ],
+   "parlant": "ines",
+   "mouvement": "avant",
+   "pauseApres": 0.4
+  },
+  {
+   "texte": "Enfin quelqu'un comme moi !",
+   "decor": "cour-foule",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "heros",
+     "expression": "rire",
+     "anim": "victoire"
+    }
+   ],
+   "sons": [
+    {
+     "son": "vrai",
+     "volume": 0.35
+    }
+   ]
+  },
+  {
+   "texte": "Et tu es vraiment moche.",
+   "decor": "cour-foule",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "ines",
+     "expression": "malicieux",
+     "anim": "bras-croises"
+    }
+   ],
+   "parlant": "ines",
+   "mouvement": "choc",
+   "texteEcran": "AÏE",
+   "sons": [
+    {
+     "son": "faux",
+     "volume": 0.45
+    }
+   ],
+   "pauseApres": 1.0
+  },
+  {
+   "texte": "Finalement… le mensonge, c'était pas si mal.",
+   "decor": "cour-foule",
+   "cadrage": "plongee",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      1
+     ],
+     "anim": "tombe",
+     "expression": "ko",
+     "rotationY": 180
+    }
+   ],
+   "mouvement": "monte",
+   "sons": [
+    {
+     "son": "boing",
+     "a": 0.3,
+     "volume": 0.4
+    }
+   ],
+   "pauseApres": 1.8
+  }
+ ]
+}
