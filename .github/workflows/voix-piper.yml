@@ -8,6 +8,9 @@ on:
       - ".github/workflows/voix-piper.yml"
       - "scripts/voix/**"
 
+permissions:
+  contents: write
+
 jobs:
   voix:
     runs-on: ubuntu-latest
@@ -36,7 +39,17 @@ jobs:
               || piper --model "$m" --output_file "sortie/$n.wav" < scripts/voix/mariage.txt
             ls -la sortie
           done
-      - uses: actions/upload-artifact@v4
-        with:
-          name: echantillons-piper
-          path: sortie/*.wav
+      - name: Convertir en MP3
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          for w in sortie/*.wav; do ffmpeg -loglevel error -y -i "$w" -b:a 128k "${w%.wav}.mp3"; done
+      - name: Publier les échantillons sur la branche « echantillons »
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git checkout --orphan echantillons
+          git rm -rf -q . > /dev/null
+          mkdir -p voix && cp sortie/*.mp3 voix/
+          git add voix
+          git commit -q -m "Échantillons Piper"
+          git push -f origin echantillons
