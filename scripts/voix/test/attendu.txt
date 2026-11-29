@@ -1,4 +1,4 @@
-prof-b|Pas d'interro aujourd'hui ! Nul ! Zéro !
-prof-c|Pas d'interro aujourd'hui ! Nul ! Zéro !
-mere-b|Tu es le plus beau garçon du monde.
-mere-c|Tu es le plus beau garçon du monde.
+prof-d|Nul ! Zéro !
+prof-e|Nul ! Zéro !
+prof-f|Nul ! Zéro !
+prof-g|Nul ! Zéro !
