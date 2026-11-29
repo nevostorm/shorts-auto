@@ -67,16 +67,17 @@
    "vitesse": 1.05
   },
   "mere": {
-   "modele": "fr_FR-upmc-medium",
-   "locuteur": 0
+   "modele": "fr_FR-siwis-medium",
+   "hauteur": -1
   },
   "prof": {
    "modele": "fr_FR-upmc-medium",
-   "locuteur": 1
+   "locuteur": 1,
+   "vitesse": 1.1
   },
   "hugo": {
-   "modele": "fr_FR-siwis-medium",
-   "hauteur": -3
+   "modele": "fr_FR-tom-medium",
+   "hauteur": 4
   },
   "directeur": {
    "modele": "fr_FR-tom-medium",
@@ -194,7 +195,7 @@
   {
    "texte": "À la boulangerie, le panneau dit \"pain frais\".",
    "decor": "boulangerie",
-   "cadrage": "large",
+   "cadrage": "dos",
    "personnages": [
     {
      "id": "heros",
@@ -207,7 +208,8 @@
     }
    ],
    "texteDecor": "PAIN FRAIS",
-   "mouvement": "avant"
+   "mouvement": "avant",
+   "zoom": 1.4
   },
   {
    "texte": "Il date de mardi dernier.",
@@ -220,14 +222,16 @@
      "position": [
       0,
       2.6,
-      -3.1
+      -1.7
      ],
-     "taille": 1.2,
-     "couleur": "#7a4a22"
+     "taille": 1.3,
+     "couleur": "#a8743f",
+     "rotationY": 60
     }
    ],
    "mouvement": "orbite",
-   "pauseApres": 0.6
+   "pauseApres": 0.6,
+   "zoom": 1.5
   },
   {
    "texte": "À l'école, le prof a annoncé :",
@@ -267,21 +271,22 @@
   {
    "texte": "Tout le monde a sorti une feuille.",
    "decor": "classe",
-   "cadrage": "plongee",
+   "cadrage": "decor",
    "personnages": [
     {
      "id": "prof",
      "position": [
       0,
       0,
-      -3.6
+      -4.2
      ],
-     "expression": "fier"
+     "expression": "malicieux"
     }
    ],
    "texteEcran": "INTERRO",
    "mouvement": "monte",
-   "pauseApres": 0.5
+   "pauseApres": 0.5,
+   "texteDecor": "Contrôle de maths"
   },
   {
    "texte": "Ici, tout le monde comprend tout à l'envers. Sauf moi.",
@@ -389,7 +394,8 @@
      "son": "faux",
      "volume": 0.35
     }
-   ]
+   ],
+   "prononciation": "Nul ! C'est zéro !"
   },
   {
    "texte": "Traduction : vingt sur vingt.",

@@ -74,7 +74,8 @@ def main(entree: str, sortie: str) -> None:
     for plan in script["plans"]:
         qui = plan.get("parlant", "narrateur")
         v = voix.get(qui) or voix["narrateur"]
-        audio = voix_de(plan["texte"], v)
+        # « prononciation » : texte lu par la synthèse (orthographe adaptée), le sous-titre garde « texte »
+        audio = voix_de(plan.get("prononciation", plan["texte"]), v)
         duree = len(audio) / SR_SORTIE
         liste = plan["texte"].split()
         w = np.array([poids(m) for m in liste])

@@ -83,6 +83,7 @@ export type Plan = {
   texteDecor?: string; // texte peint dans le décor : tableau, enseigne, écran de cinéma, menu…
   flash?: boolean; // flash blanc au début du plan (défaut : true sauf 1er plan)
   sons?: { son: string; a?: number; volume?: number }[]; // bruitages (public/sons/<son>.wav) à `a` (0..1 du plan)
+  prononciation?: string; // texte réellement lu par la synthèse vocale si l'orthographe pose problème
   pauseApres?: number; // secondes de silence après la réplique (temps de réaction)
   parlant?: string; // qui lit ce texte (id de personnage) ; défaut : le narrateur. Sa bouche bouge.
 };
