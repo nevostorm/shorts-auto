@@ -1,0 +1,47 @@
+# Vérifie que les voix sont compréhensibles : transcription automatique (Whisper) des fichiers de test.
+name: Intelligibilité des voix
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "scripts/voix/test/**"
+
+permissions:
+  contents: write
+
+jobs:
+  transcrire:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Installer Whisper
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q openai-whisper
+      - name: Transcrire
+        run: |
+          python - <<'PY'
+          import whisper, json, glob, os
+          m = whisper.load_model("small")
+          attendu = dict(l.strip().split("|", 1) for l in open("scripts/voix/test/attendu.txt") if "|" in l)
+          res = {}
+          for f in sorted(glob.glob("scripts/voix/test/*.wav")):
+              n = os.path.basename(f)[:-4]
+              t = m.transcribe(f, language="fr")["text"].strip()
+              res[n] = {"attendu": attendu.get(n, ""), "entendu": t}
+              print(n, "|", t)
+          json.dump(res, open("transcriptions.json", "w"), ensure_ascii=False, indent=1)
+          PY
+      - name: Publier le résultat sur la branche « transcriptions »
+        run: |
+          cp transcriptions.json /tmp/t.json
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git checkout --orphan transcriptions
+          git rm -rf -q . > /dev/null
+          cp /tmp/t.json transcriptions.json
+          git add transcriptions.json && git commit -q -m "Transcriptions" && git push -f origin transcriptions
