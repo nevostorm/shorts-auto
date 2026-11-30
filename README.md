@@ -14,6 +14,13 @@ npm run studio   # aperçu interactif dans le navigateur
 npm run render   # rendu de scripts/demo.json -> out/short.mp4
 ```
 
+## Rendu sur GitHub Actions
+```bash
+gh workflow run rendu.yml -f histoire=super-pouvoir   # ou onglet Actions > « Rendu d'une vidéo »
+```
+Voix Piper → image découpée en morceaux rendus en parallèle (10 machines par défaut) → MP4 assemblé.
+Le résultat est l'artefact `video-<histoire>` du run (MP4 + planches de contrôle).
+
 ## Format d'un script
 Voir `scripts/demo.json` et `src/types.ts`.
 

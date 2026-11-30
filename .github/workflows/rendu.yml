@@ -1,0 +1,217 @@
+# Rendu complet d'une vidéo sur GitHub Actions : voix Piper -> image en morceaux parallèles -> assemblage MP4.
+# Lancement : onglet Actions > « Rendu d'une vidéo » > Run workflow, ou
+#   gh workflow run rendu.yml -f histoire=super-pouvoir
+# Résultat : artefact « video-<histoire> » (MP4 + planche de contrôle), conservé 14 jours.
+name: Rendu d'une vidéo
+
+on:
+  workflow_dispatch:
+    inputs:
+      histoire:
+        description: "Nom du script (scripts/<histoire>.json), ex. super-pouvoir"
+        required: true
+        type: string
+      morceaux:
+        description: "Nombre de machines en parallèle pour l'image (1 à 20)"
+        required: false
+        default: "10"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rendu-${{ inputs.histoire }}
+  cancel-in-progress: false
+
+jobs:
+  # 1. Voix, horodatage, piste audio et découpage en morceaux
+  preparer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      morceaux: ${{ steps.decoupe.outputs.morceaux }}
+      images: ${{ steps.decoupe.outputs.images }}
+    env:
+      HISTOIRE: ${{ inputs.histoire }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Vérifier le script
+        run: |
+          test -f "scripts/$HISTOIRE.json" || { echo "::error::scripts/$HISTOIRE.json introuvable"; exit 1; }
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Installer Piper et les dépendances
+        run: |
+          pip install -q piper-tts numpy scipy
+          npm ci --no-audit --no-fund
+
+      - name: Liste des voix utilisées
+        id: voix
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          s = json.load(open(f"scripts/{os.environ['HISTOIRE']}.json"))
+          m = set()
+          for v in s.get("voix", {}).values():
+              for sous in v.get("melange", [v]):
+                  m.add(sous["modele"])
+          print("modeles=" + " ".join(sorted(m)))
+          PY
+
+      - name: Cache des modèles de voix
+        uses: actions/cache@v4
+        with:
+          path: voix-modeles
+          key: piper-${{ steps.voix.outputs.modeles }}
+
+      - name: Télécharger les modèles manquants
+        env:
+          MODELES: ${{ steps.voix.outputs.modeles }}
+        run: |
+          mkdir -p voix-modeles
+          base=https://huggingface.co/rhasspy/piper-voices/resolve/main
+          for n in $MODELES; do
+            [ -f "voix-modeles/$n.onnx" ] && continue
+            # fr_FR-tom-medium -> fr/fr_FR/tom/medium/fr_FR-tom-medium
+            IFS=- read -r langue nom qualite <<< "$n"
+            chemin="${langue%%_*}/$langue/$nom/$qualite/$n"
+            curl -sSfL -o "voix-modeles/$n.onnx" "$base/$chemin.onnx"
+            curl -sSfL -o "voix-modeles/$n.onnx.json" "$base/$chemin.onnx.json"
+            echo "téléchargé : $n"
+          done
+
+      - name: Générer la voix et l'horodatage
+        run: |
+          mkdir -p out
+          if python - <<'PY'
+          import json, os
+          s = json.load(open(f"scripts/{os.environ['HISTOIRE']}.json"))
+          raise SystemExit(0 if s.get("voix") else 1)
+          PY
+          then
+            python3 scripts/voix.py "scripts/$HISTOIRE.json" out/props.json
+          else
+            echo "::warning::Pas de voix dans ce script : rendu avec durées simulées, sans narration."
+            python3 -c "import json,os; json.dump({'script': json.load(open(f'scripts/{os.environ[\"HISTOIRE\"]}.json'))}, open('out/props.json','w'), ensure_ascii=False)"
+          fi
+
+      - name: Retirer les musiques (hors dépôt, sous licence)
+        run: |
+          python - <<'PY'
+          import json
+          p = json.load(open("out/props.json"))
+          if p["script"].pop("musiques", None):
+              print("::warning::Musiques retirées : elles ne sont pas dans le dépôt. Vidéo rendue sans musique.")
+          json.dump(p, open("out/props.json", "w"), ensure_ascii=False)
+          PY
+
+      - name: Découper en morceaux
+        id: decoupe
+        env:
+          MORCEAUX: ${{ inputs.morceaux }}
+        run: |
+          total=$(node scripts/duree.mjs out/props.json 2>/dev/null)
+          n=$(( MORCEAUX < 1 ? 1 : (MORCEAUX > 20 ? 20 : MORCEAUX) ))
+          echo "images=$total" >> "$GITHUB_OUTPUT"
+          python3 - "$total" "$n" >> "$GITHUB_OUTPUT" <<'PY'
+          import json, sys
+          total, n = int(sys.argv[1]), int(sys.argv[2])
+          taille = -(-total // n)
+          m = [{"i": k, "debut": d, "fin": min(d + taille, total) - 1} for k, d in enumerate(range(0, total, taille))]
+          print("morceaux=" + json.dumps(m))
+          PY
+          echo "$total images ($(( total / 30 )) s), $n morceaux" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Rendre la piste audio
+        run: npx remotion render Short out/audio.wav --codec=wav --props=out/props.json --log=error
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preparation
+          retention-days: 2
+          path: |
+            out/props.json
+            out/audio.wav
+            public/audio/${{ inputs.histoire }}.wav
+
+  # 2. Image, un morceau par machine
+  rendu:
+    needs: preparer
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        morceau: ${{ fromJson(needs.preparer.outputs.morceaux) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - uses: actions/download-artifact@v4
+        with:
+          name: preparation
+      - name: Rendre les images ${{ matrix.morceau.debut }} à ${{ matrix.morceau.fin }}
+        run: |
+          npx remotion browser ensure
+          npx remotion render Short "out/m${{ matrix.morceau.i }}.mp4" --props=out/props.json \
+            --frames=${{ matrix.morceau.debut }}-${{ matrix.morceau.fin }} --muted \
+            --concurrency=3 --timeout=180000 --log=error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: morceau-${{ matrix.morceau.i }}
+          retention-days: 2
+          path: out/m${{ matrix.morceau.i }}.mp4
+
+  # 3. Assemblage + planche de contrôle
+  assembler:
+    needs: [preparer, rendu]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      HISTOIRE: ${{ inputs.histoire }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: preparation
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: morceau-*
+          merge-multiple: true
+          path: out
+      - name: Installer ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - name: Assembler la vidéo
+        run: |
+          ls out/m*.mp4 | sort -V | sed "s|^out/|file '|; s|$|'|" > out/liste.txt
+          cat out/liste.txt
+          ffmpeg -loglevel error -y -f concat -safe 0 -i out/liste.txt -i out/audio.wav \
+            -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -movflags +faststart "out/$HISTOIRE.mp4"
+      - name: Contrôler la durée
+        env:
+          IMAGES: ${{ needs.preparer.outputs.images }}
+        run: |
+          n=$(ffprobe -v error -count_packets -select_streams v:0 -show_entries stream=nb_read_packets -of csv=p=0 "out/$HISTOIRE.mp4")
+          echo "Images attendues : $IMAGES — obtenues : $n" | tee -a "$GITHUB_STEP_SUMMARY"
+          [ "$n" = "$IMAGES" ] || { echo "::error::Nombre d'images incorrect"; exit 1; }
+      - name: Planche de contrôle (une image toutes les 2 s)
+        run: |
+          ffmpeg -loglevel error -y -i "out/$HISTOIRE.mp4" -vf "fps=1/2,scale=216:-1,tile=6x4" -frames:v 99 "out/$HISTOIRE-planche-%02d.png"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ inputs.histoire }}
+          retention-days: 14
+          path: |
+            out/${{ inputs.histoire }}.mp4
+            out/${{ inputs.histoire }}-planche-*.png

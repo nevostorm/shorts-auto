@@ -35,6 +35,12 @@ lumière soignée (ombres douces, occlusion ambiante), décors détaillés et vi
 4. Image en morceaux < 2 h : `bash scripts/rendu-morceaux.sh props debut fin out/mN.mp4 [chrome]` (~45 min pour 35 s)
 5. Assemblage : concat ffmpeg des morceaux + piste audio
 
+### Rendu sur GitHub Actions (mis en place le 30/11) — procédure par défaut
+`gh workflow run rendu.yml -f histoire=<histoire> [-f morceaux=10]` : voix Piper, piste audio, image répartie sur N machines
+en parallèle, assemblage, contrôle du nombre d'images. Résultat : artefact `video-<histoire>` (MP4 + planches de contrôle
+une image / 2 s), récupérable avec `gh run download <id> -n video-<histoire>`. Vérifier les planches avant d'envoyer à Pierre.
+Les musiques (hors dépôt) sont retirées automatiquement : la vidéo sort sans musique.
+
 ## Histoires prévues (Pierre, 29/11)
 1. Pour se marier, il faut deviner le cadeau attribué à l'autre à sa naissance (démo : `scripts/mariage-demo.json`).
 2. Un monde où tout le monde ment sauf le héros ; personne ne le croit, sauf une fille.
