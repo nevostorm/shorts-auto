@@ -1,11 +1,7 @@
-cli-a|Baguette.
-cli-b|Une baguette.
-bou-a|Un euro.
-pere-a|Bien dormi ?
-oui-a|Oui.
-prof-h|Explique-moi la photosynthèse.
-passe-a|Passe ! Passe ! Passe !
-aime-a|Je t'aime.
-sarah-a|Moi aussi ! Je t'aime depuis la maternelle, depuis le jour où tu m'as prêté ta gomme, et quand tu ris, je…
-sarah-b|Chut. Garde-les pour plus tard.
-sarah-c|Salut ! Ça va ? Tu ne dis rien ?
+passe-b|Passe, passe, passe !
+passe-c|Passe-la ! Passe-la ! Passe-la !
+passe-d|Passse ! Passse ! Passse !
+passe-e|Fais la passe ! Passe ! Passe !
+garde-b|Chut. Garde-les, pour plus tard.
+garde-c|Chut. Tu les gardes pour plus tard.
+garde-d|Chut… Garde-les pour plus tard.
