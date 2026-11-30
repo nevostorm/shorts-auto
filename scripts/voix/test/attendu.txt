@@ -1,6 +1,11 @@
-mat-e|C'est échec et mat, Kevin.
-mat-f|Échec et mat, Kevin.
-mat-g|Échec... et mat.
-mat-h|Échec et mat.
-liv-b|Pour avoir son diplôme, il faudra lire un vrai livre.
-liv-c|Pour avoir son diplôme, il faudra lire des livres.
+cli-a|Baguette.
+cli-b|Une baguette.
+bou-a|Un euro.
+pere-a|Bien dormi ?
+oui-a|Oui.
+prof-h|Explique-moi la photosynthèse.
+passe-a|Passe ! Passe ! Passe !
+aime-a|Je t'aime.
+sarah-a|Moi aussi ! Je t'aime depuis la maternelle, depuis le jour où tu m'as prêté ta gomme, et quand tu ris, je…
+sarah-b|Chut. Garde-les pour plus tard.
+sarah-c|Salut ! Ça va ? Tu ne dis rien ?

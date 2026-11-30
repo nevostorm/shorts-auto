@@ -11,6 +11,11 @@ Propriétaire : Pierre. Claude code, teste et pilote ; Pierre crée les comptes,
 - **Voix** : ElevenLabs par défaut, la voix de Pierre pour certaines vidéos (champ `audio` + horodatage via Whisper dans ce cas).
 - **Qualité avant vitesse** (confirmé le 29/11) : environ 3 h de rendu par vidéo acceptées, 3 vidéos par semaine. Ne pas sacrifier la qualité pour accélérer.
 
+## Cohérence (règle de Pierre, 30/11) — PRIORITAIRE
+- La règle du monde est posée au début et s'applique telle quelle jusqu'à la fin : jamais d'exception, jamais de changement en cours de vidéo.
+- Avant d'envoyer un script : (1) la règle est-elle énoncée clairement ? (2) chaque scène et chaque réplique la respectent-elles (y compris ce que disent les personnages secondaires et la foule) ? (3) la chute découle-t-elle de la règle sans la contourner ?
+- Erreurs déjà corrigées par Pierre : un menteur qui dit la vérité (le directeur), un frère qui sait ce que personne ne peut savoir, des mots « gardés pour demain » alors qu'ils ne se reportent pas.
+
 ## Musique (leçon du 29/11)
 - YouTube bloque tout Short de plus d'1 min avec une revendication Content ID : les musiques PLUME (et autres « libres de droit » enregistrées dans Content ID) sont interdites pour YouTube.
 - N'utiliser que des musiques de la Bibliothèque audio YouTube (sans Content ID). En cas de doute : version YouTube sans musique (audio seul à refaire, ~10 min).

@@ -39,4 +39,4 @@ Un compteur s'affiche à l'écran quand le héros parle.
 29. Narrateur : Alors on s'est assis sur un banc. Sans un mot. Jusqu'à minuit.
 30. Narrateur : À minuit pile, j'avais de nouveau cent mots.
 31. Héros : Sarah, depuis le premier jour, je voulais te dire que…
-32. Sarah : Chut. Garde-les pour demain.
+32. Sarah : Chut. Garde-les pour plus tard.
