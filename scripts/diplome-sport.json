@@ -1,0 +1,793 @@
+{
+ "titre": "Pour avoir mon diplôme, je dois gagner une épreuve de sport 🏆",
+ "personnages": {
+  "heros": {
+   "peau": "#eab892",
+   "haut": "#348ed7",
+   "typeHaut": "sweat",
+   "bas": "#23283c",
+   "cheveux": "#5a3a22",
+   "coiffure": "boucles",
+   "accessoires": [
+    "lunettes"
+   ]
+  },
+  "hugo": {
+   "peau": "#f6d2b8",
+   "haut": "#e74c3c",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#e2c27a",
+   "coiffure": "boucles"
+  },
+  "coach": {
+   "peau": "#b97a56",
+   "haut": "#d32a2a",
+   "typeHaut": "sweat",
+   "bas": "#d32a2a",
+   "cheveux": "#1a1a1a",
+   "coiffure": "courte",
+   "accessoires": [
+    "casquette",
+    "sifflet"
+   ]
+  },
+  "kevin": {
+   "peau": "#eab892",
+   "haut": "#27ae60",
+   "typeHaut": "tshirt",
+   "bas": "#1b5e20",
+   "cheveux": "#e2c27a",
+   "coiffure": "courte",
+   "taille": 1.1
+  },
+  "directeur": {
+   "peau": "#eab892",
+   "haut": "#4a4f5c",
+   "typeHaut": "costume",
+   "bas": "#4a4f5c",
+   "cheveux": "#bdbdbd",
+   "coiffure": "courte",
+   "accessoires": [
+    "moustache",
+    "lunettes"
+   ]
+  }
+ },
+ "voix": {
+  "narrateur": {
+   "modele": "fr_FR-tom-medium",
+   "vitesse": 1.05
+  },
+  "heros": {
+   "modele": "fr_FR-tom-medium",
+   "vitesse": 1.0
+  },
+  "coach": {
+   "modele": "fr_FR-upmc-medium",
+   "locuteur": 1
+  },
+  "kevin": {
+   "modele": "fr_FR-tom-medium",
+   "hauteur": 2
+  },
+  "directeur": {
+   "modele": "fr_FR-tom-medium",
+   "vitesse": 1.12,
+   "hauteur": -4
+  }
+ },
+ "plans": [
+  {
+   "texte": "Dans mon monde, il n'y a pas d'examen écrit.",
+   "decor": "cour",
+   "cadrage": "decor",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      3
+     ],
+     "expression": "neutre"
+    }
+   ],
+   "mouvement": "monte"
+  },
+  {
+   "texte": "Pour avoir ton diplôme, tu dois gagner une épreuve de sport.",
+   "decor": "stade",
+   "cadrage": "decor",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      5
+     ],
+     "expression": "surpris"
+    }
+   ],
+   "mouvement": "monte",
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Hugo a choisi le foot.",
+   "decor": "stade",
+   "cadrage": "large",
+   "personnages": [
+    {
+     "id": "hugo",
+     "position": [
+      -3,
+      0,
+      -3
+     ],
+     "expression": "determine",
+     "deplacement": {
+      "vers": [
+       2,
+       0,
+       -3
+      ],
+      "anim": "court"
+     }
+    }
+   ],
+   "objets": [
+    {
+     "type": "ballon",
+     "position": [
+      3,
+      0.45,
+      -2.6
+     ]
+    }
+   ]
+  },
+  {
+   "texte": "Trois buts. Diplômé.",
+   "decor": "stade",
+   "cadrage": "moyen",
+   "personnages": [
+    {
+     "id": "hugo",
+     "position": [
+      0,
+      0,
+      -3
+     ],
+     "anim": "victoire",
+     "tient": "diplome",
+     "expression": "rire"
+    }
+   ],
+   "texteEcran": "DIPLÔMÉ",
+   "sons": [
+    {
+     "son": "vrai",
+     "volume": 0.35
+    }
+   ],
+   "pauseApres": 0.4
+  },
+  {
+   "texte": "Moi, mon sport préféré, c'est la lecture.",
+   "decor": "bibliotheque",
+   "cadrage": "moyen",
+   "personnages": [
+    {
+     "id": "heros",
+     "anim": "lit",
+     "tient": "livre",
+     "expression": "content"
+    }
+   ],
+   "mouvement": "avant"
+  },
+  {
+   "texte": "La lecture, c'est pas un sport !",
+   "decor": "gymnase",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "coach",
+     "anim": "pointe",
+     "expression": "furieux"
+    }
+   ],
+   "parlant": "coach",
+   "mouvement": "choc",
+   "sons": [
+    {
+     "son": "faux",
+     "volume": 0.3
+    }
+   ],
+   "pauseApres": 0.4
+  },
+  {
+   "texte": "Alors j'ai essayé.",
+   "decor": "gymnase",
+   "cadrage": "large",
+   "personnages": [
+    {
+     "id": "heros",
+     "anim": "mains-hanches",
+     "expression": "determine"
+    }
+   ],
+   "mouvement": "avant"
+  },
+  {
+   "texte": "Le foot.",
+   "decor": "stade",
+   "cadrage": "moyen",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      -3
+     ],
+     "expression": "determine",
+     "anim": "court"
+    }
+   ],
+   "objets": [
+    {
+     "type": "ballon",
+     "position": [
+      1.2,
+      0.45,
+      -1.8
+     ]
+    }
+   ],
+   "texteEcran": "LE FOOT"
+  },
+  {
+   "texte": "J'ai pris le ballon… dans la figure.",
+   "decor": "stade",
+   "cadrage": "plongee",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      -3
+     ],
+     "anim": "tombe",
+     "expression": "ko"
+    }
+   ],
+   "objets": [
+    {
+     "type": "ballon",
+     "position": [
+      1.4,
+      0.45,
+      -1.6
+     ]
+    }
+   ],
+   "mouvement": "secousse",
+   "sons": [
+    {
+     "son": "boing",
+     "a": 0.35,
+     "volume": 0.45
+    }
+   ],
+   "pauseApres": 0.5
+  },
+  {
+   "texte": "Le basket.",
+   "decor": "gymnase",
+   "cadrage": "dos",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      -2
+     ],
+     "rotationY": 180,
+     "anim": "lance",
+     "tient": "basket",
+     "expression": "determine"
+    }
+   ],
+   "texteEcran": "LE BASKET"
+  },
+  {
+   "texte": "J'ai marqué. Dans le mauvais panier.",
+   "decor": "gymnase",
+   "cadrage": "moyen",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -1.6,
+      0,
+      0
+     ],
+     "anim": "victoire",
+     "expression": "rire",
+     "reaction": {
+      "a": 0.5,
+      "expression": "gene",
+      "anim": "idle"
+     }
+    },
+    {
+     "id": "coach",
+     "position": [
+      1.8,
+      0,
+      -0.8
+     ],
+     "regardeVers": "heros",
+     "expression": "choque",
+     "reaction": {
+      "a": 0.5,
+      "expression": "furieux",
+      "anim": "mains-hanches"
+     }
+    }
+   ],
+   "sons": [
+    {
+     "son": "boing",
+     "a": 0.55,
+     "volume": 0.4
+    }
+   ],
+   "pauseApres": 0.4
+  },
+  {
+   "texte": "La course.",
+   "decor": "stade",
+   "cadrage": "profil",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -2,
+      0,
+      5.6
+     ],
+     "rotationY": 90,
+     "expression": "determine",
+     "deplacement": {
+      "vers": [
+       1.5,
+       0,
+       5.6
+      ],
+      "anim": "court",
+      "fin": 0.9
+     }
+    }
+   ],
+   "texteEcran": "LA COURSE",
+   "zoom": 1.5
+  },
+  {
+   "texte": "Trois mètres.",
+   "decor": "stade",
+   "cadrage": "contre-plongee",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      5.6
+     ],
+     "anim": "essouffle",
+     "expression": "etourdi"
+    }
+   ],
+   "texteEcran": "3 MÈTRES",
+   "sons": [
+    {
+     "son": "boing",
+     "volume": 0.4
+    }
+   ],
+   "pauseApres": 0.6
+  },
+  {
+   "texte": "Il te reste une semaine. Sinon, tu redoubles.",
+   "decor": "stade",
+   "cadrage": "contre-plongee",
+   "personnages": [
+    {
+     "id": "coach",
+     "position": [
+      0,
+      0,
+      4
+     ],
+     "anim": "pointe",
+     "expression": "colere"
+    }
+   ],
+   "parlant": "coach",
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Une semaine. Pas assez pour devenir sportif.",
+   "decor": "chambre-nuit",
+   "cadrage": "moyen",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      1
+     ],
+     "anim": "assis",
+     "expression": "triste"
+    }
+   ],
+   "mouvement": "avant"
+  },
+  {
+   "texte": "Mais largement assez pour lire le règlement.",
+   "decor": "chambre-nuit",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      1
+     ],
+     "anim": "lit",
+     "tient": "reglement",
+     "expression": "malicieux"
+    }
+   ],
+   "mouvement": "avant",
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Page quatre cent douze. Article douze.",
+   "decor": "chambre-nuit",
+   "cadrage": "objet",
+   "personnages": [],
+   "objets": [
+    {
+     "type": "reglement",
+     "position": [
+      0,
+      0.25,
+      1.5
+     ],
+     "rotationY": 20
+    }
+   ],
+   "mouvement": "orbite",
+   "texteEcran": "ARTICLE 12",
+   "zoom": 1.4
+  },
+  {
+   "texte": "Tout sport reconnu officiellement est accepté.",
+   "decor": "chambre-nuit",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      1
+     ],
+     "anim": "lit",
+     "tient": "reglement",
+     "expression": "determine"
+    }
+   ],
+   "parlant": "heros"
+  },
+  {
+   "texte": "Et devine quel sport est reconnu officiellement…",
+   "decor": "chambre-nuit",
+   "cadrage": "tres-gros-plan",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      1
+     ],
+     "expression": "malicieux"
+    }
+   ],
+   "mouvement": "avant",
+   "pauseApres": 0.4
+  },
+  {
+   "texte": "Les échecs.",
+   "decor": "gymnase",
+   "cadrage": "objet",
+   "personnages": [],
+   "objets": [
+    {
+     "type": "echiquier",
+     "position": [
+      0,
+      0.08,
+      1
+     ]
+    }
+   ],
+   "mouvement": "choc",
+   "texteEcran": "LES ÉCHECS",
+   "sons": [
+    {
+     "son": "vrai",
+     "volume": 0.4
+    }
+   ],
+   "pauseApres": 0.6
+  },
+  {
+   "texte": "Le jour de l'examen, j'ai défié le champion de l'école, Kevin.",
+   "decor": "gymnase",
+   "cadrage": "moyen",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -1.9,
+      0,
+      0.2
+     ],
+     "regardeVers": "kevin",
+     "expression": "determine"
+    },
+    {
+     "id": "kevin",
+     "position": [
+      1.9,
+      0,
+      -0.2
+     ],
+     "regardeVers": "heros",
+     "expression": "fier",
+     "anim": "bras-croises"
+    }
+   ],
+   "mouvement": "orbite",
+   "objets": [
+    {
+     "type": "table",
+     "position": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "echiquier",
+     "position": [
+      0,
+      1.97,
+      0
+     ],
+     "taille": 0.9,
+     "rotationY": 90
+    }
+   ]
+  },
+  {
+   "texte": "Les échecs ? C'est quoi, les échecs ?",
+   "decor": "gymnase",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "kevin",
+     "anim": "haussement",
+     "expression": "confus"
+    }
+   ],
+   "parlant": "kevin",
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Quatre coups.",
+   "decor": "gymnase",
+   "cadrage": "objet",
+   "personnages": [],
+   "objets": [
+    {
+     "type": "echiquier",
+     "position": [
+      0,
+      0.08,
+      1
+     ]
+    }
+   ],
+   "mouvement": "orbite",
+   "texteEcran": "4 COUPS",
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "C'est échec et mat, Kevin.",
+   "decor": "gymnase",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "heros",
+     "expression": "fier",
+     "anim": "bras-croises"
+    }
+   ],
+   "parlant": "heros",
+   "mouvement": "choc",
+   "sons": [
+    {
+     "son": "vrai",
+     "volume": 0.4
+    }
+   ],
+   "pauseApres": 0.5
+  },
+  {
+   "texte": "C'est un sport, ça ?!",
+   "decor": "gymnase",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "kevin",
+     "expression": "choque",
+     "anim": "bras-leves"
+    }
+   ],
+   "parlant": "kevin",
+   "mouvement": "choc",
+   "pauseApres": 0.4
+  },
+  {
+   "texte": "Bravo, tu as ton diplôme !",
+   "decor": "gymnase",
+   "cadrage": "moyen",
+   "personnages": [
+    {
+     "id": "coach",
+     "anim": "applaudit",
+     "expression": "rire"
+    }
+   ],
+   "parlant": "coach",
+   "texteEcran": "DIPLÔMÉ !",
+   "sons": [
+    {
+     "son": "vrai",
+     "volume": 0.45
+    },
+    {
+     "son": "applaudissements",
+     "a": 0.1,
+     "volume": 0.4
+    }
+   ],
+   "pauseApres": 0.8
+  },
+  {
+   "texte": "Premier élève diplômé sans transpirer.",
+   "decor": "gymnase",
+   "cadrage": "moyen",
+   "personnages": [
+    {
+     "id": "heros",
+     "anim": "victoire",
+     "tient": "diplome",
+     "expression": "rire"
+    }
+   ],
+   "mouvement": "orbite",
+   "pauseApres": 0.4
+  },
+  {
+   "texte": "L'année d'après, ils ont changé la règle.",
+   "decor": "cour",
+   "cadrage": "decor",
+   "personnages": [
+    {
+     "id": "directeur",
+     "position": [
+      0,
+      0,
+      1
+     ],
+     "expression": "fier"
+    }
+   ],
+   "mouvement": "monte"
+  },
+  {
+   "texte": "Pour avoir son diplôme, il faudra lire un vrai livre.",
+   "decor": "cour",
+   "cadrage": "contre-plongee",
+   "personnages": [
+    {
+     "id": "directeur",
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "anim": "pointe",
+     "expression": "malicieux"
+    }
+   ],
+   "parlant": "directeur",
+   "pauseApres": 0.4
+  },
+  {
+   "texte": "Tous les sportifs ont paniqué.",
+   "decor": "cour-foule",
+   "cadrage": "moyen",
+   "personnages": [
+    {
+     "id": "kevin",
+     "position": [
+      -1.7,
+      0,
+      1
+     ],
+     "anim": "lit",
+     "tient": "livre",
+     "expression": "terrifie"
+    },
+    {
+     "id": "hugo",
+     "position": [
+      1.7,
+      0,
+      1
+     ],
+     "anim": "lit",
+     "tient": "livre",
+     "expression": "pleure"
+    }
+   ],
+   "mouvement": "secousse",
+   "sons": [
+    {
+     "son": "faux",
+     "volume": 0.35
+    }
+   ],
+   "pauseApres": 0.4
+  },
+  {
+   "texte": "Moi, j'en avais déjà lu trois cents.",
+   "decor": "bibliotheque",
+   "cadrage": "plongee",
+   "personnages": [
+    {
+     "id": "heros",
+     "anim": "lit",
+     "tient": "livre",
+     "expression": "fier"
+    }
+   ],
+   "mouvement": "monte",
+   "pauseApres": 1.8
+  }
+ ]
+}
