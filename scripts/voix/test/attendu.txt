@@ -1,9 +1,6 @@
-dip-a|Diplômé !
-dip-b|Diplômé !
-dip-c|Bravo, tu es diplômé !
-dip-d|Bravo, tu as ton diplôme !
-mat-a|Échec et mat.
-mat-b|Échec et mat.
-mat-c|Et voilà : échec et mat !
-mat-d|Échec et mat.
-liv-a|Pour avoir son diplôme, il faudra lire... un livre.
+mat-e|C'est échec et mat, Kevin.
+mat-f|Échec et mat, Kevin.
+mat-g|Échec... et mat.
+mat-h|Échec et mat.
+liv-b|Pour avoir son diplôme, il faudra lire un vrai livre.
+liv-c|Pour avoir son diplôme, il faudra lire des livres.
