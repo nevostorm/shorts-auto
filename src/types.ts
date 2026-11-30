@@ -9,7 +9,7 @@ export type DecorId =
   | "classe" | "cour" | "cour-foule" | "cantine"
   | "mairie" | "mairie-nuit" | "salle-mariage" | "boulangerie" | "place" | "place-nuit"
   | "chambre" | "chambre-nuit" | "salon" | "salon-nuit"
-  | "cinema" | "cinema-ecran" | "maternite";
+  | "cinema" | "cinema-ecran" | "maternite" | "gymnase" | "stade" | "bibliotheque";
 export type Anim =
   | "idle" | "marche" | "court" | "pointe" | "tend" | "bras-croises" | "bras-leves" | "victoire"
   | "salut" | "applaudit" | "haussement" | "mains-hanches" | "reflechit" | "telephone" | "moque"
@@ -18,7 +18,7 @@ export type Anim =
 
 export type ObjetType =
   | "cadeau" | "livre" | "ballon" | "basket" | "telephone" | "ecrin" | "diplome"
-  | "bouquet" | "pancarte" | "trophee" | "grille-pain" | "miroir" | "chaussette" | "bonbons" | "porte" | "baguette" | "arbre";
+  | "bouquet" | "pancarte" | "trophee" | "grille-pain" | "miroir" | "chaussette" | "bonbons" | "porte" | "baguette" | "arbre" | "echiquier" | "reglement";
 
 export type Cadrage =
   | "large" | "moyen" | "gros-plan" | "tres-gros-plan"
@@ -28,7 +28,7 @@ export type Cadrage =
 export type Mouvement = "avant" | "arriere" | "fixe" | "orbite" | "panoramique" | "choc" | "secousse" | "monte";
 
 export type Coiffure = "courte" | "boucles" | "chignon" | "longue" | "aucune";
-export type Accessoire = "lunettes" | "moustache" | "casquette" | "kepi" | "echarpe-maire" | "coiffe-infirmiere";
+export type Accessoire = "lunettes" | "moustache" | "casquette" | "kepi" | "echarpe-maire" | "coiffe-infirmiere" | "sifflet";
 export type Haut = "sweat" | "tshirt" | "chemise" | "costume";
 
 export type Tenue = {

@@ -3,6 +3,7 @@ import type { DecorId } from "../types";
 import { Rue } from "./Rue";
 import { Classe, Cour, Cantine } from "./Ecole";
 import { Boulangerie, Mairie, Place, SalleMariage } from "./Ville";
+import { Bibliotheque, Gymnase, Stade } from "./Sport";
 import { Chambre, Cinema, CinemaEcran, Maternite, Salon } from "./Interieurs";
 
 // Registre des décors : un identifiant de script -> un composant 3D.
@@ -26,6 +27,9 @@ export const DECORS: Record<DecorId, Def> = {
   "chambre-nuit": { rendu: () => <Chambre nuit />, nuit: true },
   salon: { rendu: () => <Salon /> },
   "salon-nuit": { rendu: () => <Salon nuit />, nuit: true },
+  gymnase: { rendu: (t) => <Gymnase texte={t} /> },
+  stade: { rendu: (t) => <Stade texte={t} /> },
+  bibliotheque: { rendu: (t) => <Bibliotheque texte={t} /> },
   maternite: { rendu: (t) => <Maternite texte={t} /> },
   cinema: { rendu: () => <Cinema />, nuit: true },
   "cinema-ecran": { rendu: (t) => <CinemaEcran texte={t} />, nuit: true },

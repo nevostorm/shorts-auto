@@ -233,6 +233,13 @@ const Torse: React.FC<{ tenue: Tenue; o: number }> = ({ tenue, o }) => {
           <Bloc t={[0.5, 1.15, 0.06]} p={[0.42, 0.4, 0.51]} rot={[0, 0, -0.22]} c={sombre} o={o} r={0.03} />
         </>
       )}
+      {tenue.accessoires?.includes("sifflet") && (
+        <group position={[0, 0.35, 0.53]}>
+          <Bloc t={[0.05, 0.75, 0.03]} p={[-0.25, 0.35, 0]} rot={[0, 0, 0.5]} c="#c0392b" o={o} r={0.01} />
+          <Bloc t={[0.05, 0.75, 0.03]} p={[0.25, 0.35, 0]} rot={[0, 0, -0.5]} c="#c0392b" o={o} r={0.01} />
+          <Bloc t={[0.32, 0.18, 0.16]} p={[0, -0.02, 0.05]} c="#d0d0d0" o={o} r={0.06} rugosite={0.2} />
+        </group>
+      )}
       {tenue.accessoires?.includes("echarpe-maire") && (
         <group position={[0, 0, 0.53]} rotation={[0, 0, -0.75]}>
           <Bloc t={[0.14, 2.7, 0.04]} p={[-0.14, 0, 0]} c="#1f4fb5" o={o} r={0.02} />

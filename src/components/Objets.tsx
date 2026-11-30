@@ -211,6 +211,43 @@ export const Objet: React.FC<{ type: ObjetType; couleur?: string }> = ({ type, c
       );
     case "arbre":
       return <Arbre p={[0, 0, 0]} seed={9} />;
+    case "echiquier":
+      return (
+        <group>
+          <B t={[2.0, 0.12, 2.0]} c="#5e3820" r={0.03} />
+          {Array.from({ length: 64 }).map((_, i) => (
+            <mesh key={i} position={[-0.875 + (i % 8) * 0.25, 0.065, -0.875 + Math.floor(i / 8) * 0.25]} rotation={[-Math.PI / 2, 0, 0]}>
+              <planeGeometry args={[0.25, 0.25]} />
+              <meshStandardMaterial color={(i + Math.floor(i / 8)) % 2 ? "#6b4428" : "#f0dcb4"} />
+            </mesh>
+          ))}
+          {/* quelques pièces (position du mat du berger) */}
+          {[
+            [0.125, -0.875, "#fafafa", 0.5], [-0.375, 0.875, "#1b1b1b", 0.55], [0.375, 0.875, "#1b1b1b", 0.45],
+            [0.625, -0.125, "#1b1b1b", 0.35], [-0.125, 0.375, "#fafafa", 0.35], [0.375, -0.375, "#fafafa", 0.4],
+            [-0.625, 0.625, "#1b1b1b", 0.3], [0.875, 0.625, "#1b1b1b", 0.3],
+          ].map(([x, z, c, h], i) => (
+            <group key={i} position={[x as number, 0.07, z as number]}>
+              <mesh position={[0, (h as number) / 2, 0]} castShadow>
+                <cylinderGeometry args={[0.06, 0.1, h as number, 16]} />
+                <meshStandardMaterial color={c as string} roughness={0.3} />
+              </mesh>
+              <mesh position={[0, (h as number) + 0.05, 0]} castShadow>
+                <sphereGeometry args={[0.07, 12, 10]} />
+                <meshStandardMaterial color={c as string} roughness={0.3} />
+              </mesh>
+            </group>
+          ))}
+        </group>
+      );
+    case "reglement":
+      return (
+        <group>
+          <B t={[1.4, 0.45, 1.9]} c={couleur ?? "#1b3b6f"} r={0.05} />
+          <B t={[1.3, 0.4, 1.8]} p={[0.06, 0, 0]} c="#fbf6e9" r={0.03} />
+          <B t={[1.42, 0.06, 1.92]} p={[0, 0.24, 0]} c={couleur ?? "#1b3b6f"} r={0.02} />
+        </group>
+      );
     case "trophee":
       return (
         <group>

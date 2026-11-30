@@ -1,4 +1,10 @@
-prof-d|Nul ! Zéro !
-prof-e|Nul ! Zéro !
-prof-f|Nul ! Zéro !
-prof-g|Nul ! Zéro !
+coach-a|La lecture, c'est pas un sport !
+coach-b|Diplômé !
+coach-c|Bravo, tu es diplômé !
+coach-d|Il te reste une semaine. Sinon, tu redoubles.
+kevin-a|Les échecs ? C'est quoi, les échecs ?
+kevin-b|C'est un sport, ça ?!
+kevin-c|Les échecs ? C'est quoi, les échecs ?
+heros-e|Échec et mat.
+heros-f|Tout sport reconnu officiellement est accepté.
+dir-f|Pour avoir son diplôme, il faudra lire un livre.
