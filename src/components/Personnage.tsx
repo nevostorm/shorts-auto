@@ -123,6 +123,18 @@ const Cheveux: React.FC<{ tenue: Tenue; o: number }> = ({ tenue, o }) => {
       </group>
     );
   }
+  if (style === "bol") {
+    // coupe au bol : casque arrondi, frange droite jusqu'aux sourcils
+    return (
+      <group>
+        <Bloc t={[1.42, 0.42, 1.42]} p={[0, 0.56, -0.02]} c={c} o={o} r={0.2} />
+        <Bloc t={[1.42, 0.26, 0.14]} p={[0, 0.36, 0.66]} c={c} o={o} r={0.06} />
+        <Bloc t={[0.14, 0.7, 1.42]} p={[-0.7, 0.2, -0.02]} c={c} o={o} r={0.06} />
+        <Bloc t={[0.14, 0.7, 1.42]} p={[0.7, 0.2, -0.02]} c={c} o={o} r={0.06} />
+        <Bloc t={[1.42, 0.7, 0.14]} p={[0, 0.2, -0.7]} c={c} o={o} r={0.06} />
+      </group>
+    );
+  }
   // courte
   return (
     <group>

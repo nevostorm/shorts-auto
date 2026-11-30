@@ -134,8 +134,9 @@ const calculerCamera = (
     azBase = visee.rotY;
   }
   if (plan.cadrage === "objet" && plan.objets?.length) {
-    const o = plan.objets[plan.cibleObjet ?? 0];
-    cible = o.position;
+    // sans cibleObjet : on vise le centre de tous les objets (ex. une paire côte à côte)
+    const os = plan.cibleObjet !== undefined ? [plan.objets[plan.cibleObjet]] : plan.objets;
+    cible = [0, 1, 2].map((i) => os.reduce((t, o) => t + o.position[i], 0) / os.length) as V3;
     azBase = 0;
   }
 

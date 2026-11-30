@@ -45,3 +45,8 @@ lumière soignée (ombres douces, occlusion ambiante), décors détaillés et vi
 - Ne jamais écrire de clé API dans le code ni la demander dans la conversation : secrets GitHub uniquement.
 - Vérifier visuellement chaque changement de rendu (images extraites) avant de livrer.
 - Textes et commentaires en français.
+
+## Défauts visuels à éviter (Pierre, 30/11)
+- Deux personnages assis côte à côte (pose `assis`, ex. le banc de la vidéo 4) : leurs jambes fusionnent. Écarter les personnages ou corriger la pose avant de réutiliser cette scène.
+- Pas de `texteEcran` sur un gros plan ou un très gros plan : le texte tombe sur le visage.
+- Ne jamais lancer une planche ou un autre rendu pendant un rendu de morceau (le morceau plante par manque de temps).

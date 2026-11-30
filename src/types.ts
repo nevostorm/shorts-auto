@@ -27,7 +27,7 @@ export type Cadrage =
 
 export type Mouvement = "avant" | "arriere" | "fixe" | "orbite" | "panoramique" | "choc" | "secousse" | "monte";
 
-export type Coiffure = "courte" | "boucles" | "chignon" | "longue" | "aucune";
+export type Coiffure = "courte" | "boucles" | "chignon" | "longue" | "bol" | "aucune";
 export type Accessoire = "lunettes" | "moustache" | "casquette" | "kepi" | "echarpe-maire" | "coiffe-infirmiere" | "sifflet";
 export type Haut = "sweat" | "tshirt" | "chemise" | "costume";
 

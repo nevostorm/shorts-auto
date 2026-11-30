@@ -1,0 +1,1529 @@
+{
+ "titre": "Dans mon monde, on reçoit un super-pouvoir à 14 ans. Le mien est nul 🧦",
+ "personnages": {
+  "heros": {
+   "peau": "#eab892",
+   "haut": "#348ed7",
+   "typeHaut": "sweat",
+   "bas": "#23283c",
+   "cheveux": "#5a3a22",
+   "coiffure": "boucles"
+  },
+  "sarah": {
+   "peau": "#f0c9a8",
+   "haut": "#9b59b6",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#a0442b",
+   "coiffure": "longue"
+  },
+  "hugo": {
+   "peau": "#f6d2b8",
+   "haut": "#e74c3c",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#e2c27a",
+   "coiffure": "boucles"
+  },
+  "ines": {
+   "peau": "#b97a56",
+   "haut": "#f39c12",
+   "typeHaut": "sweat",
+   "bas": "#34495e",
+   "cheveux": "#1a1a1a",
+   "coiffure": "chignon"
+  },
+  "kevin": {
+   "peau": "#f0c9a8",
+   "haut": "#2ecc71",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#3b2a1a",
+   "coiffure": "courte",
+   "accessoires": [
+    "casquette"
+   ]
+  },
+  "maire": {
+   "peau": "#e8b996",
+   "haut": "#2c3e50",
+   "typeHaut": "costume",
+   "bas": "#2c3e50",
+   "cheveux": "#9a9a9a",
+   "coiffure": "courte",
+   "accessoires": [
+    "echarpe-maire",
+    "moustache"
+   ]
+  },
+  "boulangere": {
+   "peau": "#d9a27c",
+   "haut": "#fafafa",
+   "typeHaut": "chemise",
+   "bas": "#8a2d45",
+   "cheveux": "#7a4a26",
+   "coiffure": "chignon"
+  }
+ },
+ "voix": {
+  "narrateur": {
+   "modele": "fr_FR-tom-medium",
+   "vitesse": 1.05
+  },
+  "heros": {
+   "modele": "fr_FR-tom-medium",
+   "vitesse": 1.0
+  },
+  "sarah": {
+   "modele": "fr_FR-siwis-medium",
+   "vitesse": 1.03
+  },
+  "maire": {
+   "modele": "fr_FR-upmc-medium",
+   "locuteur": 1,
+   "vitesse": 1.05
+  },
+  "kevin": {
+   "modele": "fr_FR-tom-medium",
+   "hauteur": 2,
+   "vitesse": 0.95
+  },
+  "hugo": {
+   "modele": "fr_FR-tom-medium",
+   "hauteur": 1
+  },
+  "boulangere": {
+   "modele": "fr_FR-upmc-medium",
+   "locuteur": 0
+  }
+ },
+ "plans": [
+  {
+   "texte": "Dans mon monde, le jour de nos quatorze ans, on reçoit un super-pouvoir.",
+   "decor": "place",
+   "cadrage": "decor",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      3
+     ],
+     "expression": "determine"
+    }
+   ],
+   "mouvement": "monte",
+   "texteEcran": "14 ANS"
+  },
+  {
+   "texte": "Un seul. Pour toute la vie.",
+   "decor": "place",
+   "cadrage": "large",
+   "personnages": [
+    {
+     "id": "maire",
+     "position": [
+      1.6,
+      0,
+      0
+     ],
+     "regardeVers": "hugo",
+     "expression": "fier",
+     "tient": "reglement"
+    },
+    {
+     "id": "hugo",
+     "position": [
+      -1.6,
+      0,
+      0.6
+     ],
+     "regardeVers": "maire",
+     "expression": "determine"
+    }
+   ],
+   "mouvement": "avant",
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Hugo, lui, a eu le droit de voler.",
+   "decor": "place",
+   "cadrage": "large",
+   "personnages": [
+    {
+     "id": "hugo",
+     "position": [
+      0,
+      0,
+      1
+     ],
+     "anim": "bras-leves",
+     "expression": "fier",
+     "deplacement": {
+      "vers": [
+       0,
+       2.5,
+       1
+      ],
+      "fin": 0.9
+     }
+    }
+   ],
+   "mouvement": "monte",
+   "sons": [
+    {
+     "son": "whoosh",
+     "volume": 0.4
+    }
+   ]
+  },
+  {
+   "texte": "Inès peut soulever une table sans effort.",
+   "decor": "cantine",
+   "cadrage": "large",
+   "personnages": [
+    {
+     "id": "ines",
+     "position": [
+      0,
+      0,
+      0.5
+     ],
+     "anim": "bras-leves",
+     "expression": "fier"
+    }
+   ],
+   "objets": [
+    {
+     "type": "table",
+     "position": [
+      0,
+      5.6,
+      0.5
+     ]
+    }
+   ],
+   "mouvement": "avant"
+  },
+  {
+   "texte": "Et puis, ça a été mon tour.",
+   "decor": "place",
+   "cadrage": "large",
+   "personnages": [
+    {
+     "id": "maire",
+     "position": [
+      1.6,
+      0,
+      0
+     ],
+     "regardeVers": "heros",
+     "expression": "fier",
+     "tient": "reglement"
+    },
+    {
+     "id": "heros",
+     "position": [
+      -1.6,
+      0,
+      0.6
+     ],
+     "regardeVers": "maire",
+     "expression": "peur"
+    }
+   ],
+   "mouvement": "avant",
+   "sons": [
+    {
+     "son": "roulement",
+     "volume": 0.35
+    }
+   ],
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Ton pouvoir… faire apparaître une chaussette.",
+   "decor": "place",
+   "cadrage": "epaule",
+   "personnages": [
+    {
+     "id": "maire",
+     "position": [
+      1.6,
+      0,
+      0
+     ],
+     "regardeVers": "heros",
+     "expression": "gene",
+     "tient": "reglement"
+    },
+    {
+     "id": "heros",
+     "position": [
+      -1.6,
+      0,
+      0.6
+     ],
+     "regardeVers": "maire",
+     "expression": "surpris",
+     "anim": "tend",
+     "tient": "chaussette"
+    }
+   ],
+   "epauleDe": "heros",
+   "cible": "maire",
+   "parlant": "maire",
+   "flash": true,
+   "pauseApres": 0.4
+  },
+  {
+   "texte": "Une chaussette. Une seule. Toujours la même : rayée rouge. Et toujours pour le pied droit.",
+   "decor": "place",
+   "cadrage": "objet",
+   "personnages": [],
+   "objets": [
+    {
+     "type": "chaussette",
+     "position": [
+      0,
+      1.2,
+      2.2
+     ],
+     "taille": 1.6
+    }
+   ],
+   "cibleObjet": 0,
+   "mouvement": "orbite"
+  },
+  {
+   "texte": "Toute la salle a éclaté de rire.",
+   "decor": "place",
+   "cadrage": "large",
+   "personnages": [
+    {
+     "id": "maire",
+     "position": [
+      1.6,
+      0,
+      0
+     ],
+     "regardeVers": "heros",
+     "expression": "rire",
+     "tient": "reglement"
+    },
+    {
+     "id": "heros",
+     "position": [
+      -1.6,
+      0,
+      0.6
+     ],
+     "regardeVers": "maire",
+     "expression": "gene",
+     "tient": "chaussette"
+    }
+   ],
+   "mouvement": "arriere",
+   "sons": [
+    {
+     "son": "boing",
+     "volume": 0.3
+    }
+   ],
+   "pauseApres": 0.4
+  },
+  {
+   "texte": "Alors, je me suis entraîné.",
+   "decor": "chambre",
+   "cadrage": "moyen",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      1
+     ],
+     "anim": "tend",
+     "tient": "chaussette",
+     "expression": "determine"
+    }
+   ],
+   "flash": true
+  },
+  {
+   "texte": "Une chaussette droite. Puis une autre chaussette droite. Puis une autre.",
+   "decor": "chambre",
+   "cadrage": "large",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      1
+     ],
+     "anim": "haussement",
+     "expression": "gene"
+    }
+   ],
+   "objets": [
+    {
+     "type": "chaussette",
+     "position": [
+      -2,
+      0.2,
+      2
+     ],
+     "rotationY": 0
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      -1.2,
+      0.2,
+      2.6
+     ],
+     "rotationY": 0
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      1.4,
+      0.2,
+      2.3
+     ],
+     "rotationY": 0
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      2.2,
+      0.2,
+      1.4
+     ],
+     "rotationY": 0
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      -2.6,
+      0.2,
+      0.8
+     ],
+     "rotationY": 0
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      0.6,
+      0.2,
+      3
+     ],
+     "rotationY": 0
+    }
+   ],
+   "mouvement": "arriere"
+  },
+  {
+   "texte": "Au bout d'une semaine, j'en avais quatre cent douze.",
+   "decor": "chambre",
+   "cadrage": "large",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      1
+     ],
+     "anim": "tombe",
+     "expression": "etourdi"
+    }
+   ],
+   "objets": [
+    {
+     "type": "chaussette",
+     "position": [
+      -2.7,
+      0.2,
+      2.6
+     ],
+     "rotationY": 0
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      -1.8000000000000003,
+      0.2,
+      2.0
+     ],
+     "rotationY": 37
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      -0.9000000000000001,
+      0.2,
+      1.4000000000000001
+     ],
+     "rotationY": 34
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      0.0,
+      0.2,
+      2.6
+     ],
+     "rotationY": 31
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      0.8999999999999999,
+      0.2,
+      2.0
+     ],
+     "rotationY": 28
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      1.7999999999999998,
+      0.2,
+      1.4000000000000001
+     ],
+     "rotationY": 25
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      2.7,
+      0.2,
+      2.6
+     ],
+     "rotationY": 22
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      -2.7,
+      0.45,
+      2.0
+     ],
+     "rotationY": 19
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      -1.8000000000000003,
+      0.45,
+      1.4000000000000001
+     ],
+     "rotationY": 16
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      -0.9000000000000001,
+      0.45,
+      2.6
+     ],
+     "rotationY": 13
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      0.0,
+      0.45,
+      2.0
+     ],
+     "rotationY": 10
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      0.8999999999999999,
+      0.45,
+      1.4000000000000001
+     ],
+     "rotationY": 7
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      1.7999999999999998,
+      0.45,
+      2.6
+     ],
+     "rotationY": 4
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      2.7,
+      0.45,
+      2.0
+     ],
+     "rotationY": 1
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      -2.7,
+      0.7,
+      1.4000000000000001
+     ],
+     "rotationY": 38
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      -1.8000000000000003,
+      0.7,
+      2.6
+     ],
+     "rotationY": 35
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      -0.9000000000000001,
+      0.7,
+      2.0
+     ],
+     "rotationY": 32
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      0.0,
+      0.7,
+      1.4000000000000001
+     ],
+     "rotationY": 29
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      0.8999999999999999,
+      0.7,
+      2.6
+     ],
+     "rotationY": 26
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      1.7999999999999998,
+      0.7,
+      2.0
+     ],
+     "rotationY": 23
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      2.7,
+      0.7,
+      1.4000000000000001
+     ],
+     "rotationY": 20
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      -2.7,
+      0.95,
+      2.6
+     ],
+     "rotationY": 17
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      -1.8000000000000003,
+      0.95,
+      2.0
+     ],
+     "rotationY": 14
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      -0.9000000000000001,
+      0.95,
+      1.4000000000000001
+     ],
+     "rotationY": 11
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      0.0,
+      0.95,
+      2.6
+     ],
+     "rotationY": 8
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      0.8999999999999999,
+      0.95,
+      2.0
+     ],
+     "rotationY": 5
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      1.7999999999999998,
+      0.95,
+      1.4000000000000001
+     ],
+     "rotationY": 2
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      2.7,
+      0.95,
+      2.6
+     ],
+     "rotationY": 39
+    }
+   ],
+   "texteEcran": "412",
+   "mouvement": "choc"
+  },
+  {
+   "texte": "Et pas une seule paire.",
+   "decor": "chambre",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      1
+     ],
+     "expression": "triste"
+    }
+   ],
+   "pauseApres": 0.4
+  },
+  {
+   "texte": "Au collège, j'avais un surnom.",
+   "decor": "cour",
+   "cadrage": "moyen",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -1.6,
+      0,
+      0.5
+     ],
+     "regardeVers": "kevin",
+     "expression": "gene"
+    },
+    {
+     "id": "kevin",
+     "position": [
+      1.6,
+      0,
+      0
+     ],
+     "regardeVers": "heros",
+     "expression": "malicieux"
+    }
+   ]
+  },
+  {
+   "texte": "Hé ! Chaussette-Man !",
+   "decor": "cour",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "kevin",
+     "anim": "moque",
+     "expression": "rire"
+    }
+   ],
+   "parlant": "kevin",
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Hugo arrivait en volant. Moi, j'arrivais à pied.",
+   "decor": "cour",
+   "cadrage": "large",
+   "personnages": [
+    {
+     "id": "hugo",
+     "position": [
+      2,
+      3,
+      -1
+     ],
+     "anim": "bras-leves",
+     "expression": "content",
+     "deplacement": {
+      "vers": [
+       -2,
+       3,
+       1
+      ]
+     }
+    },
+    {
+     "id": "heros",
+     "position": [
+      1,
+      0,
+      3
+     ],
+     "anim": "marche",
+     "expression": "triste",
+     "deplacement": {
+      "vers": [
+       -1,
+       0,
+       3
+      ]
+     }
+    }
+   ],
+   "mouvement": "panoramique"
+  },
+  {
+   "texte": "À la boulangerie, j'ai voulu payer avec une chaussette.",
+   "decor": "boulangerie",
+   "cadrage": "trois-quarts",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -1.6,
+      0,
+      -0.8
+     ],
+     "regardeVers": "boulangere",
+     "anim": "tend",
+     "tient": "chaussette",
+     "expression": "content"
+    },
+    {
+     "id": "boulangere",
+     "position": [
+      1.4,
+      0,
+      -4.7
+     ],
+     "regardeVers": "heros",
+     "expression": "confus"
+    }
+   ]
+  },
+  {
+   "texte": "Une seule ? Ça ne vaut rien. Il en faut deux.",
+   "decor": "boulangerie",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "boulangere",
+     "position": [
+      0,
+      0,
+      -4.7
+     ],
+     "anim": "bras-croises",
+     "expression": "degout"
+    }
+   ],
+   "parlant": "boulangere",
+   "pauseApres": 0.4
+  },
+  {
+   "texte": "Un mois plus tard, c'était au tour de Sarah. Quatorze ans.",
+   "decor": "place",
+   "cadrage": "large",
+   "personnages": [
+    {
+     "id": "maire",
+     "position": [
+      1.6,
+      0,
+      0
+     ],
+     "regardeVers": "sarah",
+     "expression": "fier",
+     "tient": "reglement"
+    },
+    {
+     "id": "sarah",
+     "position": [
+      -1.6,
+      0,
+      0.6
+     ],
+     "regardeVers": "maire",
+     "expression": "peur"
+    }
+   ],
+   "mouvement": "avant"
+  },
+  {
+   "texte": "Sarah, la fille la plus gentille du collège.",
+   "decor": "place",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "sarah",
+     "position": [
+      -1.6,
+      0,
+      0.6
+     ],
+     "expression": "content"
+    }
+   ],
+   "cible": "sarah",
+   "mouvement": "orbite"
+  },
+  {
+   "texte": "Ton pouvoir… faire apparaître une chaussette.",
+   "decor": "place",
+   "cadrage": "epaule",
+   "personnages": [
+    {
+     "id": "maire",
+     "position": [
+      1.6,
+      0,
+      0
+     ],
+     "regardeVers": "sarah",
+     "expression": "gene",
+     "tient": "reglement"
+    },
+    {
+     "id": "sarah",
+     "position": [
+      -1.6,
+      0,
+      0.6
+     ],
+     "regardeVers": "maire",
+     "expression": "surpris",
+     "anim": "tend",
+     "tient": "chaussette"
+    }
+   ],
+   "epauleDe": "sarah",
+   "cible": "maire",
+   "parlant": "maire",
+   "flash": true,
+   "pauseApres": 0.4
+  },
+  {
+   "texte": "Toute la salle a encore éclaté de rire.",
+   "decor": "place",
+   "cadrage": "large",
+   "personnages": [
+    {
+     "id": "maire",
+     "position": [
+      1.6,
+      0,
+      0
+     ],
+     "regardeVers": "sarah",
+     "expression": "rire",
+     "tient": "reglement"
+    },
+    {
+     "id": "sarah",
+     "position": [
+      -1.6,
+      0,
+      0.6
+     ],
+     "regardeVers": "maire",
+     "expression": "pleure",
+     "tient": "chaussette"
+    }
+   ],
+   "mouvement": "arriere",
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Une chaussette… c'est nul.",
+   "decor": "place",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "sarah",
+     "position": [
+      -1.6,
+      0,
+      0.6
+     ],
+     "expression": "triste",
+     "tient": "chaussette"
+    }
+   ],
+   "cible": "sarah",
+   "parlant": "sarah",
+   "pauseApres": 0.4
+  },
+  {
+   "texte": "Mais moi, j'avais remarqué un détail.",
+   "decor": "place",
+   "cadrage": "tres-gros-plan",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      3
+     ],
+     "expression": "malicieux"
+    }
+   ],
+   "mouvement": "avant",
+   "sons": [
+    {
+     "son": "roulement",
+     "volume": 0.3
+    }
+   ]
+  },
+  {
+   "texte": "Sa chaussette était rayée rouge. Comme la mienne. Mais pour le pied gauche.",
+   "decor": "place",
+   "cadrage": "objet",
+   "personnages": [],
+   "objets": [
+    {
+     "type": "chaussette",
+     "position": [
+      0,
+      1.2,
+      2.2
+     ],
+     "taille": 1.6,
+     "rotationY": 180
+    }
+   ],
+   "cibleObjet": 0,
+   "mouvement": "orbite",
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Sarah, attends !",
+   "decor": "place",
+   "cadrage": "moyen",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -3,
+      0,
+      2
+     ],
+     "anim": "court",
+     "expression": "determine",
+     "deplacement": {
+      "vers": [
+       -1.6,
+       0,
+       0.8
+      ],
+      "anim": "court",
+      "fin": 0.8
+     }
+    },
+    {
+     "id": "sarah",
+     "position": [
+      1.4,
+      0,
+      0.6
+     ],
+     "regardeVers": "heros",
+     "expression": "triste",
+     "tient": "chaussette"
+    }
+   ],
+   "parlant": "heros"
+  },
+  {
+   "texte": "J'ai fait apparaître la mienne.",
+   "decor": "place",
+   "cadrage": "objet",
+   "personnages": [],
+   "objets": [
+    {
+     "type": "chaussette",
+     "position": [
+      -0.4,
+      1.2,
+      2.2
+     ],
+     "taille": 0.9,
+     "rotationY": 180
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      0.4,
+      1.2,
+      2.2
+     ],
+     "taille": 0.9
+    }
+   ],
+   "zoom": 1.7,
+   "flash": true,
+   "sons": [
+    {
+     "son": "vrai",
+     "volume": 0.35
+    }
+   ]
+  },
+  {
+   "texte": "Pour la première fois, mon pouvoir servait à quelque chose : une paire.",
+   "decor": "place",
+   "cadrage": "moyen",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -1.6,
+      0,
+      0.8
+     ],
+     "regardeVers": "sarah",
+     "tient": "chaussette",
+     "expression": "content"
+    },
+    {
+     "id": "sarah",
+     "position": [
+      1.6,
+      0,
+      0.8
+     ],
+     "regardeVers": "heros",
+     "tient": "chaussette",
+     "expression": "surpris"
+    }
+   ],
+   "mouvement": "avant",
+   "texteEcran": "1 PAIRE"
+  },
+  {
+   "texte": "Elles vont ensemble !",
+   "decor": "place",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "sarah",
+     "position": [
+      1.2,
+      0,
+      0.8
+     ],
+     "expression": "surpris",
+     "reaction": {
+      "a": 0.5,
+      "expression": "amoureux"
+     }
+    }
+   ],
+   "cible": "sarah",
+   "parlant": "sarah",
+   "pauseApres": 0.4
+  },
+  {
+   "texte": "Seuls, nos pouvoirs étaient nuls. Ensemble, on fait des paires.",
+   "decor": "place",
+   "cadrage": "moyen",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -1.2,
+      0,
+      0.8
+     ],
+     "regardeVers": "sarah",
+     "expression": "amoureux"
+    },
+    {
+     "id": "sarah",
+     "position": [
+      1.2,
+      0,
+      0.8
+     ],
+     "regardeVers": "heros",
+     "expression": "amoureux"
+    }
+   ],
+   "mouvement": "orbite",
+   "pauseApres": 0.4
+  },
+  {
+   "texte": "Il lui a fallu une semaine pour rattraper mes quatre cent douze chaussettes.",
+   "decor": "chambre",
+   "cadrage": "large",
+   "personnages": [
+    {
+     "id": "sarah",
+     "position": [
+      0,
+      0,
+      1
+     ],
+     "anim": "essouffle",
+     "expression": "etourdi"
+    }
+   ],
+   "objets": [
+    {
+     "type": "chaussette",
+     "position": [
+      -2.7,
+      0.2,
+      2.6
+     ],
+     "rotationY": 0
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      -1.8000000000000003,
+      0.2,
+      2.0
+     ],
+     "rotationY": 180
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      -0.9000000000000001,
+      0.2,
+      1.4000000000000001
+     ],
+     "rotationY": 0
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      0.0,
+      0.2,
+      2.6
+     ],
+     "rotationY": 180
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      0.8999999999999999,
+      0.2,
+      2.0
+     ],
+     "rotationY": 0
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      1.7999999999999998,
+      0.2,
+      1.4000000000000001
+     ],
+     "rotationY": 180
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      2.7,
+      0.2,
+      2.6
+     ],
+     "rotationY": 0
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      -2.7,
+      0.45,
+      2.0
+     ],
+     "rotationY": 180
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      -1.8000000000000003,
+      0.45,
+      1.4000000000000001
+     ],
+     "rotationY": 0
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      -0.9000000000000001,
+      0.45,
+      2.6
+     ],
+     "rotationY": 180
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      0.0,
+      0.45,
+      2.0
+     ],
+     "rotationY": 0
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      0.8999999999999999,
+      0.45,
+      1.4000000000000001
+     ],
+     "rotationY": 180
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      1.7999999999999998,
+      0.45,
+      2.6
+     ],
+     "rotationY": 0
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      2.7,
+      0.45,
+      2.0
+     ],
+     "rotationY": 180
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      -2.7,
+      0.7,
+      1.4000000000000001
+     ],
+     "rotationY": 0
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      -1.8000000000000003,
+      0.7,
+      2.6
+     ],
+     "rotationY": 180
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      -0.9000000000000001,
+      0.7,
+      2.0
+     ],
+     "rotationY": 0
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      0.0,
+      0.7,
+      1.4000000000000001
+     ],
+     "rotationY": 180
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      0.8999999999999999,
+      0.7,
+      2.6
+     ],
+     "rotationY": 0
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      1.7999999999999998,
+      0.7,
+      2.0
+     ],
+     "rotationY": 180
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      2.7,
+      0.7,
+      1.4000000000000001
+     ],
+     "rotationY": 0
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      -2.7,
+      0.95,
+      2.6
+     ],
+     "rotationY": 180
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      -1.8000000000000003,
+      0.95,
+      2.0
+     ],
+     "rotationY": 0
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      -0.9000000000000001,
+      0.95,
+      1.4000000000000001
+     ],
+     "rotationY": 180
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      0.0,
+      0.95,
+      2.6
+     ],
+     "rotationY": 0
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      0.8999999999999999,
+      0.95,
+      2.0
+     ],
+     "rotationY": 180
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      1.7999999999999998,
+      0.95,
+      1.4000000000000001
+     ],
+     "rotationY": 0
+    },
+    {
+     "type": "chaussette",
+     "position": [
+      2.7,
+      0.95,
+      2.6
+     ],
+     "rotationY": 180
+    }
+   ],
+   "texteEcran": "412 PAIRES"
+  },
+  {
+   "texte": "Aujourd'hui, on a notre propre boutique de chaussettes.",
+   "decor": "boulangerie",
+   "cadrage": "large",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -1,
+      0,
+      -4.7
+     ],
+     "expression": "fier"
+    },
+    {
+     "id": "sarah",
+     "position": [
+      1,
+      0,
+      -4.7
+     ],
+     "expression": "content"
+    }
+   ],
+   "texteDecor": "LA PAIRE",
+   "mouvement": "avant"
+  },
+  {
+   "texte": "Et devinez qui vient tous les matins ?",
+   "decor": "boulangerie",
+   "cadrage": "trois-quarts",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -1,
+      0,
+      -4.7
+     ],
+     "expression": "malicieux"
+    },
+    {
+     "id": "hugo",
+     "position": [
+      -1.6,
+      0,
+      -0.8
+     ],
+     "regardeVers": "heros",
+     "expression": "content"
+    }
+   ],
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Deux paires, s'il te plaît. Il fait froid, là-haut.",
+   "decor": "boulangerie",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "hugo",
+     "position": [
+      0,
+      0,
+      -0.8
+     ],
+     "anim": "tend",
+     "expression": "gene"
+    }
+   ],
+   "parlant": "hugo",
+   "pauseApres": 1.5
+  }
+ ]
+}

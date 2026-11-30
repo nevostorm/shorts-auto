@@ -1,0 +1,482 @@
+{
+ "titre": "Dans mon monde, ce sont les abonnés qui décident de ma vie — Partie 1",
+ "personnages": {
+  "heros": {
+   "peau": "#eab892",
+   "haut": "#f2a7c3",
+   "typeHaut": "sweat",
+   "bas": "#7a6a3a",
+   "cheveux": "#5a3a22",
+   "coiffure": "bol"
+  },
+  "mere": {
+   "peau": "#eab892",
+   "haut": "#e67e22",
+   "typeHaut": "chemise",
+   "bas": "#34495e",
+   "cheveux": "#5a3a22",
+   "coiffure": "chignon",
+   "accessoires": [
+    "lunettes"
+   ]
+  },
+  "cousine": {
+   "peau": "#f0c9a8",
+   "haut": "#ff9ecf",
+   "typeHaut": "tshirt",
+   "bas": "#ff9ecf",
+   "cheveux": "#e2c27a",
+   "coiffure": "chignon",
+   "taille": 0.72
+  },
+  "lina": {
+   "peau": "#c68863",
+   "haut": "#2c3e50",
+   "typeHaut": "sweat",
+   "bas": "#1f1f2a",
+   "cheveux": "#1a1a1a",
+   "coiffure": "longue"
+  },
+  "kevin": {
+   "peau": "#f0c9a8",
+   "haut": "#2ecc71",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#3b2a1a",
+   "coiffure": "courte",
+   "accessoires": [
+    "casquette"
+   ]
+  },
+  "prof": {
+   "peau": "#d9a27c",
+   "haut": "#7f8c8d",
+   "typeHaut": "chemise",
+   "bas": "#34495e",
+   "cheveux": "#3b3b3b",
+   "coiffure": "courte",
+   "accessoires": [
+    "lunettes"
+   ]
+  }
+ },
+ "voix": {
+  "narrateur": {
+   "modele": "fr_FR-tom-medium",
+   "vitesse": 1.05
+  },
+  "mere": {
+   "modele": "fr_FR-upmc-medium",
+   "locuteur": 0
+  },
+  "lina": {
+   "modele": "fr_FR-siwis-medium",
+   "vitesse": 1.0,
+   "hauteur": -1
+  },
+  "prof": {
+   "modele": "fr_FR-upmc-medium",
+   "locuteur": 1,
+   "vitesse": 1.1
+  }
+ },
+ "plans": [
+  {
+   "texte": "Dans mon monde, chacun a des abonnés. Et ce sont eux qui décident de sa vie.",
+   "decor": "rue-jour",
+   "cadrage": "large",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      1
+     ],
+     "anim": "bras-croises",
+     "expression": "determine"
+    }
+   ],
+   "texteEcran": "PARTIE 1",
+   "mouvement": "avant"
+  },
+  {
+   "texte": "À chaque grand choix, ils votent. La majorité gagne. Toujours.",
+   "decor": "place",
+   "cadrage": "large",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      3
+     ],
+     "anim": "haussement",
+     "expression": "neutre"
+    }
+   ],
+   "mouvement": "arriere"
+  },
+  {
+   "texte": "Et si personne ne vote… c'est ma mère qui choisit.",
+   "decor": "salon",
+   "cadrage": "moyen",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -1.6,
+      0,
+      0.5
+     ],
+     "regardeVers": "mere",
+     "expression": "peur"
+    },
+    {
+     "id": "mere",
+     "position": [
+      1.6,
+      0,
+      0
+     ],
+     "regardeVers": "heros",
+     "expression": "content"
+    }
+   ],
+   "sons": [
+    {
+     "son": "roulement",
+     "volume": 0.3
+    }
+   ]
+  },
+  {
+   "texte": "Coucou mon chéri !",
+   "decor": "salon",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "mere",
+     "anim": "salut",
+     "expression": "content"
+    }
+   ],
+   "parlant": "mere",
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Ma mère choisit toujours le pire.",
+   "decor": "salon",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "heros",
+     "expression": "gene"
+    }
+   ],
+   "mouvement": "choc",
+   "sons": [
+    {
+     "son": "faux",
+     "volume": 0.3
+    }
+   ]
+  },
+  {
+   "texte": "Le problème, c'est que jusqu'à aujourd'hui, j'avais zéro abonné.",
+   "decor": "chambre",
+   "cadrage": "moyen",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      1
+     ],
+     "anim": "telephone",
+     "tient": "telephone",
+     "expression": "triste"
+    }
+   ],
+   "texteEcran": "0 ABONNÉ"
+  },
+  {
+   "texte": "Alors c'est ma mère qui a choisi ma coupe de cheveux.",
+   "decor": "chambre",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      1
+     ],
+     "expression": "degout"
+    }
+   ],
+   "mouvement": "avant"
+  },
+  {
+   "texte": "Mes vêtements.",
+   "decor": "chambre",
+   "cadrage": "moyen",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      1
+     ],
+     "anim": "haussement",
+     "expression": "gene"
+    }
+   ],
+   "mouvement": "monte",
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Et mon sport : la danse classique, avec ma petite cousine.",
+   "decor": "gymnase",
+   "cadrage": "moyen",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -2.2,
+      0,
+      0.5
+     ],
+     "anim": "danse",
+     "expression": "gene"
+    },
+    {
+     "id": "cousine",
+     "position": [
+      2.0,
+      0,
+      0.5
+     ],
+     "anim": "danse",
+     "expression": "rire"
+    }
+   ],
+   "pauseApres": 0.4
+  },
+  {
+   "texte": "Mais aujourd'hui, j'ai enfin des abonnés. Vous.",
+   "decor": "rue-jour",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      1
+     ],
+     "anim": "pointe",
+     "expression": "malicieux"
+    }
+   ],
+   "mouvement": "avant"
+  },
+  {
+   "texte": "Et j'ai un premier choix à faire.",
+   "decor": "classe",
+   "cadrage": "large",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      1.0,
+      0,
+      5.4
+     ],
+     "expression": "determine"
+    }
+   ],
+   "texteDecor": "Bienvenue Lina"
+  },
+  {
+   "texte": "Ce matin, il y a une nouvelle dans ma classe. Elle s'appelle Lina.",
+   "decor": "classe",
+   "cadrage": "moyen",
+   "personnages": [
+    {
+     "id": "lina",
+     "position": [
+      0,
+      0,
+      3.4
+     ],
+     "expression": "neutre",
+     "anim": "bras-croises"
+    }
+   ],
+   "cible": "lina",
+   "texteDecor": "Bienvenue Lina"
+  },
+  {
+   "texte": "Il reste deux places. À côté de Lina… ou à côté de Kevin.",
+   "decor": "classe",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "prof",
+     "position": [
+      0,
+      0,
+      -3.6
+     ],
+     "anim": "pointe",
+     "expression": "neutre"
+    }
+   ],
+   "parlant": "prof",
+   "texteDecor": "Bienvenue Lina",
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Lina, personne ne la connaît. Elle n'a dit qu'une phrase depuis ce matin.",
+   "decor": "classe",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "lina",
+     "position": [
+      0,
+      0,
+      3.4
+     ],
+     "expression": "neutre"
+    }
+   ],
+   "cible": "lina"
+  },
+  {
+   "texte": "Ne t'assieds pas à côté de moi.",
+   "decor": "classe",
+   "cadrage": "tres-gros-plan",
+   "personnages": [
+    {
+     "id": "lina",
+     "position": [
+      0,
+      0,
+      3.4
+     ],
+     "expression": "colere"
+    }
+   ],
+   "cible": "lina",
+   "parlant": "lina",
+   "mouvement": "avant",
+   "pauseApres": 0.5
+  },
+  {
+   "texte": "Kevin, c'est le plus populaire du collège. Mais il copie sur tout le monde. Et il se fait toujours prendre.",
+   "decor": "classe",
+   "cadrage": "moyen",
+   "personnages": [
+    {
+     "id": "kevin",
+     "position": [
+      0,
+      0,
+      3.4
+     ],
+     "anim": "moque",
+     "expression": "malicieux"
+    }
+   ],
+   "cible": "kevin",
+   "mouvement": "orbite"
+  },
+  {
+   "texte": "Alors, je m'assieds où ?",
+   "decor": "classe",
+   "cadrage": "large",
+   "personnages": [],
+   "texteDecor": "A : Lina   B : Kevin",
+   "pauseApres": 0.4
+  },
+  {
+   "texte": "Écrivez A ou B en commentaire. Abonnez-vous pour voir la suite.",
+   "decor": "classe",
+   "cadrage": "moyen",
+   "personnages": [
+    {
+     "id": "lina",
+     "position": [
+      -2.2,
+      0,
+      5.0
+     ],
+     "expression": "neutre",
+     "anim": "bras-croises"
+    },
+    {
+     "id": "kevin",
+     "position": [
+      2.2,
+      0,
+      5.0
+     ],
+     "expression": "content",
+     "anim": "mains-hanches"
+    }
+   ],
+   "texteDecor": "A : Lina   B : Kevin",
+   "texteEcran": "A OU B ?",
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Et si vous ne votez pas…",
+   "decor": "salon",
+   "cadrage": "large",
+   "personnages": [
+    {
+     "id": "mere",
+     "position": [
+      0,
+      0,
+      0.5
+     ],
+     "expression": "neutre"
+    }
+   ],
+   "mouvement": "avant",
+   "sons": [
+    {
+     "son": "roulement",
+     "volume": 0.35
+    }
+   ]
+  },
+  {
+   "texte": "J'ai déjà une idée.",
+   "decor": "salon",
+   "cadrage": "large",
+   "personnages": [
+    {
+     "id": "mere",
+     "position": [
+      0,
+      0,
+      0.5
+     ],
+     "anim": "mains-hanches",
+     "expression": "malicieux"
+    }
+   ],
+   "parlant": "mere",
+   "texteEcran": "ABONNE-TOI",
+   "mouvement": "avant",
+   "pauseApres": 1.5
+  }
+ ]
+}
