@@ -178,6 +178,8 @@ jobs:
   assembler:
     needs: [preparer, rendu]
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     timeout-minutes: 20
     env:
       HISTOIRE: ${{ inputs.histoire }}
@@ -215,3 +217,14 @@ jobs:
           path: |
             out/${{ inputs.histoire }}.mp4
             out/${{ inputs.histoire }}-planche-*.png
+      # Copie sur une branche dédiée (écrasée à chaque rendu) : récupérable avec un simple git fetch
+      - name: Publier sur la branche « rendu/<histoire> »
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir publi && cd publi && git init -q -b "rendu/$HISTOIRE"
+          cp "../out/$HISTOIRE.mp4" ../out/"$HISTOIRE"-planche-*.png .
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add . && git commit -q -m "Rendu $HISTOIRE ($GITHUB_RUN_ID)"
+          git push -f -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "rendu/$HISTOIRE"

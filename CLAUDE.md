@@ -38,7 +38,8 @@ lumière soignée (ombres douces, occlusion ambiante), décors détaillés et vi
 ### Rendu sur GitHub Actions (mis en place le 30/11) — procédure par défaut
 `gh workflow run rendu.yml -f histoire=<histoire> [-f morceaux=10]` : voix Piper, piste audio, image répartie sur N machines
 en parallèle, assemblage, contrôle du nombre d'images. Résultat : artefact `video-<histoire>` (MP4 + planches de contrôle
-une image / 2 s), récupérable avec `gh run download <id> -n video-<histoire>`. Vérifier les planches avant d'envoyer à Pierre.
+une image / 2 s) + copie sur la branche `rendu/<histoire>` (écrasée à chaque rendu). Depuis une session Claude, les
+artefacts ne sont pas téléchargeables : `git fetch --depth 1 origin rendu/<histoire>` puis `git checkout FETCH_HEAD -- .` dans un dossier à part. Vérifier les planches avant d'envoyer à Pierre.
 Les musiques (hors dépôt) sont retirées automatiquement : la vidéo sort sans musique.
 
 ## Histoires prévues (Pierre, 29/11)
