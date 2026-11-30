@@ -1,0 +1,769 @@
+{
+ "titre": "Dans mon monde, on n'a droit qu'à 100 mots par jour 🤐",
+ "personnages": {
+  "heros": {
+   "peau": "#eab892",
+   "haut": "#348ed7",
+   "typeHaut": "sweat",
+   "bas": "#23283c",
+   "cheveux": "#5a3a22",
+   "coiffure": "boucles"
+  },
+  "sarah": {
+   "peau": "#f0c9a8",
+   "haut": "#9b59b6",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#a0442b",
+   "coiffure": "longue"
+  },
+  "pere": {
+   "peau": "#eab892",
+   "haut": "#3f9a5a",
+   "typeHaut": "chemise",
+   "bas": "#3b3b3b",
+   "cheveux": "#4a2f1d",
+   "coiffure": "courte",
+   "accessoires": [
+    "moustache"
+   ]
+  },
+  "prof": {
+   "peau": "#d9a27c",
+   "haut": "#7f8c8d",
+   "typeHaut": "chemise",
+   "bas": "#34495e",
+   "cheveux": "#3b3b3b",
+   "coiffure": "courte",
+   "accessoires": [
+    "lunettes"
+   ]
+  },
+  "hugo": {
+   "peau": "#f6d2b8",
+   "haut": "#e74c3c",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#e2c27a",
+   "coiffure": "boucles"
+  },
+  "cliente": {
+   "peau": "#b97a56",
+   "haut": "#1abc9c",
+   "typeHaut": "chemise",
+   "bas": "#34495e",
+   "cheveux": "#1a1a1a",
+   "coiffure": "chignon"
+  },
+  "boulangere": {
+   "peau": "#d9a27c",
+   "haut": "#fafafa",
+   "typeHaut": "chemise",
+   "bas": "#8a2d45",
+   "cheveux": "#7a4a26",
+   "coiffure": "chignon"
+  }
+ },
+ "voix": {
+  "narrateur": {
+   "modele": "fr_FR-tom-medium",
+   "vitesse": 1.05
+  },
+  "heros": {
+   "modele": "fr_FR-tom-medium",
+   "vitesse": 1.0
+  },
+  "sarah": {
+   "modele": "fr_FR-siwis-medium",
+   "vitesse": 1.03
+  },
+  "pere": {
+   "modele": "fr_FR-upmc-medium",
+   "locuteur": 1
+  },
+  "prof": {
+   "modele": "fr_FR-upmc-medium",
+   "locuteur": 1,
+   "vitesse": 1.1
+  },
+  "cliente": {
+   "modele": "fr_FR-siwis-medium",
+   "hauteur": -1
+  },
+  "boulangere": {
+   "modele": "fr_FR-upmc-medium",
+   "locuteur": 0
+  }
+ },
+ "plans": [
+  {
+   "texte": "Dans mon monde, on n'a droit qu'à cent mots par jour.",
+   "decor": "place",
+   "cadrage": "decor",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      3
+     ],
+     "expression": "neutre"
+    }
+   ],
+   "mouvement": "monte",
+   "texteEcran": "100 MOTS"
+  },
+  {
+   "texte": "Après, plus un son. Jusqu'à minuit.",
+   "decor": "mairie-nuit",
+   "cadrage": "large",
+   "personnages": [],
+   "mouvement": "avant",
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Alors ici, tout le monde parle peu.",
+   "decor": "boulangerie",
+   "cadrage": "trois-quarts",
+   "personnages": [
+    {
+     "id": "cliente",
+     "position": [
+      -1.6,
+      0,
+      -0.8
+     ],
+     "regardeVers": "boulangere",
+     "expression": "neutre"
+    },
+    {
+     "id": "boulangere",
+     "position": [
+      1.4,
+      0,
+      -4.7
+     ],
+     "regardeVers": "cliente",
+     "expression": "neutre"
+    }
+   ]
+  },
+  {
+   "texte": "Baguette.",
+   "decor": "boulangerie",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "cliente",
+     "anim": "pointe",
+     "expression": "determine"
+    }
+   ],
+   "parlant": "cliente",
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Un euro.",
+   "decor": "boulangerie",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "boulangere",
+     "position": [
+      0,
+      0,
+      -4.7
+     ],
+     "anim": "tend",
+     "tient": "baguette",
+     "expression": "neutre"
+    }
+   ],
+   "parlant": "boulangere",
+   "pauseApres": 0.4
+  },
+  {
+   "texte": "Mes pensées, elles, sont gratuites. Heureusement.",
+   "decor": "rue-jour",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "heros",
+     "expression": "malicieux"
+    }
+   ],
+   "mouvement": "orbite"
+  },
+  {
+   "texte": "Ce matin, j'avais un plan : garder tous mes mots pour ce soir.",
+   "decor": "chambre",
+   "cadrage": "moyen",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      1
+     ],
+     "anim": "mains-hanches",
+     "expression": "determine"
+    }
+   ],
+   "texteEcran": "100",
+   "mouvement": "avant"
+  },
+  {
+   "texte": "Ce soir, je dis à Sarah que je l'aime.",
+   "decor": "chambre",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      1
+     ],
+     "anim": "tend",
+     "tient": "bouquet",
+     "expression": "amoureux"
+    }
+   ],
+   "pauseApres": 0.4
+  },
+  {
+   "texte": "Mais au petit-déjeuner, mon père a demandé :",
+   "decor": "salon",
+   "cadrage": "moyen",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -1.6,
+      0,
+      0.5
+     ],
+     "regardeVers": "pere",
+     "expression": "neutre"
+    },
+    {
+     "id": "pere",
+     "position": [
+      1.6,
+      0,
+      0
+     ],
+     "regardeVers": "heros",
+     "expression": "content"
+    }
+   ]
+  },
+  {
+   "texte": "Bien dormi ?",
+   "decor": "salon",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "pere",
+     "expression": "content"
+    }
+   ],
+   "parlant": "pere"
+  },
+  {
+   "texte": "Oui.",
+   "decor": "salon",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "heros",
+     "expression": "neutre"
+    }
+   ],
+   "parlant": "heros",
+   "texteEcran": "99",
+   "pauseApres": 0.5
+  },
+  {
+   "texte": "En classe, le prof m'a interrogé.",
+   "decor": "classe",
+   "cadrage": "large",
+   "personnages": [
+    {
+     "id": "prof",
+     "position": [
+      0,
+      0,
+      -3.6
+     ],
+     "expression": "fier"
+    }
+   ],
+   "texteDecor": "La photosynthèse"
+  },
+  {
+   "texte": "Explique-moi la photosynthèse.",
+   "decor": "classe",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "prof",
+     "position": [
+      0,
+      0,
+      -3.6
+     ],
+     "anim": "pointe",
+     "expression": "malicieux"
+    }
+   ],
+   "parlant": "prof"
+  },
+  {
+   "texte": "Trente-deux mots.",
+   "decor": "classe",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "heros",
+     "expression": "gene",
+     "parle": true,
+     "anim": "haussement"
+    }
+   ],
+   "texteEcran": "67",
+   "mouvement": "choc",
+   "sons": [
+    {
+     "son": "faux",
+     "volume": 0.3
+    }
+   ],
+   "pauseApres": 0.4
+  },
+  {
+   "texte": "À la cantine, Hugo m'a raconté une blague.",
+   "decor": "cantine",
+   "cadrage": "moyen",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -1.6,
+      0,
+      0.5
+     ],
+     "regardeVers": "hugo",
+     "expression": "content"
+    },
+    {
+     "id": "hugo",
+     "position": [
+      1.6,
+      0,
+      0
+     ],
+     "regardeVers": "heros",
+     "expression": "rire",
+     "parle": true
+    }
+   ]
+  },
+  {
+   "texte": "J'ai éclaté de rire. Vingt-six \"ha\". Ça compte aussi.",
+   "decor": "cantine",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "heros",
+     "expression": "rire",
+     "anim": "saute"
+    }
+   ],
+   "prononciation": "J'ai éclaté de rire. Vingt-six ha. Ça compte aussi.",
+   "texteEcran": "41",
+   "pauseApres": 0.4
+  },
+  {
+   "texte": "Puis il y a eu le match de foot.",
+   "decor": "stade",
+   "cadrage": "large",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -3,
+      0,
+      -3
+     ],
+     "expression": "determine",
+     "deplacement": {
+      "vers": [
+       2,
+       0,
+       -3
+      ],
+      "anim": "court"
+     }
+    }
+   ],
+   "objets": [
+    {
+     "type": "ballon",
+     "position": [
+      3,
+      0.45,
+      -2.6
+     ]
+    }
+   ]
+  },
+  {
+   "texte": "Fais la passe ! Passe ! Passe !",
+   "decor": "stade",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      -3
+     ],
+     "anim": "bras-leves",
+     "expression": "furieux"
+    }
+   ],
+   "parlant": "heros",
+   "mouvement": "secousse"
+  },
+  {
+   "texte": "Trente-huit fois.",
+   "decor": "stade",
+   "cadrage": "contre-plongee",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      -3
+     ],
+     "anim": "essouffle",
+     "expression": "etourdi"
+    }
+   ],
+   "texteEcran": "3",
+   "sons": [
+    {
+     "son": "faux",
+     "volume": 0.35
+    }
+   ],
+   "pauseApres": 0.5
+  },
+  {
+   "texte": "Le soir, devant chez Sarah, il me restait… trois mots.",
+   "decor": "rue-nuit",
+   "cadrage": "dos",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      8
+     ],
+     "expression": "peur",
+     "deplacement": {
+      "vers": [
+       0,
+       0,
+       2
+      ],
+      "fin": 0.85
+     }
+    }
+   ],
+   "texteEcran": "3 MOTS",
+   "pauseApres": 0.4
+  },
+  {
+   "texte": "Salut ! Ça va ?",
+   "decor": "rue-nuit",
+   "cadrage": "epaule",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -1.8,
+      0,
+      1
+     ],
+     "regardeVers": "sarah",
+     "expression": "gene"
+    },
+    {
+     "id": "sarah",
+     "position": [
+      1.8,
+      0,
+      -1
+     ],
+     "regardeVers": "heros",
+     "expression": "content",
+     "anim": "salut"
+    }
+   ],
+   "epauleDe": "heros",
+   "cible": "sarah",
+   "parlant": "sarah"
+  },
+  {
+   "texte": "Je n'ai rien répondu. Chaque mot comptait.",
+   "decor": "rue-nuit",
+   "cadrage": "epaule",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -1.8,
+      0,
+      1
+     ],
+     "regardeVers": "sarah",
+     "expression": "gene"
+    },
+    {
+     "id": "sarah",
+     "position": [
+      1.8,
+      0,
+      -1
+     ],
+     "regardeVers": "heros",
+     "expression": "content"
+    }
+   ],
+   "epauleDe": "sarah",
+   "cible": "heros",
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Tu ne dis rien ?",
+   "decor": "rue-nuit",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "sarah",
+     "expression": "confus"
+    }
+   ],
+   "parlant": "sarah",
+   "pauseApres": 0.4
+  },
+  {
+   "texte": "J'ai pris une grande inspiration.",
+   "decor": "rue-nuit",
+   "cadrage": "tres-gros-plan",
+   "personnages": [
+    {
+     "id": "heros",
+     "expression": "determine"
+    }
+   ],
+   "mouvement": "avant",
+   "sons": [
+    {
+     "son": "roulement",
+     "volume": 0.35
+    }
+   ]
+  },
+  {
+   "texte": "Je t'aime.",
+   "decor": "rue-nuit",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "heros",
+     "expression": "amoureux"
+    }
+   ],
+   "parlant": "heros",
+   "texteEcran": "0",
+   "mouvement": "choc",
+   "pauseApres": 0.4
+  },
+  {
+   "texte": "Silence.",
+   "decor": "rue-nuit",
+   "cadrage": "moyen",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -1.8,
+      0,
+      1
+     ],
+     "regardeVers": "sarah",
+     "expression": "gene"
+    },
+    {
+     "id": "sarah",
+     "position": [
+      1.8,
+      0,
+      -1
+     ],
+     "regardeVers": "heros",
+     "expression": "surpris"
+    }
+   ],
+   "mouvement": "fixe",
+   "pauseApres": 1.2
+  },
+  {
+   "texte": "Moi aussi ! Je t'aime depuis la maternelle, depuis le jour où tu m'as prêté ta gomme, et quand tu ris, je…",
+   "decor": "rue-nuit",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "sarah",
+     "expression": "amoureux",
+     "reaction": {
+      "a": 0.93,
+      "expression": "choque"
+     }
+    }
+   ],
+   "parlant": "sarah",
+   "mouvement": "avant"
+  },
+  {
+   "texte": "Plus un son. Elle aussi avait tout dépensé.",
+   "decor": "rue-nuit",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "sarah",
+     "expression": "gene"
+    }
+   ],
+   "texteEcran": "0",
+   "sons": [
+    {
+     "son": "boing",
+     "a": 0.2,
+     "volume": 0.35
+    }
+   ],
+   "pauseApres": 0.4
+  },
+  {
+   "texte": "Alors on s'est assis sur un banc. Sans un mot. Jusqu'à minuit.",
+   "decor": "rue-nuit",
+   "cadrage": "trois-quarts",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -7.5,
+      0.24,
+      0.4
+     ],
+     "rotationY": 90,
+     "anim": "assis",
+     "expression": "amoureux"
+    },
+    {
+     "id": "sarah",
+     "position": [
+      -7.5,
+      0.24,
+      1.7
+     ],
+     "rotationY": 90,
+     "anim": "assis",
+     "expression": "content"
+    }
+   ],
+   "cible": "heros",
+   "zoom": 1.1,
+   "mouvement": "arriere",
+   "pauseApres": 0.6
+  },
+  {
+   "texte": "À minuit pile, j'avais de nouveau cent mots.",
+   "decor": "mairie-nuit",
+   "cadrage": "large",
+   "personnages": [],
+   "texteEcran": "100",
+   "mouvement": "avant",
+   "sons": [
+    {
+     "son": "vrai",
+     "volume": 0.35
+    }
+   ]
+  },
+  {
+   "texte": "Sarah, depuis le premier jour, je voulais te dire que…",
+   "decor": "rue-nuit",
+   "cadrage": "trois-quarts",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -7.5,
+      0.24,
+      0.4
+     ],
+     "rotationY": 90,
+     "anim": "assis",
+     "expression": "amoureux"
+    }
+   ],
+   "cible": "heros",
+   "parlant": "heros",
+   "zoom": 0.55
+  },
+  {
+   "texte": "Chut. Garde-les pour plus tard.",
+   "decor": "rue-nuit",
+   "cadrage": "trois-quarts",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -7.5,
+      0.24,
+      0.4
+     ],
+     "rotationY": 90,
+     "anim": "assis",
+     "expression": "amoureux"
+    },
+    {
+     "id": "sarah",
+     "position": [
+      -7.5,
+      0.24,
+      1.7
+     ],
+     "rotationY": 90,
+     "anim": "assis",
+     "expression": "malicieux"
+    }
+   ],
+   "cible": "heros",
+   "zoom": 1.1,
+   "parlant": "sarah",
+   "mouvement": "monte",
+   "pauseApres": 2.0
+  }
+ ]
+}
