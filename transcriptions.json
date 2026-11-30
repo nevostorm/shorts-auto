@@ -1,0 +1,30 @@
+{
+ "garde-b": {
+  "attendu": "Chut. Garde-les, pour plus tard.",
+  "entendu": "Je suis gardelée pour plus tard."
+ },
+ "garde-c": {
+  "attendu": "Chut. Tu les gardes pour plus tard.",
+  "entendu": "Je suis, tu les gardes pour plus tard."
+ },
+ "garde-d": {
+  "attendu": "Chut… Garde-les pour plus tard.",
+  "entendu": "Je suis gardelée pour plus tard."
+ },
+ "passe-b": {
+  "attendu": "Passe, passe, passe !",
+  "entendu": "Buss, bus, bus."
+ },
+ "passe-c": {
+  "attendu": "Passe-la ! Passe-la ! Passe-la !",
+  "entendu": "Pas cela."
+ },
+ "passe-d": {
+  "attendu": "Passse ! Passse ! Passse !",
+  "entendu": "BAS. BAS. BAS."
+ },
+ "passe-e": {
+  "attendu": "Fais la passe ! Passe ! Passe !",
+  "entendu": "Fais la passe, passe, passe."
+ }
+}
