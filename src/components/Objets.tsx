@@ -3,6 +3,7 @@ import { RoundedBox } from "@react-three/drei";
 import type { ObjetType } from "../types";
 import { Matiere } from "./Personnage";
 import { Arbre } from "../decors/commun";
+import { Table } from "../decors/mobilier";
 
 // Objets tenus en main ou posés dans le décor (gros plans d'objets).
 // Origine = point de prise (centre de l'objet).
@@ -209,6 +210,8 @@ export const Objet: React.FC<{ type: ObjetType; couleur?: string }> = ({ type, c
           ))}
         </group>
       );
+    case "table":
+      return <Table p={[0, 0, 0]} t={[2.6, 2]} h={1.9} c={couleur ?? "#b98552"} />;
     case "arbre":
       return <Arbre p={[0, 0, 0]} seed={9} />;
     case "echiquier":

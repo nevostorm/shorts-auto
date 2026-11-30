@@ -18,7 +18,7 @@ export type Anim =
 
 export type ObjetType =
   | "cadeau" | "livre" | "ballon" | "basket" | "telephone" | "ecrin" | "diplome"
-  | "bouquet" | "pancarte" | "trophee" | "grille-pain" | "miroir" | "chaussette" | "bonbons" | "porte" | "baguette" | "arbre" | "echiquier" | "reglement";
+  | "bouquet" | "pancarte" | "trophee" | "grille-pain" | "miroir" | "chaussette" | "bonbons" | "porte" | "baguette" | "arbre" | "echiquier" | "reglement" | "table";
 
 export type Cadrage =
   | "large" | "moyen" | "gros-plan" | "tres-gros-plan"

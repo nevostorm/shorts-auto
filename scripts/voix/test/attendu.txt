@@ -1,10 +1,9 @@
-coach-a|La lecture, c'est pas un sport !
-coach-b|Diplômé !
-coach-c|Bravo, tu es diplômé !
-coach-d|Il te reste une semaine. Sinon, tu redoubles.
-kevin-a|Les échecs ? C'est quoi, les échecs ?
-kevin-b|C'est un sport, ça ?!
-kevin-c|Les échecs ? C'est quoi, les échecs ?
-heros-e|Échec et mat.
-heros-f|Tout sport reconnu officiellement est accepté.
-dir-f|Pour avoir son diplôme, il faudra lire un livre.
+dip-a|Diplômé !
+dip-b|Diplômé !
+dip-c|Bravo, tu es diplômé !
+dip-d|Bravo, tu as ton diplôme !
+mat-a|Échec et mat.
+mat-b|Échec et mat.
+mat-c|Et voilà : échec et mat !
+mat-d|Échec et mat.
+liv-a|Pour avoir son diplôme, il faudra lire... un livre.
