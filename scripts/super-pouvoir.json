@@ -755,7 +755,8 @@
     }
    ],
    "parlant": "kevin",
-   "pauseApres": 0.3
+   "pauseApres": 0.3,
+   "prononciation": "Hé ! Chaussette-Mane !"
   },
   {
    "texte": "Hugo arrivait en volant. Moi, j'arrivais à pied.",
@@ -1149,7 +1150,8 @@
    ],
    "cible": "sarah",
    "parlant": "sarah",
-   "pauseApres": 0.4
+   "pauseApres": 0.4,
+   "emotion": 0.9
   },
   {
    "texte": "Seuls, nos pouvoirs étaient nuls. Ensemble, on fait des paires.",

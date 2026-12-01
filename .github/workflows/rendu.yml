@@ -16,6 +16,16 @@ on:
         required: false
         default: "10"
         type: string
+  # Appel depuis un autre workflow (ex. voix-qwen.yml) qui a déjà préparé la voix
+  workflow_call:
+    inputs:
+      histoire: { required: true, type: string }
+      morceaux: { required: false, default: "10", type: string }
+      voix_artefact:
+        description: "Artefact contenant out/props.json + public/audio/<histoire>.wav (voix déjà faite) : Piper n'est pas utilisé"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: read
@@ -54,7 +64,14 @@ jobs:
           pip install -q piper-tts numpy scipy
           npm ci --no-audit --no-fund
 
+      - name: Récupérer la voix déjà préparée
+        if: inputs.voix_artefact != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.voix_artefact }}
+
       - name: Liste des voix utilisées
+        if: inputs.voix_artefact == ''
         id: voix
         run: |
           python - <<'PY' >> "$GITHUB_OUTPUT"
@@ -68,12 +85,14 @@ jobs:
           PY
 
       - name: Cache des modèles de voix
+        if: inputs.voix_artefact == ''
         uses: actions/cache@v4
         with:
           path: voix-modeles
           key: piper-${{ steps.voix.outputs.modeles }}
 
       - name: Télécharger les modèles manquants
+        if: inputs.voix_artefact == ''
         env:
           MODELES: ${{ steps.voix.outputs.modeles }}
         run: |
@@ -90,6 +109,7 @@ jobs:
           done
 
       - name: Générer la voix et l'horodatage
+        if: inputs.voix_artefact == ''
         run: |
           mkdir -p out
           if python - <<'PY'

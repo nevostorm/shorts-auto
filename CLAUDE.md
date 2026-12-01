@@ -62,8 +62,13 @@ Ordre : 1. voix Qwen → 2. rendu Blender → 3. squelette + animations Mixamo �
 - Casting du 01/12 (branche `voix-qwen`, `scripts/casting_voix.py`, workflow `casting-voix.yml`, écoute sur `voix-casting`) :
   narrateur et héros ont des voix DIFFÉRENTES ; voix liées au personnage pour toute la chaîne ; série : narration ado,
   répliques « en direct » avec la voix de l'âge du moment (voix d'enfant à créer pour l'épisode 1).
-  Voix fixées (`voix/personnages/<perso>.wav` + `.json`) : narrateur 2, héros 2, Kevin 2, Hugo 1, maire 3, boulangère 2.
-  Sarah refaite (1re série jugée criarde : 370-413 Hz) ; Pierre trouve les voix de garçons mieux réussies que celles des filles.
+  Voix fixées (`voix/personnages/<perso>.wav` + `.json`) : narrateur 2, héros 2, Kevin 2, Hugo 1, maire 3, boulangère 2,
+  Sarah 3 (2e série ; Pierre : 1 et 3 bien, m'a laissé choisir). Pierre trouve les voix de garçons mieux réussies que celles des filles.
+- Émotion : le clone Qwen reprend le ton de l'extrait (Sarah 3, calme = chute plate, écart de hauteur ~50 Hz quel que soit
+  le réglage). Répliques émotives : champ `"emotion": 0.3-1.0` dans le plan → lues par Chatterbox (0.9 = joie nette).
+- Chaîne de voix Qwen : `scripts/voix_qwen.py` + workflow `voix-qwen.yml` (lignes Qwen sur 4 machines + Chatterbox,
+  meilleure prise sur 3 selon Whisper, assemblage comme voix.py, puis appel de `rendu.yml` avec `voix_artefact`).
+  Voix seule + rapport sur la branche `voix-qwen-audio`, vidéo sur `rendu/<histoire>`.
 - Leçon : jamais « aigu / pas encore mué » pour un garçon (le héros sortait en voix de femme, 430-456 Hz). Contrôle
   automatique de hauteur dans `casting_voix.py` (garçons 85-220 Hz, filles 160-260 Hz, régénération sinon).
   Références sans exclamations en rafale (elles rendent la voix criarde).

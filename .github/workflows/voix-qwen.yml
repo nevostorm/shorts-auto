@@ -1,0 +1,91 @@
+# Voix d'une vidéo avec les voix fixées des personnages (Qwen3 + Chatterbox pour les répliques « emotion »),
+# puis rendu complet de la vidéo avec cette voix.
+# Résultats : branche « voix-qwen-audio » (voix seule + rapport de contrôle) puis « rendu/<histoire> » (vidéo).
+name: Voix Qwen + rendu
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [voix-qwen]
+    paths:
+      - ".github/workflows/voix-qwen.yml"
+      - "scripts/voix_qwen.py"
+
+permissions:
+  contents: write
+
+env:
+  HISTOIRE: super-pouvoir
+  TORCH_CPU: https://download.pytorch.org/whl/cpu
+
+jobs:
+  qwen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        tranche: ["0/4", "1/4", "2/4", "3/4"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - uses: actions/cache@v4
+        with: { path: ~/.cache/huggingface, key: qwen3-tts-base-1.7b }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq sox > /dev/null
+          pip install -q torch torchaudio --index-url $TORCH_CPU
+          pip install -q qwen-tts soundfile faster-whisper num2words
+      - run: python scripts/voix_qwen.py lignes scripts/$HISTOIRE.json qwen lignes ${{ matrix.tranche }}
+      - uses: actions/upload-artifact@v4
+        with: { name: "lignes-qwen-${{ strategy.job-index }}", path: lignes, retention-days: 3, if-no-files-found: ignore }
+
+  chatterbox:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: |
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url $TORCH_CPU
+          pip install -q chatterbox-tts soundfile faster-whisper num2words
+      - run: python scripts/voix_qwen.py lignes scripts/$HISTOIRE.json chatterbox lignes
+      - uses: actions/upload-artifact@v4
+        with: { name: lignes-chatterbox, path: lignes, retention-days: 3, if-no-files-found: ignore }
+
+  assembler:
+    needs: [qwen, chatterbox]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - uses: actions/download-artifact@v4
+        with: { path: lignes, pattern: "lignes-*", merge-multiple: true }
+      - run: pip install -q numpy scipy soundfile
+      - run: python scripts/voix_qwen.py assembler scripts/$HISTOIRE.json lignes out/props.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voix-preparee
+          retention-days: 3
+          path: |
+            out/props.json
+            public/audio/${{ env.HISTOIRE }}.wav
+      - name: Publier la voix seule sur « voix-qwen-audio »
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          mkdir publi && ffmpeg -loglevel error -i public/audio/$HISTOIRE.wav -b:a 128k publi/$HISTOIRE-voix.mp3
+          cp out/rapport-voix.json publi/ && cp -r lignes publi/lignes
+          cd publi && git init -q -b voix-qwen-audio
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git add . && git commit -q -m "Voix $HISTOIRE ($GITHUB_RUN_ID)"
+          git push -f -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" voix-qwen-audio
+
+  rendu:
+    needs: assembler
+    uses: ./.github/workflows/rendu.yml
+    with:
+      histoire: super-pouvoir
+      morceaux: "10"
+      voix_artefact: voix-preparee
