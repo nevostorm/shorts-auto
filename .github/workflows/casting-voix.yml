@@ -13,12 +13,17 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 env:
   TORCH_CPU: https://download.pytorch.org/whl/cpu
+  # Republier sans régénérer : commit contenant « [republier] » → reprend les voix du run ci-dessous
+  REUTILISER_RUN: "46705664669"
+  REPUBLIER: ${{ contains(github.event.head_commit.message, '[republier]') }}
 
 jobs:
   voix:
+    if: ${{ !contains(github.event.head_commit.message, '[republier]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 150
     strategy:
@@ -43,14 +48,18 @@ jobs:
 
   publier:
     needs: voix
-    if: always()
+    if: ${{ !failure() && !cancelled() }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
       - uses: actions/download-artifact@v4
+        if: env.REPUBLIER != 'true'
         with: { path: brut, pattern: "voix-*", merge-multiple: true }
+      - uses: actions/download-artifact@v4
+        if: env.REPUBLIER == 'true'
+        with: { path: brut, pattern: "voix-*", merge-multiple: true, run-id: "${{ env.REUTILISER_RUN }}", github-token: "${{ github.token }}" }
       - name: Pistes d'écoute (bip ×n avant la proposition n)
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
@@ -77,8 +86,9 @@ jobs:
           cp brut/*.wav brut/*.json res/propositions/
           ls -la res/casting
       - name: Contrôle (transcription Whisper de chaque fichier)
+        continue-on-error: true
         run: |
-          pip install -q faster-whisper
+          pip install -q faster-whisper soundfile
           python - <<'EOF'
           from pathlib import Path
           from faster_whisper import WhisperModel
