@@ -1,0 +1,128 @@
+# Essai comparatif de voix : mêmes répliques avec Piper, Qwen3-TTS, Chatterbox et Kyutai Pocket TTS.
+# Résultat sur la branche « essais-voix » : une piste par moteur (A, B, C, D, à l'aveugle).
+name: Essai comparatif de voix
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [essai-voix]
+    paths:
+      - ".github/workflows/essai-voix.yml"
+      - "scripts/essai_voix.py"
+
+permissions:
+  contents: write
+
+env:
+  TORCH_CPU: https://download.pytorch.org/whl/cpu
+
+jobs:
+  qwen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Installer
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq sox > /dev/null
+          pip install -q torch torchaudio --index-url $TORCH_CPU
+          pip install -q qwen-tts soundfile
+      - name: Générer
+        run: python scripts/essai_voix.py qwen sortie/qwen
+      - uses: actions/upload-artifact@v4
+        with: { name: qwen, path: sortie/qwen, retention-days: 3 }
+
+  piper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Installer
+        run: |
+          pip install -q piper-tts numpy scipy soundfile
+          mkdir -p voix-modeles
+          base=https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR
+          for v in tom siwis upmc; do
+            n=fr_FR-$v-medium
+            curl -sSfL -o voix-modeles/$n.onnx "$base/$v/medium/$n.onnx"
+            curl -sSfL -o voix-modeles/$n.onnx.json "$base/$v/medium/$n.onnx.json"
+          done
+      - name: Générer
+        run: python scripts/essai_voix.py piper sortie/piper
+      - uses: actions/upload-artifact@v4
+        with: { name: piper, path: sortie/piper, retention-days: 3 }
+
+  chatterbox:
+    needs: qwen
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - uses: actions/download-artifact@v4
+        with: { name: qwen, path: sortie/qwen }
+      - name: Installer
+        run: |
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url $TORCH_CPU
+          pip install -q chatterbox-tts soundfile
+      - name: Générer
+        run: python scripts/essai_voix.py chatterbox sortie/chatterbox sortie/qwen/refs
+      - uses: actions/upload-artifact@v4
+        with: { name: chatterbox, path: sortie/chatterbox, retention-days: 3 }
+
+  pocket:
+    needs: qwen
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - uses: actions/download-artifact@v4
+        with: { name: qwen, path: sortie/qwen }
+      - name: Installer
+        run: |
+          pip install -q torch --index-url $TORCH_CPU
+          pip install -q "pocket-tts[audio]" soundfile
+      - name: Générer
+        run: python scripts/essai_voix.py pocket sortie/pocket sortie/qwen/refs
+      - uses: actions/upload-artifact@v4
+        with: { name: pocket, path: sortie/pocket, retention-days: 3 }
+
+  publier:
+    needs: [qwen, piper, chatterbox, pocket]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: sortie }
+      - name: Une piste par moteur (à l'aveugle)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          mkdir -p essais
+          ffmpeg -loglevel error -f lavfi -i anullsrc=r=24000:cl=mono -t 0.7 /tmp/blanc.wav
+          lettres=(A B C D); k=0
+          for m in $(ls sortie | grep -v refs | shuf); do
+            ls sortie/$m/[0-9].wav > /dev/null 2>&1 || { echo "$m : aucun fichier" >> essais/correspondance.txt; continue; }
+            : > /tmp/l.txt
+            for f in $(ls sortie/$m/[0-9].wav | sort -V); do
+              ffmpeg -loglevel error -y -i "$f" -ar 24000 -ac 1 "/tmp/$m-$(basename $f)"
+              echo "file '/tmp/$m-$(basename $f)'" >> /tmp/l.txt; echo "file '/tmp/blanc.wav'" >> /tmp/l.txt
+            done
+            l=${lettres[$k]}; k=$((k+1))
+            ffmpeg -loglevel error -y -f concat -safe 0 -i /tmp/l.txt -af loudnorm -b:a 128k "essais/voix-$l.mp3"
+            echo "$l = $m" >> essais/correspondance.txt
+          done
+          cp -r sortie/qwen/refs essais/references 2>/dev/null || true
+          ls -la essais
+      - name: Publier sur la branche « essais-voix »
+        run: |
+          cd essais && git init -q -b essais-voix
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git add . && git commit -q -m "Essai comparatif de voix ($GITHUB_RUN_ID)"
+          git push -f -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" essais-voix
