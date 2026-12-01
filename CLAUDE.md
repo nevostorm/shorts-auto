@@ -42,6 +42,41 @@ une image / 2 s) + copie sur la branche `rendu/<histoire>` (écrasée à chaque 
 artefacts ne sont pas téléchargeables : `git fetch --depth 1 origin rendu/<histoire>` puis `git checkout FETCH_HEAD -- .` dans un dossier à part. Vérifier les planches avant d'envoyer à Pierre.
 Les musiques (hors dépôt) sont retirées automatiquement : la vidéo sort sans musique.
 
+## Feuille de route (décidée avec Pierre le 01/12) — À LIRE EN DÉBUT DE SESSION
+Objectif : base solide pour le long terme (monétisation TikTok), sans arrêter la chaîne.
+Organisation : production des vidéos sur `main` (outil actuel) ; migration Blender sur une branche `blender` ;
+une conversation par chantier. Pierre répond dès qu'un travail est terminé.
+Ordre : 1. voix Qwen → 2. rendu Blender → 3. squelette + animations Mixamo → 4. bible de la série → 5. épisode 1 de la série.
+
+### 1. Voix : Qwen3-TTS (décidé le 01/12)
+- Essai comparatif à l'aveugle (branche `essais-voix`, script `scripts/essai_voix.py` sur la branche `essai-voix`) :
+  classement de Pierre : 1. Qwen3-TTS VoiceDesign, 2. Chatterbox, 3. Kyutai Pocket, 4. Piper (actuel). Licence Apache 2.0.
+- Retours de Pierre sur Qwen : maire trop lent (ma description disait « slow » : la retirer) ; « Man » prononcé à l'anglaise
+  (écrire « Chaussette-Mane » dans le champ `prononciation`).
+- **Voix unique par personnage OBLIGATOIRE** : en mode VoiceDesign, la voix change d'une réplique à l'autre (Pierre l'a
+  entendu sur le narrateur). Procédure retenue : créer 3 propositions par personnage (VoiceDesign) → Pierre choisit →
+  la voix est fixée dans le dépôt (extrait ~10 s) → toutes les répliques sont lues en clonant cette voix (modèle Qwen3 Base).
+- Qwen seul d'abord ; Chatterbox (clone + réglage d'émotion) gardé en réserve si les émotions manquent.
+- Tourne sur GitHub Actions sans GPU : ~12 min pour 5 voix + 6 répliques (torch CPU, `qwen-tts`, sox).
+- Question ouverte à poser à Pierre : héros-narrateur avec UNE voix d'ado (~14 ans) pour toute la série, ou voix selon l'âge ?
+- Ensuite : refaire la voix d'une vidéo complète (super-pouvoir) pour validation sur une vraie vidéo, puis remplacer Piper.
+
+### 2. Rendu Blender + Cycles (essai du 01/12, branche `essai-blender`, `essais/blender/scene.py`)
+- Pierre a vu 3 comparaisons (place, chambre, gros plan). Gain net sur la lumière, les matières, la profondeur.
+- Défaut de l'essai : visages trop petits et trop fins → reprendre le style actuel (traits gros et marqués).
+- Temps mesurés (2 cœurs) : pleine qualité 128 éch. 1080p = 6-11 min/image (inutilisable) ; réglage rapide 720p 24 éch.
+  + débruitage + agrandissement = 53 s/image, quasi identique → ~1 h-1 h 30 par vidéo sur 20 machines.
+- EEVEE impossible sans GPU (images noires) : Cycles uniquement. Optimiser le ratio qualité/temps par une grille de tests
+  AU MOMENT de la migration, sur les vrais décors (échantillons, résolution, instanciation de la foule, données persistantes).
+- Mixamo (gratuit, usage commercial) pour les animations, compatible avec nos personnages humanoïdes.
+
+### Autres décisions en attente
+- Aperçus rapides : pour une correction, montrer seulement les plans modifiés (`PLANS=` de planche.mjs, ~1-3 min) avant le
+  rendu final. Plus tard : voix figée + re-rendu des seuls plans modifiés.
+- Série « vie depuis la naissance » (idée de Pierre, 01/12) : épisode 1 avec sa propre chute PUIS la question ;
+  narration par le héros ado ; sauts dans le temps rapides jusqu'au collège ; votes à 2 choix max ; règle prévue en cas
+  d'égalité / sans vote ; bible du personnage dans le dépôt. Lancement visé : début-mi janvier, dans la qualité définitive.
+
 ## Histoires prévues (Pierre, 29/11)
 1. Pour se marier, il faut deviner le cadeau attribué à l'autre à sa naissance (démo : `scripts/mariage-demo.json`).
 2. Un monde où tout le monde ment sauf le héros ; personne ne le croit, sauf une fille.
