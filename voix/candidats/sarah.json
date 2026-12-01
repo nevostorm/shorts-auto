@@ -1,0 +1,22 @@
+{
+ "personnage": "sarah",
+ "hauteur_hz": {
+  "1": 302,
+  "2": 319,
+  "3": 228
+ },
+ "ref": "Tu sais, moi, je trouve ça plutôt génial. Personne n'a jamais eu un pouvoir pareil. Allez, arrête de faire cette tête et viens avec moi.",
+ "descriptions": [
+  "Teenage girl, 15 years old, natural speaking voice, medium-low pitch, soft and warm, relaxed, never shrill, normal pace.",
+  "Teenage girl, 15 years old, calm confident voice, medium pitch, slightly husky, friendly and a bit playful, never shrill, normal pace.",
+  "Teenage girl, 15 years old, gentle low-pitched voice, quiet and sincere, natural conversational tone, normal pace."
+ ],
+ "hauteur": [
+  160,
+  260
+ ],
+ "repliques": [
+  "Une chaussette… c'est nul.",
+  "Elles vont ensemble !"
+ ]
+}

@@ -1,0 +1,100 @@
+# Test d'émotion (Sarah 1 et 3) : Qwen normal / Qwen expressif / Chatterbox modéré / Chatterbox fort.
+# Résultat : branche « voix-emotion » : une piste par voix (bip ×n avant la méthode n) + contrôle Whisper.
+name: Test d'émotion
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [voix-qwen]
+    paths:
+      - ".github/workflows/test-emotion.yml"
+      - "scripts/test_emotion.py"
+
+permissions:
+  contents: write
+
+env:
+  TORCH_CPU: https://download.pytorch.org/whl/cpu
+
+jobs:
+  qwen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - uses: actions/cache@v4
+        with: { path: ~/.cache/huggingface, key: qwen3-tts-base-1.7b }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq sox > /dev/null
+          pip install -q torch torchaudio --index-url $TORCH_CPU
+          pip install -q qwen-tts soundfile
+      - run: python scripts/test_emotion.py qwen sortie
+      - uses: actions/upload-artifact@v4
+        with: { name: emo-qwen, path: sortie, retention-days: 3 }
+
+  chatterbox:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: |
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url $TORCH_CPU
+          pip install -q chatterbox-tts soundfile
+      - run: python scripts/test_emotion.py chatterbox sortie
+      - uses: actions/upload-artifact@v4
+        with: { name: emo-chatterbox, path: sortie, retention-days: 3 }
+
+  publier:
+    needs: [qwen, chatterbox]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - uses: actions/download-artifact@v4
+        with: { path: res/brut, pattern: "emo-*", merge-multiple: true }
+      - name: Pistes d'écoute
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          f="ffmpeg -loglevel error -y"
+          $f -f lavfi -i anullsrc=r=24000:cl=mono -t 0.25 /tmp/s1.wav
+          $f -f lavfi -i anullsrc=r=24000:cl=mono -t 0.7 /tmp/s2.wav
+          $f -f lavfi -i anullsrc=r=24000:cl=mono -t 1.5 /tmp/s3.wav
+          $f -i public/sons/pop.wav -ar 24000 -ac 1 /tmp/pop.wav
+          for v in sarah-1 sarah-3; do
+            : > /tmp/l.txt
+            for m in 1 2 3 4; do
+              ls res/brut/${v}_m${m}_*.wav > /dev/null 2>&1 || continue
+              for b in $(seq $m); do echo "file '/tmp/pop.wav'" >> /tmp/l.txt; echo "file '/tmp/s1.wav'" >> /tmp/l.txt; done
+              echo "file '/tmp/s2.wav'" >> /tmp/l.txt
+              for w in $(ls res/brut/${v}_m${m}_*.wav | sort); do
+                $f -i $w -ar 24000 -ac 1 /tmp/$(basename $w)
+                echo "file '/tmp/$(basename $w)'" >> /tmp/l.txt; echo "file '/tmp/s2.wav'" >> /tmp/l.txt
+              done
+              echo "file '/tmp/s3.wav'" >> /tmp/l.txt
+            done
+            $f -f concat -safe 0 -i /tmp/l.txt -af loudnorm=I=-16 -b:a 128k res/$v-emotion.mp3
+          done
+      - name: Contrôle
+        continue-on-error: true
+        run: |
+          pip install -q faster-whisper soundfile
+          python - <<'PY'
+          from pathlib import Path
+          from faster_whisper import WhisperModel
+          m = WhisperModel("small", device="cpu", compute_type="int8")
+          with open("res/controle.txt", "w") as out:
+              for w in sorted(Path("res/brut").glob("*.wav")):
+                  out.write(w.stem + "\t" + " ".join(s.text.strip() for s in m.transcribe(str(w), language="fr")[0]) + "\n")
+          PY
+      - name: Publier sur la branche « voix-emotion »
+        run: |
+          cd res && git init -q -b voix-emotion
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git add . && git commit -q -m "Test d'émotion ($GITHUB_RUN_ID)"
+          git push -f -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" voix-emotion
