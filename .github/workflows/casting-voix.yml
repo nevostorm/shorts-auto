@@ -17,19 +17,36 @@ permissions:
 
 env:
   TORCH_CPU: https://download.pytorch.org/whl/cpu
-  # Republier sans régénérer : commit contenant « [republier] » → reprend les voix du run ci-dessous
+  # Voix déjà faites, reprises telles quelles (vide = tout refaire)
   REUTILISER_RUN: "46705664669"
-  REPUBLIER: ${{ contains(github.event.head_commit.message, '[republier]') }}
+  # Voix à (re)faire : « perso:numéros » séparés par des espaces (vide = tous les personnages, 3 propositions)
+  CIBLES: "heros:1,2,3 kevin:3"
 
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      cibles: ${{ steps.p.outputs.cibles }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          python3 - <<'EOF' >> $GITHUB_OUTPUT
+          import json, os, subprocess
+          c = os.environ["CIBLES"].split()
+          if not c:
+              c = [p + ":1,2,3" for p in json.loads(subprocess.check_output(["python3", "scripts/casting_voix.py", "liste"]))]
+          print("cibles=" + json.dumps([{"perso": x.split(":")[0], "numeros": x.split(":")[1]} for x in c]))
+          EOF
+
   voix:
-    if: ${{ !contains(github.event.head_commit.message, '[republier]') }}
+    needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 150
     strategy:
       fail-fast: false
       matrix:
-        perso: [narrateur, heros, sarah, hugo, kevin, maire, boulangere]
+        include: ${{ fromJSON(needs.plan.outputs.cibles) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -40,9 +57,9 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq sox > /dev/null
           pip install -q torch torchaudio --index-url $TORCH_CPU
-          pip install -q qwen-tts soundfile
+          pip install -q qwen-tts soundfile librosa
       - name: Générer
-        run: python scripts/casting_voix.py ${{ matrix.perso }} sortie
+        run: python scripts/casting_voix.py ${{ matrix.perso }} sortie ${{ matrix.numeros }}
       - uses: actions/upload-artifact@v4
         with: { name: "voix-${{ matrix.perso }}", path: sortie, retention-days: 3 }
 
@@ -55,11 +72,10 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
       - uses: actions/download-artifact@v4
-        if: env.REPUBLIER != 'true'
-        with: { path: brut, pattern: "voix-*", merge-multiple: true }
-      - uses: actions/download-artifact@v4
-        if: env.REPUBLIER == 'true'
+        if: env.REUTILISER_RUN != ''
         with: { path: brut, pattern: "voix-*", merge-multiple: true, run-id: "${{ env.REUTILISER_RUN }}", github-token: "${{ github.token }}" }
+      - uses: actions/download-artifact@v4   # les nouvelles voix remplacent les anciennes
+        with: { path: brut, pattern: "voix-*", merge-multiple: true }
       - name: Pistes d'écoute (bip ×n avant la proposition n)
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
