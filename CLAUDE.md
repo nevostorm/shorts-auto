@@ -59,6 +59,14 @@ Ordre : 1. voix Qwen → 2. rendu Blender → 3. squelette + animations Mixamo �
 - Qwen seul d'abord ; Chatterbox (clone + réglage d'émotion) gardé en réserve si les émotions manquent.
 - Tourne sur GitHub Actions sans GPU : ~12 min pour 5 voix + 6 répliques (torch CPU, `qwen-tts`, sox).
 - Question ouverte à poser à Pierre : héros-narrateur avec UNE voix d'ado (~14 ans) pour toute la série, ou voix selon l'âge ?
+- Casting du 01/12 (branche `voix-qwen`, `scripts/casting_voix.py`, workflow `casting-voix.yml`, écoute sur `voix-casting`) :
+  narrateur et héros ont des voix DIFFÉRENTES ; voix liées au personnage pour toute la chaîne ; série : narration ado,
+  répliques « en direct » avec la voix de l'âge du moment (voix d'enfant à créer pour l'épisode 1).
+  Voix fixées (`voix/personnages/<perso>.wav` + `.json`) : héros = proposition 2, Kevin = proposition 2.
+  Restent à choisir : narrateur, Sarah, Hugo, maire, boulangère.
+- Leçon : jamais « aigu / pas encore mué » pour un garçon (le héros sortait en voix de femme, 430-456 Hz). Contrôle
+  automatique de hauteur dans `casting_voix.py` (garçons 85-220 Hz, régénération sinon).
+- « Chaussette-Man » : écrire « Chaussette-Mane » ou « Chaussette-Manne » (testé avec Kevin, validé par Pierre).
 - Ensuite : refaire la voix d'une vidéo complète (super-pouvoir) pour validation sur une vraie vidéo, puis remplacer Piper.
 
 ### 2. Rendu Blender + Cycles (essai du 01/12, branche `essai-blender`, `essais/blender/scene.py`)
