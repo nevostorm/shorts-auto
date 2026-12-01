@@ -62,10 +62,11 @@ Ordre : 1. voix Qwen → 2. rendu Blender → 3. squelette + animations Mixamo �
 - Casting du 01/12 (branche `voix-qwen`, `scripts/casting_voix.py`, workflow `casting-voix.yml`, écoute sur `voix-casting`) :
   narrateur et héros ont des voix DIFFÉRENTES ; voix liées au personnage pour toute la chaîne ; série : narration ado,
   répliques « en direct » avec la voix de l'âge du moment (voix d'enfant à créer pour l'épisode 1).
-  Voix fixées (`voix/personnages/<perso>.wav` + `.json`) : héros = proposition 2, Kevin = proposition 2.
-  Restent à choisir : narrateur, Sarah, Hugo, maire, boulangère.
+  Voix fixées (`voix/personnages/<perso>.wav` + `.json`) : narrateur 2, héros 2, Kevin 2, Hugo 1, maire 3, boulangère 2.
+  Sarah refaite (1re série jugée criarde : 370-413 Hz) ; Pierre trouve les voix de garçons mieux réussies que celles des filles.
 - Leçon : jamais « aigu / pas encore mué » pour un garçon (le héros sortait en voix de femme, 430-456 Hz). Contrôle
-  automatique de hauteur dans `casting_voix.py` (garçons 85-220 Hz, régénération sinon).
+  automatique de hauteur dans `casting_voix.py` (garçons 85-220 Hz, filles 160-260 Hz, régénération sinon).
+  Références sans exclamations en rafale (elles rendent la voix criarde).
 - « Chaussette-Man » : écrire « Chaussette-Mane » ou « Chaussette-Manne » (testé avec Kevin, validé par Pierre).
 - Ensuite : refaire la voix d'une vidéo complète (super-pouvoir) pour validation sur une vraie vidéo, puis remplacer Piper.
 

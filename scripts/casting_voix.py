@@ -48,12 +48,14 @@ CASTING = {
         "repliques": ["Sarah, attends !", "Attends… c'est vraiment ça, mon pouvoir ?"],
     },
     "sarah": {
-        "ref": "Tu sais quoi ? Moi, je trouve ça plutôt génial. Personne n'a jamais eu un pouvoir pareil. Arrête de faire cette tête, viens !",
+        # 1re version jugée criarde par Pierre (370-413 Hz, référence pleine d'exclamations) : voix posée, médium-grave
+        "ref": "Tu sais, moi, je trouve ça plutôt génial. Personne n'a jamais eu un pouvoir pareil. Allez, arrête de faire cette tête et viens avec moi.",
         "descriptions": [
-            "Teenage girl, 14 years old, warm and gentle voice, kind, a little playful, natural, normal pace.",
-            "Teenage girl, 14 years old, bright confident voice, cheerful and energetic, slightly mischievous, normal pace.",
-            "Teenage girl, 14 years old, soft slightly low voice, calm, thoughtful and caring, normal pace.",
+            "Teenage girl, 15 years old, natural speaking voice, medium-low pitch, soft and warm, relaxed, never shrill, normal pace.",
+            "Teenage girl, 15 years old, calm confident voice, medium pitch, slightly husky, friendly and a bit playful, never shrill, normal pace.",
+            "Teenage girl, 15 years old, gentle low-pitched voice, quiet and sincere, natural conversational tone, normal pace.",
         ],
+        "hauteur": (160, 260),
         "repliques": ["Une chaussette… c'est nul.", "Elles vont ensemble !"],
     },
     "hugo": {
