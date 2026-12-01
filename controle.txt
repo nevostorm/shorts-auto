@@ -1,0 +1,10 @@
+1-a	Hé ! Chaucet Man !
+1-b	Eh ! Chaucet Man !
+2-a	Eh ! Chaud Settman !
+2-b	Eh, show set man !
+3-a	Eh ! Chaucet Man !
+3-b	Eh, chaud c'est mâne !
+4-a	Eh ! Chousette ! Man !
+4-b	Et, chaussettes, man !
+5-a	Hé ! Choussettman !
+5-b	Et choussette, man !
