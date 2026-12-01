@@ -1,0 +1,64 @@
+# Test d'orthographes de prononciation avec une voix fixée. Résultat : branche « voix-prononciation »
+# (une piste d'écoute : bip ×n avant la variante n, chaque variante lue 2 fois) + transcription de contrôle.
+name: Test de prononciation
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [voix-qwen]
+    paths:
+      - ".github/workflows/test-prononciation.yml"
+      - "scripts/test_prononciation.py"
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - uses: actions/cache@v4
+        with: { path: ~/.cache/huggingface, key: qwen3-tts-base-1.7b }
+      - name: Installer
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq sox ffmpeg > /dev/null
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q qwen-tts soundfile faster-whisper
+      - name: Générer
+        run: |
+          python scripts/test_prononciation.py kevin res/brut \
+            "Hé ! Chaussette-Mane !" "Hé ! Chaussette-Manne !" "Hé ! Chaussette-Mann !" \
+            "Hé ! Chaussette… Mane !" "Hé, Chaussette Manne !"
+      - name: Piste d'écoute et contrôle
+        run: |
+          f="ffmpeg -loglevel error -y"
+          $f -f lavfi -i anullsrc=r=24000:cl=mono -t 0.25 /tmp/s1.wav
+          $f -f lavfi -i anullsrc=r=24000:cl=mono -t 0.8 /tmp/s2.wav
+          $f -i public/sons/pop.wav -ar 24000 -ac 1 /tmp/pop.wav
+          : > /tmp/l.txt
+          for n in $(ls res/brut/*-a.wav | xargs -n1 basename | cut -d- -f1 | sort -n); do
+            for b in $(seq $n); do echo "file '/tmp/pop.wav'" >> /tmp/l.txt; echo "file '/tmp/s1.wav'" >> /tmp/l.txt; done
+            echo "file '/tmp/s2.wav'" >> /tmp/l.txt
+            for l in a b; do $f -i res/brut/$n-$l.wav -ar 24000 -ac 1 /tmp/$n-$l.wav
+              echo "file '/tmp/$n-$l.wav'" >> /tmp/l.txt; echo "file '/tmp/s2.wav'" >> /tmp/l.txt; done
+          done
+          $f -f concat -safe 0 -i /tmp/l.txt -af loudnorm=I=-16 -b:a 128k res/prononciation.mp3
+          python - <<'PY'
+          from pathlib import Path
+          from faster_whisper import WhisperModel
+          m = WhisperModel("small", device="cpu", compute_type="int8")
+          with open("res/controle.txt", "w") as out:
+              for w in sorted(Path("res/brut").glob("*.wav")):
+                  out.write(w.stem + "\t" + " ".join(s.text.strip() for s in m.transcribe(str(w), language="fr")[0]) + "\n")
+          print(open("res/controle.txt").read())
+          PY
+      - name: Publier sur la branche « voix-prononciation »
+        run: |
+          cd res && git init -q -b voix-prononciation
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git add . && git commit -q -m "Test de prononciation ($GITHUB_RUN_ID)"
+          git push -f -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" voix-prononciation
