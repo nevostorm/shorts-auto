@@ -1,0 +1,32 @@
+sarah-1_m1_r1_1	Elles vont ensemble.
+sarah-1_m1_r1_2	Elle va ensemble ?
+sarah-1_m1_r2_1	Une chaussette, c'est nul.
+sarah-1_m1_r2_2	Une chaussette, c'est nul.
+sarah-1_m2_r1_1	Elles vont ensemble!
+sarah-1_m2_r1_2	Elles vont ensemble.
+sarah-1_m2_r2_1	Une chaussette, c'est nul.
+sarah-1_m2_r2_2	Une chaussette, c'est nul.
+sarah-1_m3_r1_1	Elles vont ensemble.
+sarah-1_m3_r1_2	Elles vont ensemble. Elles vont ensemble.
+sarah-1_m3_r2_1	Une chaussette, c'est nul.
+sarah-1_m3_r2_2	une chaussette c'est nul
+sarah-1_m4_r1_1	Elles vont ensemble. Mais ce qu'Ausadie porcée a dit pour ses jamins.
+sarah-1_m4_r1_2	Elles vont ensemble.
+sarah-1_m4_r2_1	Une chaussette, c'est nul.
+sarah-1_m4_r2_2	Inchocette. C'est nul.
+sarah-3_m1_r1_1	Elles vont ensemble.
+sarah-3_m1_r1_2	Elles vont ensemble.
+sarah-3_m1_r2_1	Une chaussette. C'est nul.
+sarah-3_m1_r2_2	Une chaussette c'est nul
+sarah-3_m2_r1_1	Elles vont ensemble.
+sarah-3_m2_r1_2	Elles vont ensemble.
+sarah-3_m2_r2_1	Une chaussette, c'est nul.
+sarah-3_m2_r2_2	Une chaussette, c'est nul.
+sarah-3_m3_r1_1	Elles vont ensemble.
+sarah-3_m3_r1_2	à l'avant-ensemble.
+sarah-3_m3_r2_1	Une chaussette, c'est nul.
+sarah-3_m3_r2_2	Une chaussette c'est nul.
+sarah-3_m4_r1_1	Elles vont ensemble.
+sarah-3_m4_r1_2	Elles vont ensemble.
+sarah-3_m4_r2_1	Inchocette, c'est nul.
+sarah-3_m4_r2_2	Une chaussette, c'est nul.
