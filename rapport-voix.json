@@ -1,0 +1,299 @@
+[
+ {
+  "plan": 0,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Dans mon monde, le jour de nos quatorze ans, on reçoit un super-pouvoir.",
+  "entendu": "Dans mon monde, le jour de nos 14 ans, on reçoit un super pouvoir.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 1,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Un seul. Pour toute la vie.",
+  "entendu": "Un seul, pour toute la vie.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 2,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Hugo, lui, a eu le droit de voler.",
+  "entendu": "Hugo, lui, a eu le droit de voler.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 3,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Inès peut soulever une table sans effort.",
+  "entendu": "Inès peut soulever une table sans effort.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 4,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Et puis, ça a été mon tour.",
+  "entendu": "Et puis ça a été mon tour.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 5,
+  "parlant": "maire",
+  "moteur": "qwen",
+  "attendu": "Ton pouvoir… faire apparaître une chaussette.",
+  "entendu": "Ton pouvoir. Faire apparaître une chaussette.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 6,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Une chaussette. Une seule. Toujours la même : rayée rouge. Et toujours pour le pied droit.",
+  "entendu": "Une chaussette, une seule, toujours la même, rayée rouge et toujours pour le pied droit.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 7,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Toute la salle a éclaté de rire.",
+  "entendu": "Toute la salle a éclaté de rire.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 8,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Alors, je me suis entraîné.",
+  "entendu": "Alors, je me suis entraîné.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 9,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Une chaussette droite. Puis une autre chaussette droite. Puis une autre.",
+  "entendu": "Une chaussette droite, puis une autre chaussette droite, puis une autre.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 10,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Au bout d'une semaine, j'en avais quatre cent douze.",
+  "entendu": "Au bout d'une semaine, j'en avais 412.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 11,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Et pas une seule paire.",
+  "entendu": "Et pas une seule paire !",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 12,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Au collège, j'avais un surnom.",
+  "entendu": "Au collège, j'avais un surnom.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 13,
+  "parlant": "kevin",
+  "moteur": "qwen",
+  "attendu": "Hé ! Chaussette-Man !",
+  "entendu": "Hé, chaussettes man !",
+  "score": 0.67,
+  "prise": 3
+ },
+ {
+  "plan": 14,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Hugo arrivait en volant. Moi, j'arrivais à pied.",
+  "entendu": "Hugo arrivait en volant. Moi, j'arrivais à pied.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 15,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "À la boulangerie, j'ai voulu payer avec une chaussette.",
+  "entendu": "A la boulangerie, j'ai voulu payer avec une chaussette.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 16,
+  "parlant": "boulangere",
+  "moteur": "qwen",
+  "attendu": "Une seule ? Ça ne vaut rien. Il en faut deux.",
+  "entendu": "Une seule, ça ne vaut rien. Il en faut deux.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 17,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Un mois plus tard, c'était au tour de Sarah. Quatorze ans.",
+  "entendu": "Un mois plus tard, c'était au tour de Sarah, 14 ans.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 18,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Sarah, la fille la plus gentille du collège.",
+  "entendu": "Sarah, la fille la plus gentille du collège.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 19,
+  "parlant": "maire",
+  "moteur": "qwen",
+  "attendu": "Ton pouvoir… faire apparaître une chaussette.",
+  "entendu": "ton pouvoir, faire apparaître une chaussette.",
+  "score": 1.0,
+  "prise": 2
+ },
+ {
+  "plan": 20,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Toute la salle a encore éclaté de rire.",
+  "entendu": "Toute la salle a encore éclaté de rire.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 21,
+  "parlant": "sarah",
+  "moteur": "qwen",
+  "attendu": "Une chaussette… c'est nul.",
+  "entendu": "Une chaussette, c'est nul.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 22,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Mais moi, j'avais remarqué un détail.",
+  "entendu": "Mais moi, j'avais remarqué un détail.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 23,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Sa chaussette était rayée rouge. Comme la mienne. Mais pour le pied gauche.",
+  "entendu": "Sa chaussette était rayée rouge, comme la mienne, mais pour le pied gauche.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 24,
+  "parlant": "heros",
+  "moteur": "qwen",
+  "attendu": "Sarah, attends !",
+  "entendu": "Sarah, attends.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 25,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "J'ai fait apparaître la mienne.",
+  "entendu": "J'ai fait apparaître la mienne.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 26,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Pour la première fois, mon pouvoir servait à quelque chose : une paire.",
+  "entendu": "Pour la première fois, mon pouvoir servait à quelque chose. Une paire.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 27,
+  "parlant": "sarah",
+  "moteur": "chatterbox",
+  "attendu": "Elles vont ensemble !",
+  "entendu": "Elles vont ensemble ?",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 28,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Seuls, nos pouvoirs étaient nuls. Ensemble, on fait des paires.",
+  "entendu": "Seuls nos pouvoirs étaient nuls. Ensemble, on fait des paires.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 29,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Il lui a fallu une semaine pour rattraper mes quatre cent douze chaussettes.",
+  "entendu": "Il lui a fallu une semaine pour rattraper mes 412 chaussettes.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 30,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Aujourd'hui, on a notre propre boutique de chaussettes.",
+  "entendu": "Aujourd'hui, on a notre propre boutique de chaussettes.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 31,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Et devinez qui vient tous les matins ?",
+  "entendu": "Et devinez qui vient tous les matins ?",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 32,
+  "parlant": "hugo",
+  "moteur": "qwen",
+  "attendu": "Deux paires, s'il te plaît. Il fait froid, là-haut.",
+  "entendu": "Deux pères s'il te plaît, il fait froid là-haut.",
+  "score": 0.91,
+  "prise": 1
+ }
+]
