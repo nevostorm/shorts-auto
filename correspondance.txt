@@ -1,0 +1,4 @@
+A = pocket
+B = chatterbox
+C = qwen
+D = piper
