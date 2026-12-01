@@ -1,0 +1,117 @@
+"""
+Casting des voix fixes (Qwen3-TTS) : 3 propositions par personnage.
+
+  python scripts/casting_voix.py <personnage> <dossier_sortie>
+
+Pour chaque proposition :
+  1. VoiceDesign crée la voix en lisant TEXTE_REF (~10 s) → <perso>-<n>.wav : c'est l'extrait qui sera
+     fixé dans le dépôt si Pierre choisit cette proposition ;
+  2. le modèle Base clone cet extrait pour lire les vraies répliques → <perso>-<n>-r<k>.wav :
+     c'est exactement ce que donnera la chaîne de production (une voix constante d'une réplique à l'autre).
+"""
+import gc, json, sys
+from pathlib import Path
+
+CASTING = {
+    "narrateur": {
+        "ref": "Bon, je vous explique. Dans mon monde, les règles sont un peu bizarres. Et croyez-moi, la suite est encore plus étrange que le début.",
+        "descriptions": [
+            "Male teenager about 16 years old, confident storyteller, medium pitch, lively and expressive, slightly sarcastic humor, natural conversational tone, clear diction, normal pace.",
+            "Male teenager about 16 years old, deadpan dry humor, calm medium-low pitch, laid-back but articulate, conversational, normal pace.",
+            "Male teenager about 15 years old, bright energetic voice, slightly raspy, enthusiastic and playful storyteller, fairly quick pace.",
+        ],
+        "repliques": [
+            "Dans mon monde, le jour de nos quatorze ans, on reçoit un super-pouvoir.",
+            "Une chaussette. Une seule. Toujours la même : rayée rouge. Et toujours pour le pied droit.",
+        ],
+    },
+    "heros": {
+        "ref": "Franchement, j'y croyais pas. J'ai attendu ce jour toute ma vie, et maintenant… je sais même pas quoi dire. C'est pas possible.",
+        "descriptions": [
+            "Young teenage boy, 14 years old, slightly high voice not yet broken, sincere and emotional, spontaneous, normal pace.",
+            "Young teenage boy, 14 years old, voice in the middle of breaking, a bit shy and awkward, honest and natural, normal pace.",
+            "Young teenage boy, 14 years old, clear bright voice, eager and expressive, reacts quickly, normal pace.",
+        ],
+        "repliques": ["Sarah, attends !", "Attends… c'est vraiment ça, mon pouvoir ?"],
+    },
+    "sarah": {
+        "ref": "Tu sais quoi ? Moi, je trouve ça plutôt génial. Personne n'a jamais eu un pouvoir pareil. Arrête de faire cette tête, viens !",
+        "descriptions": [
+            "Teenage girl, 14 years old, warm and gentle voice, kind, a little playful, natural, normal pace.",
+            "Teenage girl, 14 years old, bright confident voice, cheerful and energetic, slightly mischievous, normal pace.",
+            "Teenage girl, 14 years old, soft slightly low voice, calm, thoughtful and caring, normal pace.",
+        ],
+        "repliques": ["Une chaussette… c'est nul.", "Elles vont ensemble !"],
+    },
+    "hugo": {
+        "ref": "Regardez-moi ça ! Je vole au-dessus de toute la ville. Le collège, la boulangerie, la mairie… Franchement, c'est le meilleur pouvoir du monde.",
+        "descriptions": [
+            "Teenage boy, 14 years old, confident and sporty, slightly deeper voice for his age, cool and a bit of a show-off, normal pace.",
+            "Teenage boy, 14 years old, loud and cheerful, friendly, energetic, normal pace.",
+            "Teenage boy, 14 years old, relaxed and laid-back, slightly nasal, easygoing and good-natured, normal pace.",
+        ],
+        "repliques": ["Deux paires, s'il te plaît. Il fait froid, là-haut."],
+    },
+    "kevin": {
+        "ref": "Eh, les gars, venez voir ! Vous avez vu sa tête ? Trop drôle. Moi, au moins, mon pouvoir, il sert à quelque chose, hein.",
+        "descriptions": [
+            "Teenage boy, 14 years old, cheeky schoolyard joker, nasal mocking voice, teasing tone, normal pace.",
+            "Teenage boy, 14 years old, sly and smug, slightly raspy voice, sarcastic sneering tone, normal pace.",
+            "Teenage boy, 14 years old, high-pitched, hyperactive, loud and goofy, laughing tone, quick pace.",
+        ],
+        # « Man » à la française sinon : prononciation adaptée (retour de Pierre)
+        "repliques": ["Hé ! Chaussette-Mane !"],
+    },
+    "maire": {
+        "ref": "Mesdames et messieurs, chers habitants, en ce jour solennel, j'ai l'immense honneur de vous annoncer le pouvoir de notre jeune concitoyen.",
+        # pas de « slow » : Pierre a trouvé le maire de l'essai trop lent
+        "descriptions": [
+            "French man in his late fifties, pompous mayor, deep resonant voice, solemn and theatrical, normal speaking pace.",
+            "French man around sixty, self-important official, slightly nasal, pompous and overly formal, normal speaking pace.",
+            "French man in his fifties, booming jovial voice, grandiloquent politician, energetic, normal speaking pace.",
+        ],
+        "repliques": ["Ton pouvoir… faire apparaître une chaussette."],
+    },
+    "boulangere": {
+        "ref": "Bonjour, qu'est-ce que je vous sers ? La baguette est à un euro dix. Et je vous préviens, je ne fais pas crédit, hein.",
+        "descriptions": [
+            "French woman in her fifties, baker, brisk and matter-of-fact, slightly annoyed, normal pace.",
+            "French woman in her forties, lively shopkeeper, loud, warm but firm, normal pace.",
+            "French woman in her sixties, dry stern voice, slightly raspy, unimpressed and blunt, normal pace.",
+        ],
+        "repliques": ["Une seule ? Ça ne vaut rien. Il en faut deux."],
+    },
+}
+
+
+def main(perso: str, sortie: Path):
+    import torch, soundfile as sf
+    from qwen_tts import Qwen3TTSModel
+    torch.set_num_threads(4)
+    torch.manual_seed(1234)
+    c = CASTING[perso]
+    sortie.mkdir(parents=True, exist_ok=True)
+
+    m = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign", device_map="cpu", dtype=torch.float32)
+    for n, desc in enumerate(c["descriptions"], 1):
+        w, sr = m.generate_voice_design(text=c["ref"], language="French", instruct=desc)
+        sf.write(str(sortie / f"{perso}-{n}.wav"), w[0], sr)
+        print("proposition", n, flush=True)
+    del m; gc.collect()
+
+    m = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-Base", device_map="cpu", dtype=torch.float32)
+    for n in range(1, len(c["descriptions"]) + 1):
+        invite = m.create_voice_clone_prompt(ref_audio=str(sortie / f"{perso}-{n}.wav"), ref_text=c["ref"])
+        for k, texte in enumerate(c["repliques"], 1):
+            w, sr = m.generate_voice_clone(text=texte, language="French", voice_clone_prompt=invite)
+            sf.write(str(sortie / f"{perso}-{n}-r{k}.wav"), w[0], sr)
+            print("clone", n, k, flush=True)
+
+    json.dump({"personnage": perso, **c}, open(sortie / f"{perso}.json", "w"), ensure_ascii=False, indent=1)
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "liste":
+        print(json.dumps(list(CASTING)))
+    else:
+        main(sys.argv[1], Path(sys.argv[2]))

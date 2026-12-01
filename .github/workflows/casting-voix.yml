@@ -1,0 +1,99 @@
+# Casting des voix fixes (Qwen3-TTS) : 3 propositions par personnage, une machine par personnage.
+# Résultat sur la branche « voix-casting » : une piste d'écoute par personnage (casting/<perso>.mp3),
+# les extraits de référence (propositions/) et la transcription de contrôle (controle.txt).
+name: Casting des voix
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [voix-qwen]
+    paths:
+      - ".github/workflows/casting-voix.yml"
+      - "scripts/casting_voix.py"
+
+permissions:
+  contents: write
+
+env:
+  TORCH_CPU: https://download.pytorch.org/whl/cpu
+
+jobs:
+  voix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        perso: [narrateur, heros, sarah, hugo, kevin, maire, boulangere]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - uses: actions/cache@v4
+        with: { path: ~/.cache/huggingface, key: qwen3-tts-1.7b }
+      - name: Installer
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq sox > /dev/null
+          pip install -q torch torchaudio --index-url $TORCH_CPU
+          pip install -q qwen-tts soundfile
+      - name: Générer
+        run: python scripts/casting_voix.py ${{ matrix.perso }} sortie
+      - uses: actions/upload-artifact@v4
+        with: { name: "voix-${{ matrix.perso }}", path: sortie, retention-days: 3 }
+
+  publier:
+    needs: voix
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - uses: actions/download-artifact@v4
+        with: { path: brut, pattern: "voix-*", merge-multiple: true }
+      - name: Pistes d'écoute (bip ×n avant la proposition n)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          mkdir -p res/casting res/propositions
+          f="ffmpeg -loglevel error -y"
+          $f -f lavfi -i anullsrc=r=24000:cl=mono -t 0.25 /tmp/s025.wav
+          $f -f lavfi -i anullsrc=r=24000:cl=mono -t 0.7 /tmp/s07.wav
+          $f -f lavfi -i anullsrc=r=24000:cl=mono -t 1.5 /tmp/s15.wav
+          $f -i public/sons/pop.wav -ar 24000 -ac 1 /tmp/pop.wav
+          for j in brut/*.json; do
+            p=$(basename $j .json); : > /tmp/l.txt
+            for n in 1 2 3; do
+              [ -f brut/$p-$n.wav ] || continue
+              for b in $(seq $n); do echo "file '/tmp/pop.wav'" >> /tmp/l.txt; echo "file '/tmp/s025.wav'" >> /tmp/l.txt; done
+              echo "file '/tmp/s07.wav'" >> /tmp/l.txt
+              for w in brut/$p-$n.wav $(ls brut/$p-$n-r*.wav | sort -V); do
+                $f -i $w -ar 24000 -ac 1 /tmp/$(basename $w)
+                echo "file '/tmp/$(basename $w)'" >> /tmp/l.txt; echo "file '/tmp/s07.wav'" >> /tmp/l.txt
+              done
+              echo "file '/tmp/s15.wav'" >> /tmp/l.txt
+            done
+            $f -f concat -safe 0 -i /tmp/l.txt -af loudnorm=I=-16 -b:a 128k res/casting/$p.mp3
+          done
+          cp brut/*.wav brut/*.json res/propositions/
+          ls -la res/casting
+      - name: Contrôle (transcription Whisper de chaque fichier)
+        run: |
+          pip install -q faster-whisper
+          python - <<'EOF'
+          from pathlib import Path
+          from faster_whisper import WhisperModel
+          import soundfile as sf
+          m = WhisperModel("small", device="cpu", compute_type="int8")
+          with open("res/controle.txt", "w") as out:
+              for w in sorted(Path("res/propositions").glob("*.wav")):
+                  d = sf.info(str(w)).duration
+                  t = " ".join(s.text.strip() for s in m.transcribe(str(w), language="fr")[0])
+                  out.write(f"{w.stem}\t{d:.1f}s\t{t}\n")
+          print(open("res/controle.txt").read())
+          EOF
+      - name: Publier sur la branche « voix-casting »
+        run: |
+          cd res && git init -q -b voix-casting
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git add . && git commit -q -m "Casting des voix ($GITHUB_RUN_ID)"
+          git push -f -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" voix-casting
