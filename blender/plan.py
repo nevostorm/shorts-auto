@@ -1,0 +1,360 @@
+"""
+Rendu Blender d'un plan de script : portage de src/components/Scene.tsx (caméra, personnages) + timeline.ts.
+
+  python blender/plan.py <props.json> <n° plan (1 = premier)> <dossier de sortie> [options]
+    --images 0:123[:pas]   images du plan à rendre (défaut : tout le plan)
+    --ech 24               échantillons Cycles
+    --res 0.667            échelle de rendu (1 = 1080×1920) ; l'image est agrandie à 1080×1920 ensuite
+    --seuil 0.01           seuil d'échantillonnage adaptatif (0 = désactivé)
+    --foule-figee          figurants posés une seule fois (pas de respiration ni de clignement)
+    --sans-persistance     désactive les données persistantes (reconstruction complète à chaque image)
+    --rebonds 6            rebonds de lumière max
+    --debruiteur oidn|aucun
+  Sortie : <dossier>/<image 0000>.png (1080×1920, sans textes : sous-titres et texteEcran restent dans Remotion)
+           <dossier>/temps.json (temps de construction et par image)
+"""
+import argparse
+import json
+import math
+import sys
+import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+import numpy as np
+import bpy
+from mathutils import Vector
+from PIL import Image
+
+import geo
+import rendu
+import decors
+from hasard import random
+from personnage import Personnage
+from poses import pose_de, melange
+
+FPS = 30
+L, H = 1080, 1920
+
+
+# ---------------- timeline (timeline.ts) ----------------
+def timeline(script):
+    plans, mots = [], []
+    if script.get("mots"):
+        i, curseur = 0, 0
+        for p, plan in enumerate(script["plans"]):
+            n = len(plan["texte"].split())
+            tranche = script["mots"][i:i + n]
+            i += n
+            if p == len(script["plans"]) - 1:
+                fin_s = max((tranche[-1]["fin"] if tranche else 0) + 0.6, script.get("dureeAudio", 0))
+            else:
+                fin_s = script["mots"][i]["debut"] if i < len(script["mots"]) else (tranche[-1]["fin"] if tranche else 0)
+            fin = round(fin_s * FPS)
+            plans.append({**plan, "debut": curseur, "duree": max(1, fin - curseur)})
+            for m in tranche:
+                mots.append({"mot": m["mot"], "debut": round(m["debut"] * FPS), "duree": max(1, round((m["fin"] - m["debut"]) * FPS))})
+            curseur = fin
+        return plans, mots
+    curseur = 0
+    for plan in script["plans"]:
+        liste = plan["texte"].split()
+        par_mot = round(0.36 * FPS)
+        duree = max(round(1.8 * FPS), len(liste) * par_mot + 9)
+        for k, m in enumerate(liste):
+            mots.append({"mot": m, "debut": curseur + 4 + k * par_mot, "duree": par_mot})
+        plans.append({**plan, "debut": curseur, "duree": duree})
+        curseur += duree
+    return plans, mots
+
+
+# ---------------- personnages : état à chaque image ----------------
+def lisse(k):
+    return k * k * (3 - 2 * k)
+
+
+def borne(v, a=0.0, b=1.0):
+    return max(a, min(b, v))
+
+
+def etat_a(p, f, duree, tous, profondeur=0):
+    depart = tuple(p.get("position", (0, 0, 0)))
+    pos = depart
+    en_mvt, rot_mvt, anim_mvt = False, None, None
+    dep = p.get("deplacement")
+    if dep:
+        d0 = dep.get("debut", 0) * duree
+        d1 = dep.get("fin", 0.85) * duree
+        k = lisse(borne((f - d0) / max(1, d1 - d0)))
+        v = dep["vers"]
+        pos = tuple(depart[i] + (v[i] - depart[i]) * k for i in range(3))
+        en_mvt = d0 <= f < d1
+        if en_mvt:
+            rot_mvt = math.atan2(v[0] - depart[0], v[2] - depart[2])
+            anim_mvt = dep.get("anim", "marche")
+    reac = p.get("reaction")
+    reac_a = reac["a"] * duree if reac else math.inf
+    anim_base = reac["anim"] if (f >= reac_a and reac and reac.get("anim")) else p.get("anim", "idle")
+    rot = p.get("rotationY", 0) * math.pi / 180
+    if p.get("regardeVers") and profondeur == 0:
+        autre = next((x for x in tous if x["id"] == p["regardeVers"]), None)
+        if autre:
+            pa = etat_a(autre, f, duree, tous, 1)["pos"]
+            rot = math.atan2(pa[0] - pos[0], pa[2] - pos[2])
+    return {"pos": pos, "rotY": rot_mvt if rot_mvt is not None else rot, "anim": anim_mvt or anim_base, "en_mvt": en_mvt}
+
+
+def angle_lisse(angles):
+    return math.atan2(sum(math.sin(a) for a in angles), sum(math.cos(a) for a in angles))
+
+
+# ---------------- caméra ----------------
+CADRAGES = {
+    "large": (13, 3.6, 3.2, 0, 55),
+    "moyen": (7.5, 4.3, 3.9, 0, 50),
+    "gros-plan": (4.3, 4.8, 4.62, 0, 45),
+    "tres-gros-plan": (3.2, 4.75, 4.7, 0, 38),
+    "plongee": (7.5, 12, 2.4, 0, 50),
+    "contre-plongee": (5.2, 0.8, 4.3, 0, 60),
+    "profil": (7.5, 4.3, 3.9, 90, 50),
+    "trois-quarts": (8, 4.7, 3.8, 35, 50),
+    "dos": (9.5, 5.8, 3.8, 180, 50),
+    "decor": (22, 8.5, 4, 0, 55),
+    "objet": (3.4, 1.6, 0, 0, 40),
+}
+
+
+def ease_out_quad(t):
+    return 1 - (1 - t) * (1 - t)
+
+
+def camera_a(plan, f, etats, tailles):
+    """Position, point visé et fov (vertical, degrés) : calculerCamera de Scene.tsx."""
+    k = borne(f / max(1, plan["duree"]))
+    mvt = plan.get("mouvement", "avant")
+    positions = [e["pos"] for e in etats.values()]
+    centre = tuple(sum(p[i] for p in positions) / len(positions) for i in range(3)) if positions else (0, 0, 0)
+    amp = 0.1 if mvt == "secousse" else 0.25 * max(0, 1 - f / 14) if mvt == "choc" else 0
+    tremble = ((random(f"sx{f}") - 0.5) * amp, (random(f"sy{f}") - 0.5) * amp, 0)
+
+    if plan["cadrage"] == "epaule":
+        de = etats.get(plan.get("epauleDe", ""), {}).get("pos", centre)
+        if plan.get("cible") in etats:
+            vers = etats[plan["cible"]]["pos"]
+        else:
+            vers = next((e["pos"] for i, e in etats.items() if i != plan.get("epauleDe")), centre)
+        dx, dz = de[0] - vers[0], de[2] - vers[2]
+        n = math.hypot(dx, dz) or 1
+        dx, dz = dx / n, dz / n
+        recul = 5.2 * (1 - 0.06 * lisse(k))
+        cote = 2.3
+        pos = (de[0] + dx * recul + dz * cote + tremble[0], 5.5 + tremble[1], de[2] + dz * recul - dx * cote)
+        t_c = tailles.get(plan.get("cible", ""), 1)
+        return pos, (vers[0], vers[1] + 4.2 * t_c, vers[2]), 36
+
+    dist, h, vise, az, fov = CADRAGES[plan["cadrage"]]
+    cible, az_base = centre, 0
+    if plan.get("cible"):
+        visee = etats.get(plan["cible"])
+    else:
+        visee = next(iter(etats.values())) if len(etats) == 1 else None
+    if visee:
+        cible, az_base = visee["pos"], visee["rotY"]
+    objet = plan["cadrage"] == "objet"
+    if objet and plan.get("objets"):
+        os_ = [plan["objets"][plan["cibleObjet"]]] if plan.get("cibleObjet") is not None else plan["objets"]
+        cible = tuple(sum(o["position"][i] for o in os_) / len(os_) for i in range(3))
+        az_base = 0
+    echelle = tailles.get(plan.get("cible") or next(iter(etats), ""), 1) if visee else 1
+    if not visee and len(etats) > 1 and not objet:
+        demi_larg = max(math.hypot(p[0] - centre[0], p[2] - centre[2]) for p in positions) + 1.9
+        demi_fov_h = math.atan(math.tan(math.radians(fov / 2)) * (9 / 16))
+        dist = max(dist, demi_larg / math.tan(demi_fov_h))
+    if not objet:
+        h *= echelle
+        vise *= echelle
+    if echelle < 1 and plan["cadrage"] != "decor":
+        dist *= max(0.55, echelle)
+    dist *= plan.get("zoom", 1)
+    decalage = 0
+    if mvt == "avant":
+        dist *= 1 - 0.12 * ease_out_quad(k)
+    elif mvt == "arriere":
+        dist *= 0.82 + 0.22 * ease_out_quad(k)
+    elif mvt == "orbite":
+        az += -18 + 36 * lisse(k)
+    elif mvt == "panoramique":
+        decalage = -2.5 + 5 * lisse(k)
+    elif mvt == "choc":
+        dist *= 1 + 1.4 * (1 - borne(f / 7)) ** 3
+    elif mvt == "monte":
+        h += 3 * lisse(k)
+        vise += 0.8 * lisse(k)
+    a = az_base + math.radians(az)
+    sx, sz = math.sin(a), math.cos(a)
+    y0 = cible[1] if objet else 0
+    pos = (cible[0] + sx * dist + tremble[0], y0 + h + tremble[1], cible[2] + sz * dist + tremble[2])
+    vue = (cible[0] + sz * decalage, y0 + vise, cible[2] - sx * decalage)
+    return pos, vue, fov
+
+
+def placer_camera(ob, pos, cible, fov):
+    p = (geo.CONV @ Vector((*pos, 1))).to_3d()
+    c = (geo.CONV @ Vector((*cible, 1))).to_3d()
+    ob.location = p
+    ob.rotation_euler = (c - p).to_track_quat("-Z", "Y").to_euler()
+    ob.data.sensor_fit = "VERTICAL"
+    ob.data.angle_y = math.radians(fov)
+
+
+# ---------------- post-traitement (Vignette de Scene.tsx) ----------------
+def _smoothstep(e0, e1, x):
+    t = np.clip((x - e0) / (e1 - e0), 0, 1)
+    return t * t * (3 - 2 * t)
+
+
+def vignette(rgb, offset=0.35, sombre=0.22):
+    h, w = rgb.shape[:2]
+    y, x = np.mgrid[0:h, 0:w]
+    d = np.hypot((x + 0.5) / w - 0.5, (y + 0.5) / h - 0.5)
+    v = _smoothstep(0.8, offset * 0.799, d * (sombre + offset))
+    return rgb * v[..., None]
+
+
+# ---------------- scène ----------------
+FONDU = 8
+
+
+class RenduPlan:
+    def __init__(self, script, n_plan, reglages):
+        self.script = script
+        self.plans, self.mots = timeline(script)
+        self.plan = self.plans[n_plan - 1]
+        self.r = reglages
+        self.scene = rendu.nouvelle_scene()
+        col = self.scene.collection
+        t0 = time.time()
+        fab = decors.DECORS[self.plan["decor"]]
+        self.decor = fab(self.scene, col, foule_animee=not reglages.get("foule_figee"),
+                         n_visage_foule=reglages.get("visage_foule", 256))
+        self.persos = {}
+        for p in self.plan["personnages"]:
+            self.persos[p["id"]] = Personnage(p["id"], script["personnages"].get(p["id"], {}), col,
+                                              n_visage=reglages.get("visage", 1024))
+        self.cam = rendu.camera(self.scene, (0, 5, 20), (0, 4, 0), fov=50)
+        self.cam.data.clip_end = 300
+        ech = reglages.get("res", 1.0)
+        rendu.reglages(self.scene, round(L * ech / 2) * 2, round(H * ech / 2) * 2, reglages.get("ech", 24))
+        c = self.scene.cycles
+        c.adaptive_threshold = reglages.get("seuil", 0.01)
+        c.use_adaptive_sampling = reglages.get("seuil", 0.01) > 0
+        c.max_bounces = reglages.get("rebonds", 6)
+        c.use_denoising = reglages.get("debruiteur", "oidn") != "aucun"
+        c.denoiser = "OPENIMAGEDENOISE"
+        c.denoising_prefilter = reglages.get("prefiltre", "ACCURATE")
+        c.denoising_input_passes = "RGB_ALBEDO_NORMAL"
+        self.scene.render.use_persistent_data = not reglages.get("sans_persistance")
+        self.t_construction = time.time() - t0
+
+    def parole(self, f):
+        a = self.plan["debut"] + f
+        m = next((m for m in self.mots if m["debut"] <= a < m["debut"] + m["duree"]), None)
+        if not m:
+            return 0.0
+        return 0.35 + 0.65 * abs(math.sin((a - m["debut"]) / max(4, m["duree"]) * math.pi))
+
+    def poser(self, f):
+        plan = self.plan
+        duree = plan["duree"]
+        tous = plan["personnages"]
+        etats = {p["id"]: etat_a(p, f, duree, tous) for p in tous}
+        tailles = {p["id"]: self.script["personnages"].get(p["id"], {}).get("taille", 1) or 1 for p in tous}
+        placer_camera(self.cam, *camera_a(plan, f, etats, tailles))
+        self.decor.poser(f)
+        parole = self.parole(f)
+        for p in tous:
+            e = etats[p["id"]]
+            g_pose = len(p["id"])
+            pose = pose_de(e["anim"], f, g_pose)
+            for d in range(1, FONDU + 1):
+                avant = etat_a(p, f - d, duree, tous)["anim"]
+                if f - d >= 0 and avant != e["anim"]:
+                    pose = melange(pose_de(avant, f, g_pose), pose, lisse((d - 0.5) / FONDU))
+                    break
+            rot = angle_lisse([etat_a(p, max(0, f - d), duree, tous)["rotY"] for d in (0, 2, 4, 6)])
+            if p.get("fondu"):
+                a0, a1 = duree * 0.15, duree * 0.75
+                k = borne((f - a0) / max(1e-6, a1 - a0))
+                opacite = p["fondu"]["de"] + (p["fondu"]["a"] - p["fondu"]["de"]) * k
+            else:
+                opacite = p.get("opacite", 1)
+            reac = p.get("reaction")
+            bascule = round(reac["a"] * duree) if reac and reac.get("expression") else None
+            expr = reac["expression"] if bascule is not None and f >= bascule else p.get("expression", "neutre")
+            pop = f - bascule if bascule is not None and f >= bascule else f
+            graine = sum(ord(ch) for ch in p["id"])
+            parle = p.get("parle") or plan.get("parlant") == p["id"]
+            self.persos[p["id"]].poser(f, e["pos"], rot, e["anim"], expr, graine=graine, regard=p.get("regard", 0),
+                                       parole=parole if parle else 0, pop=pop, pose=pose, tient=p.get("tient"),
+                                       couleur_objet=p.get("couleurObjet"), opacite=opacite)
+
+    def rendre(self, f, chemin):
+        self.poser(f)
+        tmp = str(chemin) + ".brut.png"
+        self.scene.render.filepath = tmp
+        t0 = time.time()
+        bpy.ops.render.render(write_still=True)
+        dt = time.time() - t0
+        im = Image.open(tmp).convert("RGB")
+        if im.size != (L, H):
+            im = im.resize((L, H), Image.LANCZOS)
+        rgb = np.asarray(im, dtype=np.float32) / 255
+        if self.r.get("vignette", True):
+            rgb = vignette(rgb)
+        Image.fromarray((np.clip(rgb, 0, 1) * 255 + 0.5).astype(np.uint8)).save(chemin)
+        Path(tmp).unlink()
+        return dt
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("props")
+    ap.add_argument("plan", type=int)
+    ap.add_argument("sortie")
+    ap.add_argument("--images", default=None)
+    ap.add_argument("--ech", type=int, default=24)
+    ap.add_argument("--res", type=float, default=0.667)
+    ap.add_argument("--seuil", type=float, default=0.01)
+    ap.add_argument("--rebonds", type=int, default=6)
+    ap.add_argument("--foule-figee", action="store_true")
+    ap.add_argument("--sans-persistance", action="store_true")
+    ap.add_argument("--debruiteur", default="oidn")
+    ap.add_argument("--prefiltre", default="ACCURATE")
+    ap.add_argument("--visage", type=int, default=1024)
+    a = ap.parse_args()
+    props = json.loads(Path(a.props).read_text())
+    script = props.get("script", props)
+    reg = {"ech": a.ech, "res": a.res, "seuil": a.seuil, "rebonds": a.rebonds, "foule_figee": a.foule_figee,
+           "sans_persistance": a.sans_persistance, "debruiteur": a.debruiteur, "prefiltre": a.prefiltre, "visage": a.visage}
+    r = RenduPlan(script, a.plan, reg)
+    duree = r.plan["duree"]
+    if a.images:
+        parts = [int(x) for x in a.images.split(":")]
+        images = list(range(parts[0], min(duree, parts[1]), parts[2] if len(parts) > 2 else 1))
+    else:
+        images = list(range(duree))
+    sortie = Path(a.sortie)
+    sortie.mkdir(parents=True, exist_ok=True)
+    temps = []
+    for f in images:
+        dt = r.rendre(f, sortie / f"{f:04d}.png")
+        temps.append(round(dt, 2))
+        print(f"image {f}/{duree - 1} : {dt:.1f} s", flush=True)
+    info = {"plan": a.plan, "duree_images": duree, "reglages": reg, "construction_s": round(r.t_construction, 2),
+            "images": images, "temps_s": temps}
+    (sortie / "temps.json").write_text(json.dumps(info, indent=1))
+    print(json.dumps({k: v for k, v in info.items() if k not in ("images",)}))
+
+
+if __name__ == "__main__":
+    main()

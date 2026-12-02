@@ -102,7 +102,25 @@ Ordre : 1. voix Qwen (TERMINÉ le 02/12) → 2. rendu Blender → 3. squelette +
   `poses.py`, `objets.py` (sauf table/arbre), `planches.py` (`python blender/planches.py expressions|poses sortie.png`).
   Environnement : `uv venv -p 3.13` + `pip install bpy==5.3.0 skia-python pillow numpy`. Comparaisons : `blender/controle/`.
   Côtés : brasG (x<0) = mixamorig:Right*, brasD = Left*. Vue couleur « Khronos PBR Neutral » (AgX grisait les visages).
-  À faire étape 2 : invisibilité (opacite/fondu), pose de repos en T pour Mixamo à traiter au chantier 3.
+  Reste pour le chantier 3 (Mixamo) : pose de repos en T.
+- Étape 2 faite le 02/12 (EN ATTENTE de validation de Pierre) :
+  `plan.py` = portage de Scene.tsx + timeline.ts (caméra : 12 cadrages et 8 mouvements, déplacements, regardeVers,
+  fondu de geste, rotation lissée, reaction, parole, opacite/fondu par propriété d'objet « transparence »,
+  vignette). `python blender/plan.py out/<histoire>-props.json <n° plan> <dossier> [--images 0:123] [--res 1 --ech 8]`
+  → PNG 1080×1920 SANS textes (sous-titres/texteEcran/flash restent dans Remotion, étape 4).
+  `decors.py` : décor `place` porté à l'identique (maisons, fontaine, fanions, lampadaires, pavés, 16 figurants) ;
+  `hasard.py` = random() de Remotion à l'identique (vérifié) → mêmes figurants, mêmes façades.
+  Cadrage du plan 1 de super-pouvoir identique à la version Remotion (vérifié image par image).
+- Grille qualité/temps (`python blender/grille.py <props> <dossier> 1 60`, plan 1 de super-pouvoir, 2 cœurs) :
+  référence 1080p 128 éch. = 440 s/image. Le temps est ~proportionnel aux échantillons ; c'est la RÉSOLUTION qui
+  fait la netteté : 720p agrandi = flou même à 64 éch. (SSIM 0,982, 100 s) ; 1080p natif 4 éch. = 0,993 (17 s),
+  8 éch. = 0,995 (29 s), 16 éch. = 0,996 (55 s). Sans effet sur le temps : foule figée, données persistantes,
+  rebonds 3 (la mise en place est négligeable, tout est dans le lancer de rayons). Préfiltre FAST : −10 % temps, −0,001.
+  **Réglage retenu : 1080p natif, 8 échantillons, débruitage OIDN (ACCURATE)** ≈ 29 s/image sur 2 cœurs
+  → vidéo de 95 s (2 850 images) ≈ 23 h-machine ≈ 1 h 10 sur 20 machines. Repli possible : 4 éch. (≈ 40 min).
+  Plan 1 complet (123 images) rendu avec ce réglage : 27-30 s/image, ≈ 1 h sur 2 cœurs ; côte à côte avec
+  Remotion = même cadrage, même foule, même mouvement « monte ». À vérifier par Pierre : scintillement du débruitage.
+  Pas de brouillard de distance (portée 50-140 dans Remotion : invisible sur la place) ; à refaire pour les décors larges.
 
 ### Autres décisions en attente
 - Aperçus rapides : pour une correction, montrer seulement les plans modifiés (`PLANS=` de planche.mjs, ~1-3 min) avant le

@@ -278,6 +278,7 @@ class Personnage:
         nt.links.new(tex.outputs["Alpha"], em.inputs[0])
         nt.links.new(tex.outputs["Color"], b.inputs["Emission Color"])
         nt.links.new(em.outputs[0], b.inputs["Emission Strength"])
+        geo.transparence(m)
         return m
 
     def _maj_visage(self, expression, frame, graine, regard, parole):
@@ -302,9 +303,14 @@ class Personnage:
 
     # ---------- pose à une image ----------
     def poser(self, frame, position=(0, 0, 0), rotation_y=0.0, anim="idle", expression="neutre", graine=0,
-              regard=0.0, parole=0.0, pop=99, pose=None, tient=None, couleur_objet=None, visible=True):
+              regard=0.0, parole=0.0, pop=99, pose=None, tient=None, couleur_objet=None, visible=True, opacite=1.0):
+        visible = visible and opacite > 0.003
         self.arm.hide_render = not visible
         self.corps.hide_render = not visible
+        tr = 1.0 - max(0.0, min(1.0, opacite))
+        if self.corps.get("transparence") != tr:
+            self.corps["transparence"] = tr
+            self.corps.update_tag()
         P = pose or pose_de(anim, frame, graine)
         respire = math.sin((frame + graine * 7) / 12) * 0.025
         rebond = 1 + math.sin((pop / 12) * math.pi) * 0.09 * (1 - pop / 12) if pop < 12 else 1
@@ -335,6 +341,7 @@ class Personnage:
         if tient and visible:
             ob = self._objet(tient, couleur_objet)
             ob.hide_render = False
+            ob["transparence"] = self.corps["transparence"]
             deux = anim in ("tend", "lit")
             avant = rp[("bras_avant", 1)]
             m = racine @ rp[("bras", 1)] @ T(-0.75 if deux else 0, -2.15, 0.25 if deux else 0.15) @ R(avant, 0, 0)

@@ -73,8 +73,26 @@ def matiere(c, rugosite=0.75, metal=0.0, emission=None, force_emission=0.0, basi
     elif emission:
         b.inputs["Emission Color"].default_value = (*lineaire(emission), 1)
         b.inputs["Emission Strength"].default_value = force_emission
+    transparence(m)
     _mats[cle] = m
     return m
+
+
+def transparence(m):
+    """Opacité réglable par objet : propriété « transparence » de l'objet (0 = opaque, 1 = invisible).
+    Une matière est partagée entre objets ; chaque objet garde sa propre valeur (opacite / fondu des plans)."""
+    nt = m.node_tree
+    sortie = nt.nodes["Material Output"]
+    shader = sortie.inputs["Surface"].links[0].from_socket
+    attr = nt.nodes.new("ShaderNodeAttribute")
+    attr.attribute_type = "OBJECT"
+    attr.attribute_name = "transparence"
+    tr = nt.nodes.new("ShaderNodeBsdfTransparent")
+    mix = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(attr.outputs["Fac"], mix.inputs["Fac"])
+    nt.links.new(shader, mix.inputs[1])
+    nt.links.new(tr.outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], sortie.inputs["Surface"])
 
 
 # ---------- formes (sommets, normales, faces) en coordonnées locales ----------
