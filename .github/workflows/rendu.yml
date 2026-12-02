@@ -1,8 +1,11 @@
 # Rendu de l'image d'une vidéo + assemblage. Appelé par production.yml (voix Qwen fixées) : procédure normale.
 # Lancé seul (workflow_dispatch), il utilise l'ANCIENNE voix Piper (secours uniquement).
 # Lancement : onglet Actions > « Rendu d'une vidéo » > Run workflow, ou
-#   gh workflow run rendu.yml -f histoire=super-pouvoir
-# Résultat : artefact « video-<histoire> » (MP4 + planche de contrôle), conservé 14 jours.
+#   gh workflow run rendu.yml -f histoire=super-pouvoir [-f moteur=blender]
+# moteur=remotion : image 3D par Remotion (three.js). moteur=blender : image 3D par Blender/Cycles (blender/morceau.py,
+#   1080p 8 éch. + OIDN), puis Remotion ajoute seulement les textes et les flashs par-dessus (prop « fond »).
+# Résultat : artefact « video-<histoire> » (MP4 + planche de contrôle), conservé 14 jours ; branche rendu/<histoire>
+#   (rendu/<histoire>-blender en Blender, pour garder la version Remotion à côté pendant la migration).
 name: Rendu d'une vidéo
 
 on:
@@ -17,11 +20,18 @@ on:
         required: false
         default: "10"
         type: string
+      moteur:
+        description: "Moteur de l'image 3D"
+        required: false
+        default: "remotion"
+        type: choice
+        options: [remotion, blender]
   # Appel depuis un autre workflow (ex. voix-qwen.yml) qui a déjà préparé la voix
   workflow_call:
     inputs:
       histoire: { required: true, type: string }
       morceaux: { required: false, default: "10", type: string }
+      moteur: { required: false, default: "remotion", type: string }
       voix_artefact:
         description: "Artefact contenant out/props.json + public/audio/<histoire>.wav (voix déjà faite) : Piper n'est pas utilisé"
         required: false
@@ -139,18 +149,27 @@ jobs:
         id: decoupe
         env:
           MORCEAUX: ${{ inputs.morceaux }}
+          MOTEUR: ${{ inputs.moteur }}
         run: |
           total=$(node scripts/duree.mjs out/props.json 2>/dev/null)
           n=$(( MORCEAUX < 1 ? 1 : (MORCEAUX > 20 ? 20 : MORCEAUX) ))
           echo "images=$total" >> "$GITHUB_OUTPUT"
-          python3 - "$total" "$n" >> "$GITHUB_OUTPUT" <<'PY'
+          if [ "$MOTEUR" = blender ]; then
+            # morceaux équilibrés en temps estimé (décor, personnages) ; même timeline que Remotion (vérifiée)
+            m=$(python3 blender/morceau.py decouper out/props.json "$n")
+            [ "$(python3 -c "import json,sys;print(json.loads(sys.argv[1])[-1]['fin']+1)" "$m")" = "$total" ] \
+              || { echo "::error::Timeline Blender différente de Remotion"; exit 1; }
+            echo "morceaux=$m" >> "$GITHUB_OUTPUT"
+          else
+            python3 - "$total" "$n" >> "$GITHUB_OUTPUT" <<'PY'
           import json, sys
           total, n = int(sys.argv[1]), int(sys.argv[2])
           taille = -(-total // n)
           m = [{"i": k, "debut": d, "fin": min(d + taille, total) - 1} for k, d in enumerate(range(0, total, taille))]
           print("morceaux=" + json.dumps(m))
           PY
-          echo "$total images ($(( total / 30 )) s), $n morceaux" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          echo "$total images ($(( total / 30 )) s), $n morceaux, moteur $MOTEUR" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Rendre la piste audio
         run: npx remotion render Short out/audio.wav --codec=wav --props=out/props.json --log=error
@@ -168,7 +187,7 @@ jobs:
   rendu:
     needs: preparer
     runs-on: ubuntu-latest
-    timeout-minutes: 330
+    timeout-minutes: 350
     strategy:
       fail-fast: false
       matrix:
@@ -183,6 +202,39 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: preparation
+
+      # --- moteur Blender : image 3D par Cycles, puis Remotion ajoute les textes par-dessus ---
+      - uses: actions/setup-python@v5
+        if: inputs.moteur == 'blender'
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: blender/requirements.txt
+      - name: Installer Blender (bpy)
+        if: inputs.moteur == 'blender'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1 > /dev/null
+          pip install -q -r blender/requirements.txt
+          python -c "import bpy; print('Blender', bpy.app.version_string, '-', __import__('os').cpu_count(), 'cœurs')"
+      - name: Image Blender ${{ matrix.morceau.debut }} à ${{ matrix.morceau.fin }}
+        if: inputs.moteur == 'blender'
+        run: |
+          python blender/morceau.py rendre out/props.json ${{ matrix.morceau.debut }} ${{ matrix.morceau.fin }} public/blender-images
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import glob, json
+          j = json.load(open(glob.glob("public/blender-images/temps-*.json")[0]))
+          n = j["fin"] - j["debut"] + 1
+          print(f"Morceau {j['debut']}-{j['fin']} : {n} images en {j['total_s'] / 60:.0f} min ({j['total_s'] / n:.0f} s/image)")
+          PY
+          python -c "import json; p=json.load(open('out/props.json')); p['fond']='blender-images'; json.dump(p, open('out/props.json','w'), ensure_ascii=False)"
+      - uses: actions/upload-artifact@v4
+        if: inputs.moteur == 'blender'
+        with:
+          name: temps-${{ matrix.morceau.i }}
+          retention-days: 7
+          path: public/blender-images/temps-*.json
+
       - name: Rendre les images ${{ matrix.morceau.debut }} à ${{ matrix.morceau.fin }}
         run: |
           npx remotion browser ensure
@@ -239,13 +291,14 @@ jobs:
             out/${{ inputs.histoire }}.mp4
             out/${{ inputs.histoire }}-planche-*.png
       # Copie sur une branche dédiée (écrasée à chaque rendu) : récupérable avec un simple git fetch
-      - name: Publier sur la branche « rendu/<histoire> »
+      - name: Publier sur la branche « rendu/<histoire> » (« rendu/<histoire>-blender » en Blender)
         env:
           GH_TOKEN: ${{ github.token }}
+          SUFFIXE: ${{ inputs.moteur == 'blender' && '-blender' || '' }}
         run: |
-          mkdir publi && cd publi && git init -q -b "rendu/$HISTOIRE"
+          mkdir publi && cd publi && git init -q -b "rendu/$HISTOIRE$SUFFIXE"
           cp "../out/$HISTOIRE.mp4" ../out/"$HISTOIRE"-planche-*.png .
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           git add . && git commit -q -m "Rendu $HISTOIRE ($GITHUB_RUN_ID)"
-          git push -f -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "rendu/$HISTOIRE"
+          git push -f -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "rendu/$HISTOIRE$SUFFIXE"

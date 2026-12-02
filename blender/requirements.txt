@@ -1,0 +1,5 @@
+# Rendu Blender (Python 3.13) : python blender/morceau.py …
+bpy==5.3.0
+skia-python
+pillow
+numpy

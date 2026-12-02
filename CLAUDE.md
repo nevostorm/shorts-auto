@@ -137,7 +137,21 @@ Ordre : 1. voix Qwen (TERMINÉ le 02/12) → 2. rendu Blender → 3. squelette +
   `blender/controle/decors/<décor>.jpg` (Remotion à gauche, Blender à droite ; vue « decor » + plan « moyen ») et
   `objets.jpg` ; script de contrôle : `blender/controle/decors/controle-decors.json`. Temps mesurés (2 cœurs, 1080p
   8 éch.) : 38-90 s/image, moyenne 56 s (classe et foules les plus lents) — plus que les 29 s de la place seule.
-  Prochaine étape : 4 (chaîne GitHub Actions, option `moteur=blender`) après validation des planches par Pierre.
+  VALIDÉE par Pierre le 02/12 (« c'est mieux avec Blender », couleurs de nuit OK telles quelles).
+- Étape 4 faite le 02/12 (À LANCER puis À VALIDER par Pierre) : chaîne GitHub Actions `moteur=blender`.
+  `production.yml -f moteur=blender` (ou `moteur=blender` dans `scripts/a-rendre.txt`, push sur main OU blender) →
+  `rendu.yml` : par machine, `blender/morceau.py rendre <props> <debut> <fin> public/blender-images` (1080p, 8 éch.,
+  OIDN, images sautées si déjà là) puis Remotion rend le MÊME morceau avec la prop `fond: "blender-images"`
+  (`Short.tsx` : `<FondImages>` remplace `<Scene>` ; textes, flashs, bruitages inchangés). Morceaux équilibrés en
+  temps estimé (`morceau.py decouper`, coûts relatifs par décor dans `blender/couts.json`, mesurés le 02/12 :
+  0,8 stade/rue-nuit → 1,5 salle-mariage/gymnase). Défaut 20 machines en Blender (10 en Remotion), délai 350 min.
+  Sortie sur `rendu/<histoire>-blender` (la version Remotion reste sur `rendu/<histoire>`). Temps par morceau dans
+  le résumé du run + artefacts `temps-<i>`. `blender/timeline.py` = timeline sans bpy (total vérifié = Remotion).
+  Test local : 6 images à cheval sur les plans 1-2 de super-pouvoir (« 14 ANS », sous-titre, flash au bon index) OK ;
+  ~50 s/image sur 2 cœurs pour la place avec foule (machines GitHub publiques : 4 cœurs).
+  Lancement du test de bascule : `gh workflow run production.yml --ref blender -f histoire=super-pouvoir -f moteur=blender`
+  (régénère la voix : voix/super-pouvoir réécrite). Bascule sur main après validation de la vidéo par Pierre.
+  Local sans accès à remotion.media : `--browser-executable=/opt/pw-browsers/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell`.
 
 ### Autres décisions en attente
 - Aperçus rapides : pour une correction, montrer seulement les plans modifiés (`PLANS=` de planche.mjs, ~1-3 min) avant le

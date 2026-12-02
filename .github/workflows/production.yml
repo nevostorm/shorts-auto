@@ -1,8 +1,9 @@
 # Production d'une vidéo : voix avec les voix FIXÉES des personnages (Qwen3, Chatterbox pour les plans « emotion »),
 # puis rendu de l'image (rendu.yml) et assemblage.
-# Lancement : gh workflow run production.yml -f histoire=<histoire> [-f etape=voix|complet] [-f morceaux=10]
+# Lancement : gh workflow run production.yml -f histoire=<histoire> [-f etape=voix|complet] [-f moteur=blender] [-f morceaux=20]
 #         ou : modifier scripts/a-rendre.txt sur main.
-# Résultats : branche voix/<histoire> (voix seule + rapport) ; branche rendu/<histoire> (vidéo + planches).
+# Résultats : branche voix/<histoire> (voix seule + rapport) ; branche rendu/<histoire> (vidéo + planches),
+#   rendu/<histoire>-blender avec moteur=blender.
 name: Production d'une vidéo
 
 on:
@@ -10,9 +11,10 @@ on:
     inputs:
       histoire: { description: "Nom du script (scripts/<histoire>.json)", required: true, type: string }
       etape: { description: "voix = voix seule ; complet = voix + vidéo", required: false, default: "complet", type: choice, options: [complet, voix] }
-      morceaux: { description: "Machines en parallèle pour l'image (1 à 20)", required: false, default: "10", type: string }
+      moteur: { description: "Image 3D : remotion (actuel) ou blender (Cycles)", required: false, default: "remotion", type: choice, options: [remotion, blender] }
+      morceaux: { description: "Machines en parallèle pour l'image (1 à 20 ; vide = 10 en Remotion, 20 en Blender)", required: false, default: "", type: string }
   push:
-    branches: [main]
+    branches: [main, blender]
     paths: ["scripts/a-rendre.txt"]
 
 permissions:
@@ -29,6 +31,7 @@ jobs:
       histoire: ${{ steps.p.outputs.histoire }}
       etape: ${{ steps.p.outputs.etape }}
       morceaux: ${{ steps.p.outputs.morceaux }}
+      moteur: ${{ steps.p.outputs.moteur }}
       emotion: ${{ steps.p.outputs.emotion }}
     steps:
       - uses: actions/checkout@v4
@@ -40,18 +43,22 @@ jobs:
           H: ${{ inputs.histoire }}
           E: ${{ inputs.etape }}
           M: ${{ inputs.morceaux }}
+          MO: ${{ inputs.moteur }}
         run: |
           if [ -z "$H" ]; then  # lancement par scripts/a-rendre.txt
-            eval "$(grep -E '^(histoire|etape|morceaux)=' scripts/a-rendre.txt | sed 's/ *#.*//')"
-            H=$histoire; E=${etape:-complet}; M=${morceaux:-10}
+            eval "$(grep -E '^(histoire|etape|morceaux|moteur)=' scripts/a-rendre.txt | sed 's/ *#.*//')"
+            H=$histoire; E=${etape:-complet}; M=$morceaux; MO=$moteur
           fi
+          MO=${MO:-remotion}
+          case "$MO" in remotion|blender) ;; *) echo "::error::moteur inconnu : $MO"; exit 1;; esac
+          [ -n "$M" ] || { [ "$MO" = blender ] && M=20 || M=10; }
           test -f "scripts/$H.json" || { echo "::error::scripts/$H.json introuvable"; exit 1; }
           manque=$(python3 scripts/voix_qwen.py verifier "scripts/$H.json") || {
             echo "::error::Personnages sans voix fixée : $manque — faire leur casting (scripts/casting_voix.py) avant la production"; exit 1; }
           emo=$(python3 -c "import json;print('oui' if any('emotion' in p for p in json.load(open('scripts/$H.json'))['plans']) else 'non')")
           echo "histoire=$H" >> $GITHUB_OUTPUT; echo "etape=$E" >> $GITHUB_OUTPUT
-          echo "morceaux=$M" >> $GITHUB_OUTPUT; echo "emotion=$emo" >> $GITHUB_OUTPUT
-          echo "**$H** — étape : $E, répliques émotives : $emo" >> $GITHUB_STEP_SUMMARY
+          echo "morceaux=$M" >> $GITHUB_OUTPUT; echo "emotion=$emo" >> $GITHUB_OUTPUT; echo "moteur=$MO" >> $GITHUB_OUTPUT
+          echo "**$H** — étape : $E, moteur : $MO ($M machines), répliques émotives : $emo" >> $GITHUB_STEP_SUMMARY
 
   qwen:
     needs: verifier
@@ -133,4 +140,5 @@ jobs:
     with:
       histoire: ${{ needs.verifier.outputs.histoire }}
       morceaux: ${{ needs.verifier.outputs.morceaux }}
+      moteur: ${{ needs.verifier.outputs.moteur }}
       voix_artefact: voix-preparee

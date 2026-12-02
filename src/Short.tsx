@@ -1,12 +1,24 @@
 import React from "react";
-import { AbsoluteFill, Audio, interpolate, Sequence, staticFile } from "remotion";
+import { AbsoluteFill, Audio, Img, interpolate, Sequence, staticFile, useCurrentFrame } from "remotion";
 import type { Script } from "./types";
 import "./lib/polices";
 import { calculerTimeline, FPS } from "./lib/timeline";
 import { Scene } from "./components/Scene";
 import { Flash, SousTitres, TexteEcran } from "./components/Overlays";
 
-export const Short: React.FC<{ script: Script }> = ({ script }) => {
+// Image 3D déjà rendue par Blender (public/<fond>/<image globale sur 5 chiffres>.png) : remplace <Scene>.
+// Remotion n'ajoute alors que les textes (sous-titres, texteEcran, flash) et les bruitages.
+const FondImages: React.FC<{ dossier: string; debut: number }> = ({ dossier, debut }) => {
+  const f = debut + useCurrentFrame();
+  return (
+    <AbsoluteFill>
+      <Img src={staticFile(`${dossier}/${String(f).padStart(5, "0")}.png`)} style={{ width: "100%", height: "100%" }} />
+    </AbsoluteFill>
+  );
+};
+
+// fond : dossier de public/ contenant les images Blender (moteur=blender) ; absent = rendu 3D Remotion.
+export const Short: React.FC<{ script: Script; fond?: string }> = ({ script, fond }) => {
   const { plans, mots, total } = calculerTimeline(script);
   return (
     <AbsoluteFill style={{ backgroundColor: "black" }}>
@@ -14,7 +26,7 @@ export const Short: React.FC<{ script: Script }> = ({ script }) => {
         const flash = plan.flash ?? i > 0;
         return (
           <Sequence key={i} from={plan.debut} durationInFrames={plan.duree} name={`Plan ${i + 1}`}>
-            <Scene plan={plan} script={script} mots={mots} />
+            {fond ? <FondImages dossier={fond} debut={plan.debut} /> : <Scene plan={plan} script={script} mots={mots} />}
             {plan.texteEcran && <TexteEcran texte={plan.texteEcran} />}
             {flash && <Flash />}
             {/* bruitages automatiques : « whoosh » sur les flashs, « pop » sur les textes */}

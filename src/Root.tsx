@@ -21,7 +21,7 @@ export const RemotionRoot: React.FC = () => (
     height={1920}
     fps={FPS}
     durationInFrames={300}
-    defaultProps={{ script: demo as Script }}
+    defaultProps={{ script: demo as Script, fond: undefined as string | undefined }}
     // La durée réelle dépend du script (et de la voix) : calculée avant le rendu.
     calculateMetadata={({ props }) => ({ durationInFrames: calculerTimeline(props.script).total })}
   />
