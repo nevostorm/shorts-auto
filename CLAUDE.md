@@ -97,7 +97,7 @@ Ordre : 1. voix Qwen (TERMINÉ le 02/12) → 2. rendu Blender → 3. squelette +
   super-pouvoir refait en Blender. Textes (sous-titres, texteEcran, flash, logo) : restent dans Remotion, par-dessus les images.
 - Choix de Pierre : visages en **décalque** (dessin 2D plaqué sur la tête, comme Roblox), squelette Mixamo dès maintenant
   avec les 26 gestes actuels recopiés, les 22 décors.
-- Étape 1 faite (02/12) : `visage.py` (portage exact de Visage.tsx, skia, cache d'images), `geo.py` (formes à normales
+- Étape 1 faite et VALIDÉE par Pierre (02/12, « bien mieux, surtout les yeux ») : `visage.py` (portage exact de Visage.tsx, skia, cache d'images), `geo.py` (formes à normales
   exactes, lots), `personnage.py` (un maillage par perso, os `mixamorig:*`, bras/jambes coupés au coude/genou),
   `poses.py`, `objets.py` (sauf table/arbre), `planches.py` (`python blender/planches.py expressions|poses sortie.png`).
   Environnement : `uv venv -p 3.13` + `pip install bpy==5.3.0 skia-python pillow numpy`. Comparaisons : `blender/controle/`.
