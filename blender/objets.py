@@ -1,0 +1,120 @@
+"""
+Objets tenus en main ou posés : portage de src/components/Objets.tsx.
+Origine = point de prise (centre de l'objet). Repère three.js.
+"""
+import math
+import geo
+from geo import T, R, S, matiere
+
+
+def _b(lot, t, p=(0, 0, 0), c="#888888", r=0.04, rot=(0, 0, 0), rug=0.6, m=None, base=None):
+    rr = min(r, min(t) / 2 - 0.001)
+    lot.ajouter(geo.bloc_arrondi(t, rr, 3), base @ T(*p) @ R(*rot), m or matiere(c, rug))
+
+
+def construire(lot, type_, couleur=None, base=None):
+    """Ajoute l'objet `type_` au lot, transformé par la matrice `base` (repère three)."""
+    base = base if base is not None else T()
+
+    def B(t, p=(0, 0, 0), c="#888888", r=0.04, rot=(0, 0, 0), rug=0.6, m=None, b=None):
+        _b(lot, t, p, c, r, rot, rug, m, b if b is not None else base)
+
+    def maille(forme, m, mat):
+        lot.ajouter(forme, base @ m, mat)
+
+    if type_ == "cadeau":
+        c, ruban = couleur or "#e74c3c", "#f6d04d"
+        B((0.9, 0.75, 0.9), c=c, r=0.06)
+        B((0.98, 0.18, 0.98), (0, 0.3, 0), c=c, r=0.05)
+        B((0.18, 0.8, 0.94), c=ruban, r=0.03)
+        B((0.94, 0.8, 0.18), c=ruban, r=0.03)
+        B((0.34, 0.22, 0.14), (-0.16, 0.48, 0), rot=(0, 0, 0.5), c=ruban, r=0.08)
+        B((0.34, 0.22, 0.14), (0.16, 0.48, 0), rot=(0, 0, -0.5), c=ruban, r=0.08)
+    elif type_ == "livre":
+        B((0.9, 1.2, 0.22), c=couleur or "#2f6fb5", r=0.03)
+        B((0.82, 1.14, 0.18), (0.04, 0, 0), c="#fbf6e9", r=0.02)
+    elif type_ == "ballon":
+        maille(geo.sphere(0.45, 24, 16), T(), matiere(couleur or "#fafafa", 0.5))
+    elif type_ == "basket":
+        maille(geo.sphere(0.5, 24, 16), T(), matiere("#e8742a", 0.6))
+    elif type_ == "telephone":
+        B((0.42, 0.8, 0.07), c="#1d1d22", r=0.06, rug=0.3)
+        B((0.36, 0.68, 0.01), (0, 0, 0.04), c="#4aa3ff", r=0.02, rug=0.2)
+    elif type_ == "ecrin":
+        B((0.5, 0.25, 0.45), c="#8e1b3c", r=0.05)
+        B((0.5, 0.06, 0.45), (0, 0.3, -0.2), rot=(-1.1, 0, 0), c="#8e1b3c", r=0.03)
+        maille(geo.tore(0.1, 0.025, 8, 24), T(0, 0.2, 0.02), matiere("#f4c542", 0.2, 0.9))
+        maille(geo.octaedre(0.06), T(0, 0.32, 0.02), matiere("#e8f8ff", 0.05, 0.3))
+    elif type_ == "diplome":
+        b2 = base @ R(0, 0, math.pi / 2)
+        lot.ajouter(geo.cylindre(0.13, 0.13, 1.1, 16), b2, matiere("#fbf3dc"))
+        B((0.3, 0.12, 0.3), c="#c62d2d", r=0.04, b=b2)
+    elif type_ == "bouquet":
+        maille(geo.cylindre(0, 0.3, 0.9, 12), T(0, -0.35, 0), matiere("#f3e7d3"))
+        for x, y, z, c in ((0, 0.2, 0, "#e74c3c"), (-0.2, 0.12, 0.05, "#f1c40f"), (0.2, 0.12, 0.05, "#e84393"),
+                           (0, 0.12, -0.18, "#ffffff"), (0, 0.08, 0.2, "#9b59b6")):
+            maille(geo.sphere(0.15, 12, 10), T(x, y, z), matiere(c))
+    elif type_ == "pancarte":
+        B((0.08, 1.6, 0.08), (0, -0.6, 0), c="#8b5a33")
+        B((1.4, 0.9, 0.06), (0, 0.4, 0), c=couleur or "#ffffff", r=0.02)
+    elif type_ == "grille-pain":
+        B((1.1, 0.75, 0.7), c=couleur or "#d8dde3", r=0.18, rug=0.25)
+        B((0.5, 0.05, 0.12), (0, 0.38, -0.14), c="#2b2b30", r=0.02)
+        B((0.5, 0.05, 0.12), (0, 0.38, 0.14), c="#2b2b30", r=0.02)
+        B((0.45, 0.4, 0.08), (0, 0.5, -0.14), c="#d99a4e", r=0.05)
+        B((0.45, 0.4, 0.08), (0, 0.5, 0.14), c="#c98a3e", r=0.05)
+        B((0.08, 0.2, 0.08), (0.57, 0.05, 0), c="#2b2b30", r=0.03)
+    elif type_ == "miroir":
+        c = couleur or "#e84393"
+        maille(geo.cylindre(0.42, 0.42, 0.08, 40), R(math.pi / 2, 0, 0), matiere(c, 0.4))
+        maille(geo.disque(0.35, 40), T(0, 0, 0.045), matiere("#dff3ff", 0.08, 0.6, "#bfe6ff", 0.6))
+        maille(geo.plan(0.07, 0.3), T(-0.1, 0.12, 0.05) @ R(0, 0, 0.6), matiere("#ffffff", basique=True))
+        B((0.12, 0.6, 0.08), (0, -0.7, 0), c=c, r=0.04)
+    elif type_ == "chaussette":
+        c = couleur or "#e74c3c"
+        b2 = base @ R(0, 0, 0.15)
+        B((0.42, 0.85, 0.3), (0, 0.2, 0), c=c, r=0.12, b=b2)
+        B((0.65, 0.34, 0.3), (0.13, -0.3, 0), c=c, r=0.14, b=b2)
+        B((0.46, 0.12, 0.33), (0, 0.55, 0), c="#ffffff", r=0.04, b=b2)
+        B((0.44, 0.1, 0.32), (0, 0.25, 0), c="#ffffff", r=0.04, b=b2)
+        B((0.25, 0.3, 0.31), (0.36, -0.32, 0), c="#ffffff", r=0.1, b=b2)
+    elif type_ == "bonbons":
+        for i, (x, y, z, c) in enumerate(((-0.25, 0, 0, "#e74c3c"), (0.22, 0.04, 0.05, "#3498db"),
+                                          (0, 0.22, -0.05, "#f1c40f"), (0.05, -0.18, 0.1, "#2ecc71"))):
+            g = T(x, y, z) @ R(0, 0, i * 0.7)
+            maille(geo.sphere(0.13, 16, 12), g, matiere(c, 0.2))
+            for sens in (-1, 1):
+                maille(geo.cylindre(0, 0.09, 0.14, 8), g @ T(sens * 0.18, 0, 0) @ R(0, 0, sens * math.pi / 2), matiere(c, 0.3))
+    elif type_ == "porte":
+        B((2.6, 5.4, 0.3), (0, 2.7, 0), c="#fafafa", r=0.04)
+        B((2.2, 5.1, 0.2), (0, 2.55, 0.08), c=couleur or "#a0693d", r=0.04)
+        B((1.7, 1.8, 0.05), (0, 3.6, 0.2), c="#8e5a33", r=0.03)
+        B((1.7, 1.8, 0.05), (0, 1.4, 0.2), c="#8e5a33", r=0.03)
+        maille(geo.sphere(0.1, 12, 8), T(0.8, 2.5, 0.25), matiere("#e8b923", 0.3, 0.7))
+    elif type_ == "baguette":
+        b2 = base @ R(0, 0, math.pi / 2)
+        lot.ajouter(geo.capsule(0.16, 1.8, 6, 14), b2, matiere(couleur or "#b9773a", 0.8))
+        for y in (-0.5, 0, 0.5):
+            lot.ajouter(geo.boite((0.05, 0.25, 0.12)), b2 @ T(0.13, y, 0) @ R(0, 0, 0.5), matiere("#e3b27a", 0.9))
+    elif type_ == "echiquier":
+        B((2.0, 0.12, 2.0), c="#5e3820", r=0.03)
+        for i in range(64):
+            c = "#6b4428" if (i + i // 8) % 2 else "#f0dcb4"
+            maille(geo.plan(0.25, 0.25), T(-0.875 + (i % 8) * 0.25, 0.065, -0.875 + (i // 8) * 0.25) @ R(-math.pi / 2, 0, 0), matiere(c))
+        for x, z, c, h in ((0.125, -0.875, "#fafafa", 0.5), (-0.375, 0.875, "#1b1b1b", 0.55), (0.375, 0.875, "#1b1b1b", 0.45),
+                           (0.625, -0.125, "#1b1b1b", 0.35), (-0.125, 0.375, "#fafafa", 0.35), (0.375, -0.375, "#fafafa", 0.4),
+                           (-0.625, 0.625, "#1b1b1b", 0.3), (0.875, 0.625, "#1b1b1b", 0.3)):
+            maille(geo.cylindre(0.06, 0.1, h, 16), T(x, 0.07 + h / 2, z), matiere(c, 0.3))
+            maille(geo.sphere(0.07, 12, 10), T(x, 0.07 + h + 0.05, z), matiere(c, 0.3))
+    elif type_ == "reglement":
+        c = couleur or "#1b3b6f"
+        B((1.4, 0.45, 1.9), c=c, r=0.05)
+        B((1.3, 0.4, 1.8), (0.06, 0, 0), c="#fbf6e9", r=0.03)
+        B((1.42, 0.06, 1.92), (0, 0.24, 0), c=c, r=0.02)
+    elif type_ == "trophee":
+        B((0.5, 0.2, 0.5), (0, -0.4, 0), c="#3a2a1d")
+        maille(geo.cylindre(0.06, 0.1, 0.3, 12), T(0, -0.15, 0), matiere("#f4c542", 0.25, 0.9))
+        maille(geo.cylindre(0.3, 0.12, 0.45, 20), T(0, 0.2, 0), matiere("#f4c542", 0.25, 0.9))
+    else:
+        # « table » et « arbre » viennent des décors (étape 3)
+        raise NotImplementedError(f"objet {type_} : porté avec les décors")

@@ -91,6 +91,18 @@ Ordre : 1. voix Qwen (TERMINÉ le 02/12) → 2. rendu Blender → 3. squelette +
 - EEVEE impossible sans GPU (images noires) : Cycles uniquement. Optimiser le ratio qualité/temps par une grille de tests
   AU MOMENT de la migration, sur les vrais décors (échantillons, résolution, instanciation de la foule, données persistantes).
 - Mixamo (gratuit, usage commercial) pour les animations, compatible avec nos personnages humanoïdes.
+- **Migration (branche `blender`, dossier `blender/`) — décidé le 02/12** : 4 étapes validées une à une par Pierre :
+  1. personnage + visages + gestes → 2. caméra + 1er plan animé + grille qualité/temps → 3. les 22 décors + objets
+  → 4. chaîne GitHub Actions (20 machines, option `moteur=blender` de production.yml) ; bascule après validation de
+  super-pouvoir refait en Blender. Textes (sous-titres, texteEcran, flash, logo) : restent dans Remotion, par-dessus les images.
+- Choix de Pierre : visages en **décalque** (dessin 2D plaqué sur la tête, comme Roblox), squelette Mixamo dès maintenant
+  avec les 26 gestes actuels recopiés, les 22 décors.
+- Étape 1 faite (02/12) : `visage.py` (portage exact de Visage.tsx, skia, cache d'images), `geo.py` (formes à normales
+  exactes, lots), `personnage.py` (un maillage par perso, os `mixamorig:*`, bras/jambes coupés au coude/genou),
+  `poses.py`, `objets.py` (sauf table/arbre), `planches.py` (`python blender/planches.py expressions|poses sortie.png`).
+  Environnement : `uv venv -p 3.13` + `pip install bpy==5.3.0 skia-python pillow numpy`. Comparaisons : `blender/controle/`.
+  Côtés : brasG (x<0) = mixamorig:Right*, brasD = Left*. Vue couleur « Khronos PBR Neutral » (AgX grisait les visages).
+  À faire étape 2 : invisibilité (opacite/fondu), pose de repos en T pour Mixamo à traiter au chantier 3.
 
 ### Autres décisions en attente
 - Aperçus rapides : pour une correction, montrer seulement les plans modifiés (`PLANS=` de planche.mjs, ~1-3 min) avant le

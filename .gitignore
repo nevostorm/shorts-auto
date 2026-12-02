@@ -6,3 +6,4 @@ voix-modeles/
 
 # musiques sous licence : jamais dans le dépôt public
 public/musique/
+__pycache__/
