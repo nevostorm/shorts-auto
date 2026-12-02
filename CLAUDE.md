@@ -103,7 +103,8 @@ Ordre : 1. voix Qwen (TERMINÉ le 02/12) → 2. rendu Blender → 3. squelette +
   Environnement : `uv venv -p 3.13` + `pip install bpy==5.3.0 skia-python pillow numpy`. Comparaisons : `blender/controle/`.
   Côtés : brasG (x<0) = mixamorig:Right*, brasD = Left*. Vue couleur « Khronos PBR Neutral » (AgX grisait les visages).
   Reste pour le chantier 3 (Mixamo) : pose de repos en T.
-- Étape 2 faite le 02/12 (EN ATTENTE de validation de Pierre) :
+- Étape 2 faite et VALIDÉE par Pierre le 02/12 (« images toutes de bonne qualité ») ; seul défaut signalé, corrigé :
+  deux têtes de la foule fusionnaient → `ecarter()` (1,7 m mini entre figurants) dans Ville.tsx ET decors.py.
   `plan.py` = portage de Scene.tsx + timeline.ts (caméra : 12 cadrages et 8 mouvements, déplacements, regardeVers,
   fondu de geste, rotation lissée, reaction, parole, opacite/fondu par propriété d'objet « transparence »,
   vignette). `python blender/plan.py out/<histoire>-props.json <n° plan> <dossier> [--images 0:123] [--res 1 --ech 8]`
