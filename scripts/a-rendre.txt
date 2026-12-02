@@ -1,8 +1,9 @@
-# Demande de production : modifier ce fichier sur main lance le workflow « Production d'une vidéo »
+# Demande de production : modifier ce fichier sur main (ou sur blender) lance le workflow « Production d'une vidéo »
 # (utile depuis une session Claude sans accès à `gh workflow run`).
 # etape=voix    : voix seule → branche voix/<histoire> (MP3 + rapport de contrôle)
-# etape=complet : voix + vidéo → branches voix/<histoire> et rendu/<histoire>
+# etape=complet : voix + vidéo → branches voix/<histoire> et rendu/<histoire> (rendu/<histoire>-blender si moteur=blender)
+# moteur=remotion|blender ; morceaux vide = 10 en Remotion, 20 en Blender
 histoire=super-pouvoir
-morceaux=10
-etape=voix
-# relance du test : 2026-12-02T11:49:37Z
+etape=complet
+moteur=blender
+# test de bascule Blender (étape 4) : 2026-12-02
