@@ -1,0 +1,22 @@
+{
+ "personnage": "narrateur",
+ "hauteur_hz": {
+  "1": 188,
+  "2": 156,
+  "3": 173
+ },
+ "ref": "Bon, je vous explique. Dans mon monde, les règles sont un peu bizarres. Et croyez-moi, la suite est encore plus étrange que le début.",
+ "descriptions": [
+  "Male teenager about 16 years old, confident storyteller, medium pitch, lively and expressive, slightly sarcastic humor, natural conversational tone, clear diction, normal pace.",
+  "Male teenager about 16 years old, deadpan dry humor, calm medium-low pitch, laid-back but articulate, conversational, normal pace.",
+  "Male teenager about 15 years old, bright energetic voice, slightly raspy, enthusiastic and playful storyteller, fairly quick pace."
+ ],
+ "hauteur": [
+  85,
+  220
+ ],
+ "repliques": [
+  "Dans mon monde, le jour de nos quatorze ans, on reçoit un super-pouvoir.",
+  "Une chaussette. Une seule. Toujours la même : rayée rouge. Et toujours pour le pied droit."
+ ]
+}

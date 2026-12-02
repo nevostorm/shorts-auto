@@ -1,0 +1,22 @@
+{
+ "personnage": "heros",
+ "hauteur_hz": {
+  "1": 166,
+  "2": 176,
+  "3": 197
+ },
+ "ref": "Franchement, j'y croyais pas. J'ai attendu ce jour toute ma vie, et maintenant… je sais même pas quoi dire. C'est pas possible.",
+ "descriptions": [
+  "Male teenage boy, 14 years old, male voice that has already broken, medium pitch, sincere and emotional, spontaneous, normal pace.",
+  "Male teenage boy, 14 years old, male voice, medium-low pitch, slightly husky, a bit shy and awkward, honest and natural, normal pace.",
+  "Male teenage boy, 14 years old, clear male voice, medium pitch, eager and expressive, reacts quickly, normal pace."
+ ],
+ "hauteur": [
+  85,
+  220
+ ],
+ "repliques": [
+  "Sarah, attends !",
+  "Attends… c'est vraiment ça, mon pouvoir ?"
+ ]
+}

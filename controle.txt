@@ -1,0 +1,51 @@
+boulangere-1-r1	3.7s	Une seule ? Ça ne vaut rien. Il en faut deux.
+boulangere-1	5.6s	Bonjour, qu'est-ce que je vous sers ? La baguette est à 1,10€ et je vous préviens, je ne fais pas crédit, hein !
+boulangere-2-r1	3.4s	Une seule, sanvorien. Il en faut deux.
+boulangere-2	7.8s	Bonjour, qu'est-ce que je vous sers? La baguette est à 1,10€ et je vous préviens, je ne fais pas crédit, hein.
+boulangere-3-r1	3.8s	Une seule, ça ne vaut rien. Il en faut deux.
+boulangere-3	6.7s	Bonjour, qu'est-ce que je vous sers ? La baguette est à 1,10 € et je vous préviens, je ne fais pas crédit, hein.
+heros-1-r1	1.5s	Sarah, attends.
+heros-1-r2	2.2s	Attends, c'est vraiment ça mon pouvoir ?
+heros-1	7.8s	Franchement, j'y croyais pas. J'ai attendu ce jour toute ma vie, et maintenant... Je sais même pas quoi dire. C'est pas possible.
+heros-2-r1	1.6s	Sarah, attends.
+heros-2-r2	3.1s	Attends, c'est vraiment ça, mon pouvoir ?
+heros-2	8.0s	Franchement, j'y croyais pas. J'ai attendu ce jour toute ma vie, et maintenant, je sais même pas quoi dire. C'est pas possible.
+heros-3-r1	1.0s	Sarah, attends !
+heros-3-r2	2.1s	Attends ! C'est vraiment ça mon pouvoir !
+heros-3	6.8s	Franchement, j'y croyais pas, j'ai attendu ce jour toute ma vie et maintenant, je sais même pas quoi dire, c'est pas possible.
+hugo-1-r1	3.0s	Deux pères s'il te plaît, il fait froid là-haut.
+hugo-1	8.2s	Regardez-moi ça ! Je vole au-dessus de toute la ville ! Le collège, la boulangerie, la mairie... Franchement, c'est le meilleur pouvoir du monde !
+hugo-2-r1	3.0s	Deux paires s'il te plaît. Il fait froid, là-haut.
+hugo-2	8.8s	Regardez-moi ça ! Je vole au-dessus de toute la ville ! Le collège, la boulangerie, la mairie, franchement, c'est le meilleur pouvoir du monde !
+hugo-3-r1	2.8s	Deux pères s'il te plaît. Il fait froid là-haut.
+hugo-3	7.8s	Regardez-moi ça ! Je vole au-dessus de toute la ville. Le collège, la boulangerie, la mairie... Franchement, c'est le meilleur pouvoir du monde.
+kevin-1-r1	1.8s	Hey, show set man !
+kevin-1	8.2s	Hé les gars, venez voir, vous avez vu sa tête ? Trop drôle. Moi, au moins, mon pouvoir, il sert à quelque chose, hein.
+kevin-2-r1	2.4s	Hé ! Show set man !
+kevin-2	7.5s	Eh les gars, venez voir ! Vous avez vu sa tête ? Trop drôle. Moins ou moins, mon pouvoir il sert à quelque chose, hein.
+kevin-3-r1	2.2s	Hé ! Chose cette man !
+kevin-3	7.0s	Hé ! Les gars, venez voir ! Vous avez vu sa tête ? Trop drôle ! Moi, au moins mon pouvoir, il sert à quelque chose, hein !
+maire-1-r1	2.9s	Ton pouvoir fait apparaître une chaussette.
+maire-1	8.8s	Mesdames et messieurs chers habitants, en ce jour solennelle, j'ai l'immense honneur de vous annoncer le pouvoir de notre jeune concitoyen.
+maire-2-r1	3.9s	Ton pouvoir fait rapparaître une chaussette.
+maire-2	9.2s	Mesdames et messieurs chers habitants, en ce jour solennel, j'ai l'immense honneur de vous annoncer le pouvoir de notre jeune concitoyen.
+maire-3-r1	2.8s	ton pouvoir faire apparaître une chaussette.
+maire-3	9.2s	Mesdames et messieurs chers habitants, en ce jour solennelle, j'ai l'immense honneur de vous annoncer le pouvoir de notre jeune concitoyen.
+narrateur-1-r1	5.2s	Dans mon monde, le jour de nos 14 ans, on reçoit un super pouvoir.
+narrateur-1-r2	6.6s	Une chaussette, une seule, toujours la même, rayée rouge et toujours pour le pied droit.
+narrateur-1	8.0s	Bon, je vous explique, dans mon monde, les règles sont un peu bizarres, et croyez-moi, la suite est encore plus étrange que le début.
+narrateur-2-r1	4.7s	Dans mon monde, le jour de nos 14 ans, on reçoit un super pouvoir.
+narrateur-2-r2	6.3s	Une chaussette, une seule, toujours la même, rayée rouge et toujours pour le pied droit.
+narrateur-2	7.5s	Bon, je vous explique. Dans mon monde, les règles sont un peu bizarres. Mais croyez-moi, la suite est encore plus étrange que le début.
+narrateur-3-r1	4.7s	Dans mon monde, le jour de nos 14 ans, on reçoit un super pouvoir.
+narrateur-3-r2	5.8s	Une chaussette, une seule, toujours la même, rayée rouge et toujours pour le pied droit.
+narrateur-3	7.8s	Bon, je vous explique, dans mon monde, les règles sont un peu bizarres, et croyez-moi, la suite est encore plus étrange que le début.
+sarah-1-r1	2.9s	Une chaussette, c'est nul.
+sarah-1-r2	1.4s	Elles vont ensemble ?
+sarah-1	9.1s	Tu sais, moi je trouve ça plutôt génial. Personne n'a jamais eu un pouvoir pareil. Allez, arrête de faire cette tête et viens avec moi.
+sarah-2-r1	3.0s	Une chaussette, c'est nul.
+sarah-2-r2	1.5s	Elles vont ensemble !
+sarah-2	9.6s	Tu sais, moi, je trouve ça plutôt génial. Personne n'a jamais eu un pouvoir pareil. Allez, arrête de faire cette tête et viens avec moi.
+sarah-3-r1	2.1s	Une chaussette, c'est nul.
+sarah-3-r2	1.6s	Elles vont ensemble.
+sarah-3	8.7s	tu sais moi je trouve ça plutôt génial personne n'a jamais eu un pouvoir pareil allez arrête de faire cette tête et viens avec moi

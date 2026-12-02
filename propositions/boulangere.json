@@ -1,0 +1,17 @@
+{
+ "personnage": "boulangere",
+ "hauteur_hz": {
+  "1": 301,
+  "2": 284,
+  "3": 230
+ },
+ "ref": "Bonjour, qu'est-ce que je vous sers ? La baguette est à un euro dix. Et je vous préviens, je ne fais pas crédit, hein.",
+ "descriptions": [
+  "French woman in her fifties, baker, brisk and matter-of-fact, slightly annoyed, normal pace.",
+  "French woman in her forties, lively shopkeeper, loud, warm but firm, normal pace.",
+  "French woman in her sixties, dry stern voice, slightly raspy, unimpressed and blunt, normal pace."
+ ],
+ "repliques": [
+  "Une seule ? Ça ne vaut rien. Il en faut deux."
+ ]
+}

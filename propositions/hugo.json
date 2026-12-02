@@ -1,0 +1,21 @@
+{
+ "personnage": "hugo",
+ "hauteur_hz": {
+  "1": 211,
+  "2": 225,
+  "3": 192
+ },
+ "ref": "Regardez-moi ça ! Je vole au-dessus de toute la ville. Le collège, la boulangerie, la mairie… Franchement, c'est le meilleur pouvoir du monde.",
+ "descriptions": [
+  "Teenage boy, 14 years old, confident and sporty, slightly deeper voice for his age, cool and a bit of a show-off, normal pace.",
+  "Teenage boy, 14 years old, loud and cheerful, friendly, energetic, normal pace.",
+  "Teenage boy, 14 years old, relaxed and laid-back, slightly nasal, easygoing and good-natured, normal pace."
+ ],
+ "hauteur": [
+  85,
+  220
+ ],
+ "repliques": [
+  "Deux paires, s'il te plaît. Il fait froid, là-haut."
+ ]
+}

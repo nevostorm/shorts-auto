@@ -1,0 +1,21 @@
+{
+ "personnage": "kevin",
+ "hauteur_hz": {
+  "1": 196,
+  "2": 196,
+  "3": 292
+ },
+ "ref": "Eh, les gars, venez voir ! Vous avez vu sa tête ? Trop drôle. Moi, au moins, mon pouvoir, il sert à quelque chose, hein.",
+ "descriptions": [
+  "Teenage boy, 14 years old, cheeky schoolyard joker, nasal mocking voice, teasing tone, normal pace.",
+  "Teenage boy, 14 years old, sly and smug, slightly raspy voice, sarcastic sneering tone, normal pace.",
+  "Male teenage boy, 14 years old, male voice, medium pitch, hyperactive, loud and goofy, laughing tone, quick pace."
+ ],
+ "hauteur": [
+  85,
+  220
+ ],
+ "repliques": [
+  "Hé ! Chaussette-Mane !"
+ ]
+}

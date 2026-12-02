@@ -1,0 +1,17 @@
+{
+ "personnage": "maire",
+ "hauteur_hz": {
+  "1": 126,
+  "2": 149,
+  "3": 216
+ },
+ "ref": "Mesdames et messieurs, chers habitants, en ce jour solennel, j'ai l'immense honneur de vous annoncer le pouvoir de notre jeune concitoyen.",
+ "descriptions": [
+  "French man in his late fifties, pompous mayor, deep resonant voice, solemn and theatrical, normal speaking pace.",
+  "French man around sixty, self-important official, slightly nasal, pompous and overly formal, normal speaking pace.",
+  "French man in his fifties, booming jovial voice, grandiloquent politician, energetic, normal speaking pace."
+ ],
+ "repliques": [
+  "Ton pouvoir… faire apparaître une chaussette."
+ ]
+}
