@@ -18,9 +18,9 @@ permissions:
 env:
   TORCH_CPU: https://download.pytorch.org/whl/cpu
   # Voix déjà faites, reprises telles quelles (vide = tout refaire)
-  REUTILISER_RUN: "46712542064"
+  REUTILISER_RUN: ""
   # Voix à (re)faire : « perso:numéros » séparés par des espaces (vide = tous les personnages, 3 propositions)
-  CIBLES: "sarah:1,2,3"
+  CIBLES: ""  # à remplir avant de lancer, ex. "lea:1,2,3 directeur:1,2,3" (vide = TOUS les personnages)
 
 jobs:
   plan:

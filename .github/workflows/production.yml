@@ -1,0 +1,133 @@
+# Production d'une vidéo : voix avec les voix FIXÉES des personnages (Qwen3, Chatterbox pour les plans « emotion »),
+# puis rendu de l'image (rendu.yml) et assemblage.
+# Lancement : gh workflow run production.yml -f histoire=<histoire> [-f etape=voix|complet] [-f morceaux=10]
+#         ou : modifier scripts/a-rendre.txt sur main.
+# Résultats : branche voix/<histoire> (voix seule + rapport) ; branche rendu/<histoire> (vidéo + planches).
+name: Production d'une vidéo
+
+on:
+  workflow_dispatch:
+    inputs:
+      histoire: { description: "Nom du script (scripts/<histoire>.json)", required: true, type: string }
+      etape: { description: "voix = voix seule ; complet = voix + vidéo", required: false, default: "complet", type: choice, options: [complet, voix] }
+      morceaux: { description: "Machines en parallèle pour l'image (1 à 20)", required: false, default: "10", type: string }
+  push:
+    branches: [main]
+    paths: ["scripts/a-rendre.txt"]
+
+permissions:
+  contents: write
+  actions: read
+
+env:
+  TORCH_CPU: https://download.pytorch.org/whl/cpu
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    outputs:
+      histoire: ${{ steps.p.outputs.histoire }}
+      etape: ${{ steps.p.outputs.etape }}
+      morceaux: ${{ steps.p.outputs.morceaux }}
+      emotion: ${{ steps.p.outputs.emotion }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        env:
+          H: ${{ inputs.histoire }}
+          E: ${{ inputs.etape }}
+          M: ${{ inputs.morceaux }}
+        run: |
+          if [ -z "$H" ]; then  # lancement par scripts/a-rendre.txt
+            eval "$(grep -E '^(histoire|etape|morceaux)=' scripts/a-rendre.txt | sed 's/ *#.*//')"
+            H=$histoire; E=${etape:-complet}; M=${morceaux:-10}
+          fi
+          test -f "scripts/$H.json" || { echo "::error::scripts/$H.json introuvable"; exit 1; }
+          manque=$(python3 scripts/voix_qwen.py verifier "scripts/$H.json") || {
+            echo "::error::Personnages sans voix fixée : $manque — faire leur casting (scripts/casting_voix.py) avant la production"; exit 1; }
+          emo=$(python3 -c "import json;print('oui' if any('emotion' in p for p in json.load(open('scripts/$H.json'))['plans']) else 'non')")
+          echo "histoire=$H" >> $GITHUB_OUTPUT; echo "etape=$E" >> $GITHUB_OUTPUT
+          echo "morceaux=$M" >> $GITHUB_OUTPUT; echo "emotion=$emo" >> $GITHUB_OUTPUT
+          echo "**$H** — étape : $E, répliques émotives : $emo" >> $GITHUB_STEP_SUMMARY
+
+  qwen:
+    needs: verifier
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        tranche: ["0/4", "1/4", "2/4", "3/4"]
+    env:
+      HISTOIRE: ${{ needs.verifier.outputs.histoire }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - uses: actions/cache@v4
+        with: { path: ~/.cache/huggingface, key: qwen3-tts-base-1.7b }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq sox > /dev/null
+          pip install -q torch torchaudio --index-url $TORCH_CPU
+          pip install -q qwen-tts soundfile faster-whisper num2words
+      - run: python scripts/voix_qwen.py lignes scripts/$HISTOIRE.json qwen lignes ${{ matrix.tranche }}
+      - uses: actions/upload-artifact@v4
+        with: { name: "lignes-qwen-${{ strategy.job-index }}", path: lignes, retention-days: 3, if-no-files-found: ignore }
+
+  chatterbox:
+    needs: verifier
+    if: needs.verifier.outputs.emotion == 'oui'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      HISTOIRE: ${{ needs.verifier.outputs.histoire }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: |
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url $TORCH_CPU
+          pip install -q chatterbox-tts soundfile faster-whisper num2words
+      - run: python scripts/voix_qwen.py lignes scripts/$HISTOIRE.json chatterbox lignes
+      - uses: actions/upload-artifact@v4
+        with: { name: lignes-chatterbox, path: lignes, retention-days: 3, if-no-files-found: ignore }
+
+  assembler:
+    needs: [verifier, qwen, chatterbox]
+    if: ${{ !failure() && !cancelled() }}
+    runs-on: ubuntu-latest
+    env:
+      HISTOIRE: ${{ needs.verifier.outputs.histoire }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - uses: actions/download-artifact@v4
+        with: { path: lignes, pattern: "lignes-*", merge-multiple: true }
+      - run: pip install -q numpy scipy soundfile
+      - run: python scripts/voix_qwen.py assembler scripts/$HISTOIRE.json lignes out/props.json | tee -a $GITHUB_STEP_SUMMARY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voix-preparee
+          retention-days: 3
+          path: |
+            out/props.json
+            public/audio/${{ env.HISTOIRE }}.wav
+      - name: Publier la voix seule sur « voix/<histoire> »
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          mkdir publi && ffmpeg -loglevel error -i public/audio/$HISTOIRE.wav -b:a 128k publi/$HISTOIRE-voix.mp3
+          cp out/rapport-voix.json publi/ && cp -r lignes publi/lignes
+          cd publi && git init -q -b "voix/$HISTOIRE"
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git add . && git commit -q -m "Voix $HISTOIRE ($GITHUB_RUN_ID)"
+          git push -f -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "voix/$HISTOIRE"
+
+  rendu:
+    needs: [verifier, assembler]
+    if: ${{ !failure() && !cancelled() && needs.verifier.outputs.etape == 'complet' }}
+    uses: ./.github/workflows/rendu.yml
+    with:
+      histoire: ${{ needs.verifier.outputs.histoire }}
+      morceaux: ${{ needs.verifier.outputs.morceaux }}
+      voix_artefact: voix-preparee

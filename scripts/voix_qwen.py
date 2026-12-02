@@ -3,6 +3,7 @@ Voix off avec les voix FIXÉES des personnages (voix/personnages/<perso>.wav), �
 
   python scripts/voix_qwen.py lignes  <script.json> qwen|chatterbox <dossier> [tranche/nb_tranches]
   python scripts/voix_qwen.py assembler <script.json> <dossier> <props.json>
+  python scripts/voix_qwen.py verifier  <script.json>        (liste les personnages sans voix fixée)
 
 - « lignes » : lit chaque réplique en clonant la voix fixée du personnage qui parle (`parlant`, défaut narrateur).
   * qwen : répliques normales (clonage Qwen3 Base) ;
@@ -21,6 +22,7 @@ VOIX = RACINE / "voix" / "personnages"
 SR = 24000
 PRISES_MAX = 3
 SCORE_OK = 0.85
+FOULE = ["hugo", "kevin", "sarah", "boulangere", "maire"]  # voix mêlées pour `"parlant": "foule"` (modifiable par script : "foule": [...])
 
 
 INTERJECTIONS = {"eh": "he", "hey": "he", "he": "he"}
@@ -84,6 +86,17 @@ def lignes(script_path: str, moteur: str, dossier: str, tranche: str | None = No
 
     for i, plan in plans:
         qui = plan.get("parlant", "narrateur")
+        if qui == "foule":  # plusieurs voix fixées qui lisent ensemble, légèrement décalées
+            pistes = []
+            for k, membre in enumerate(script.get("foule", FOULE)):
+                a, sr = lire(membre, plan.get("prononciation", plan["texte"]), plan)
+                pistes.append(np.concatenate([np.zeros(int(0.06 * k * sr), dtype=np.float32), np.asarray(a, dtype=np.float32)]))
+            n = max(len(a) for a in pistes)
+            mix = sum(np.pad(a, (0, n - len(a))) for a in pistes) / len(pistes) * 1.6
+            sf.write(str(sortie / f"{i}.wav"), mix, sr)
+            json.dump({"plan": i, "parlant": "foule", "moteur": moteur, "attendu": plan["texte"], "entendu": "(foule, non contrôlé)",
+                       "score": 1.0, "prise": 1}, open(sortie / f"{i}.json", "w"), ensure_ascii=False)
+            continue
         if not (VOIX / f"{qui}.wav").exists():
             raise SystemExit(f"Pas de voix fixée pour « {qui} » (voix/personnages/{qui}.wav)")
         texte = plan.get("prononciation", plan["texte"])
@@ -102,6 +115,13 @@ def lignes(script_path: str, moteur: str, dossier: str, tranche: str | None = No
         sf.write(str(sortie / f"{i}.wav"), a, sr)
         json.dump({"plan": i, "parlant": qui, "moteur": moteur, "attendu": plan["texte"], "entendu": entendu,
                    "score": round(s, 2), "prise": prise}, open(sortie / f"{i}.json", "w"), ensure_ascii=False)
+
+
+def voix_manquantes(script: dict) -> list[str]:
+    qui = {p.get("parlant", "narrateur") for p in script["plans"]}
+    if "foule" in qui:
+        qui = (qui - {"foule"}) | set(script.get("foule", FOULE))
+    return sorted(q for q in qui if not (VOIX / f"{q}.wav").exists())
 
 
 def charger(chemin: Path) -> np.ndarray:
@@ -161,7 +181,10 @@ def assembler(script_path: str, dossier: str, sortie: str):
 
 
 if __name__ == "__main__":
-    if sys.argv[1] == "lignes":
+    if sys.argv[1] == "verifier":  # code de sortie 1 + liste si des personnages n'ont pas de voix fixée
+        manque = voix_manquantes(json.loads(Path(sys.argv[2]).read_text()))
+        print(" ".join(manque)); sys.exit(1 if manque else 0)
+    elif sys.argv[1] == "lignes":
         lignes(sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5] if len(sys.argv) > 5 else None)
     else:
         assembler(sys.argv[2], sys.argv[3], sys.argv[4])

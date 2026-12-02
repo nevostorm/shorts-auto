@@ -1,4 +1,5 @@
-# Rendu complet d'une vidéo sur GitHub Actions : voix Piper -> image en morceaux parallèles -> assemblage MP4.
+# Rendu de l'image d'une vidéo + assemblage. Appelé par production.yml (voix Qwen fixées) : procédure normale.
+# Lancé seul (workflow_dispatch), il utilise l'ANCIENNE voix Piper (secours uniquement).
 # Lancement : onglet Actions > « Rendu d'une vidéo » > Run workflow, ou
 #   gh workflow run rendu.yml -f histoire=super-pouvoir
 # Résultat : artefact « video-<histoire> » (MP4 + planche de contrôle), conservé 14 jours.

@@ -28,25 +28,30 @@ lumière soignée (ombres douces, occlusion ambiante), décors détaillés et vi
 - `bash scripts/galerie.sh [chemin-chrome]` : une image par décor dans `out/g*.png` (props : `out/galerie-props.json`).
 - Compositions `PlancheExpressions` et `PlanchePoses` : toutes les expressions / tous les gestes sur une image.
 
-## Production d'une vidéo (procédure validée le 29/11)
-1. `python3 scripts/voix.py scripts/<histoire>.json out/<histoire>-props.json` (voix Piper, modèles dans voix-modeles/)
-2. `node scripts/planche.mjs out/<histoire>-props.json out/planche 0.3 [chrome]` puis vérifier chaque plan (PLANS=1,5 pour un sous-ensemble)
-3. Audio : `npx remotion render Short out/audio.wav --codec=wav --props=...`
-4. Image en morceaux < 2 h : `bash scripts/rendu-morceaux.sh props debut fin out/mN.mp4 [chrome]` (~45 min pour 35 s)
-5. Assemblage : concat ffmpeg des morceaux + piste audio
-
-### Rendu sur GitHub Actions (mis en place le 30/11) — procédure par défaut
-`gh workflow run rendu.yml -f histoire=<histoire> [-f morceaux=10]` : voix Piper, piste audio, image répartie sur N machines
-en parallèle, assemblage, contrôle du nombre d'images. Résultat : artefact `video-<histoire>` (MP4 + planches de contrôle
-une image / 2 s) + copie sur la branche `rendu/<histoire>` (écrasée à chaque rendu). Depuis une session Claude, les
-artefacts ne sont pas téléchargeables : `git fetch --depth 1 origin rendu/<histoire>` puis `git checkout FETCH_HEAD -- .` dans un dossier à part. Vérifier les planches avant d'envoyer à Pierre.
-Les musiques (hors dépôt) sont retirées automatiquement : la vidéo sort sans musique.
+## Production d'une vidéo (voix Qwen, en place depuis le 02/12) — procédure par défaut
+`gh workflow run production.yml -f histoire=<histoire> [-f etape=voix|complet] [-f morceaux=10]`
+(sans `gh` dans la session : modifier `scripts/a-rendre.txt` sur main et pousser → même workflow).
+1. Vérification : chaque personnage qui parle doit avoir une voix fixée (`voix/personnages/<perso>.wav`), sinon arrêt
+   avec la liste des manquants → casting d'abord (3 propositions, Pierre choisit).
+2. Voix : `scripts/voix_qwen.py` (clonage Qwen3 Base sur 4 machines ; plans `"emotion"` par Chatterbox ; meilleure prise
+   sur 3 selon Whisper ; `"parlant": "foule"` = plusieurs voix fixées mêlées). Résultat : branche `voix/<histoire>`
+   (MP3 + `rapport-voix.json` : relire les répliques au score < 0,85).
+3. Image + assemblage : `rendu.yml` appelé avec la voix préparée. Résultat : branche `rendu/<histoire>`
+   (`git fetch --depth 1 origin rendu/<histoire>` puis `git checkout FETCH_HEAD -- .` dans un dossier à part).
+   Vérifier les planches avant d'envoyer à Pierre. Musiques (hors dépôt) retirées : la vidéo sort sans musique.
+- Durées : voix ~30 min, image ~1 h pour 1 min 30 sur 10 machines.
+- Champs utiles du script : `prononciation` (texte lu, le sous-titre garde `texte`), `emotion` (0,3-1), `pauseApres`.
+  Le champ `voix` (réglages Piper) ne sert plus qu'à l'ancienne chaîne.
+- Ancienne chaîne Piper (secours) : `gh workflow run rendu.yml -f histoire=<histoire>` ou en local `scripts/voix.py`
+  puis `planche.mjs`, `remotion render`, `rendu-morceaux.sh`, concat ffmpeg.
+- Aperçu d'un plan : `node scripts/planche.mjs out/<histoire>-props.json out/planche 0.3 [chrome]` (PLANS=1,5 pour un sous-ensemble).
+- Ne jamais lancer une planche ou un autre rendu pendant un rendu de morceau en local.
 
 ## Feuille de route (décidée avec Pierre le 01/12) — À LIRE EN DÉBUT DE SESSION
 Objectif : base solide pour le long terme (monétisation TikTok), sans arrêter la chaîne.
 Organisation : production des vidéos sur `main` (outil actuel) ; migration Blender sur une branche `blender` ;
 une conversation par chantier. Pierre répond dès qu'un travail est terminé.
-Ordre : 1. voix Qwen → 2. rendu Blender → 3. squelette + animations Mixamo → 4. bible de la série → 5. épisode 1 de la série.
+Ordre : 1. voix Qwen (TERMINÉ le 02/12) → 2. rendu Blender → 3. squelette + animations Mixamo → 4. bible de la série → 5. épisode 1 de la série.
 
 ### 1. Voix : Qwen3-TTS (décidé le 01/12)
 - Essai comparatif à l'aveugle (branche `essais-voix`, script `scripts/essai_voix.py` sur la branche `essai-voix`) :
@@ -73,7 +78,10 @@ Ordre : 1. voix Qwen → 2. rendu Blender → 3. squelette + animations Mixamo �
   automatique de hauteur dans `casting_voix.py` (garçons 85-220 Hz, filles 160-260 Hz, régénération sinon).
   Références sans exclamations en rafale (elles rendent la voix criarde).
 - « Chaussette-Man » : écrire « Chaussette-Mane » ou « Chaussette-Manne » (testé avec Kevin, validé par Pierre).
-- Ensuite : refaire la voix d'une vidéo complète (super-pouvoir) pour validation sur une vraie vidéo, puis remplacer Piper.
+- 02/12 : super-pouvoir refait avec les voix fixées, validé par Pierre (« c'est super ») → Piper remplacé (production.yml).
+- Voix manquantes pour les anciens scripts : abonnes-ep1 (lina, mere, prof), cent-mots (cliente, pere, prof),
+  diplome-sport (coach, directeur), mariage (lea, frere-lea, mere-lea, pere, tante), menteurs (directeur, ines, mere, prof).
+  Casting : ajouter les personnages dans `CASTING` de `casting_voix.py`, remplir `CIBLES` de `casting-voix.yml`.
 
 ### 2. Rendu Blender + Cycles (essai du 01/12, branche `essai-blender`, `essais/blender/scene.py`)
 - Pierre a vu 3 comparaisons (place, chambre, gros plan). Gain net sur la lumière, les matières, la profondeur.
