@@ -115,6 +115,14 @@ def construire(lot, type_, couleur=None, base=None):
         B((0.5, 0.2, 0.5), (0, -0.4, 0), c="#3a2a1d")
         maille(geo.cylindre(0.06, 0.1, 0.3, 12), T(0, -0.15, 0), matiere("#f4c542", 0.25, 0.9))
         maille(geo.cylindre(0.3, 0.12, 0.45, 20), T(0, 0.2, 0), matiere("#f4c542", 0.25, 0.9))
+    elif type_ in ("table", "arbre"):
+        # mêmes meubles que les décors (Table de mobilier.tsx, Arbre de commun.tsx)
+        import briques
+        b = briques.Briques(lot)
+        b.pile = [base]
+        if type_ == "table":
+            briques.table(b, (0, 0, 0), (2.6, 2), 1.9, couleur or "#b98552")
+        else:
+            briques.arbre(b, (0, 0, 0), 9)
     else:
-        # « table » et « arbre » viennent des décors (étape 3)
-        raise NotImplementedError(f"objet {type_} : porté avec les décors")
+        raise ValueError(f"objet inconnu : {type_}")

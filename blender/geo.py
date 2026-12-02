@@ -78,12 +78,68 @@ def matiere(c, rugosite=0.75, metal=0.0, emission=None, force_emission=0.0, basi
     return m
 
 
+_BROUILLARD = {"couleur": "#ffffff", "pres": 1e8, "loin": 2e8}
+
+
+def regler_brouillard(couleur, pres, loin):
+    """Brouillard linéaire de three.js (THREE.Fog) : smoothstep(pres, loin, profondeur vue), vu par la caméra
+    seulement. Réglé par le décor ; vaut pour toutes les matières (groupe de nœuds partagé)."""
+    _BROUILLARD.update(couleur=couleur, pres=pres, loin=loin)
+    g = bpy.data.node_groups.get("brouillard")
+    if g:
+        _regler_groupe(g)
+
+
+def _regler_groupe(g):
+    g.nodes["couleur"].outputs[0].default_value = (*lineaire(_BROUILLARD["couleur"]), 1)
+    g.nodes["profondeur"].inputs["From Min"].default_value = _BROUILLARD["pres"]
+    g.nodes["profondeur"].inputs["From Max"].default_value = _BROUILLARD["loin"]
+
+
+def _groupe_brouillard():
+    g = bpy.data.node_groups.get("brouillard")
+    if g:
+        return g
+    g = bpy.data.node_groups.new("brouillard", "ShaderNodeTree")
+    g.interface.new_socket("Shader", in_out="INPUT", socket_type="NodeSocketShader")
+    g.interface.new_socket("Shader", in_out="OUTPUT", socket_type="NodeSocketShader")
+    n = g.nodes
+    ent = n.new("NodeGroupInput")
+    sor = n.new("NodeGroupOutput")
+    cam = n.new("ShaderNodeCameraData")
+    mr = n.new("ShaderNodeMapRange")
+    mr.name = "profondeur"
+    mr.interpolation_type = "SMOOTHSTEP"
+    lp = n.new("ShaderNodeLightPath")
+    mul = n.new("ShaderNodeMath")
+    mul.operation = "MULTIPLY"
+    coul = n.new("ShaderNodeRGB")
+    coul.name = "couleur"
+    em = n.new("ShaderNodeEmission")
+    mix = n.new("ShaderNodeMixShader")
+    g.links.new(cam.outputs["View Z Depth"], mr.inputs["Value"])
+    g.links.new(mr.outputs["Result"], mul.inputs[0])
+    g.links.new(lp.outputs["Is Camera Ray"], mul.inputs[1])
+    g.links.new(coul.outputs[0], em.inputs["Color"])
+    g.links.new(mul.outputs[0], mix.inputs["Fac"])
+    g.links.new(ent.outputs[0], mix.inputs[1])
+    g.links.new(em.outputs[0], mix.inputs[2])
+    g.links.new(mix.outputs[0], sor.inputs[0])
+    _regler_groupe(g)
+    return g
+
+
 def transparence(m):
     """Opacité réglable par objet : propriété « transparence » de l'objet (0 = opaque, 1 = invisible).
-    Une matière est partagée entre objets ; chaque objet garde sa propre valeur (opacite / fondu des plans)."""
+    Une matière est partagée entre objets ; chaque objet garde sa propre valeur (opacite / fondu des plans).
+    Ajoute aussi le brouillard du décor (avant la transparence : un objet invisible ne laisse pas de brume)."""
     nt = m.node_tree
     sortie = nt.nodes["Material Output"]
     shader = sortie.inputs["Surface"].links[0].from_socket
+    gb = nt.nodes.new("ShaderNodeGroup")
+    gb.node_tree = _groupe_brouillard()
+    nt.links.new(shader, gb.inputs[0])
+    shader = gb.outputs[0]
     attr = nt.nodes.new("ShaderNodeAttribute")
     attr.attribute_type = "OBJECT"
     attr.attribute_name = "transparence"
@@ -164,13 +220,14 @@ def bloc_arrondi(t, r, seg=4, coupes_y=()):
     return res
 
 
-def sphere(rayon, seg_l=24, seg_h=16):
-    cle = ("sphere", rayon, seg_l, seg_h)
+def sphere(rayon, seg_l=24, seg_h=16, theta=math.pi):
+    """Comme SphereGeometry ; `theta` = thetaLength (math.pi / 2 : demi-sphère haute)."""
+    cle = ("sphere", rayon, seg_l, seg_h, theta)
     if cle in _cache_formes:
         return _cache_formes[cle]
     V, N, F = [], [], []
     for i in range(seg_h + 1):
-        th = math.pi * i / seg_h
+        th = theta * i / seg_h
         for j in range(seg_l + 1):
             ph = 2 * math.pi * j / seg_l
             n = [-math.cos(ph) * math.sin(th), math.cos(th), math.sin(ph) * math.sin(th)]
@@ -186,16 +243,16 @@ def sphere(rayon, seg_l=24, seg_h=16):
     return res
 
 
-def cylindre(r_haut, r_bas, hauteur, seg=16, bouchons=True):
-    """Comme CylinderGeometry (axe y). r_haut = 0 donne un cône."""
-    cle = ("cyl", r_haut, r_bas, hauteur, seg, bouchons)
+def cylindre(r_haut, r_bas, hauteur, seg=16, bouchons=True, theta=2 * math.pi):
+    """Comme CylinderGeometry (axe y). r_haut = 0 donne un cône ; `theta` = thetaLength (depuis +z, vers +x)."""
+    cle = ("cyl", r_haut, r_bas, hauteur, seg, bouchons, theta)
     if cle in _cache_formes:
         return _cache_formes[cle]
     V, N, F = [], [], []
     h2 = hauteur / 2
     pente = (r_bas - r_haut) / hauteur
     for j in range(seg + 1):
-        a = 2 * math.pi * j / seg
+        a = theta * j / seg
         s, c = math.sin(a), math.cos(a)
         n = np.array([s, pente, c])
         n = n / np.linalg.norm(n)
@@ -211,23 +268,28 @@ def cylindre(r_haut, r_bas, hauteur, seg=16, bouchons=True):
             if rr <= 0:
                 continue
             base = len(V)
-            for j in range(seg):
-                a = 2 * math.pi * j / seg
+            n_b = seg if theta >= 2 * math.pi - 1e-6 else seg + 1
+            if n_b > seg:  # secteur : le centre ferme la part
+                V.append([0, y, 0])
+                N.append([0, ny, 0])
+            for j in range(seg if n_b == seg else seg + 1):
+                a = theta * j / seg
                 V.append([rr * math.sin(a), y, rr * math.cos(a)])
                 N.append([0, ny, 0])
-            f = list(range(base, base + seg))
+            f = list(range(base, len(V)))
             F.append(f if ny > 0 else f[::-1])
     res = (np.array(V), np.array(N), F)
     _cache_formes[cle] = res
     return res
 
 
-def tore(r, tube, seg_r=8, seg_t=24):
+def tore(r, tube, seg_r=8, seg_t=24, arc=2 * math.pi):
+    """Comme TorusGeometry (plan xy) ; `arc` = longueur de l'arc."""
     V, N, F = [], [], []
     for i in range(seg_r + 1):
         v = 2 * math.pi * i / seg_r
         for j in range(seg_t + 1):
-            u = 2 * math.pi * j / seg_t
+            u = arc * j / seg_t
             c = np.array([r * math.cos(u), r * math.sin(u), 0])
             p = np.array([(r + tube * math.cos(v)) * math.cos(u), (r + tube * math.cos(v)) * math.sin(u), tube * math.sin(v)])
             V.append(p)

@@ -8,6 +8,12 @@ import geo
 
 def nouvelle_scene():
     bpy.ops.wm.read_factory_settings(use_empty=True)
+    # les caches de matières et d'images pointent vers les données effacées : on les vide
+    geo._mats.clear()
+    import sys
+    if "briques" in sys.modules:
+        sys.modules["briques"]._speciales.clear()
+        sys.modules["briques"]._images.clear()
     return bpy.context.scene
 
 

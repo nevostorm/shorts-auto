@@ -121,7 +121,23 @@ Ordre : 1. voix Qwen (TERMINÉ le 02/12) → 2. rendu Blender → 3. squelette +
   → vidéo de 95 s (2 850 images) ≈ 23 h-machine ≈ 1 h 10 sur 20 machines. Repli possible : 4 éch. (≈ 40 min).
   Plan 1 complet (123 images) rendu avec ce réglage : 27-30 s/image, ≈ 1 h sur 2 cœurs ; côte à côte avec
   Remotion = même cadrage, même foule, même mouvement « monte ». À vérifier par Pierre : scintillement du débruitage.
-  Pas de brouillard de distance (portée 50-140 dans Remotion : invisible sur la place) ; à refaire pour les décors larges.
+  Brouillard de distance : fait à l'étape 3 (voir ci-dessous).
+- Étape 3 faite le 02/12 (À VALIDER par Pierre) : les 22 décors + tous les objets en Blender.
+  `briques.py` = commun.tsx + mobilier.tsx + textures.ts (textures dessinées en numpy, mêmes random() que Remotion ;
+  panneaux de texte en Poppins via skia) + lumières ; `decors.py` = cœur, rue, place(-nuit), mairie(-nuit),
+  boulangerie, salle-mariage, registre `DECORS` + `construire()` ; `decors_salles.py` = école, sport, intérieurs.
+  `objets.py` : table et arbre ajoutés ; `plan.py` rend maintenant `plan.objets` et `texteDecor`.
+  Conversions retenues : pointLight three (cd) → lampe Cycles 4π·cd W (decay ≠ 2 compensé) ; murs et plafond des
+  pièces sans ombre portée (comme Remotion, sinon le soleil ne rentre pas) ; meshBasicMaterial = émission vue par la
+  caméra seulement ; brouillard THREE.Fog (smoothstep sur la profondeur vue) dans chaque matière (groupe « brouillard ») ;
+  décors de nuit : vignette 0,45 + halo (bloom) en post-traitement ; fond des pièces vu au-dessus des murs : blanc dans
+  les pièces à plafonniers, noir sinon (constaté dans Remotion). Écart connu : Blender (Khronos Neutral) un peu plus saturé que Remotion (ACES),
+  surtout la nuit (cinéma nettement plus magenta).
+  Contrôle : `python blender/controle.py props|blender|planches` (voir l'en-tête du fichier) ; planches dans
+  `blender/controle/decors/<décor>.jpg` (Remotion à gauche, Blender à droite ; vue « decor » + plan « moyen ») et
+  `objets.jpg` ; script de contrôle : `blender/controle/decors/controle-decors.json`. Temps mesurés (2 cœurs, 1080p
+  8 éch.) : 38-90 s/image, moyenne 56 s (classe et foules les plus lents) — plus que les 29 s de la place seule.
+  Prochaine étape : 4 (chaîne GitHub Actions, option `moteur=blender`) après validation des planches par Pierre.
 
 ### Autres décisions en attente
 - Aperçus rapides : pour une correction, montrer seulement les plans modifiés (`PLANS=` de planche.mjs, ~1-3 min) avant le

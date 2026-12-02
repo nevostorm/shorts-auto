@@ -1,0 +1,760 @@
+{
+ "script": {
+  "titre": "controle-decors",
+  "personnages": {
+   "heros": {
+    "peau": "#eab892",
+    "haut": "#e74c3c",
+    "typeHaut": "sweat",
+    "bas": "#23283c",
+    "cheveux": "#4a2f1d",
+    "coiffure": "courte"
+   }
+  },
+  "plans": [
+   {
+    "texte": "x",
+    "decor": "rue-jour",
+    "cadrage": "decor",
+    "mouvement": "fixe",
+    "flash": false,
+    "personnages": []
+   },
+   {
+    "texte": "x",
+    "decor": "rue-jour",
+    "cadrage": "moyen",
+    "mouvement": "fixe",
+    "flash": false,
+    "personnages": [
+     {
+      "id": "heros",
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "expression": "content"
+     }
+    ]
+   },
+   {
+    "texte": "x",
+    "decor": "rue-nuit",
+    "cadrage": "decor",
+    "mouvement": "fixe",
+    "flash": false,
+    "personnages": []
+   },
+   {
+    "texte": "x",
+    "decor": "rue-nuit",
+    "cadrage": "moyen",
+    "mouvement": "fixe",
+    "flash": false,
+    "personnages": [
+     {
+      "id": "heros",
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "expression": "content"
+     }
+    ]
+   },
+   {
+    "texte": "x",
+    "decor": "classe",
+    "cadrage": "decor",
+    "mouvement": "fixe",
+    "flash": false,
+    "personnages": []
+   },
+   {
+    "texte": "x",
+    "decor": "classe",
+    "cadrage": "moyen",
+    "mouvement": "fixe",
+    "flash": false,
+    "personnages": [
+     {
+      "id": "heros",
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "expression": "content"
+     }
+    ]
+   },
+   {
+    "texte": "x",
+    "decor": "cour",
+    "cadrage": "decor",
+    "mouvement": "fixe",
+    "flash": false,
+    "personnages": []
+   },
+   {
+    "texte": "x",
+    "decor": "cour",
+    "cadrage": "moyen",
+    "mouvement": "fixe",
+    "flash": false,
+    "personnages": [
+     {
+      "id": "heros",
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "expression": "content"
+     }
+    ]
+   },
+   {
+    "texte": "x",
+    "decor": "cour-foule",
+    "cadrage": "decor",
+    "mouvement": "fixe",
+    "flash": false,
+    "personnages": []
+   },
+   {
+    "texte": "x",
+    "decor": "cour-foule",
+    "cadrage": "moyen",
+    "mouvement": "fixe",
+    "flash": false,
+    "personnages": [
+     {
+      "id": "heros",
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "expression": "content"
+     }
+    ]
+   },
+   {
+    "texte": "x",
+    "decor": "cantine",
+    "cadrage": "decor",
+    "mouvement": "fixe",
+    "flash": false,
+    "personnages": []
+   },
+   {
+    "texte": "x",
+    "decor": "cantine",
+    "cadrage": "moyen",
+    "mouvement": "fixe",
+    "flash": false,
+    "personnages": [
+     {
+      "id": "heros",
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "expression": "content"
+     }
+    ]
+   },
+   {
+    "texte": "x",
+    "decor": "mairie",
+    "cadrage": "decor",
+    "mouvement": "fixe",
+    "flash": false,
+    "personnages": []
+   },
+   {
+    "texte": "x",
+    "decor": "mairie",
+    "cadrage": "moyen",
+    "mouvement": "fixe",
+    "flash": false,
+    "personnages": [
+     {
+      "id": "heros",
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "expression": "content"
+     }
+    ]
+   },
+   {
+    "texte": "x",
+    "decor": "mairie-nuit",
+    "cadrage": "decor",
+    "mouvement": "fixe",
+    "flash": false,
+    "personnages": []
+   },
+   {
+    "texte": "x",
+    "decor": "mairie-nuit",
+    "cadrage": "moyen",
+    "mouvement": "fixe",
+    "flash": false,
+    "personnages": [
+     {
+      "id": "heros",
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "expression": "content"
+     }
+    ]
+   },
+   {
+    "texte": "x",
+    "decor": "salle-mariage",
+    "cadrage": "decor",
+    "mouvement": "fixe",
+    "flash": false,
+    "personnages": []
+   },
+   {
+    "texte": "x",
+    "decor": "salle-mariage",
+    "cadrage": "moyen",
+    "mouvement": "fixe",
+    "flash": false,
+    "personnages": [
+     {
+      "id": "heros",
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "expression": "content"
+     }
+    ]
+   },
+   {
+    "texte": "x",
+    "decor": "boulangerie",
+    "cadrage": "decor",
+    "mouvement": "fixe",
+    "flash": false,
+    "personnages": []
+   },
+   {
+    "texte": "x",
+    "decor": "boulangerie",
+    "cadrage": "moyen",
+    "mouvement": "fixe",
+    "flash": false,
+    "personnages": [
+     {
+      "id": "heros",
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "expression": "content"
+     }
+    ]
+   },
+   {
+    "texte": "x",
+    "decor": "place",
+    "cadrage": "decor",
+    "mouvement": "fixe",
+    "flash": false,
+    "personnages": []
+   },
+   {
+    "texte": "x",
+    "decor": "place",
+    "cadrage": "moyen",
+    "mouvement": "fixe",
+    "flash": false,
+    "personnages": [
+     {
+      "id": "heros",
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "expression": "content"
+     }
+    ]
+   },
+   {
+    "texte": "x",
+    "decor": "place-nuit",
+    "cadrage": "decor",
+    "mouvement": "fixe",
+    "flash": false,
+    "personnages": []
+   },
+   {
+    "texte": "x",
+    "decor": "place-nuit",
+    "cadrage": "moyen",
+    "mouvement": "fixe",
+    "flash": false,
+    "personnages": [
+     {
+      "id": "heros",
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "expression": "content"
+     }
+    ]
+   },
+   {
+    "texte": "x",
+    "decor": "chambre",
+    "cadrage": "decor",
+    "mouvement": "fixe",
+    "flash": false,
+    "personnages": []
+   },
+   {
+    "texte": "x",
+    "decor": "chambre",
+    "cadrage": "moyen",
+    "mouvement": "fixe",
+    "flash": false,
+    "personnages": [
+     {
+      "id": "heros",
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "expression": "content"
+     }
+    ]
+   },
+   {
+    "texte": "x",
+    "decor": "chambre-nuit",
+    "cadrage": "decor",
+    "mouvement": "fixe",
+    "flash": false,
+    "personnages": []
+   },
+   {
+    "texte": "x",
+    "decor": "chambre-nuit",
+    "cadrage": "moyen",
+    "mouvement": "fixe",
+    "flash": false,
+    "personnages": [
+     {
+      "id": "heros",
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "expression": "content"
+     }
+    ]
+   },
+   {
+    "texte": "x",
+    "decor": "salon",
+    "cadrage": "decor",
+    "mouvement": "fixe",
+    "flash": false,
+    "personnages": []
+   },
+   {
+    "texte": "x",
+    "decor": "salon",
+    "cadrage": "moyen",
+    "mouvement": "fixe",
+    "flash": false,
+    "personnages": [
+     {
+      "id": "heros",
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "expression": "content"
+     }
+    ]
+   },
+   {
+    "texte": "x",
+    "decor": "salon-nuit",
+    "cadrage": "decor",
+    "mouvement": "fixe",
+    "flash": false,
+    "personnages": []
+   },
+   {
+    "texte": "x",
+    "decor": "salon-nuit",
+    "cadrage": "moyen",
+    "mouvement": "fixe",
+    "flash": false,
+    "personnages": [
+     {
+      "id": "heros",
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "expression": "content"
+     }
+    ]
+   },
+   {
+    "texte": "x",
+    "decor": "cinema",
+    "cadrage": "decor",
+    "mouvement": "fixe",
+    "flash": false,
+    "personnages": []
+   },
+   {
+    "texte": "x",
+    "decor": "cinema",
+    "cadrage": "moyen",
+    "mouvement": "fixe",
+    "flash": false,
+    "personnages": [
+     {
+      "id": "heros",
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "expression": "content"
+     }
+    ]
+   },
+   {
+    "texte": "x",
+    "decor": "cinema-ecran",
+    "cadrage": "decor",
+    "mouvement": "fixe",
+    "flash": false,
+    "personnages": []
+   },
+   {
+    "texte": "x",
+    "decor": "cinema-ecran",
+    "cadrage": "moyen",
+    "mouvement": "fixe",
+    "flash": false,
+    "personnages": [
+     {
+      "id": "heros",
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "expression": "content"
+     }
+    ]
+   },
+   {
+    "texte": "x",
+    "decor": "maternite",
+    "cadrage": "decor",
+    "mouvement": "fixe",
+    "flash": false,
+    "personnages": []
+   },
+   {
+    "texte": "x",
+    "decor": "maternite",
+    "cadrage": "moyen",
+    "mouvement": "fixe",
+    "flash": false,
+    "personnages": [
+     {
+      "id": "heros",
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "expression": "content"
+     }
+    ]
+   },
+   {
+    "texte": "x",
+    "decor": "gymnase",
+    "cadrage": "decor",
+    "mouvement": "fixe",
+    "flash": false,
+    "personnages": []
+   },
+   {
+    "texte": "x",
+    "decor": "gymnase",
+    "cadrage": "moyen",
+    "mouvement": "fixe",
+    "flash": false,
+    "personnages": [
+     {
+      "id": "heros",
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "expression": "content"
+     }
+    ]
+   },
+   {
+    "texte": "x",
+    "decor": "stade",
+    "cadrage": "decor",
+    "mouvement": "fixe",
+    "flash": false,
+    "personnages": []
+   },
+   {
+    "texte": "x",
+    "decor": "stade",
+    "cadrage": "moyen",
+    "mouvement": "fixe",
+    "flash": false,
+    "personnages": [
+     {
+      "id": "heros",
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "expression": "content"
+     }
+    ]
+   },
+   {
+    "texte": "x",
+    "decor": "bibliotheque",
+    "cadrage": "decor",
+    "mouvement": "fixe",
+    "flash": false,
+    "personnages": []
+   },
+   {
+    "texte": "x",
+    "decor": "bibliotheque",
+    "cadrage": "moyen",
+    "mouvement": "fixe",
+    "flash": false,
+    "personnages": [
+     {
+      "id": "heros",
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "expression": "content"
+     }
+    ]
+   },
+   {
+    "texte": "x",
+    "decor": "cour",
+    "cadrage": "plongee",
+    "mouvement": "fixe",
+    "zoom": 1.25,
+    "flash": false,
+    "personnages": [],
+    "objets": [
+     {
+      "type": "cadeau",
+      "position": [
+       -3.75,
+       0.6,
+       1.5
+      ]
+     },
+     {
+      "type": "livre",
+      "position": [
+       -2.25,
+       0.6,
+       1.5
+      ]
+     },
+     {
+      "type": "ballon",
+      "position": [
+       -0.75,
+       0.6,
+       1.5
+      ]
+     },
+     {
+      "type": "basket",
+      "position": [
+       0.75,
+       0.6,
+       1.5
+      ]
+     },
+     {
+      "type": "telephone",
+      "position": [
+       2.25,
+       0.6,
+       1.5
+      ]
+     },
+     {
+      "type": "ecrin",
+      "position": [
+       3.75,
+       0.6,
+       1.5
+      ]
+     },
+     {
+      "type": "diplome",
+      "position": [
+       -3.75,
+       0.6,
+       -0.10000000000000009
+      ]
+     },
+     {
+      "type": "bouquet",
+      "position": [
+       -2.25,
+       0.6,
+       -0.10000000000000009
+      ]
+     },
+     {
+      "type": "pancarte",
+      "position": [
+       -0.75,
+       0.6,
+       -0.10000000000000009
+      ]
+     },
+     {
+      "type": "trophee",
+      "position": [
+       0.75,
+       0.6,
+       -0.10000000000000009
+      ]
+     },
+     {
+      "type": "grille-pain",
+      "position": [
+       2.25,
+       0.6,
+       -0.10000000000000009
+      ]
+     },
+     {
+      "type": "miroir",
+      "position": [
+       3.75,
+       0.6,
+       -0.10000000000000009
+      ]
+     },
+     {
+      "type": "chaussette",
+      "position": [
+       -3.75,
+       0.6,
+       -1.7000000000000002
+      ]
+     },
+     {
+      "type": "bonbons",
+      "position": [
+       -2.25,
+       0.6,
+       -1.7000000000000002
+      ]
+     },
+     {
+      "type": "baguette",
+      "position": [
+       -0.75,
+       0.6,
+       -1.7000000000000002
+      ]
+     },
+     {
+      "type": "echiquier",
+      "position": [
+       0.75,
+       0.6,
+       -1.7000000000000002
+      ]
+     },
+     {
+      "type": "reglement",
+      "position": [
+       2.25,
+       0.6,
+       -1.7000000000000002
+      ]
+     },
+     {
+      "type": "porte",
+      "position": [
+       -3.5,
+       0,
+       -4
+      ]
+     },
+     {
+      "type": "arbre",
+      "position": [
+       0,
+       0,
+       -4.5
+      ]
+     },
+     {
+      "type": "table",
+      "position": [
+       3.5,
+       0,
+       -3.6
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

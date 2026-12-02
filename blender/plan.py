@@ -29,6 +29,8 @@ from PIL import Image
 import geo
 import rendu
 import decors
+import objets
+from geo import T, R, S
 from hasard import random
 from personnage import Personnage
 from poses import pose_de, melange
@@ -213,6 +215,20 @@ def _smoothstep(e0, e1, x):
     return t * t * (3 - 2 * t)
 
 
+def halo(rgb, intensite, seuil=0.8, lissage=0.025):
+    """Bloom de Scene.tsx (luminanceThreshold 0.8, mipmapBlur) : les zones très claires débordent en halo."""
+    from PIL import ImageFilter
+    lum = rgb @ np.array([0.2126, 0.7152, 0.0722])
+    masque = _smoothstep(seuil, seuil + lissage, lum)[..., None]
+    clair = Image.fromarray((np.clip(rgb * masque, 0, 1) * 255 + 0.5).astype(np.uint8))
+    h = rgb.shape[0]
+    flou = np.zeros_like(rgb)
+    rayons = [h / 1920 * r for r in (6, 12, 24, 48, 96)]
+    for r in rayons:
+        flou += np.asarray(clair.filter(ImageFilter.GaussianBlur(r)), dtype=np.float32) / 255
+    return rgb + intensite * flou / len(rayons) * 2
+
+
 def vignette(rgb, offset=0.35, sombre=0.22):
     h, w = rgb.shape[:2]
     y, x = np.mgrid[0:h, 0:w]
@@ -234,9 +250,16 @@ class RenduPlan:
         self.scene = rendu.nouvelle_scene()
         col = self.scene.collection
         t0 = time.time()
-        fab = decors.DECORS[self.plan["decor"]]
-        self.decor = fab(self.scene, col, foule_animee=not reglages.get("foule_figee"),
-                         n_visage_foule=reglages.get("visage_foule", 256))
+        self.decor = decors.construire(self.plan["decor"], self.scene, col, texte=self.plan.get("texteDecor"),
+                                       foule_animee=not reglages.get("foule_figee"),
+                                       n_visage_foule=reglages.get("visage_foule", 256))
+        # objets posés dans le décor (plan.objets) : un seul lot statique
+        if self.plan.get("objets"):
+            lot = geo.Lot("objets")
+            for o in self.plan["objets"]:
+                base = T(*o["position"]) @ R(0, math.radians(o.get("rotationY", 0)), 0) @ S(o.get("taille", 1))
+                objets.construire(lot, o["type"], o.get("couleur"), base)
+            lot.objet(col)
         self.persos = {}
         for p in self.plan["personnages"]:
             self.persos[p["id"]] = Personnage(p["id"], script["personnages"].get(p["id"], {}), col,
@@ -309,8 +332,11 @@ class RenduPlan:
         if im.size != (L, H):
             im = im.resize((L, H), Image.LANCZOS)
         rgb = np.asarray(im, dtype=np.float32) / 255
+        nuit = self.decor.nuit
+        if nuit and self.r.get("halo", True):
+            rgb = halo(rgb, 0.9)
         if self.r.get("vignette", True):
-            rgb = vignette(rgb)
+            rgb = vignette(rgb, sombre=0.45 if nuit else 0.22)
         Image.fromarray((np.clip(rgb, 0, 1) * 255 + 0.5).astype(np.uint8)).save(chemin)
         Path(tmp).unlink()
         return dt
