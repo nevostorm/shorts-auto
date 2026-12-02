@@ -32,6 +32,9 @@ jobs:
       emotion: ${{ steps.p.outputs.emotion }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -q numpy
       - id: p
         env:
           H: ${{ inputs.histoire }}
