@@ -171,6 +171,26 @@ const Fontaine: React.FC<{ p: V3 }> = ({ p }) => (
   </group>
 );
 
+// écarte les figurants trop proches (sinon deux têtes fusionnent) ; même calcul dans blender/decors.py
+const ecarter = (gens: { x: number; z: number }[], min: number) => {
+  for (let passe = 0; passe < 10; passe++) {
+    for (let i = 0; i < gens.length; i++) {
+      for (let j = i + 1; j < gens.length; j++) {
+        const dx = gens[j].x - gens[i].x;
+        const dz = gens[j].z - gens[i].z;
+        const d = Math.hypot(dx, dz) || 1e-6;
+        if (d < min) {
+          const k = (min - d) / 2 / d;
+          gens[i].x -= dx * k;
+          gens[i].z -= dz * k;
+          gens[j].x += dx * k;
+          gens[j].z += dz * k;
+        }
+      }
+    }
+  }
+};
+
 const EXPRESSIONS_FOULE: Expression[] = ["content", "rire", "surpris", "neutre", "content"];
 
 export const Place: React.FC<{ nuit?: boolean; foule?: number; humeurFoule?: Expression }> = ({ nuit, foule = 16, humeurFoule }) => {
@@ -186,6 +206,7 @@ export const Place: React.FC<{ nuit?: boolean; foule?: number; humeurFoule?: Exp
       anim: random(`pn${i}`) > 0.8 ? ("bras-leves" as const) : ("idle" as const),
     };
   });
+  ecarter(gens, 1.7);
   return (
     <>
       {nuit ? <Ciel haut="#050814" horizon="#1b2240" brouillard={[30, 90]} /> : <Ciel haut="#4d9fea" horizon="#d4ebfa" brouillard={[50, 140]} />}

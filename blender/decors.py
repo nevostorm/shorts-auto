@@ -312,6 +312,21 @@ class Foule:
         self._pose = True
 
 
+def ecarter(gens, mini):
+    """Écarte les figurants trop proches (sinon deux têtes fusionnent) ; même calcul que ecarter() de Ville.tsx."""
+    for _ in range(10):
+        for i in range(len(gens)):
+            for j in range(i + 1, len(gens)):
+                xi, _, zi = gens[i]["pos"]
+                xj, _, zj = gens[j]["pos"]
+                dx, dz = xj - xi, zj - zi
+                d = math.hypot(dx, dz) or 1e-6
+                if d < mini:
+                    k = (mini - d) / 2 / d
+                    gens[i]["pos"] = (xi - dx * k, 0, zi - dz * k)
+                    gens[j]["pos"] = (xj + dx * k, 0, zj + dz * k)
+
+
 EXPRESSIONS_FOULE = ["content", "rire", "surpris", "neutre", "content"]
 
 
@@ -363,6 +378,7 @@ def place(scene, collection, nuit=False, foule=16, humeur=None, reglages=None, n
             "expr": humeur or EXPRESSIONS_FOULE[int(random(f"pe{i}") * len(EXPRESSIONS_FOULE))],
             "anim": "bras-leves" if random(f"pn{i}") > 0.8 else "idle",
         })
+    ecarter(gens, 1.7)
     if gens:
         d.foule = Foule(collection, gens, n_visage_foule, foule_animee)
     return d
