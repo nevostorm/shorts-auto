@@ -1,0 +1,679 @@
+{
+ "titre": "Dans mon monde, chaque mot coûte 1 €. J'en ai 5 par semaine 💬",
+ "personnages": {
+  "heros": {
+   "peau": "#eab892",
+   "haut": "#348ed7",
+   "typeHaut": "sweat",
+   "bas": "#23283c",
+   "cheveux": "#5a3a22",
+   "coiffure": "boucles"
+  },
+  "sarah": {
+   "peau": "#f0c9a8",
+   "haut": "#9b59b6",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#a0442b",
+   "coiffure": "longue"
+  },
+  "kevin": {
+   "peau": "#f0c9a8",
+   "haut": "#2ecc71",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#3b2a1a",
+   "coiffure": "courte",
+   "accessoires": [
+    "casquette"
+   ]
+  },
+  "maire": {
+   "peau": "#e8b996",
+   "haut": "#2c3e50",
+   "typeHaut": "costume",
+   "bas": "#2c3e50",
+   "cheveux": "#9a9a9a",
+   "coiffure": "courte",
+   "accessoires": [
+    "echarpe-maire",
+    "moustache"
+   ]
+  },
+  "boulangere": {
+   "peau": "#d9a27c",
+   "haut": "#fafafa",
+   "typeHaut": "chemise",
+   "bas": "#8a2d45",
+   "cheveux": "#7a4a26",
+   "coiffure": "chignon"
+  }
+ },
+ "voix": {
+  "narrateur": {
+   "modele": "fr_FR-tom-medium",
+   "vitesse": 1.05
+  },
+  "heros": {
+   "modele": "fr_FR-tom-medium",
+   "vitesse": 1.0
+  },
+  "sarah": {
+   "modele": "fr_FR-siwis-medium",
+   "vitesse": 1.03
+  },
+  "maire": {
+   "modele": "fr_FR-upmc-medium",
+   "locuteur": 1,
+   "vitesse": 1.05
+  },
+  "kevin": {
+   "modele": "fr_FR-tom-medium",
+   "hauteur": 2,
+   "vitesse": 0.95
+  },
+  "boulangere": {
+   "modele": "fr_FR-upmc-medium",
+   "locuteur": 0
+  }
+ },
+ "plans": [
+  {
+   "texte": "Dans mon monde, chaque mot prononcé à voix haute coûte un euro.",
+   "decor": "place",
+   "cadrage": "decor",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      3
+     ],
+     "expression": "determine"
+    }
+   ],
+   "mouvement": "monte",
+   "texteEcran": "1 MOT = 1 €"
+  },
+  {
+   "texte": "Prélevé directement sur ton compte. À zéro euro, ta bouche reste fermée.",
+   "decor": "place",
+   "cadrage": "moyen",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      1
+     ],
+     "anim": "haussement",
+     "expression": "gene"
+    }
+   ],
+   "sons": [
+    {
+     "son": "pop",
+     "a": 0.2,
+     "volume": 0.35
+    }
+   ],
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Penser, heureusement, c'est gratuit. Là, par exemple, je pense.",
+   "decor": "place",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      1
+     ],
+     "expression": "malicieux"
+    }
+   ],
+   "mouvement": "avant",
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Les riches, eux, parlent toute la journée.",
+   "decor": "cour",
+   "cadrage": "moyen",
+   "personnages": [
+    {
+     "id": "kevin",
+     "position": [
+      1.4,
+      0,
+      0
+     ],
+     "anim": "telephone",
+     "tient": "telephone",
+     "expression": "fier"
+    },
+    {
+     "id": "heros",
+     "position": [
+      -1.6,
+      0,
+      0.6
+     ],
+     "regardeVers": "kevin",
+     "expression": "neutre"
+    }
+   ]
+  },
+  {
+   "texte": "Salut tout le monde ! Mon week-end était incroyable, je vous raconte tout !",
+   "decor": "cour",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "kevin",
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "anim": "bras-leves",
+     "expression": "content"
+    }
+   ],
+   "parlant": "kevin",
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Douze mots. Douze euros. Juste pour dire bonjour.",
+   "decor": "cour",
+   "cadrage": "moyen",
+   "personnages": [
+    {
+     "id": "kevin",
+     "position": [
+      1.4,
+      0,
+      0
+     ],
+     "regardeVers": "heros",
+     "anim": "mains-hanches",
+     "expression": "fier"
+    },
+    {
+     "id": "heros",
+     "position": [
+      -1.6,
+      0,
+      0.6
+     ],
+     "regardeVers": "kevin",
+     "expression": "choque"
+    }
+   ],
+   "texteEcran": "-12 €",
+   "sons": [
+    {
+     "son": "pop",
+     "a": 0.1,
+     "volume": 0.35
+    }
+   ],
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Le maire, lui, fait des discours d'une heure.",
+   "decor": "place",
+   "cadrage": "large",
+   "personnages": [
+    {
+     "id": "maire",
+     "position": [
+      0,
+      0,
+      0.5
+     ],
+     "anim": "bras-leves",
+     "expression": "fier",
+     "tient": "reglement"
+    }
+   ],
+   "mouvement": "avant"
+  },
+  {
+   "texte": "Chers habitants, chères habitantes, aujourd'hui, je vais vous parler pendant une heure.",
+   "decor": "place",
+   "cadrage": "contre-plongee",
+   "personnages": [
+    {
+     "id": "maire",
+     "position": [
+      0,
+      0,
+      0.5
+     ],
+     "anim": "pointe",
+     "expression": "fier"
+    }
+   ],
+   "parlant": "maire",
+   "sons": [
+    {
+     "son": "applaudissements",
+     "a": 0.85,
+     "volume": 0.3
+    }
+   ],
+   "pauseApres": 0.4
+  },
+  {
+   "texte": "Moi, j'ai cinq euros d'argent de poche par semaine. Donc cinq mots.",
+   "decor": "chambre",
+   "cadrage": "large",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      1
+     ],
+     "anim": "haussement",
+     "expression": "triste"
+    }
+   ],
+   "texteEcran": "5 MOTS",
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Alors je parle avec les mains.",
+   "decor": "classe",
+   "cadrage": "moyen",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      1
+     ],
+     "anim": "salut",
+     "expression": "content"
+    }
+   ]
+  },
+  {
+   "texte": "Oui, non, j'ai faim, j'ai oublié mes devoirs. Je maîtrise.",
+   "decor": "classe",
+   "cadrage": "large",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      1
+     ],
+     "anim": "pointe",
+     "expression": "malicieux"
+    }
+   ],
+   "mouvement": "orbite",
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Ce lundi, j'ai fait une folie à la boulangerie.",
+   "decor": "boulangerie",
+   "cadrage": "trois-quarts",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -1.6,
+      0,
+      -0.8
+     ],
+     "regardeVers": "boulangere",
+     "expression": "determine"
+    },
+    {
+     "id": "boulangere",
+     "position": [
+      1.4,
+      0,
+      -4.7
+     ],
+     "regardeVers": "heros",
+     "expression": "neutre"
+    }
+   ]
+  },
+  {
+   "texte": "Une baguette.",
+   "decor": "boulangerie",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      -0.8
+     ],
+     "anim": "tend",
+     "expression": "fier"
+    }
+   ],
+   "parlant": "heros",
+   "pauseApres": 0.4
+  },
+  {
+   "texte": "Pas de « s'il vous plaît ». Trop cher. La boulangère a répondu avec ses doigts.",
+   "decor": "boulangerie",
+   "cadrage": "trois-quarts",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -1.6,
+      0,
+      -0.8
+     ],
+     "regardeVers": "boulangere",
+     "expression": "gene"
+    },
+    {
+     "id": "boulangere",
+     "position": [
+      1.4,
+      0,
+      -4.7
+     ],
+     "regardeVers": "heros",
+     "anim": "tend",
+     "tient": "baguette",
+     "expression": "malicieux"
+    }
+   ],
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Deux mots, plus un euro de pain. Il me restait deux euros pour la semaine.",
+   "decor": "rue-jour",
+   "cadrage": "moyen",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      1
+     ],
+     "anim": "marche",
+     "tient": "baguette",
+     "expression": "gene"
+    }
+   ],
+   "texteEcran": "2 €",
+   "sons": [
+    {
+     "son": "pop",
+     "a": 0.1,
+     "volume": 0.35
+    }
+   ],
+   "mouvement": "arriere",
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Et puis, il y a Sarah.",
+   "decor": "cour",
+   "cadrage": "moyen",
+   "personnages": [
+    {
+     "id": "sarah",
+     "position": [
+      1.2,
+      0,
+      0.5
+     ],
+     "anim": "lit",
+     "tient": "livre",
+     "expression": "neutre"
+    }
+   ],
+   "mouvement": "avant"
+  },
+  {
+   "texte": "Sarah n'a qu'un euro par semaine. Depuis la rentrée, je ne l'ai jamais entendue parler.",
+   "decor": "cour",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "sarah",
+     "position": [
+      0,
+      0,
+      0.5
+     ],
+     "expression": "content"
+    }
+   ],
+   "cible": "sarah",
+   "mouvement": "orbite",
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Ni à moi. Ni à personne.",
+   "decor": "cour",
+   "cadrage": "large",
+   "personnages": [
+    {
+     "id": "sarah",
+     "position": [
+      1.6,
+      0,
+      0.5
+     ],
+     "anim": "lit",
+     "tient": "livre",
+     "expression": "neutre"
+    },
+    {
+     "id": "heros",
+     "position": [
+      -1.8,
+      0,
+      1
+     ],
+     "regardeVers": "sarah",
+     "expression": "amoureux"
+    }
+   ],
+   "mouvement": "arriere",
+   "pauseApres": 0.4
+  },
+  {
+   "texte": "Ce vendredi, elle est venue vers moi.",
+   "decor": "cour",
+   "cadrage": "moyen",
+   "personnages": [
+    {
+     "id": "sarah",
+     "position": [
+      2.6,
+      0,
+      0.6
+     ],
+     "anim": "marche",
+     "expression": "determine",
+     "deplacement": {
+      "vers": [
+       1.2,
+       0,
+       0.8
+      ],
+      "fin": 0.8
+     }
+    },
+    {
+     "id": "heros",
+     "position": [
+      -1.2,
+      0,
+      0.8
+     ],
+     "regardeVers": "sarah",
+     "expression": "surpris"
+    }
+   ],
+   "sons": [
+    {
+     "son": "roulement",
+     "volume": 0.3
+    }
+   ]
+  },
+  {
+   "texte": "Depuis la rentrée, tu me fais rire sans dire un mot. Tous les jours, je t'ai regardé parler avec les mains. Alors j'ai économisé pour te dire : tu me plais.",
+   "decor": "cour",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "sarah",
+     "position": [
+      1.2,
+      0,
+      0.8
+     ],
+     "expression": "gene",
+     "reaction": {
+      "a": 0.8,
+      "expression": "amoureux"
+     }
+    }
+   ],
+   "cible": "sarah",
+   "parlant": "sarah",
+   "emotion": 0.6,
+   "pauseApres": 0.5
+  },
+  {
+   "texte": "Trente mots. Trente euros. Trente semaines d'économies.",
+   "decor": "cour",
+   "cadrage": "moyen",
+   "personnages": [
+    {
+     "id": "sarah",
+     "position": [
+      1.2,
+      0,
+      0.8
+     ],
+     "regardeVers": "heros",
+     "expression": "amoureux"
+    },
+    {
+     "id": "heros",
+     "position": [
+      -1.2,
+      0,
+      0.8
+     ],
+     "regardeVers": "sarah",
+     "expression": "choque"
+    }
+   ],
+   "texteEcran": "30 MOTS",
+   "mouvement": "avant",
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Il me restait deux euros. Exactement deux mots.",
+   "decor": "cour",
+   "cadrage": "tres-gros-plan",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -1.2,
+      0,
+      0.8
+     ],
+     "expression": "determine"
+    }
+   ],
+   "cible": "heros",
+   "mouvement": "avant",
+   "sons": [
+    {
+     "son": "roulement",
+     "volume": 0.3
+    }
+   ],
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Moi aussi.",
+   "decor": "cour",
+   "cadrage": "gros-plan",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -1.2,
+      0,
+      0.8
+     ],
+     "expression": "gene",
+     "reaction": {
+      "a": 0.6,
+      "expression": "amoureux"
+     }
+    }
+   ],
+   "cible": "heros",
+   "parlant": "heros",
+   "flash": true,
+   "sons": [
+    {
+     "son": "vrai",
+     "volume": 0.35
+    }
+   ],
+   "pauseApres": 0.5
+  },
+  {
+   "texte": "Zéro euro. Le meilleur achat de ma vie.",
+   "decor": "cour",
+   "cadrage": "large",
+   "personnages": [
+    {
+     "id": "sarah",
+     "position": [
+      1.2,
+      0,
+      0.8
+     ],
+     "regardeVers": "heros",
+     "expression": "amoureux"
+    },
+    {
+     "id": "heros",
+     "position": [
+      -1.2,
+      0,
+      0.8
+     ],
+     "regardeVers": "sarah",
+     "expression": "amoureux"
+    }
+   ],
+   "texteEcran": "0 €",
+   "mouvement": "orbite",
+   "pauseApres": 1.5
+  }
+ ]
+}
