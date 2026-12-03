@@ -1,0 +1,209 @@
+[
+ {
+  "plan": 0,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Kevin a deux mille abonnés. Et ils sont tous derrière lui.",
+  "entendu": "Kevin a 2000 abonnés et ils sont tous derrière lui.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 1,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Ici, quand quelqu'un s'abonne à toi, il te suit. En vrai. Partout. Tout le temps.",
+  "entendu": "Ici, quand quelqu'un s'abonne à toi, il te suit. En vrai, partout, tout le temps.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 2,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Kevin n'arrive même plus à entrer en classe.",
+  "entendu": "Kevin n'arrive même plus à entrer en classe.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 3,
+  "parlant": "kevin",
+  "moteur": "qwen",
+  "attendu": "Poussez-vous ! J'ai contrôle de maths !",
+  "entendu": "Poussez-vous, j'ai contrôle de maths.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 4,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Moi, j'ai trois abonnés.",
+  "entendu": "Moi j'ai trois abonnés",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 5,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Ma mère.",
+  "entendu": "Ma mère",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 6,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Hugo, mon meilleur ami.",
+  "entendu": "Hugo, mon meilleur ami.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 7,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Et un pigeon. Je ne sais toujours pas comment il a fait.",
+  "entendu": "Et un pigeon. Je ne sais toujours pas comment il a fait.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 8,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "En cours, ma mère s'assoit au fond. Elle prend des notes.",
+  "entendu": "En cours, ma mère s'assoit au fond. Elle prend des notes.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 9,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Un soir, je suis tombé de ma chaise en me filmant. J'ai posté sans faire exprès.",
+  "entendu": "Un soir, je suis tombé de ma chaise en me filmant. J'ai posté sans faire exprès.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 10,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Le lendemain matin : un million d'abonnés.",
+  "entendu": "Le lendemain matin, 1 million d'abonnés.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 11,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Toute la ville m'attendait devant la porte.",
+  "entendu": "Toute la ville m'attendait devant la porte.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 12,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Impossible d'aller où que ce soit.",
+  "entendu": "Impossible d'aller où que ce soit.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 13,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Au cinéma, toute la salle me regardait. Moi. Pas le film.",
+  "entendu": "Au cinéma, toute la salle me regardait. Moi, pas le film.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 14,
+  "parlant": "boulangere",
+  "moteur": "qwen",
+  "attendu": "Je n'ai pas un million de baguettes, moi !",
+  "entendu": "Je n'ai pas un million de baguettes, moi.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 15,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Même aux toilettes, j'avais du public.",
+  "entendu": "Même aux toilettes, j'avais du public.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 16,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Même Kevin a perdu un abonné. Il était passé chez moi.",
+  "entendu": "Même Kevin a perdu un abonné. Il était passé chez moi.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 17,
+  "parlant": "kevin",
+  "moteur": "qwen",
+  "attendu": "Mais comment t'as fait ?!",
+  "entendu": "Mais comment t'as fait ?",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 18,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Alors j'ai posté une deuxième vidéo.",
+  "entendu": "Alors, j'ai posté une deuxième vidéo.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 19,
+  "parlant": "heros",
+  "moteur": "qwen",
+  "attendu": "Arrêtez de me suivre, s'il vous plaît !",
+  "entendu": "Arrêtez de me suivre s'il vous plaît.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 20,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Deux millions de nouveaux abonnés.",
+  "entendu": "2 millions de nouveaux abonnés.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 21,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Un seul m'a écouté.",
+  "entendu": "Un seul m'a écouté.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 22,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Le pigeon s'est désabonné.",
+  "entendu": "Le pigeon s'est désabonné.",
+  "score": 1.0,
+  "prise": 1
+ }
+]
