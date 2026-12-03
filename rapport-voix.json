@@ -1,0 +1,218 @@
+[
+ {
+  "plan": 0,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Dans mon monde, chaque mot prononcé à voix haute coûte un euro.",
+  "entendu": "Dans mon monde, chaque mot prononcé à voix haute coûte un euro.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 1,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Prélevé directement sur ton compte. À zéro euro, ta bouche reste fermée.",
+  "entendu": "prélevez directement sur ton compte. À 0 €, ta bouche reste fermée.",
+  "score": 0.87,
+  "prise": 1
+ },
+ {
+  "plan": 2,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Penser, heureusement, c'est gratuit. Là, par exemple, je pense.",
+  "entendu": "Pensez heureusement, c'est gratuit. Là, par exemple, je pense...",
+  "score": 0.9,
+  "prise": 1
+ },
+ {
+  "plan": 3,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Les riches, eux, parlent toute la journée.",
+  "entendu": "Les riches, eux, parlent toute la journée.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 4,
+  "parlant": "kevin",
+  "moteur": "qwen",
+  "attendu": "Salut tout le monde ! Mon week-end était incroyable, je vous raconte tout !",
+  "entendu": "Salut tout le monde ! Mon week-end était incroyable, je vous raconte tout !",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 5,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Douze mots. Douze euros. Juste pour dire bonjour.",
+  "entendu": "Douze mots, douze euros, juste pour dire bonjour.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 6,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Le maire, lui, fait des discours d'une heure.",
+  "entendu": "Le maire, lui, fait des discours d'une heure.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 7,
+  "parlant": "maire",
+  "moteur": "qwen",
+  "attendu": "Chers habitants, chères habitantes, aujourd'hui, je vais vous parler pendant une heure.",
+  "entendu": "Chers habitants, chers habitantes, aujourd'hui je vais vous parler pendant une heure.",
+  "score": 0.92,
+  "prise": 1
+ },
+ {
+  "plan": 8,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Moi, j'ai cinq euros d'argent de poche par semaine. Donc cinq mots.",
+  "entendu": "Moi, j'ai 5 euros d'argent de poche par semaine. Donc, 5 mots.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 9,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Alors je parle avec les mains.",
+  "entendu": "Alors je parle avec les mains.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 10,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Oui, non, j'ai faim, j'ai oublié mes devoirs. Je maîtrise.",
+  "entendu": "Oui, non, j'ai faim. J'ai oublié mes devoirs. Je maîtrise.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 11,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Ce lundi, j'ai fait une folie à la boulangerie.",
+  "entendu": "Ce lundi, j'ai fait une folie à la boulangerie.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 12,
+  "parlant": "heros",
+  "moteur": "qwen",
+  "attendu": "Une baguette.",
+  "entendu": "Une baguette",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 13,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Pas de « s'il vous plaît ». Trop cher. La boulangère a répondu avec ses doigts.",
+  "entendu": "Pas de s'il vous plaît ! Trop cher ! La boulanger a répondu avec ses doigts.",
+  "score": 0.93,
+  "prise": 1
+ },
+ {
+  "plan": 14,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Deux mots, plus un euro de pain. Il me restait deux euros pour la semaine.",
+  "entendu": "Deux mots plus un euro de pain. Il me restait deux euros pour la semaine.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 15,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Et puis, il y a Sarah.",
+  "entendu": "Et puis il y a Sarah.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 16,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Sarah n'a qu'un euro par semaine. Depuis la rentrée, je ne l'ai jamais entendue parler.",
+  "entendu": "Sarah n'a qu'un euro par semaine. Depuis la rentrée, je ne l'ai jamais entendu parler.",
+  "score": 0.94,
+  "prise": 1
+ },
+ {
+  "plan": 17,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Ni à moi. Ni à personne.",
+  "entendu": "Ni à moi, ni à personne.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 18,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Ce vendredi, elle est venue vers moi.",
+  "entendu": "Ce vendredi, elle est venue vers moi.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 19,
+  "parlant": "sarah",
+  "moteur": "chatterbox",
+  "attendu": "Depuis la rentrée, tu me fais rire sans dire un mot. Tous les jours, je t'ai regardé parler avec les mains. Alors j'ai économisé pour te dire : tu me plais.",
+  "entendu": "Depuis la rentrée, tu me fais rire sans dire amour. Tous les jours, je t'ai regardé parler avec Emma, alors j'ai économisé pour te dire tu me plais.",
+  "score": 0.9,
+  "prise": 1
+ },
+ {
+  "plan": 20,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Trente mots. Trente euros. Trente semaines d'économies.",
+  "entendu": "30 mots, 30 euros, 30 semaines d'économie.",
+  "score": 0.88,
+  "prise": 1
+ },
+ {
+  "plan": 21,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Il me restait deux euros. Exactement deux mots.",
+  "entendu": "Il me restait 2 euros. Exactement 2 mots.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 22,
+  "parlant": "heros",
+  "moteur": "qwen",
+  "attendu": "Moi aussi.",
+  "entendu": "Moi aussi.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 23,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Zéro euro. Le meilleur achat de ma vie.",
+  "entendu": "0 €, le meilleur achat de ma vie.",
+  "score": 0.93,
+  "prise": 1
+ }
+]
