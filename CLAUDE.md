@@ -151,6 +151,9 @@ Ordre : 1. voix Qwen (TERMINÉ le 02/12) → 2. rendu Blender → 3. squelette +
   ~50 s/image sur 2 cœurs pour la place avec foule (machines GitHub publiques : 4 cœurs).
   Lancement du test de bascule : `gh workflow run production.yml --ref blender -f histoire=super-pouvoir -f moteur=blender`
   (régénère la voix : voix/super-pouvoir réécrite). Bascule sur main après validation de la vidéo par Pierre.
+  Run du 02/12 (46978835276) RÉUSSI : vidéo 96 s, 2 884 images, sur `rendu/super-pouvoir-blender` ; 2 h 44 au total
+  (voix 9 min, image 2 h 30). Morceaux de 62 à 152 min : équilibrage à recalibrer (les coûts par décor ne suffisent
+  pas, le cadrage compte : utiliser les artefacts `temps-<i>` du run). À VALIDER par Pierre avant bascule sur main.
   Local sans accès à remotion.media : `--browser-executable=/opt/pw-browsers/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell`.
 
 ### Autres décisions en attente
