@@ -10,7 +10,7 @@ Propriétaire : Pierre. Claude code, teste et pilote ; Pierre crée les comptes,
 - **Validation** : Pierre valide le **script avant rendu** ET la **vidéo finie avant publication**. Ne jamais publier sans son accord.
 - **Voix** : ElevenLabs par défaut, la voix de Pierre pour certaines vidéos (champ `audio` + horodatage via Whisper dans ce cas).
 - **Durée cible : ~75 s** (Pierre, 03/12) : au-dessus de 1 min pour la monétisation TikTok (programme Créateurs),
-  sans traîner. Pas 90 s et plus.
+  sans traîner. Jusqu'à 90 s seulement si l'histoire le justifie (Pierre, 03/12).
 - **Ouverture (leçon du 03/12, « Mots payants » démarre mal)** : sur le profil, les 6 vidéos commençaient presque toutes
   par la MÊME image (place, héros au milieu de la foule, mot « Dans »). Chaque vidéo doit s'ouvrir sur une image qui
   lui est propre et intrigue (gros plan, texte fort, moment clé), sans « Dans mon monde… » en ouverture : entrer
