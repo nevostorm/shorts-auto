@@ -372,32 +372,21 @@
   {
    "texte": "Pas de « s'il vous plaît ». Trop cher. La boulangère a répondu avec ses doigts.",
    "decor": "boulangerie",
-   "cadrage": "trois-quarts",
+   "cadrage": "moyen",
    "personnages": [
-    {
-     "id": "heros",
-     "position": [
-      -1.6,
-      0,
-      -0.8
-     ],
-     "regardeVers": "boulangere",
-     "expression": "gene"
-    },
     {
      "id": "boulangere",
      "position": [
-      1.4,
       0,
-      -4.7
+      0,
+      -2.4
      ],
-     "regardeVers": "heros",
      "anim": "tend",
-     "tient": "baguette",
      "expression": "malicieux"
     }
    ],
-   "pauseApres": 0.3
+   "pauseApres": 0.3,
+   "mouvement": "avant"
   },
   {
    "texte": "Deux mots, plus un euro de pain. Il me restait deux euros pour la semaine.",

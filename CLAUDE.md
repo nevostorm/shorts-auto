@@ -46,6 +46,11 @@ Dans `scripts/a-rendre.txt`, ne pas mettre `morceaux=10` : vide = 20 en Blender.
   Le champ `voix` (réglages Piper) ne sert plus qu'à l'ancienne chaîne.
 - Ancienne chaîne Piper (secours) : `gh workflow run rendu.yml -f histoire=<histoire>` ou en local `scripts/voix.py`
   puis `planche.mjs`, `remotion render`, `rendu-morceaux.sh`, concat ffmpeg.
+- Retouche (idée de Pierre, 03/12) : corriger l'IMAGE de quelques plans sans tout refaire. Modifier
+  `scripts/<histoire>.json` (textes, prononciation, pauseApres, parlant, emotion INCHANGÉS, sinon rendu complet),
+  pousser, puis `gh workflow run retouche.yml -f histoire=<h> -f run=<id du run de production, moins de 2 jours>`.
+  Plans modifiés détectés seuls, rendus sur 6 machines, recollés image pour image dans `rendu/<histoire>`
+  (son d'origine, vidéo réencodée CRF 16). ~30-40 min pour un plan.
 - Aperçu d'un plan : `node scripts/planche.mjs out/<histoire>-props.json out/planche 0.3 [chrome]` (PLANS=1,5 pour un sous-ensemble).
 - Ne jamais lancer une planche ou un autre rendu pendant un rendu de morceau en local.
 

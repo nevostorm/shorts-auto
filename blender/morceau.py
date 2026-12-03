@@ -55,6 +55,19 @@ def decouper(script, n):
     return morceaux, total
 
 
+def decouper_plage(script, plages, n):
+    """Retouche : découpe des plages d'images [(a, b), …] (plans refaits) en ~n morceaux contigus."""
+    total = sum(b - a + 1 for a, b in plages)
+    morceaux = []
+    for a, b in plages:
+        long = b - a + 1
+        k = max(1, min(long, round(n * long / total)))
+        taille = -(-long // k)
+        for d in range(a, b + 1, taille):
+            morceaux.append({"i": len(morceaux), "debut": d, "fin": min(d + taille - 1, b)})
+    return morceaux
+
+
 def rendre(script, debut, fin, dossier, reg):
     import plan as P
     plans, _ = P.timeline(script)

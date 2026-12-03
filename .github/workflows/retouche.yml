@@ -1,0 +1,194 @@
+# Retouche : refait seulement les plans modifiés d'une vidéo déjà rendue, puis les recolle dans la vidéo.
+# La voix ne change pas : les textes (texte, prononciation, pauseApres) doivent rester identiques, seule
+# l'image change (positions, gestes, cadrage, objets…). Les plans à refaire sont trouvés tout seuls en comparant
+# scripts/<histoire>.json au script du rendu d'origine.
+# Lancement : gh workflow run retouche.yml -f histoire=mots-payants -f run=<id du run de production d'origine>
+#   (le run doit dater de moins de 2 jours : son artefact « preparation » contient la voix et l'horodatage).
+# Résultat : branche rendu/<histoire> remplacée (vidéo + planches) ; l'ancienne version reste dans l'historique
+#   du run d'origine (artefact video-<histoire>, 14 jours).
+name: Retouche de plans
+
+on:
+  workflow_dispatch:
+    inputs:
+      histoire: { description: "Nom du script (scripts/<nom>.json)", required: true, type: string }
+      run: { description: "Id du run de production d'origine (moins de 2 jours)", required: true, type: string }
+      morceaux: { description: "Machines en parallèle (1 à 20)", required: false, default: "6", type: string }
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: rendu-${{ inputs.histoire }}
+  cancel-in-progress: false
+
+jobs:
+  preparer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      morceaux: ${{ steps.p.outputs.morceaux }}
+      plage: ${{ steps.p.outputs.plage }}
+    env:
+      HISTOIRE: ${{ inputs.histoire }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: preparation
+          run-id: ${{ inputs.run }}
+          github-token: ${{ github.token }}
+          path: origine
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Comparer les scripts et découper les plans à refaire
+        id: p
+        env:
+          MORCEAUX: ${{ inputs.morceaux }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys
+          sys.path.insert(0, "blender")
+          from timeline import timeline
+          from morceau import decouper_plage
+          h = os.environ["HISTOIRE"]
+          props = json.load(open("origine/out/props.json"))
+          ancien = props["script"]["plans"]
+          nouveau = json.load(open(f"scripts/{h}.json"))["plans"]
+          if len(ancien) != len(nouveau):
+              raise SystemExit(f"::error::Nombre de plans différent ({len(ancien)} → {len(nouveau)}) : rendu complet nécessaire")
+          a_refaire = []
+          for i, (a, n) in enumerate(zip(ancien, nouveau), start=1):
+              for k in ("texte", "prononciation", "pauseApres", "parlant", "emotion"):
+                  if a.get(k) != n.get(k):
+                      raise SystemExit(f"::error::Plan {i} : « {k} » modifié → la voix change, rendu complet nécessaire")
+              if a != n:
+                  a_refaire.append(i)
+          if not a_refaire:
+              raise SystemExit("::error::Aucun plan modifié par rapport au rendu d'origine")
+          props["script"]["plans"] = nouveau
+          json.dump(props, open("origine/out/props.json", "w"), ensure_ascii=False)
+          plans, _ = timeline(props["script"])
+          plages = [(plans[i - 1]["debut"], plans[i - 1]["debut"] + plans[i - 1]["duree"] - 1) for i in a_refaire]
+          m = decouper_plage(props["script"], plages, int(os.environ["MORCEAUX"]))
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write("morceaux=" + json.dumps(m) + "\n")
+              f.write("plage=" + json.dumps(plages) + "\n")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+              f.write(f"Plans refaits : {a_refaire} — images {plages} — {len(m)} morceaux\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preparation-retouche
+          retention-days: 2
+          path: origine/
+
+  rendu:
+    needs: preparer
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        morceau: ${{ fromJson(needs.preparer.outputs.morceaux) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - uses: actions/download-artifact@v4
+        with: { name: preparation-retouche, path: . }
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: blender/requirements.txt
+      - name: Installer Blender (bpy)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1 > /dev/null
+          pip install -q -r blender/requirements.txt
+      - name: Image Blender ${{ matrix.morceau.debut }} à ${{ matrix.morceau.fin }}
+        run: |
+          python blender/morceau.py rendre out/props.json ${{ matrix.morceau.debut }} ${{ matrix.morceau.fin }} public/blender-images
+          python -c "import json; p=json.load(open('out/props.json')); p['fond']='blender-images'; json.dump(p, open('out/props.json','w'), ensure_ascii=False)"
+      - name: Textes par Remotion
+        run: |
+          npx remotion browser ensure
+          npx remotion render Short "out/r${{ matrix.morceau.i }}.mp4" --props=out/props.json \
+            --frames=${{ matrix.morceau.debut }}-${{ matrix.morceau.fin }} --muted \
+            --concurrency=3 --timeout=180000 --log=error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: retouche-${{ matrix.morceau.i }}
+          retention-days: 2
+          path: out/r${{ matrix.morceau.i }}.mp4
+
+  recoller:
+    needs: [preparer, rendu]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      HISTOIRE: ${{ inputs.histoire }}
+      MORCEAUX: ${{ needs.preparer.outputs.morceaux }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "rendu/${{ inputs.histoire }}", path: origine }
+      - uses: actions/download-artifact@v4
+        with: { pattern: retouche-*, merge-multiple: true, path: neuf }
+      - name: Installer ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - name: Remplacer les images des plans refaits
+        run: |
+          # Chaque morceau neuf remplace exactement ses images dans la vidéo d'origine (même nombre d'images,
+          # son d'origine gardé tel quel). Vidéo réencodée une fois en très haute qualité (CRF 16).
+          python3 - <<'PY'
+          import json, os, subprocess
+          h = os.environ["HISTOIRE"]
+          m = sorted(json.loads(os.environ["MORCEAUX"]), key=lambda x: x["debut"])
+          src = f"origine/{h}.mp4"
+          n = int(subprocess.check_output(["ffprobe", "-v", "error", "-count_packets", "-select_streams", "v:0",
+              "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", src]).decode())
+          entrees, filtres, morceaux, cur = ["-i", src], [], [], 0
+          for k, x in enumerate(m, start=1):
+              if x["debut"] > cur:
+                  filtres.append(f"[0:v]trim=start_frame={cur}:end_frame={x['debut']},setpts=PTS-STARTPTS[o{k}]")
+                  morceaux.append(f"[o{k}]")
+              entrees += ["-i", f"neuf/r{x['i']}.mp4"]
+              filtres.append(f"[{k}:v]setpts=PTS-STARTPTS[n{k}]")
+              morceaux.append(f"[n{k}]")
+              cur = x["fin"] + 1
+          if cur < n:
+              filtres.append(f"[0:v]trim=start_frame={cur}:end_frame={n},setpts=PTS-STARTPTS[fin]")
+              morceaux.append("[fin]")
+          filtres.append("".join(morceaux) + f"concat=n={len(morceaux)}:v=1:a=0[v]")
+          os.makedirs("out", exist_ok=True)
+          subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *entrees, "-filter_complex", ";".join(filtres),
+              "-map", "[v]", "-map", "0:a", "-c:v", "libx264", "-crf", "16", "-preset", "slow", "-pix_fmt", "yuv420p",
+              "-r", "30", "-c:a", "copy", "-movflags", "+faststart", f"out/{h}.mp4"], check=True)
+          n2 = int(subprocess.check_output(["ffprobe", "-v", "error", "-count_packets", "-select_streams", "v:0",
+              "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", f"out/{h}.mp4"]).decode())
+          msg = f"Images : origine {n}, retouchée {n2}"
+          print(msg); open(os.environ["GITHUB_STEP_SUMMARY"], "a").write(msg + "\n")
+          if n != n2:
+              raise SystemExit("::error::Nombre d'images différent")
+          PY
+          ffmpeg -loglevel error -y -i "out/$HISTOIRE.mp4" -vf "fps=1/2,scale=216:-1,tile=6x4" -frames:v 99 "out/$HISTOIRE-planche-%02d.png"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ inputs.histoire }}-retouche
+          retention-days: 14
+          path: |
+            out/${{ inputs.histoire }}.mp4
+            out/${{ inputs.histoire }}-planche-*.png
+      - name: Publier sur la branche « rendu/<histoire> »
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir publi && cd publi && git init -q -b "rendu/$HISTOIRE"
+          cp "../out/$HISTOIRE.mp4" ../out/"$HISTOIRE"-planche-*.png .
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add . && git commit -q -m "Retouche $HISTOIRE ($GITHUB_RUN_ID, d'après le run ${{ inputs.run }})"
+          git push -f -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "rendu/$HISTOIRE"
