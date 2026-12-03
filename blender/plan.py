@@ -51,6 +51,20 @@ def borne(v, a=0.0, b=1.0):
     return max(a, min(b, v))
 
 
+def position_objet(o, f, duree):
+    """Position d'un objet à l'image f (positionObjet de Scene.tsx)."""
+    p = o["position"]
+    d = o.get("deplacement")
+    if not d:
+        return tuple(p)
+    d0 = d.get("debut", 0) * duree
+    d1 = d.get("fin", 0.85) * duree
+    k = lisse(borne((f - d0) / max(1, d1 - d0)))
+    bond = 0.15 * abs(math.sin(f * 0.55)) if d.get("sautille") and d0 <= f < d1 else 0
+    v = d["vers"]
+    return (p[0] + (v[0] - p[0]) * k, p[1] + (v[1] - p[1]) * k + bond, p[2] + (v[2] - p[2]) * k)
+
+
 def etat_a(p, f, duree, tous, profondeur=0):
     depart = tuple(p.get("position", (0, 0, 0)))
     pos = depart
@@ -226,12 +240,20 @@ class RenduPlan:
                                        foule_animee=not reglages.get("foule_figee"),
                                        n_visage_foule=reglages.get("visage_foule", 256))
         # objets posés dans le décor (plan.objets) : un seul lot statique
+        # objets qui se déplacent (deplacement) : un objet Blender chacun, replacé à chaque image
+        self.mobiles = []
         if self.plan.get("objets"):
             lot = geo.Lot("objets")
-            for o in self.plan["objets"]:
-                base = T(*o["position"]) @ R(0, math.radians(o.get("rotationY", 0)), 0) @ S(o.get("taille", 1))
-                objets.construire(lot, o["type"], o.get("couleur"), base)
-            lot.objet(col)
+            for i, o in enumerate(self.plan["objets"]):
+                rs = R(0, math.radians(o.get("rotationY", 0)), 0) @ S(o.get("taille", 1))
+                if o.get("deplacement"):
+                    l2 = geo.Lot(f"objet-{i}")
+                    objets.construire(l2, o["type"], o.get("couleur"), rs)
+                    self.mobiles.append((o, l2.objet(col)))
+                else:
+                    objets.construire(lot, o["type"], o.get("couleur"), T(*o["position"]) @ rs)
+            if lot.V:
+                lot.objet(col)
         self.persos = {}
         for p in self.plan["personnages"]:
             self.persos[p["id"]] = Personnage(p["id"], script["personnages"].get(p["id"], {}), col,
@@ -266,6 +288,8 @@ class RenduPlan:
         tailles = {p["id"]: self.script["personnages"].get(p["id"], {}).get("taille", 1) or 1 for p in tous}
         placer_camera(self.cam, *camera_a(plan, f, etats, tailles))
         self.decor.poser(f)
+        for o, ob in self.mobiles:
+            ob.location = (geo.CONV @ Vector((*position_objet(o, f, duree), 1))).to_3d()
         parole = self.parole(f)
         for p in tous:
             e = etats[p["id"]]

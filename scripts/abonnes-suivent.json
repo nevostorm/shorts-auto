@@ -1,0 +1,1660 @@
+{
+ "titre": "Ici, tes abonnés te suivent pour de vrai. J'en ai 3 😬",
+ "personnages": {
+  "heros": {
+   "peau": "#eab892",
+   "haut": "#348ed7",
+   "typeHaut": "sweat",
+   "bas": "#23283c",
+   "cheveux": "#5a3a22",
+   "coiffure": "boucles"
+  },
+  "kevin": {
+   "peau": "#f0c9a8",
+   "haut": "#2ecc71",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#3b2a1a",
+   "coiffure": "courte",
+   "accessoires": [
+    "casquette"
+   ]
+  },
+  "hugo": {
+   "peau": "#f6d2b8",
+   "haut": "#e74c3c",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#e2c27a",
+   "coiffure": "boucles"
+  },
+  "boulangere": {
+   "peau": "#d9a27c",
+   "haut": "#fafafa",
+   "typeHaut": "chemise",
+   "bas": "#8a2d45",
+   "cheveux": "#7a4a26",
+   "coiffure": "chignon"
+  },
+  "mere": {
+   "peau": "#eab892",
+   "haut": "#e67e22",
+   "typeHaut": "chemise",
+   "bas": "#34495e",
+   "cheveux": "#5a3a22",
+   "coiffure": "chignon",
+   "accessoires": [
+    "lunettes"
+   ]
+  },
+  "a1": {
+   "peau": "#f6d2b8",
+   "haut": "#e74c3c",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#1a1a1a",
+   "coiffure": "courte"
+  },
+  "a2": {
+   "peau": "#eab892",
+   "haut": "#f39c12",
+   "typeHaut": "sweat",
+   "bas": "#2c3e50",
+   "cheveux": "#5a3a22",
+   "coiffure": "boucles"
+  },
+  "a3": {
+   "peau": "#d9a27c",
+   "haut": "#9b59b6",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#a0442b",
+   "coiffure": "longue"
+  },
+  "a4": {
+   "peau": "#b97a56",
+   "haut": "#1abc9c",
+   "typeHaut": "sweat",
+   "bas": "#2c3e50",
+   "cheveux": "#e2c27a",
+   "coiffure": "chignon"
+  },
+  "a5": {
+   "peau": "#8d5a3b",
+   "haut": "#e84393",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#3b2a1a",
+   "coiffure": "bol"
+  },
+  "a6": {
+   "peau": "#f0c9a8",
+   "haut": "#34495e",
+   "typeHaut": "sweat",
+   "bas": "#2c3e50",
+   "cheveux": "#1a1a1a",
+   "coiffure": "courte"
+  },
+  "a7": {
+   "peau": "#f6d2b8",
+   "haut": "#f1c40f",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#5a3a22",
+   "coiffure": "boucles"
+  },
+  "a8": {
+   "peau": "#eab892",
+   "haut": "#16a085",
+   "typeHaut": "sweat",
+   "bas": "#2c3e50",
+   "cheveux": "#a0442b",
+   "coiffure": "longue"
+  }
+ },
+ "plans": [
+  {
+   "texte": "Kevin a deux mille abonnés. Et ils sont tous derrière lui.",
+   "decor": "cour",
+   "cadrage": "large",
+   "cible": "kevin",
+   "personnages": [
+    {
+     "id": "kevin",
+     "position": [
+      0,
+      0,
+      1
+     ],
+     "anim": "telephone",
+     "tient": "telephone",
+     "expression": "fier",
+     "deplacement": {
+      "vers": [
+       0,
+       0,
+       3
+      ],
+      "fin": 0.9
+     }
+    },
+    {
+     "id": "a1",
+     "position": [
+      -1.88,
+      0,
+      -1.4
+     ],
+     "expression": "content",
+     "deplacement": {
+      "vers": [
+       -1.88,
+       0,
+       0.6
+      ],
+      "debut": 0,
+      "fin": 0.9,
+      "anim": "marche"
+     }
+    },
+    {
+     "id": "a2",
+     "position": [
+      -0.62,
+      0,
+      -1.4
+     ],
+     "expression": "content",
+     "deplacement": {
+      "vers": [
+       -0.62,
+       0,
+       0.6
+      ],
+      "debut": 0,
+      "fin": 0.9,
+      "anim": "marche"
+     }
+    },
+    {
+     "id": "a3",
+     "position": [
+      0.62,
+      0,
+      -1.4
+     ],
+     "expression": "content",
+     "deplacement": {
+      "vers": [
+       0.62,
+       0,
+       0.6
+      ],
+      "debut": 0,
+      "fin": 0.9,
+      "anim": "marche"
+     }
+    },
+    {
+     "id": "a4",
+     "position": [
+      1.88,
+      0,
+      -1.4
+     ],
+     "expression": "content",
+     "deplacement": {
+      "vers": [
+       1.88,
+       0,
+       0.6
+      ],
+      "debut": 0,
+      "fin": 0.9,
+      "anim": "marche"
+     }
+    },
+    {
+     "id": "a5",
+     "position": [
+      -1.88,
+      0,
+      -2.65
+     ],
+     "expression": "content",
+     "deplacement": {
+      "vers": [
+       -1.88,
+       0,
+       -0.65
+      ],
+      "debut": 0,
+      "fin": 0.9,
+      "anim": "marche"
+     }
+    },
+    {
+     "id": "a6",
+     "position": [
+      -0.62,
+      0,
+      -2.65
+     ],
+     "expression": "content",
+     "deplacement": {
+      "vers": [
+       -0.62,
+       0,
+       -0.65
+      ],
+      "debut": 0,
+      "fin": 0.9,
+      "anim": "marche"
+     }
+    },
+    {
+     "id": "a7",
+     "position": [
+      0.62,
+      0,
+      -2.65
+     ],
+     "expression": "content",
+     "deplacement": {
+      "vers": [
+       0.62,
+       0,
+       -0.65
+      ],
+      "debut": 0,
+      "fin": 0.9,
+      "anim": "marche"
+     }
+    },
+    {
+     "id": "a8",
+     "position": [
+      1.88,
+      0,
+      -2.65
+     ],
+     "expression": "content",
+     "deplacement": {
+      "vers": [
+       1.88,
+       0,
+       -0.65
+      ],
+      "debut": 0,
+      "fin": 0.9,
+      "anim": "marche"
+     }
+    }
+   ],
+   "mouvement": "arriere",
+   "texteEcran": "2 000",
+   "flash": false,
+   "zoom": 1.35
+  },
+  {
+   "texte": "Ici, quand quelqu'un s'abonne à toi, il te suit. En vrai. Partout. Tout le temps.",
+   "decor": "cour",
+   "cadrage": "plongee",
+   "personnages": [
+    {
+     "id": "kevin",
+     "position": [
+      0,
+      0,
+      0.8
+     ],
+     "anim": "telephone",
+     "tient": "telephone",
+     "expression": "fier"
+    },
+    {
+     "id": "a1",
+     "position": [
+      -1.6,
+      0,
+      0
+     ],
+     "expression": "content",
+     "regardeVers": "kevin"
+    },
+    {
+     "id": "a2",
+     "position": [
+      1.6,
+      0,
+      0
+     ],
+     "expression": "content",
+     "regardeVers": "kevin"
+    },
+    {
+     "id": "a3",
+     "position": [
+      -0.8,
+      0,
+      -1.2
+     ],
+     "expression": "content",
+     "regardeVers": "kevin"
+    },
+    {
+     "id": "a4",
+     "position": [
+      0.8,
+      0,
+      -1.2
+     ],
+     "expression": "content",
+     "regardeVers": "kevin"
+    },
+    {
+     "id": "a5",
+     "position": [
+      -2.4,
+      0,
+      -1
+     ],
+     "expression": "content",
+     "regardeVers": "kevin"
+    },
+    {
+     "id": "a6",
+     "position": [
+      2.4,
+      0,
+      -1
+     ],
+     "expression": "content",
+     "regardeVers": "kevin"
+    },
+    {
+     "id": "a7",
+     "position": [
+      -1.6,
+      0,
+      -2.3
+     ],
+     "expression": "content",
+     "regardeVers": "kevin"
+    },
+    {
+     "id": "a8",
+     "position": [
+      1.6,
+      0,
+      -2.3
+     ],
+     "expression": "content",
+     "regardeVers": "kevin"
+    }
+   ],
+   "mouvement": "orbite",
+   "cible": "kevin"
+  },
+  {
+   "texte": "Kevin n'arrive même plus à entrer en classe.",
+   "decor": "cour",
+   "cadrage": "moyen",
+   "personnages": [
+    {
+     "id": "kevin",
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "anim": "bras-leves",
+     "expression": "choque"
+    },
+    {
+     "id": "a1",
+     "position": [
+      -1.7,
+      0,
+      -0.9
+     ],
+     "expression": "content",
+     "regardeVers": "kevin"
+    },
+    {
+     "id": "a2",
+     "position": [
+      1.7,
+      0,
+      -0.9
+     ],
+     "expression": "content",
+     "regardeVers": "kevin"
+    },
+    {
+     "id": "a3",
+     "position": [
+      -0.9,
+      0,
+      -1.5
+     ],
+     "expression": "content",
+     "regardeVers": "kevin"
+    },
+    {
+     "id": "a4",
+     "position": [
+      0.9,
+      0,
+      -1.5
+     ],
+     "expression": "content",
+     "regardeVers": "kevin"
+    },
+    {
+     "id": "a5",
+     "position": [
+      -2.4,
+      0,
+      -1.8
+     ],
+     "expression": "content",
+     "regardeVers": "kevin"
+    },
+    {
+     "id": "a6",
+     "position": [
+      2.4,
+      0,
+      -1.8
+     ],
+     "expression": "content",
+     "regardeVers": "kevin"
+    },
+    {
+     "id": "a7",
+     "position": [
+      -1.5,
+      0,
+      -2.8
+     ],
+     "expression": "content",
+     "regardeVers": "kevin"
+    },
+    {
+     "id": "a8",
+     "position": [
+      1.5,
+      0,
+      -2.8
+     ],
+     "expression": "content",
+     "regardeVers": "kevin"
+    }
+   ],
+   "cible": "kevin",
+   "mouvement": "secousse"
+  },
+  {
+   "texte": "Poussez-vous ! J'ai contrôle de maths !",
+   "decor": "cour",
+   "cadrage": "gros-plan",
+   "cible": "kevin",
+   "personnages": [
+    {
+     "id": "kevin",
+     "position": [
+      0,
+      0,
+      -2.2
+     ],
+     "anim": "bras-leves",
+     "expression": "furieux"
+    }
+   ],
+   "parlant": "kevin",
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Moi, j'ai trois abonnés.",
+   "decor": "rue-jour",
+   "cadrage": "large",
+   "cible": "heros",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      -2
+     ],
+     "expression": "gene",
+     "deplacement": {
+      "vers": [
+       0,
+       0,
+       2
+      ]
+     }
+    },
+    {
+     "id": "mere",
+     "position": [
+      -1.1,
+      0,
+      -4
+     ],
+     "expression": "content",
+     "deplacement": {
+      "vers": [
+       -1.1,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "hugo",
+     "position": [
+      1.1,
+      0,
+      -4
+     ],
+     "expression": "content",
+     "deplacement": {
+      "vers": [
+       1.1,
+       0,
+       0
+      ]
+     }
+    }
+   ],
+   "objets": [
+    {
+     "type": "pigeon",
+     "position": [
+      0,
+      0.45,
+      -5
+     ],
+     "rotationY": -90,
+     "deplacement": {
+      "vers": [
+       0,
+       0.45,
+       -1
+      ],
+      "sautille": true
+     }
+    }
+   ],
+   "texteEcran": "3 ABONNÉS",
+   "mouvement": "arriere"
+  },
+  {
+   "texte": "Ma mère.",
+   "decor": "rue-jour",
+   "cadrage": "gros-plan",
+   "cible": "mere",
+   "personnages": [
+    {
+     "id": "mere",
+     "position": [
+      -1.1,
+      0,
+      0
+     ],
+     "anim": "salut",
+     "expression": "content"
+    }
+   ]
+  },
+  {
+   "texte": "Hugo, mon meilleur ami.",
+   "decor": "rue-jour",
+   "cadrage": "gros-plan",
+   "cible": "hugo",
+   "personnages": [
+    {
+     "id": "hugo",
+     "position": [
+      1.1,
+      0,
+      0
+     ],
+     "anim": "salut",
+     "expression": "fier"
+    }
+   ]
+  },
+  {
+   "texte": "Et un pigeon. Je ne sais toujours pas comment il a fait.",
+   "decor": "rue-jour",
+   "cadrage": "objet",
+   "personnages": [],
+   "objets": [
+    {
+     "type": "pigeon",
+     "position": [
+      0,
+      0.72,
+      2
+     ],
+     "taille": 1.6,
+     "rotationY": -20
+    }
+   ],
+   "cibleObjet": 0,
+   "mouvement": "orbite",
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "En cours, ma mère s'assoit au fond. Elle prend des notes.",
+   "decor": "classe",
+   "cadrage": "large",
+   "cible": "mere",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -1.2,
+      0,
+      2
+     ],
+     "expression": "gene"
+    },
+    {
+     "id": "hugo",
+     "position": [
+      1.2,
+      0,
+      2
+     ],
+     "expression": "content"
+    },
+    {
+     "id": "mere",
+     "position": [
+      0,
+      0,
+      -1.5
+     ],
+     "anim": "lit",
+     "tient": "livre",
+     "expression": "determine"
+    }
+   ],
+   "objets": [
+    {
+     "type": "pigeon",
+     "position": [
+      -2.4,
+      0.45,
+      1.2
+     ],
+     "rotationY": 30
+    }
+   ],
+   "mouvement": "avant"
+  },
+  {
+   "texte": "Un soir, je suis tombé de ma chaise en me filmant. J'ai posté sans faire exprès.",
+   "decor": "chambre",
+   "cadrage": "large",
+   "cible": "heros",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      1.5
+     ],
+     "anim": "tombe",
+     "expression": "etourdi"
+    },
+    {
+     "id": "mere",
+     "position": [
+      -2.2,
+      0,
+      -0.5
+     ],
+     "expression": "endormi"
+    },
+    {
+     "id": "hugo",
+     "position": [
+      2.2,
+      0,
+      -0.5
+     ],
+     "expression": "endormi"
+    }
+   ],
+   "objets": [
+    {
+     "type": "pigeon",
+     "position": [
+      2.6,
+      0.45,
+      1.2
+     ],
+     "rotationY": 200
+    },
+    {
+     "type": "telephone",
+     "position": [
+      -1.6,
+      0.04,
+      2.2
+     ]
+    }
+   ],
+   "mouvement": "choc",
+   "sons": [
+    {
+     "son": "boing",
+     "a": 0.15,
+     "volume": 0.35
+    }
+   ]
+  },
+  {
+   "texte": "Le lendemain matin : un million d'abonnés.",
+   "decor": "chambre",
+   "cadrage": "objet",
+   "personnages": [],
+   "objets": [
+    {
+     "type": "telephone",
+     "position": [
+      0,
+      1.2,
+      2
+     ],
+     "taille": 1.8
+    }
+   ],
+   "cibleObjet": 0,
+   "texteEcran": "1 000 000",
+   "mouvement": "choc",
+   "sons": [
+    {
+     "son": "pop",
+     "volume": 0.4
+    }
+   ],
+   "pauseApres": 0.2
+  },
+  {
+   "texte": "Toute la ville m'attendait devant la porte.",
+   "decor": "place",
+   "cadrage": "large",
+   "cible": "heros",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      2.5
+     ],
+     "anim": "tremble",
+     "expression": "terrifie"
+    },
+    {
+     "id": "a1",
+     "position": [
+      -2.6,
+      0,
+      0.6
+     ],
+     "expression": "content",
+     "regardeVers": "heros"
+    },
+    {
+     "id": "a2",
+     "position": [
+      -1.3,
+      0,
+      0.6
+     ],
+     "expression": "content",
+     "regardeVers": "heros"
+    },
+    {
+     "id": "a3",
+     "position": [
+      0.0,
+      0,
+      0.6
+     ],
+     "expression": "content",
+     "regardeVers": "heros"
+    },
+    {
+     "id": "a4",
+     "position": [
+      1.3,
+      0,
+      0.6
+     ],
+     "expression": "content",
+     "regardeVers": "heros"
+    },
+    {
+     "id": "a5",
+     "position": [
+      2.6,
+      0,
+      0.6
+     ],
+     "expression": "content",
+     "regardeVers": "heros"
+    },
+    {
+     "id": "a6",
+     "position": [
+      -2.6,
+      0,
+      -0.7
+     ],
+     "expression": "content",
+     "regardeVers": "heros"
+    },
+    {
+     "id": "a7",
+     "position": [
+      -1.3,
+      0,
+      -0.7
+     ],
+     "expression": "content",
+     "regardeVers": "heros"
+    },
+    {
+     "id": "a8",
+     "position": [
+      0.0,
+      0,
+      -0.7
+     ],
+     "expression": "content",
+     "regardeVers": "heros"
+    },
+    {
+     "id": "mere",
+     "position": [
+      1.3,
+      0,
+      -0.7
+     ],
+     "expression": "content",
+     "regardeVers": "heros"
+    },
+    {
+     "id": "hugo",
+     "position": [
+      2.6,
+      0,
+      -0.7
+     ],
+     "expression": "content",
+     "regardeVers": "heros"
+    }
+   ],
+   "mouvement": "arriere"
+  },
+  {
+   "texte": "Impossible d'aller où que ce soit.",
+   "decor": "rue-jour",
+   "cadrage": "moyen",
+   "cible": "heros",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      -1.5
+     ],
+     "expression": "peur",
+     "deplacement": {
+      "vers": [
+       0,
+       0,
+       3
+      ],
+      "anim": "court"
+     }
+    },
+    {
+     "id": "a1",
+     "position": [
+      -2.4,
+      0,
+      -4.0
+     ],
+     "expression": "content",
+     "deplacement": {
+      "vers": [
+       -2.4,
+       0,
+       0.5
+      ],
+      "anim": "court"
+     }
+    },
+    {
+     "id": "a2",
+     "position": [
+      -1.2,
+      0,
+      -4.0
+     ],
+     "expression": "content",
+     "deplacement": {
+      "vers": [
+       -1.2,
+       0,
+       0.5
+      ],
+      "anim": "court"
+     }
+    },
+    {
+     "id": "a3",
+     "position": [
+      0.0,
+      0,
+      -4.0
+     ],
+     "expression": "content",
+     "deplacement": {
+      "vers": [
+       0.0,
+       0,
+       0.5
+      ],
+      "anim": "court"
+     }
+    },
+    {
+     "id": "a4",
+     "position": [
+      1.2,
+      0,
+      -4.0
+     ],
+     "expression": "content",
+     "deplacement": {
+      "vers": [
+       1.2,
+       0,
+       0.5
+      ],
+      "anim": "court"
+     }
+    },
+    {
+     "id": "a5",
+     "position": [
+      2.4,
+      0,
+      -4.0
+     ],
+     "expression": "content",
+     "deplacement": {
+      "vers": [
+       2.4,
+       0,
+       0.5
+      ],
+      "anim": "court"
+     }
+    },
+    {
+     "id": "a6",
+     "position": [
+      -2.4,
+      0,
+      -5.3
+     ],
+     "expression": "content",
+     "deplacement": {
+      "vers": [
+       -2.4,
+       0,
+       -0.8
+      ],
+      "anim": "court"
+     }
+    },
+    {
+     "id": "a7",
+     "position": [
+      -1.2,
+      0,
+      -5.3
+     ],
+     "expression": "content",
+     "deplacement": {
+      "vers": [
+       -1.2,
+       0,
+       -0.8
+      ],
+      "anim": "court"
+     }
+    },
+    {
+     "id": "a8",
+     "position": [
+      0.0,
+      0,
+      -5.3
+     ],
+     "expression": "content",
+     "deplacement": {
+      "vers": [
+       0.0,
+       0,
+       -0.8
+      ],
+      "anim": "court"
+     }
+    },
+    {
+     "id": "mere",
+     "position": [
+      1.2,
+      0,
+      -5.3
+     ],
+     "expression": "content",
+     "deplacement": {
+      "vers": [
+       1.2,
+       0,
+       -0.8
+      ],
+      "anim": "court"
+     }
+    },
+    {
+     "id": "hugo",
+     "position": [
+      2.4,
+      0,
+      -5.3
+     ],
+     "expression": "content",
+     "deplacement": {
+      "vers": [
+       2.4,
+       0,
+       -0.8
+      ],
+      "anim": "court"
+     }
+    }
+   ],
+   "objets": [
+    {
+     "type": "pigeon",
+     "position": [
+      1.3,
+      0.45,
+      -2.6
+     ],
+     "rotationY": -90,
+     "deplacement": {
+      "vers": [
+       1.3,
+       0.45,
+       1.9
+      ],
+      "sautille": true
+     }
+    }
+   ],
+   "mouvement": "arriere"
+  },
+  {
+   "texte": "Au cinéma, toute la salle me regardait. Moi. Pas le film.",
+   "decor": "cinema",
+   "cadrage": "large",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      2.6
+     ],
+     "rotationY": 180,
+     "anim": "assis",
+     "expression": "gene"
+    },
+    {
+     "id": "a1",
+     "position": [
+      -2.25,
+      0,
+      0.2
+     ],
+     "expression": "content",
+     "rotationY": 0,
+     "regardeVers": "heros",
+     "anim": "assis"
+    },
+    {
+     "id": "a2",
+     "position": [
+      -0.75,
+      0,
+      0.2
+     ],
+     "expression": "content",
+     "rotationY": 0,
+     "regardeVers": "heros",
+     "anim": "assis"
+    },
+    {
+     "id": "a3",
+     "position": [
+      0.75,
+      0,
+      0.2
+     ],
+     "expression": "content",
+     "rotationY": 0,
+     "regardeVers": "heros",
+     "anim": "assis"
+    },
+    {
+     "id": "a4",
+     "position": [
+      2.25,
+      0,
+      0.2
+     ],
+     "expression": "content",
+     "rotationY": 0,
+     "regardeVers": "heros",
+     "anim": "assis"
+    },
+    {
+     "id": "a5",
+     "position": [
+      -2.25,
+      0,
+      -1.3
+     ],
+     "expression": "content",
+     "rotationY": 0,
+     "regardeVers": "heros",
+     "anim": "assis"
+    },
+    {
+     "id": "a6",
+     "position": [
+      -0.75,
+      0,
+      -1.3
+     ],
+     "expression": "content",
+     "rotationY": 0,
+     "regardeVers": "heros",
+     "anim": "assis"
+    },
+    {
+     "id": "a7",
+     "position": [
+      0.75,
+      0,
+      -1.3
+     ],
+     "expression": "content",
+     "rotationY": 0,
+     "regardeVers": "heros",
+     "anim": "assis"
+    },
+    {
+     "id": "a8",
+     "position": [
+      2.25,
+      0,
+      -1.3
+     ],
+     "expression": "content",
+     "rotationY": 0,
+     "regardeVers": "heros",
+     "anim": "assis"
+    }
+   ],
+   "mouvement": "avant",
+   "sons": [
+    {
+     "son": "roulement",
+     "volume": 0.25
+    }
+   ]
+  },
+  {
+   "texte": "Je n'ai pas un million de baguettes, moi !",
+   "decor": "boulangerie",
+   "cadrage": "gros-plan",
+   "cible": "boulangere",
+   "personnages": [
+    {
+     "id": "boulangere",
+     "position": [
+      0,
+      0,
+      -2.4
+     ],
+     "anim": "mains-hanches",
+     "expression": "furieux"
+    }
+   ],
+   "parlant": "boulangere",
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Même aux toilettes, j'avais du public.",
+   "decor": "salon",
+   "cadrage": "large",
+   "personnages": [
+    {
+     "id": "a1",
+     "position": [
+      -1.0,
+      0,
+      -1.6
+     ],
+     "rotationY": -135,
+     "expression": "content",
+     "anim": "idle"
+    },
+    {
+     "id": "a2",
+     "position": [
+      -0.05,
+      0,
+      -0.65
+     ],
+     "rotationY": -135,
+     "expression": "content",
+     "anim": "bras-croises"
+    },
+    {
+     "id": "a3",
+     "position": [
+      0.9,
+      0,
+      0.3
+     ],
+     "rotationY": -135,
+     "expression": "content",
+     "anim": "idle"
+    },
+    {
+     "id": "a4",
+     "position": [
+      1.85,
+      0,
+      1.25
+     ],
+     "rotationY": -135,
+     "expression": "content",
+     "anim": "bras-croises"
+    },
+    {
+     "id": "mere",
+     "position": [
+      2.8,
+      0,
+      2.2
+     ],
+     "rotationY": -135,
+     "expression": "content",
+     "anim": "idle"
+    },
+    {
+     "id": "hugo",
+     "position": [
+      3.75,
+      0,
+      3.15
+     ],
+     "rotationY": -135,
+     "expression": "content",
+     "anim": "bras-croises"
+    }
+   ],
+   "objets": [
+    {
+     "type": "porte",
+     "position": [
+      -2.4,
+      0,
+      -3.0
+     ]
+    },
+    {
+     "type": "pigeon",
+     "position": [
+      -1.9,
+      0.45,
+      -1.5
+     ],
+     "rotationY": 200
+    }
+   ],
+   "mouvement": "avant",
+   "zoom": 1.2
+  },
+  {
+   "texte": "Même Kevin a perdu un abonné. Il était passé chez moi.",
+   "decor": "cour",
+   "cadrage": "moyen",
+   "cible": "kevin",
+   "personnages": [
+    {
+     "id": "kevin",
+     "position": [
+      -1,
+      0,
+      0.5
+     ],
+     "anim": "telephone",
+     "tient": "telephone",
+     "expression": "choque"
+    },
+    {
+     "id": "a3",
+     "position": [
+      0.6,
+      0,
+      0.2
+     ],
+     "expression": "content",
+     "deplacement": {
+      "vers": [
+       3.5,
+       0,
+       0.8
+      ]
+     }
+    }
+   ],
+   "texteEcran": "1 999",
+   "mouvement": "fixe"
+  },
+  {
+   "texte": "Mais comment t'as fait ?!",
+   "decor": "cour",
+   "cadrage": "gros-plan",
+   "cible": "kevin",
+   "personnages": [
+    {
+     "id": "kevin",
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "anim": "mains-hanches",
+     "expression": "colere"
+    }
+   ],
+   "parlant": "kevin",
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Alors j'ai posté une deuxième vidéo.",
+   "decor": "chambre",
+   "cadrage": "moyen",
+   "cible": "heros",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      1
+     ],
+     "anim": "telephone",
+     "tient": "telephone",
+     "expression": "determine"
+    }
+   ],
+   "mouvement": "avant"
+  },
+  {
+   "texte": "Arrêtez de me suivre, s'il vous plaît !",
+   "decor": "chambre",
+   "cadrage": "gros-plan",
+   "cible": "heros",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      1
+     ],
+     "anim": "tend",
+     "expression": "determine"
+    }
+   ],
+   "parlant": "heros",
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Deux millions de nouveaux abonnés.",
+   "decor": "chambre",
+   "cadrage": "objet",
+   "personnages": [],
+   "objets": [
+    {
+     "type": "telephone",
+     "position": [
+      0,
+      1.2,
+      2
+     ],
+     "taille": 1.8
+    }
+   ],
+   "cibleObjet": 0,
+   "texteEcran": "3 000 000",
+   "mouvement": "choc",
+   "sons": [
+    {
+     "son": "pop",
+     "volume": 0.4
+    }
+   ],
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Un seul m'a écouté.",
+   "decor": "place",
+   "cadrage": "plongee",
+   "cible": "heros",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      2
+     ],
+     "expression": "triste"
+    },
+    {
+     "id": "a1",
+     "position": [
+      -1.8,
+      0,
+      0.4
+     ],
+     "expression": "content",
+     "regardeVers": "heros"
+    },
+    {
+     "id": "a2",
+     "position": [
+      -0.6,
+      0,
+      0.4
+     ],
+     "expression": "content",
+     "regardeVers": "heros"
+    },
+    {
+     "id": "a3",
+     "position": [
+      0.6,
+      0,
+      0.4
+     ],
+     "expression": "content",
+     "regardeVers": "heros"
+    },
+    {
+     "id": "a4",
+     "position": [
+      1.8,
+      0,
+      0.4
+     ],
+     "expression": "content",
+     "regardeVers": "heros"
+    },
+    {
+     "id": "a5",
+     "position": [
+      -1.8,
+      0,
+      -0.8
+     ],
+     "expression": "content",
+     "regardeVers": "heros"
+    },
+    {
+     "id": "a6",
+     "position": [
+      -0.6,
+      0,
+      -0.8
+     ],
+     "expression": "content",
+     "regardeVers": "heros"
+    },
+    {
+     "id": "a7",
+     "position": [
+      0.6,
+      0,
+      -0.8
+     ],
+     "expression": "content",
+     "regardeVers": "heros"
+    },
+    {
+     "id": "a8",
+     "position": [
+      1.8,
+      0,
+      -0.8
+     ],
+     "expression": "content",
+     "regardeVers": "heros"
+    },
+    {
+     "id": "mere",
+     "position": [
+      -1.8,
+      0,
+      -2.0
+     ],
+     "expression": "content",
+     "regardeVers": "heros"
+    },
+    {
+     "id": "hugo",
+     "position": [
+      -0.6,
+      0,
+      -2.0
+     ],
+     "expression": "content",
+     "regardeVers": "heros"
+    }
+   ],
+   "objets": [
+    {
+     "type": "pigeon",
+     "position": [
+      1.2,
+      0.45,
+      3.2
+     ],
+     "rotationY": 200
+    }
+   ],
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Le pigeon s'est désabonné.",
+   "decor": "place",
+   "cadrage": "moyen",
+   "cible": "heros",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      2
+     ],
+     "expression": "choque",
+     "regard": 0.6
+    }
+   ],
+   "objets": [
+    {
+     "type": "pigeon",
+     "position": [
+      0.9,
+      0.45,
+      3.0
+     ],
+     "rotationY": 0,
+     "deplacement": {
+      "vers": [
+       4,
+       6,
+       1.5
+      ],
+      "debut": 0.3,
+      "fin": 0.95
+     }
+    }
+   ],
+   "sons": [
+    {
+     "son": "whoosh",
+     "a": 0.2,
+     "volume": 0.4
+    }
+   ],
+   "pauseApres": 1.2
+  }
+ ]
+}

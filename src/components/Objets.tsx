@@ -148,6 +148,37 @@ export const Objet: React.FC<{ type: ObjetType; couleur?: string }> = ({ type, c
           <B t={[0.12, 0.6, 0.08]} p={[0, -0.7, 0]} c={couleur ?? "#e84393"} r={0.04} />
         </group>
       );
+    case "pigeon": {
+      // pigeon de profil (bec vers +x), ~0,9 de haut ; origine au centre (posé au sol : y = 0,45 × taille)
+      const gris = couleur ?? "#8e96a3";
+      return (
+        <group position={[0, -0.45, 0]}>
+          <B t={[0.62, 0.42, 0.38]} p={[0, 0.42, 0]} c={gris} r={0.16} />
+          <B t={[0.3, 0.32, 0.36]} p={[0.2, 0.48, 0]} c="#6f8f86" r={0.12} />
+          <B t={[0.2, 0.2, 0.3]} p={[0.27, 0.62, 0]} c="#5f9c8a" r={0.08} />
+          <B t={[0.28, 0.28, 0.26]} p={[0.33, 0.78, 0]} c="#7d8592" r={0.11} />
+          <B t={[0.14, 0.06, 0.07]} p={[0.52, 0.76, 0]} c="#e8a33a" r={0.02} />
+          {[-1, 1].map((s) => (
+            <group key={s}>
+              <mesh position={[0.42, 0.83, s * 0.12]}>
+                <sphereGeometry args={[0.045, 12, 10]} />
+                <meshStandardMaterial color="#f39c12" roughness={0.3} />
+              </mesh>
+              <mesh position={[0.445, 0.835, s * 0.15]}>
+                <sphereGeometry args={[0.022, 10, 8]} />
+                <meshStandardMaterial color="#111111" roughness={0.2} />
+              </mesh>
+              <B t={[0.46, 0.24, 0.06]} p={[-0.04, 0.46, s * 0.2]} c="#6e7682" r={0.05} />
+              <B t={[0.2, 0.04, 0.065]} p={[-0.05, 0.42, s * 0.2]} c="#2d3038" r={0.015} />
+              <B t={[0.2, 0.04, 0.065]} p={[-0.05, 0.5, s * 0.2]} c="#2d3038" r={0.015} />
+              <B t={[0.04, 0.2, 0.04]} p={[0.02, 0.1, s * 0.08]} c="#d86b6b" r={0.015} />
+              <B t={[0.14, 0.03, 0.08]} p={[0.06, 0.015, s * 0.08]} c="#d86b6b" r={0.012} />
+            </group>
+          ))}
+          <B t={[0.3, 0.08, 0.22]} p={[-0.42, 0.38, 0]} rot={[0, 0, 0.25]} c="#5c6470" r={0.03} />
+        </group>
+      );
+    }
     case "chaussette":
       return (
         <group rotation={[0, 0, 0.15]}>

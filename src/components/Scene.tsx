@@ -3,7 +3,7 @@ import { ThreeCanvas } from "@remotion/three";
 import { useThree } from "@react-three/fiber";
 import { Bloom, EffectComposer, N8AO, SMAA, Vignette } from "@react-three/postprocessing";
 import { Easing, interpolate, random, useCurrentFrame, useVideoConfig } from "remotion";
-import type { Anim, Cadrage, MotCalcule, Mouvement, PersonnageDansPlan, PlanCalcule, Script } from "../types";
+import type { Anim, Cadrage, MotCalcule, Mouvement, ObjetDansPlan, PersonnageDansPlan, PlanCalcule, Script } from "../types";
 import { Personnage, HAUTEUR_TETE } from "./Personnage";
 import { Objet } from "./Objets";
 import { melange, poseDe } from "./poses";
@@ -17,6 +17,18 @@ const lisse = (k: number) => k * k * (3 - 2 * k);
 const borne = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 
 type Etat = { pos: V3; rotY: number; anim: Anim; enMouvement: boolean };
+
+/** Position d'un objet à l'image f du plan (objets qui se déplacent : pigeon…). Même calcul dans blender/plan.py. */
+export const positionObjet = (o: ObjetDansPlan, f: number, duree: number): [number, number, number] => {
+  const p = o.position;
+  const d = o.deplacement;
+  if (!d) return p;
+  const d0 = (d.debut ?? 0) * duree;
+  const d1 = (d.fin ?? 0.85) * duree;
+  const k = lisse(borne((f - d0) / Math.max(1, d1 - d0)));
+  const bond = d.sautille && f >= d0 && f < d1 ? 0.15 * Math.abs(Math.sin(f * 0.55)) : 0;
+  return [p[0] + (d.vers[0] - p[0]) * k, p[1] + (d.vers[1] - p[1]) * k + bond, p[2] + (d.vers[2] - p[2]) * k];
+};
 
 /** Position, orientation et geste d'un personnage à l'image f du plan. */
 const etatA = (p: PersonnageDansPlan, f: number, duree: number, tous: PersonnageDansPlan[], profondeur = 0): Etat => {
@@ -223,7 +235,7 @@ export const Scene: React.FC<{ plan: PlanCalcule; script: Script; mots: MotCalcu
       <Camera {...cam} />
       {DECORS[plan.decor]?.rendu(plan.texteDecor)}
       {plan.objets?.map((o, i) => (
-        <group key={i} position={o.position} rotation={[0, ((o.rotationY ?? 0) * Math.PI) / 180, 0]} scale={o.taille ?? 1}>
+        <group key={i} position={positionObjet(o, frame, plan.duree)} rotation={[0, ((o.rotationY ?? 0) * Math.PI) / 180, 0]} scale={o.taille ?? 1}>
           <Objet type={o.type} couleur={o.couleur} />
         </group>
       ))}

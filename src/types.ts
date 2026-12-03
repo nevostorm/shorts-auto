@@ -18,7 +18,7 @@ export type Anim =
 
 export type ObjetType =
   | "cadeau" | "livre" | "ballon" | "basket" | "telephone" | "ecrin" | "diplome"
-  | "bouquet" | "pancarte" | "trophee" | "grille-pain" | "miroir" | "chaussette" | "bonbons" | "porte" | "baguette" | "arbre" | "echiquier" | "reglement" | "table";
+  | "bouquet" | "pancarte" | "trophee" | "grille-pain" | "miroir" | "chaussette" | "bonbons" | "porte" | "baguette" | "arbre" | "echiquier" | "reglement" | "table" | "pigeon";
 
 export type Cadrage =
   | "large" | "moyen" | "gros-plan" | "tres-gros-plan"
@@ -66,6 +66,8 @@ export type ObjetDansPlan = {
   rotationY?: number; // degrés
   taille?: number;
   couleur?: string;
+  // déplacement pendant le plan (début/fin en fraction du plan, défaut 0 → 0,85) ; sautille = petits bonds (pigeon qui marche)
+  deplacement?: { vers: [number, number, number]; debut?: number; fin?: number; sautille?: boolean };
 };
 
 export type Plan = {
