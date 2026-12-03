@@ -658,19 +658,22 @@
     {
      "id": "heros",
      "position": [
-      -1.2,
+      -1.7,
       0,
-      2
+      1.2
      ],
-     "expression": "gene"
+     "anim": "assis",
+     "expression": "gene",
+     "regard": 0.5
     },
     {
      "id": "hugo",
      "position": [
-      1.2,
+      1.7,
       0,
-      2
+      1.2
      ],
+     "anim": "assis",
      "expression": "content"
     },
     {
@@ -678,7 +681,7 @@
      "position": [
       0,
       0,
-      -1.5
+      -1.6
      ],
      "anim": "lit",
      "tient": "livre",
@@ -689,11 +692,11 @@
     {
      "type": "pigeon",
      "position": [
-      -2.4,
+      -0.4,
       0.45,
-      1.2
+      1.9
      ],
-     "rotationY": 30
+     "rotationY": 20
     }
    ],
    "mouvement": "avant"
