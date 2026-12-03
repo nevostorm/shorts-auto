@@ -1634,18 +1634,19 @@
     {
      "type": "pigeon",
      "position": [
-      0.9,
-      0.45,
-      3.0
+      0,
+      5.75,
+      2.0
      ],
      "rotationY": 0,
+     "taille": 0.9,
      "deplacement": {
       "vers": [
-       4,
-       6,
-       1.5
+       7,
+       11,
+       0
       ],
-      "debut": 0.3,
+      "debut": 0.4,
       "fin": 0.95
      }
     }
