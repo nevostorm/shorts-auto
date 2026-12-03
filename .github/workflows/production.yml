@@ -1,9 +1,9 @@
 # Production d'une vidéo : voix avec les voix FIXÉES des personnages (Qwen3, Chatterbox pour les plans « emotion »),
 # puis rendu de l'image (rendu.yml) et assemblage.
-# Lancement : gh workflow run production.yml -f histoire=<histoire> [-f etape=voix|complet] [-f moteur=blender] [-f morceaux=20]
+# Lancement : gh workflow run production.yml -f histoire=<histoire> [-f etape=voix|complet] [-f moteur=remotion] [-f morceaux=20]
 #         ou : modifier scripts/a-rendre.txt sur main.
 # Résultats : branche voix/<histoire> (voix seule + rapport) ; branche rendu/<histoire> (vidéo + planches),
-#   rendu/<histoire>-blender avec moteur=blender.
+#   rendu/<histoire>-remotion avec moteur=remotion (ancien moteur, secours).
 name: Production d'une vidéo
 
 on:
@@ -11,7 +11,7 @@ on:
     inputs:
       histoire: { description: "Nom du script (scripts/<histoire>.json)", required: true, type: string }
       etape: { description: "voix = voix seule ; complet = voix + vidéo", required: false, default: "complet", type: choice, options: [complet, voix] }
-      moteur: { description: "Image 3D : remotion (actuel) ou blender (Cycles)", required: false, default: "remotion", type: choice, options: [remotion, blender] }
+      moteur: { description: "Image 3D : blender (Cycles, par défaut depuis le 03/12) ou remotion (secours)", required: false, default: "blender", type: choice, options: [remotion, blender] }
       morceaux: { description: "Machines en parallèle pour l'image (1 à 20 ; vide = 10 en Remotion, 20 en Blender)", required: false, default: "", type: string }
   push:
     branches: [main, blender]
@@ -49,7 +49,7 @@ jobs:
             eval "$(grep -E '^(histoire|etape|morceaux|moteur)=' scripts/a-rendre.txt | sed 's/ *#.*//')"
             H=$histoire; E=${etape:-complet}; M=$morceaux; MO=$moteur
           fi
-          MO=${MO:-remotion}
+          MO=${MO:-blender}
           case "$MO" in remotion|blender) ;; *) echo "::error::moteur inconnu : $MO"; exit 1;; esac
           [ -n "$M" ] || { [ "$MO" = blender ] && M=20 || M=10; }
           test -f "scripts/$H.json" || { echo "::error::scripts/$H.json introuvable"; exit 1; }

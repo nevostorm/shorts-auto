@@ -28,8 +28,10 @@ lumière soignée (ombres douces, occlusion ambiante), décors détaillés et vi
 - `bash scripts/galerie.sh [chemin-chrome]` : une image par décor dans `out/g*.png` (props : `out/galerie-props.json`).
 - Compositions `PlancheExpressions` et `PlanchePoses` : toutes les expressions / tous les gestes sur une image.
 
-## Production d'une vidéo (voix Qwen, en place depuis le 02/12) — procédure par défaut
-`gh workflow run production.yml -f histoire=<histoire> [-f etape=voix|complet] [-f morceaux=10]`
+## Production d'une vidéo (voix Qwen + image Blender, en place depuis le 03/12) — procédure par défaut
+`gh workflow run production.yml -f histoire=<histoire> [-f etape=voix|complet] [-f moteur=remotion] [-f morceaux=20]`
+(moteur par défaut : blender, 20 machines ; remotion = secours, sortie sur `rendu/<histoire>-remotion`.
+Dans `scripts/a-rendre.txt`, ne pas mettre `morceaux=10` : vide = 20 en Blender.)
 (sans `gh` dans la session : modifier `scripts/a-rendre.txt` sur main et pousser → même workflow).
 1. Vérification : chaque personnage qui parle doit avoir une voix fixée (`voix/personnages/<perso>.wav`), sinon arrêt
    avec la liste des manquants → casting d'abord (3 propositions, Pierre choisit).
@@ -39,7 +41,7 @@ lumière soignée (ombres douces, occlusion ambiante), décors détaillés et vi
 3. Image + assemblage : `rendu.yml` appelé avec la voix préparée. Résultat : branche `rendu/<histoire>`
    (`git fetch --depth 1 origin rendu/<histoire>` puis `git checkout FETCH_HEAD -- .` dans un dossier à part).
    Vérifier les planches avant d'envoyer à Pierre. Musiques (hors dépôt) retirées : la vidéo sort sans musique.
-- Durées : voix ~30 min, image ~1 h pour 1 min 30 sur 10 machines.
+- Durées (Blender, 03/12) : voix ~10 min, image ~2 h 30 pour 1 min 36 sur 20 machines → ~2 h 45 au total.
 - Champs utiles du script : `prononciation` (texte lu, le sous-titre garde `texte`), `emotion` (0,3-1), `pauseApres`.
   Le champ `voix` (réglages Piper) ne sert plus qu'à l'ancienne chaîne.
 - Ancienne chaîne Piper (secours) : `gh workflow run rendu.yml -f histoire=<histoire>` ou en local `scripts/voix.py`
@@ -51,7 +53,7 @@ lumière soignée (ombres douces, occlusion ambiante), décors détaillés et vi
 Objectif : base solide pour le long terme (monétisation TikTok), sans arrêter la chaîne.
 Organisation : production des vidéos sur `main` (outil actuel) ; migration Blender sur une branche `blender` ;
 une conversation par chantier. Pierre répond dès qu'un travail est terminé.
-Ordre : 1. voix Qwen (TERMINÉ le 02/12) → 2. rendu Blender → 3. squelette + animations Mixamo → 4. bible de la série → 5. épisode 1 de la série.
+Ordre : 1. voix Qwen (TERMINÉ le 02/12) → 2. rendu Blender (TERMINÉ le 03/12) → 3. squelette + animations Mixamo → 4. bible de la série → 5. épisode 1 de la série.
 
 ### 1. Voix : Qwen3-TTS (décidé le 01/12)
 - Essai comparatif à l'aveugle (branche `essais-voix`, script `scripts/essai_voix.py` sur la branche `essai-voix`) :
@@ -153,7 +155,9 @@ Ordre : 1. voix Qwen (TERMINÉ le 02/12) → 2. rendu Blender → 3. squelette +
   (régénère la voix : voix/super-pouvoir réécrite). Bascule sur main après validation de la vidéo par Pierre.
   Run du 02/12 (46978835276) RÉUSSI : vidéo 96 s, 2 884 images, sur `rendu/super-pouvoir-blender` ; 2 h 44 au total
   (voix 9 min, image 2 h 30). Morceaux de 62 à 152 min : équilibrage à recalibrer (les coûts par décor ne suffisent
-  pas, le cadrage compte : utiliser les artefacts `temps-<i>` du run). À VALIDER par Pierre avant bascule sur main.
+  pas, le cadrage compte : utiliser les artefacts `temps-<i>` du run).
+  VALIDÉE par Pierre le 03/12 (« j'aime bien le style ainsi que les voix, c'est beaucoup mieux ») → BASCULE faite :
+  blender fusionnée dans main, moteur par défaut = blender. Reste à faire : recalibrer l'équilibrage (viser ~1 h 45).
   Local sans accès à remotion.media : `--browser-executable=/opt/pw-browsers/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell`.
 
 ### Autres décisions en attente
