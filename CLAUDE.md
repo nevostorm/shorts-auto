@@ -9,6 +9,13 @@ Propriétaire : Pierre. Claude code, teste et pilote ; Pierre crée les comptes,
 - **Rythme** : 3 vidéos par semaine.
 - **Validation** : Pierre valide le **script avant rendu** ET la **vidéo finie avant publication**. Ne jamais publier sans son accord.
 - **Voix** : ElevenLabs par défaut, la voix de Pierre pour certaines vidéos (champ `audio` + horodatage via Whisper dans ce cas).
+- **Durée cible : ~75 s** (Pierre, 03/12) : au-dessus de 1 min pour la monétisation TikTok (programme Créateurs),
+  sans traîner. Pas 90 s et plus.
+- **Ouverture (leçon du 03/12, « Mots payants » démarre mal)** : sur le profil, les 6 vidéos commençaient presque toutes
+  par la MÊME image (place, héros au milieu de la foule, mot « Dans »). Chaque vidéo doit s'ouvrir sur une image qui
+  lui est propre et intrigue (gros plan, texte fort, moment clé), sans « Dans mon monde… » en ouverture : entrer
+  directement dans l'action, poser la règle en une phrase juste après. Conseiller à Pierre une couverture avec un
+  gros titre à la publication.
 - **Qualité avant vitesse** (confirmé le 29/11) : environ 3 h de rendu par vidéo acceptées, 3 vidéos par semaine. Ne pas sacrifier la qualité pour accélérer.
 
 ## Cohérence (règle de Pierre, 30/11) — PRIORITAIRE
