@@ -6,7 +6,7 @@ import { Easing, interpolate, random, useCurrentFrame, useVideoConfig } from "re
 import type { Anim, Cadrage, MotCalcule, Mouvement, ObjetDansPlan, PersonnageDansPlan, PlanCalcule, Script } from "../types";
 import { Personnage, HAUTEUR_TETE } from "./Personnage";
 import { Objet } from "./Objets";
-import { melange, poseDe } from "./poses";
+import { melange, poseDe, rebondi } from "./poses";
 import { DECORS } from "../decors";
 
 type V3 = [number, number, number];
@@ -218,6 +218,13 @@ export const Scene: React.FC<{ plan: PlanCalcule; script: Script; mots: MotCalcu
   const abs = plan.debut + frame;
   const motActif = mots.find((m) => abs >= m.debut && abs < m.debut + m.duree);
   const parole = motActif ? 0.35 + 0.65 * Math.abs(Math.sin(((abs - motActif.debut) / Math.max(4, motActif.duree)) * Math.PI)) : 0;
+  // 0 → 1 : part des images voisines (±9) où un mot est prononcé (gestes des mains pendant la parole) ; = parle_lisse de plan.py
+  let nParle = 0;
+  for (let d = -9; d <= 9; d++) {
+    const a = abs + d;
+    if (mots.some((m) => a >= m.debut && a < m.debut + m.duree)) nParle++;
+  }
+  const parleLisse = lisse(nParle / 19);
 
   const etats = new Map<string, Etat>();
   plan.personnages.forEach((p) => etats.set(p.id, etatA(p, frame, plan.duree, plan.personnages)));
@@ -246,7 +253,7 @@ export const Scene: React.FC<{ plan: PlanCalcule; script: Script; mots: MotCalcu
         for (let d = 1; d <= FONDU; d++) {
           const avant = etatA(p, frame - d, plan.duree, plan.personnages).anim;
           if (frame - d >= 0 && avant !== e.anim) {
-            pose = melange(poseDe(avant, frame, p.id.length), pose, lisse((d - 0.5) / FONDU));
+            pose = melange(poseDe(avant, frame, p.id.length), pose, rebondi((d - 0.5) / FONDU));
             break;
           }
         }
@@ -269,6 +276,7 @@ export const Scene: React.FC<{ plan: PlanCalcule; script: Script; mots: MotCalcu
             key={p.id}
             graine={graine}
             parole={p.parle || plan.parlant === p.id ? parole : 0}
+            gesteParole={p.parle || plan.parlant === p.id ? parleLisse : 0}
             pop={pop}
             regard={p.regard}
             tenue={script.personnages[p.id] ?? {}}

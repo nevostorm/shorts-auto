@@ -25,6 +25,7 @@ export type Pose = {
   y: number;
   couche: number;
   avance: number; // décalage avant/arrière du corps (génuflexion)
+  roulis: number; // bascule latérale du corps (report du poids d'une jambe sur l'autre)
 };
 
 const BASE: Pose = {
@@ -37,23 +38,70 @@ const BASE: Pose = {
   y: 0,
   couche: 0,
   avance: 0,
+  roulis: 0,
 };
 
 const p = (o: Partial<Pose>): Pose => ({ ...BASE, ...o });
 
+// gestes figés : on leur ajoute un peu de vie (respiration des bras, report du poids, regard). Même code dans blender/poses.py.
+const CYCLIQUES = new Set<string>(["idle", "marche", "court", "victoire", "salut", "applaudit", "moque", "lance", "danse", "tremble", "saute", "tombe", "allonge", "essouffle"]);
+
 /** Pose d'un geste à l'image `f` (relative au plan), `g` = graine du personnage. */
 export const poseDe = (anim: Anim, f: number, g = 0): Pose => {
+  const P = poseBrute(anim, f, g);
+  return CYCLIQUES.has(anim) ? P : vie(P, f, g);
+};
+
+/** Micro-mouvements d'un geste tenu : bras qui respirent, poids qui bascule, tête qui bouge un peu. */
+const vie = (P: Pose, f: number, g: number): Pose => {
+  const t = f + g * 13;
+  return {
+    ...P,
+    brasG: [P.brasG[0] + 0.035 * Math.sin(t * 0.09), P.brasG[1], P.brasG[2] ?? 0],
+    brasD: [P.brasD[0] + 0.035 * Math.sin(t * 0.09 + 1.3), P.brasD[1], P.brasD[2] ?? 0],
+    roulis: P.roulis + 0.02 * Math.sin(t * 0.045),
+    tete: [P.tete[0] + 0.025 * Math.sin(t * 0.06), P.tete[1] + 0.05 * Math.sin(t * 0.027 + 2), P.tete[2]],
+  };
+};
+
+/** Mains qui accompagnent la parole (k = 0 → 1 lissé, quand le personnage parle) pour les gestes au repos. */
+export const gestesParole = (P: Pose, anim: Anim, k: number, f: number, g: number): Pose => {
+  if (k <= 0 || (anim !== "idle" && anim !== "marche")) return P;
+  const t = f + g * 13;
+  const bat = Math.max(0, Math.sin(t * 0.21)) ** 1.5;
+  const bat2 = Math.max(0, Math.sin(t * 0.17 + 2.2)) ** 1.5;
+  const d = P.brasD;
+  const gc = P.brasG;
+  return {
+    ...P,
+    brasD: [d[0] + k * (0.55 + 0.45 * bat), d[1] + k * 0.12, (d[2] ?? 0) + k * (0.35 + 0.15 * bat)],
+    brasG: [gc[0] + k * (0.25 + 0.35 * bat2), gc[1] + k * 0.08, (gc[2] ?? 0) + k * 0.25 * bat2],
+    buste: [P.buste[0] + k * 0.04 * bat, P.buste[1] + k * 0.05 * Math.sin(t * 0.08)],
+    tete: [P.tete[0] - k * 0.04 * bat, P.tete[1], P.tete[2] + k * 0.04 * Math.sin(t * 0.11)],
+  };
+};
+
+const poseBrute = (anim: Anim, f: number, g: number): Pose => {
   const s = (v: number, k = 1, d = 0) => Math.sin((f + g * 13) * v + d) * k;
   switch (anim) {
-    case "idle":
-      return p({ brasG: [0.05 + s(0.07, 0.03), 0.06], brasD: [0.05 + s(0.07, 0.03, 1), 0.06], tete: [0, 0, s(0.04, 0.03)] });
+    case "idle": {
+      const t = f + g * 13;
+      const regard = 0.16 * Math.sin(t * 0.023 + g) ** 7;
+      return p({ brasG: [0.05 + s(0.07, 0.03), 0.06 + s(0.05, 0.015)], brasD: [0.05 + s(0.07, 0.03, 1), 0.06 + s(0.05, 0.015, 2)],
+        roulis: s(0.045, 0.025), buste: [0, s(0.031, 0.03)], tete: [s(0.06, 0.02), regard, s(0.04, 0.03)] });
+    }
     case "marche": {
-      const c = s(0.22, 0.6);
-      return p({ brasG: [-c, 0.05], brasD: [c, 0.05], jambeG: c, jambeD: -c, y: Math.abs(s(0.22, 0.12)), buste: [0.05, s(0.22, 0.05)] });
+      const ph = (f + g * 13) * 0.22;
+      const c = Math.sin(ph) * 0.55;
+      const e = 0.06 + 0.03 * Math.abs(Math.sin(ph));
+      return p({ brasG: [-c * 0.85, e, 0.08], brasD: [c * 0.85, e, 0.08], jambeG: c, jambeD: -c, y: 0.1 * Math.cos(ph) ** 2,
+        buste: [0.06, -c * 0.16], roulis: 0.045 * Math.sin(ph), tete: [-0.03 * Math.cos(2 * ph), c * 0.12, -0.02 * Math.sin(ph)] });
     }
     case "court": {
-      const c = s(0.34, 1.0);
-      return p({ brasG: [-c, 0.12], brasD: [c, 0.12], jambeG: c, jambeD: -c, y: Math.abs(s(0.34, 0.3)), buste: [0.28, 0], tete: [-0.15, 0, 0] });
+      const ph = (f + g * 13) * 0.34;
+      const c = Math.sin(ph);
+      return p({ brasG: [-c * 1.05, 0.12, 0.28], brasD: [c * 1.05, 0.12, 0.28], jambeG: c * 0.95, jambeD: -c * 0.95,
+        y: 0.3 * Math.abs(Math.sin(ph)), buste: [0.3, -c * 0.18], roulis: 0.05 * Math.sin(ph), tete: [-0.16 - 0.04 * Math.cos(2 * ph), c * 0.1, 0] });
     }
     case "pointe":
       return p({ brasD: [1.55, 0.05], brasG: [0.1, 0.08], buste: [0.04, -0.12], tete: [0, -0.1, 0] });
@@ -131,4 +179,12 @@ export const melange = (a: Pose, b: Pose, k: number): Pose => ({
   y: mix(a.y, b.y, k),
   couche: mix(a.couche, b.couche, k),
   avance: mix(a.avance, b.avance, k),
+  roulis: mix(a.roulis, b.roulis, k),
 });
+
+/** Courbe de transition avec léger dépassement (le geste va un peu trop loin puis se pose). */
+export const rebondi = (k: number) => {
+  const x = Math.min(1, Math.max(0, k)) - 1;
+  const c1 = 1.2;
+  return 1 + (c1 + 1) * x ** 3 + c1 * x ** 2;
+};

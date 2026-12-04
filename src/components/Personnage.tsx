@@ -2,7 +2,7 @@ import React from "react";
 import { RoundedBox } from "@react-three/drei";
 import { useCurrentFrame } from "remotion";
 import type { Accessoire, Anim, Expression, ObjetType, Tenue } from "../types";
-import { poseDe, type Pose } from "./poses";
+import { gestesParole, poseDe, type Pose } from "./poses";
 import { Objet } from "./Objets";
 import { Visage } from "./Visage";
 
@@ -21,6 +21,7 @@ type Props = {
   graine?: number; // décale clignements et micro-mouvements
   parole?: number; // 0..1 ouverture de bouche
   pop?: number; // image depuis le dernier changement d'expression (rebond de la tête)
+  gesteParole?: number; // 0 → 1 lissé : mains qui accompagnent la parole
   pose?: Pose; // pose imposée (fondu entre deux gestes calculé par la scène)
   tient?: ObjetType;
   couleurObjet?: string;
@@ -296,6 +297,7 @@ const Corps: React.FC<Props> = ({
   graine = 0,
   parole = 0,
   pop = 99,
+  gesteParole = 0,
   pose: poseForcee,
   tient,
   couleurObjet,
@@ -307,7 +309,7 @@ const Corps: React.FC<Props> = ({
   const bas = tenue.bas ?? "#23283c";
   const chaussures = tenue.chaussures ?? "#2b2b2b";
 
-  const P = poseForcee ?? poseDe(anim, frame, graine);
+  const P = gestesParole(poseForcee ?? poseDe(anim, frame, graine), anim, gesteParole, frame, graine);
   const respire = Math.sin((frame + graine * 7) / 12) * 0.025;
   // petit rebond de la tête quand l'expression change (lisibilité de la réaction)
   const rebond = pop < 12 ? 1 + Math.sin((pop / 12) * Math.PI) * 0.09 * (1 - pop / 12) : 1;
@@ -339,7 +341,7 @@ const Corps: React.FC<Props> = ({
   const echelle = tenue.taille ?? 1;
   return (
     <group position={[position[0] + tremble, position[1] + P.y * echelle, position[2]]} rotation={[0, rotationY, 0]} scale={echelle}>
-      <group rotation={[P.couche, 0, 0]} position={[0, 0, P.avance]}>
+      <group rotation={[P.couche, 0, P.roulis]} position={[0, 0, P.avance]}>
         {/* Jambes + chaussures (pivot à la hanche) */}
         {([-1, 1] as const).map((cote) => (
           <group key={cote} position={[cote * 0.5, 2.05, 0]} rotation={[-(cote === -1 ? P.jambeG : P.jambeD), 0, 0]}>

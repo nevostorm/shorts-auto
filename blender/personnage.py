@@ -19,7 +19,7 @@ import geo
 import visage
 import objets
 from geo import T, R, S, matiere, assombrir
-from poses import REPOS, pose_de
+from poses import REPOS, gestes_parole, pose_de
 
 HAUTEUR_TETE = 4.72
 PX = "mixamorig:"
@@ -51,7 +51,7 @@ COTE_NOM = {1: "Left", -1: "Right"}
 
 def reperes(P, respire=0.0, hoche=0.0, rebond=1.0):
     """Matrices (repère three, espace du personnage) des groupes de Personnage.tsx pour la pose P."""
-    base = T(0, P.y, 0) @ T(0, 0, P.avance) @ R(P.couche, 0, 0)
+    base = T(0, P.y, 0) @ T(0, 0, P.avance) @ R(P.couche, 0, P.roulis)
     buste = base @ T(0, 2.05, 0) @ R(P.buste[0], P.buste[1], 0)
     torse = buste @ T(0, 0.97 + respire, 0)
     tete = buste @ T(0, HAUTEUR_TETE - 2.05 + respire, 0) @ R(P.tete[0] + hoche, P.tete[1], P.tete[2]) @ S(rebond)
@@ -303,7 +303,8 @@ class Personnage:
 
     # ---------- pose à une image ----------
     def poser(self, frame, position=(0, 0, 0), rotation_y=0.0, anim="idle", expression="neutre", graine=0,
-              regard=0.0, parole=0.0, pop=99, pose=None, tient=None, couleur_objet=None, visible=True, opacite=1.0):
+              regard=0.0, parole=0.0, pop=99, pose=None, tient=None, couleur_objet=None, visible=True, opacite=1.0,
+              geste_parole=0.0):
         visible = visible and opacite > 0.003
         self.arm.hide_render = not visible
         self.corps.hide_render = not visible
@@ -311,7 +312,7 @@ class Personnage:
         if self.corps.get("transparence") != tr:
             self.corps["transparence"] = tr
             self.corps.update_tag()
-        P = pose or pose_de(anim, frame, graine)
+        P = gestes_parole(pose or pose_de(anim, frame, graine), anim, geste_parole, frame, graine)
         respire = math.sin((frame + graine * 7) / 12) * 0.025
         rebond = 1 + math.sin((pop / 12) * math.pi) * 0.09 * (1 - pop / 12) if pop < 12 else 1
         hoche = parole * 0.04 * math.sin(frame * 0.6)

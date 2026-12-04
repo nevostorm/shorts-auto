@@ -172,6 +172,14 @@ Ordre : 1. voix Qwen (TERMINÉ le 02/12) → 2. rendu Blender (TERMINÉ le 03/12
   blender fusionnée dans main, moteur par défaut = blender. Reste à faire : recalibrer l'équilibrage (viser ~1 h 45).
   Local sans accès à remotion.media : `--browser-executable=/opt/pw-browsers/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell`.
 
+### Animation procédurale améliorée (04/12, en attendant Mixamo)
+- `poses.ts` ⇄ `blender/poses.py` (valeurs identiques, vérifié au 1e-9) : champ `roulis` (report du poids),
+  marche/course refaites (contre-rotation du buste, rebond au passage du pied, tête qui compense, bras légèrement
+  vers l'intérieur), idle vivant (poids qui bascule, regards occasionnels), `vie()` = micro-mouvements sur tous les
+  gestes tenus, `gestesParole()` = mains qui accompagnent la parole (personnage qui parle en idle/marche, lissé sur
+  ±9 images), transitions de geste avec léger dépassement (`rebondi`, au lieu de `lisse`).
+- Mixamo : nécessite un compte Adobe → Pierre télécharge ~15 FBX (liste à lui fournir), Claude les intègre.
+
 ### Autres décisions en attente
 - Aperçus rapides : pour une correction, montrer seulement les plans modifiés (`PLANS=` de planche.mjs, ~1-3 min) avant le
   rendu final. Plus tard : voix figée + re-rendu des seuls plans modifiés.

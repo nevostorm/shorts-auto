@@ -33,7 +33,7 @@ import objets
 from geo import T, R, S
 from hasard import random
 from personnage import Personnage
-from poses import pose_de, melange
+from poses import pose_de, melange, rebondi
 
 FPS = 30
 L, H = 1080, 1920
@@ -280,6 +280,10 @@ class RenduPlan:
             return 0.0
         return 0.35 + 0.65 * abs(math.sin((a - m["debut"]) / max(4, m["duree"]) * math.pi))
 
+    def parle_lisse(self, f):
+        """0 → 1 : part des images voisines (±9) où un mot est prononcé (gestes des mains pendant la parole)."""
+        return lisse(sum(1 for d in range(-9, 10) if self.parole(f + d) > 0) / 19)
+
     def poser(self, f):
         plan = self.plan
         duree = plan["duree"]
@@ -298,7 +302,7 @@ class RenduPlan:
             for d in range(1, FONDU + 1):
                 avant = etat_a(p, f - d, duree, tous)["anim"]
                 if f - d >= 0 and avant != e["anim"]:
-                    pose = melange(pose_de(avant, f, g_pose), pose, lisse((d - 0.5) / FONDU))
+                    pose = melange(pose_de(avant, f, g_pose), pose, rebondi((d - 0.5) / FONDU))
                     break
             rot = angle_lisse([etat_a(p, max(0, f - d), duree, tous)["rotY"] for d in (0, 2, 4, 6)])
             if p.get("fondu"):
@@ -315,6 +319,7 @@ class RenduPlan:
             parle = p.get("parle") or plan.get("parlant") == p["id"]
             self.persos[p["id"]].poser(f, e["pos"], rot, e["anim"], expr, graine=graine, regard=p.get("regard", 0),
                                        parole=parole if parle else 0, pop=pop, pose=pose, tient=p.get("tient"),
+                                       geste_parole=self.parle_lisse(f) if parle else 0,
                                        couleur_objet=p.get("couleurObjet"), opacite=opacite)
 
     def rendre(self, f, chemin):

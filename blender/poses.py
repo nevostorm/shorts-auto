@@ -22,6 +22,7 @@ class Pose:
     y: float = 0.0
     couche: float = 0.0
     avance: float = 0.0
+    roulis: float = 0.0  # bascule latérale du corps (report du poids d'une jambe sur l'autre)
 
 
 BASE = Pose()
@@ -46,19 +47,66 @@ GESTES = [
 ]
 
 
+# gestes figés : on leur ajoute un peu de vie (respiration des bras, report du poids, regard)
+CYCLIQUES = {"idle", "marche", "court", "victoire", "salut", "applaudit", "moque", "lance", "danse", "tremble", "saute",
+             "tombe", "allonge", "essouffle"}
+
+
 def pose_de(anim, f, g=0):
     """Pose du geste `anim` à l'image f (relative au plan) ; g = graine du personnage."""
+    P = _pose_brute(anim, f, g)
+    if anim not in CYCLIQUES:
+        P = vie(P, f, g)
+    return P
+
+
+def vie(P, f, g):
+    """Micro-mouvements d'un geste tenu : bras qui respirent, poids qui bascule, tête qui bouge un peu."""
+    t = f + g * 13
+    b = 0.035 * math.sin(t * 0.09)
+    return replace(P, brasG=(P.brasG[0] + b, P.brasG[1], P.brasG[2]), brasD=(P.brasD[0] + 0.035 * math.sin(t * 0.09 + 1.3), P.brasD[1], P.brasD[2]),
+                   roulis=P.roulis + 0.02 * math.sin(t * 0.045),
+                   tete=(P.tete[0] + 0.025 * math.sin(t * 0.06), P.tete[1] + 0.05 * math.sin(t * 0.027 + 2), P.tete[2]))
+
+
+def gestes_parole(P, anim, k, f, g):
+    """Mains qui accompagnent la parole (k = 0 → 1 lissé, quand le personnage parle) pour les gestes au repos."""
+    if k <= 0 or anim not in ("idle", "marche"):
+        return P
+    t = f + g * 13
+    bat = max(0.0, math.sin(t * 0.21)) ** 1.5      # battements de la main droite
+    bat2 = max(0.0, math.sin(t * 0.17 + 2.2)) ** 1.5  # la gauche, décalée
+    d, gch = P.brasD, P.brasG
+    return replace(P,
+                   brasD=(d[0] + k * (0.55 + 0.45 * bat), d[1] + k * 0.12, d[2] + k * (0.35 + 0.15 * bat)),
+                   brasG=(gch[0] + k * (0.25 + 0.35 * bat2), gch[1] + k * 0.08, gch[2] + k * 0.25 * bat2),
+                   buste=(P.buste[0] + k * 0.04 * bat, P.buste[1] + k * 0.05 * math.sin(t * 0.08)),
+                   tete=(P.tete[0] - k * 0.04 * bat, P.tete[1], P.tete[2] + k * 0.04 * math.sin(t * 0.11)))
+
+
+def _pose_brute(anim, f, g):
     def s(v, k=1.0, d=0.0):
         return math.sin((f + g * 13) * v + d) * k
 
     if anim == "idle":
-        return p(brasG=(0.05 + s(0.07, 0.03), 0.06), brasD=(0.05 + s(0.07, 0.03, 1), 0.06), tete=(0, 0, s(0.04, 0.03)))
+        # report du poids, regards de temps en temps, bras qui respirent
+        t = f + g * 13
+        regard = 0.16 * math.sin(t * 0.023 + g) ** 7
+        return p(brasG=(0.05 + s(0.07, 0.03), 0.06 + s(0.05, 0.015)), brasD=(0.05 + s(0.07, 0.03, 1), 0.06 + s(0.05, 0.015, 2)),
+                 roulis=s(0.045, 0.025), buste=(0.0, s(0.031, 0.03)), tete=(s(0.06, 0.02), regard, s(0.04, 0.03)))
     if anim == "marche":
-        c = s(0.22, 0.6)
-        return p(brasG=(-c, 0.05), brasD=(c, 0.05), jambeG=c, jambeD=-c, y=abs(s(0.22, 0.12)), buste=(0.05, s(0.22, 0.05)))
+        ph = (f + g * 13) * 0.22
+        c = math.sin(ph) * 0.55
+        return p(brasG=(-c * 0.85, 0.06 + 0.03 * abs(math.sin(ph)), 0.08), brasD=(c * 0.85, 0.06 + 0.03 * abs(math.sin(ph)), 0.08),
+                 jambeG=c, jambeD=-c, y=0.1 * math.cos(ph) ** 2,
+                 buste=(0.06, -c * 0.16), roulis=0.045 * math.sin(ph),
+                 tete=(-0.03 * math.cos(2 * ph), c * 0.12, -0.02 * math.sin(ph)))
     if anim == "court":
-        c = s(0.34, 1.0)
-        return p(brasG=(-c, 0.12), brasD=(c, 0.12), jambeG=c, jambeD=-c, y=abs(s(0.34, 0.3)), buste=(0.28, 0), tete=(-0.15, 0, 0))
+        ph = (f + g * 13) * 0.34
+        c = math.sin(ph)
+        return p(brasG=(-c * 1.05, 0.12, 0.28), brasD=(c * 1.05, 0.12, 0.28), jambeG=c * 0.95, jambeD=-c * 0.95,
+                 y=0.3 * abs(math.sin(ph)), buste=(0.3, -c * 0.18), roulis=0.05 * math.sin(ph),
+                 tete=(-0.16 - 0.04 * math.cos(2 * ph), c * 0.1, 0))
     if anim == "pointe":
         return p(brasD=(1.55, 0.05), brasG=(0.1, 0.08), buste=(0.04, -0.12), tete=(0, -0.1, 0))
     if anim == "tend":
@@ -129,4 +177,12 @@ def melange(a, b, k):
         y=_mix(a.y, b.y, k),
         couche=_mix(a.couche, b.couche, k),
         avance=_mix(a.avance, b.avance, k),
+        roulis=_mix(a.roulis, b.roulis, k),
     )
+
+
+def rebondi(k):
+    """Courbe de transition avec léger dépassement (le geste va un peu trop loin puis se pose)."""
+    k = max(0.0, min(1.0, k))
+    c1 = 1.2
+    return 1 + (c1 + 1) * (k - 1) ** 3 + c1 * (k - 1) ** 2
