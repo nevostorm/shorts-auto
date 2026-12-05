@@ -3,6 +3,11 @@
 Pipeline automatique de shorts animés 3D (personnages en blocs façon Roblox), 1080×1920, 30 fps.
 Propriétaire : Pierre. Claude code, teste et pilote ; Pierre crée les comptes, valide et publie.
 
+## Objectif de la chaîne (Pierre, 05/12) — À GARDER EN TÊTE POUR TOUTE DÉCISION
+La chaîne et toutes les créations ont un but **uniquement lucratif** : chaque choix (sujet, accroche, durée, rythme,
+couverture, horaire, format) doit **maximiser les vues et les abonnements**. Juger chaque idée sur ce critère, avec les
+statistiques TikTok comme référence, et le dire franchement quand une idée plaît mais risque de faire peu de vues.
+
 ## Décisions éditoriales (validées par Pierre le 28/11/2026)
 - **Ligne** : mondes absurdes variés — « Dans ce monde / cette école / cette famille… » + une règle bizarre et ses conséquences, narration à la 1re personne.
 - **Public** : ados 13-17 ans. Humour collège/lycée, rien de choquant, pas de contenu « conçu pour enfants ».
