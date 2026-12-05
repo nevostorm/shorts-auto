@@ -1,0 +1,227 @@
+[
+ {
+  "plan": 0,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "J'ai eu deux sur vingt. Je mesure trente centimètres.",
+  "entendu": "J'ai eu 2 sur 20. Je mesure 30 cm.",
+  "score": 0.9,
+  "prise": 1
+ },
+ {
+  "plan": 1,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Comment j'en suis arrivé là ?",
+  "entendu": "Comment j'en suis arrivé là ?",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 2,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Dans mon collège, ta taille dépend de ta dernière note.",
+  "entendu": "Dans mon collège, ta taille dépend de ta dernière note.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 3,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Dix sur vingt : taille normale. Vingt : deux fois plus grand. Zéro : presque rien.",
+  "entendu": "10 sur 20, taille normale, 20, deux fois plus grand, zéro, presque rien.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 4,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Kevin a eu dix-neuf en maths.",
+  "entendu": "Kevin a eu 19 en maths.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 5,
+  "parlant": "kevin",
+  "moteur": "qwen",
+  "attendu": "Ça va, en bas ?",
+  "entendu": "ça va en bas",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 6,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Puis il y a eu le contrôle de maths.",
+  "entendu": "Puis il y a eu le contrôle de maths.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 7,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Deux sur vingt.",
+  "entendu": "2 sur 20",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 8,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Le temps de dire « aïe », je mesurais trente centimètres.",
+  "entendu": "Le temps de dire « Aïe ! » je mesurais 30 cm.",
+  "score": 0.89,
+  "prise": 1
+ },
+ {
+  "plan": 9,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Pour suivre Hugo, je devais courir.",
+  "entendu": "Pour suivre Hugo, je devais courir.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 10,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Le pigeon de la cour m'a pris pour une miette.",
+  "entendu": "Le pigeon de la cour m'a pris pour une miette.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 11,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "À la cantine, une seule frite me servait de repas pour la semaine.",
+  "entendu": "À la cantine, une seule frite me servait de repas pour la semaine.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 12,
+  "parlant": "kevin",
+  "moteur": "qwen",
+  "attendu": "Attention, je risque de t'écraser !",
+  "entendu": "Attention, je risque de t'écraser.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 13,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Mais être grand, ça a ses problèmes aussi. Kevin ne passait plus les portes.",
+  "entendu": "Maître grand, ça a ses problèmes aussi. Kevin ne passait plus les portes.",
+  "score": 0.89,
+  "prise": 1
+ },
+ {
+  "plan": 14,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "En sport, Kevin marquait tous les paniers sans même sauter.",
+  "entendu": "En sport, Kevin marquait tous les paniers sans même sauter.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 15,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Alors j'ai révisé. Toute la nuit.",
+  "entendu": "Alors j'ai révisé toute la nuit.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 16,
+  "parlant": "heros",
+  "moteur": "qwen",
+  "attendu": "Hypoténuse au carré… égale la somme des carrés des deux autres côtés.",
+  "entendu": "Hypothénus au carré, égale la somme des carrés des deux autres côtés.",
+  "score": 0.92,
+  "prise": 1
+ },
+ {
+  "plan": 17,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Le lendemain : contrôle surprise.",
+  "entendu": "Le lendemain, contrôle surprise.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 18,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Vingt sur vingt. Le premier de ma vie.",
+  "entendu": "20 sur 20, le premier de ma vie.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 19,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Sauf qu'après le cours, je mesurais trois mètres.",
+  "entendu": "Sauf qu'après le cours, je mesurais 3 mètres.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 20,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Et ma copie était restée dans la classe.",
+  "entendu": "Et ma copie était restée dans la classe.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 21,
+  "parlant": "hugo",
+  "moteur": "qwen",
+  "attendu": "La prof dit que tu dois venir la chercher toi-même !",
+  "entendu": "La Prove dit que tu dois venir la chercher toi-même.",
+  "score": 0.91,
+  "prise": 1
+ },
+ {
+  "plan": 22,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Pour passer la porte, il me fallait une moins bonne note.",
+  "entendu": "Pour passer la porte, il me fallait une moins bonne note.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 23,
+  "parlant": "heros",
+  "moteur": "qwen",
+  "attendu": "Prochain contrôle, je vise dix. Pas un point de plus.",
+  "entendu": "Prochain contrôle, je vise 10, pas un point de plus.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 24,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Et toi, avec ta dernière note, tu mesurerais combien ?",
+  "entendu": "Et toi, avec ta dernière note, tu mesurerais combien ?",
+  "score": 1.0,
+  "prise": 1
+ }
+]
