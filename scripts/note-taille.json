@@ -745,8 +745,40 @@
    ],
    "parlant": "heros",
    "texteEcran": "10/20",
-   "pauseApres": 1.2,
+   "pauseApres": 0.4,
    "zoom": 1.45
+  },
+  {
+   "texte": "Et toi, avec ta dernière note, tu mesurerais combien ?",
+   "decor": "cour",
+   "cadrage": "large",
+   "cible": "heros",
+   "zoom": 1.45,
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0.4,
+      0,
+      -1.0
+     ],
+     "taille": 2.0,
+     "expression": "malicieux",
+     "anim": "pointe"
+    },
+    {
+     "id": "hugo",
+     "position": [
+      -1.7,
+      0,
+      0.2
+     ],
+     "taille": 1.1,
+     "expression": "content"
+    }
+   ],
+   "texteEcran": "ET TOI ?",
+   "pauseApres": 1.2
   }
  ]
 }
