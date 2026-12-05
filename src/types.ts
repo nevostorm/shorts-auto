@@ -58,6 +58,7 @@ export type PersonnageDansPlan = {
   deplacement?: { vers: [number, number, number]; debut?: number; fin?: number; anim?: Anim }; // marche/court d'un point à un autre
   tient?: ObjetType; // objet en main
   couleurObjet?: string;
+  taille?: number; // taille dans CE plan (remplace celle du personnage) : 0,15 = minuscule, 2 = géant
 };
 
 export type ObjetDansPlan = {

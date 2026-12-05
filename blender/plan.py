@@ -256,7 +256,10 @@ class RenduPlan:
                 lot.objet(col)
         self.persos = {}
         for p in self.plan["personnages"]:
-            self.persos[p["id"]] = Personnage(p["id"], script["personnages"].get(p["id"], {}), col,
+            tenue = dict(script["personnages"].get(p["id"], {}))
+            if p.get("taille"):
+                tenue["taille"] = p["taille"]  # taille propre à ce plan
+            self.persos[p["id"]] = Personnage(p["id"], tenue, col,
                                               n_visage=reglages.get("visage", 1024))
         self.cam = rendu.camera(self.scene, (0, 5, 20), (0, 4, 0), fov=50)
         self.cam.data.clip_end = 300
@@ -289,7 +292,7 @@ class RenduPlan:
         duree = plan["duree"]
         tous = plan["personnages"]
         etats = {p["id"]: etat_a(p, f, duree, tous) for p in tous}
-        tailles = {p["id"]: self.script["personnages"].get(p["id"], {}).get("taille", 1) or 1 for p in tous}
+        tailles = {p["id"]: p.get("taille") or self.script["personnages"].get(p["id"], {}).get("taille", 1) or 1 for p in tous}
         placer_camera(self.cam, *camera_a(plan, f, etats, tailles))
         self.decor.poser(f)
         for o, ob in self.mobiles:

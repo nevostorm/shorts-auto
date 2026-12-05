@@ -1,0 +1,752 @@
+{
+ "titre": "Ta note devient ta taille. J'ai eu 2/20 📏",
+ "accroche": "TA NOTE DEVIENT\nTA TAILLE",
+ "personnages": {
+  "heros": {
+   "peau": "#eab892",
+   "haut": "#348ed7",
+   "typeHaut": "sweat",
+   "bas": "#23283c",
+   "cheveux": "#5a3a22",
+   "coiffure": "boucles"
+  },
+  "kevin": {
+   "peau": "#f0c9a8",
+   "haut": "#2ecc71",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#3b2a1a",
+   "coiffure": "courte",
+   "accessoires": [
+    "casquette"
+   ]
+  },
+  "hugo": {
+   "peau": "#f6d2b8",
+   "haut": "#e74c3c",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#e2c27a",
+   "coiffure": "boucles"
+  }
+ },
+ "plans": [
+  {
+   "texte": "J'ai eu deux sur vingt. Je mesure trente centimètres.",
+   "decor": "cour",
+   "cadrage": "moyen",
+   "cible": "heros",
+   "mouvement": "choc",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      1.9
+     ],
+     "taille": 0.2,
+     "expression": "choque",
+     "anim": "bras-leves"
+    },
+    {
+     "id": "kevin",
+     "position": [
+      0.5,
+      0,
+      1.1
+     ],
+     "taille": 1.9,
+     "expression": "malicieux",
+     "anim": "mains-hanches"
+    }
+   ],
+   "texteEcran": "2/20",
+   "flash": false
+  },
+  {
+   "texte": "Comment j'en suis arrivé là ?",
+   "decor": "cour",
+   "cadrage": "gros-plan",
+   "cible": "heros",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      1
+     ],
+     "expression": "gene"
+    }
+   ],
+   "pauseApres": 0.2
+  },
+  {
+   "texte": "Dans mon collège, ta taille dépend de ta dernière note.",
+   "decor": "cour",
+   "cadrage": "large",
+   "cible": "heros",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      1
+     ],
+     "expression": "neutre"
+    },
+    {
+     "id": "hugo",
+     "position": [
+      -2.2,
+      0,
+      0.4
+     ],
+     "taille": 1.1,
+     "expression": "content"
+    },
+    {
+     "id": "kevin",
+     "position": [
+      2.8,
+      0,
+      -3.2
+     ],
+     "taille": 1.9,
+     "expression": "fier"
+    }
+   ],
+   "mouvement": "avant"
+  },
+  {
+   "texte": "Dix sur vingt : taille normale. Vingt : deux fois plus grand. Zéro : presque rien.",
+   "decor": "cour",
+   "cadrage": "large",
+   "cible": "heros",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      1
+     ],
+     "expression": "content",
+     "anim": "haussement"
+    }
+   ],
+   "texteEcran": "10/20 = NORMAL",
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Kevin a eu dix-neuf en maths.",
+   "decor": "cour",
+   "cadrage": "large",
+   "cible": "kevin",
+   "personnages": [
+    {
+     "id": "kevin",
+     "position": [
+      0,
+      0,
+      -1
+     ],
+     "taille": 1.9,
+     "expression": "fier",
+     "anim": "mains-hanches"
+    },
+    {
+     "id": "heros",
+     "position": [
+      -1.6,
+      0,
+      0.8
+     ],
+     "expression": "surpris",
+     "regardeVers": "kevin"
+    }
+   ],
+   "texteEcran": "19/20",
+   "zoom": 1.45
+  },
+  {
+   "texte": "Ça va, en bas ?",
+   "decor": "cour",
+   "cadrage": "plongee",
+   "cible": "heros",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      1.6
+     ],
+     "expression": "colere"
+    },
+    {
+     "id": "kevin",
+     "position": [
+      0,
+      0,
+      -0.6
+     ],
+     "taille": 1.9,
+     "expression": "malicieux",
+     "regardeVers": "heros"
+    }
+   ],
+   "parlant": "kevin",
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Puis il y a eu le contrôle de maths.",
+   "decor": "classe",
+   "cadrage": "moyen",
+   "cible": "heros",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      1
+     ],
+     "expression": "peur",
+     "anim": "reflechit"
+    }
+   ],
+   "mouvement": "avant",
+   "sons": [
+    {
+     "son": "roulement",
+     "volume": 0.3
+    }
+   ]
+  },
+  {
+   "texte": "Deux sur vingt.",
+   "decor": "classe",
+   "cadrage": "large",
+   "cible": "heros",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      1
+     ],
+     "expression": "choque"
+    }
+   ],
+   "texteEcran": "2/20",
+   "sons": [
+    {
+     "son": "faux",
+     "volume": 0.4
+    }
+   ],
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Le temps de dire « aïe », je mesurais trente centimètres.",
+   "decor": "classe",
+   "cadrage": "moyen",
+   "cible": "heros",
+   "mouvement": "choc",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      1.8
+     ],
+     "taille": 0.2,
+     "expression": "terrifie",
+     "anim": "tremble"
+    },
+    {
+     "id": "hugo",
+     "position": [
+      0.55,
+      0,
+      1.25
+     ],
+     "taille": 1.1,
+     "expression": "surpris"
+    }
+   ],
+   "sons": [
+    {
+     "son": "boing",
+     "volume": 0.4
+    }
+   ],
+   "pauseApres": 0.2
+  },
+  {
+   "texte": "Pour suivre Hugo, je devais courir.",
+   "decor": "cour",
+   "cadrage": "large",
+   "cible": "hugo",
+   "personnages": [
+    {
+     "id": "hugo",
+     "position": [
+      -1,
+      0,
+      -2
+     ],
+     "taille": 1.1,
+     "expression": "content",
+     "deplacement": {
+      "vers": [
+       -1,
+       0,
+       2.5
+      ]
+     }
+    },
+    {
+     "id": "heros",
+     "position": [
+      0.4,
+      0,
+      -2.4
+     ],
+     "taille": 0.2,
+     "expression": "essouffle",
+     "deplacement": {
+      "vers": [
+       0.4,
+       0,
+       2.1
+      ],
+      "anim": "court"
+     }
+    }
+   ],
+   "mouvement": "arriere"
+  },
+  {
+   "texte": "Le pigeon de la cour m'a pris pour une miette.",
+   "decor": "cour",
+   "cadrage": "moyen",
+   "cible": "heros",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      1.5,
+      0,
+      1.5
+     ],
+     "taille": 0.2,
+     "expression": "terrifie",
+     "deplacement": {
+      "vers": [
+       -2.5,
+       0,
+       1.5
+      ],
+      "anim": "court"
+     }
+    }
+   ],
+   "objets": [
+    {
+     "type": "pigeon",
+     "position": [
+      3.4,
+      0.45,
+      1.5
+     ],
+     "rotationY": 180,
+     "deplacement": {
+      "vers": [
+       -0.8,
+       0.45,
+       1.5
+      ],
+      "sautille": true
+     }
+    }
+   ],
+   "mouvement": "panoramique"
+  },
+  {
+   "texte": "À la cantine, une seule frite me servait de repas pour la semaine.",
+   "decor": "cantine",
+   "cadrage": "large",
+   "cible": "hugo",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0.2,
+      0,
+      1.6
+     ],
+     "taille": 0.2,
+     "expression": "triste"
+    },
+    {
+     "id": "hugo",
+     "position": [
+      -1.0,
+      0,
+      0.6
+     ],
+     "taille": 1.1,
+     "expression": "content",
+     "regardeVers": "heros"
+    }
+   ],
+   "mouvement": "avant"
+  },
+  {
+   "texte": "Attention, je risque de t'écraser !",
+   "decor": "cour",
+   "cadrage": "contre-plongee",
+   "cible": "kevin",
+   "personnages": [
+    {
+     "id": "kevin",
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "taille": 1.9,
+     "expression": "malicieux",
+     "anim": "pointe"
+    }
+   ],
+   "parlant": "kevin",
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Mais être grand, ça a ses problèmes aussi. Kevin ne passait plus les portes.",
+   "decor": "cour",
+   "cadrage": "large",
+   "cible": "kevin",
+   "personnages": [
+    {
+     "id": "kevin",
+     "position": [
+      0,
+      0,
+      -1.0
+     ],
+     "taille": 1.9,
+     "anim": "bras-leves",
+     "expression": "colere"
+    }
+   ],
+   "objets": [
+    {
+     "type": "porte",
+     "position": [
+      0,
+      0,
+      -2.2
+     ]
+    }
+   ],
+   "sons": [
+    {
+     "son": "boing",
+     "a": 0.5,
+     "volume": 0.4
+    }
+   ]
+  },
+  {
+   "texte": "En sport, Kevin marquait tous les paniers sans même sauter.",
+   "decor": "gymnase",
+   "cadrage": "large",
+   "cible": "kevin",
+   "personnages": [
+    {
+     "id": "kevin",
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "taille": 1.9,
+     "expression": "fier",
+     "anim": "lance",
+     "tient": "basket"
+    }
+   ],
+   "mouvement": "orbite"
+  },
+  {
+   "texte": "Alors j'ai révisé. Toute la nuit.",
+   "decor": "chambre-nuit",
+   "cadrage": "moyen",
+   "cible": "heros",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      1
+     ],
+     "taille": 0.2,
+     "expression": "determine",
+     "anim": "lit"
+    }
+   ],
+   "objets": [
+    {
+     "type": "livre",
+     "position": [
+      1.0,
+      0.35,
+      0.5
+     ],
+     "taille": 1.6,
+     "rotationY": -20
+    }
+   ],
+   "mouvement": "avant"
+  },
+  {
+   "texte": "Hypoténuse au carré… égale la somme des carrés des deux autres côtés.",
+   "decor": "chambre-nuit",
+   "cadrage": "gros-plan",
+   "cible": "heros",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      1
+     ],
+     "taille": 0.2,
+     "expression": "determine"
+    }
+   ],
+   "parlant": "heros",
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Le lendemain : contrôle surprise.",
+   "decor": "classe",
+   "cadrage": "large",
+   "cible": "heros",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      1
+     ],
+     "taille": 0.2,
+     "expression": "determine"
+    }
+   ],
+   "sons": [
+    {
+     "son": "roulement",
+     "volume": 0.3
+    }
+   ]
+  },
+  {
+   "texte": "Vingt sur vingt. Le premier de ma vie.",
+   "decor": "classe",
+   "cadrage": "moyen",
+   "cible": "heros",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      1
+     ],
+     "taille": 0.2,
+     "expression": "content",
+     "anim": "victoire"
+    }
+   ],
+   "texteEcran": "20/20",
+   "flash": true,
+   "sons": [
+    {
+     "son": "vrai",
+     "volume": 0.4
+    }
+   ],
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Sauf qu'après le cours, je mesurais trois mètres.",
+   "decor": "cour",
+   "cadrage": "large",
+   "cible": "heros",
+   "mouvement": "arriere",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0.4,
+      0,
+      -1.0
+     ],
+     "taille": 2.0,
+     "expression": "choque",
+     "anim": "bras-leves"
+    },
+    {
+     "id": "hugo",
+     "position": [
+      -1.7,
+      0,
+      0.2
+     ],
+     "taille": 1.1,
+     "expression": "surpris"
+    }
+   ],
+   "sons": [
+    {
+     "son": "boing",
+     "volume": 0.4
+    }
+   ]
+  },
+  {
+   "texte": "Et ma copie était restée dans la classe.",
+   "decor": "cour",
+   "cadrage": "large",
+   "cible": "heros",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0.4,
+      0,
+      -1.0
+     ],
+     "taille": 2.0,
+     "rotationY": 180,
+     "expression": "gene"
+    },
+    {
+     "id": "hugo",
+     "position": [
+      -1.7,
+      0,
+      0.2
+     ],
+     "taille": 1.1,
+     "expression": "rire"
+    }
+   ],
+   "objets": [
+    {
+     "type": "porte",
+     "position": [
+      0.4,
+      0,
+      -2.2
+     ]
+    }
+   ],
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "La prof dit que tu dois venir la chercher toi-même !",
+   "decor": "cour",
+   "cadrage": "gros-plan",
+   "cible": "hugo",
+   "personnages": [
+    {
+     "id": "hugo",
+     "position": [
+      1.6,
+      0,
+      0.8
+     ],
+     "taille": 1.1,
+     "expression": "rire"
+    }
+   ],
+   "parlant": "hugo",
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Pour passer la porte, il me fallait une moins bonne note.",
+   "decor": "cour",
+   "cadrage": "large",
+   "cible": "heros",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0.4,
+      0,
+      -1.0
+     ],
+     "taille": 2.0,
+     "expression": "gene"
+    },
+    {
+     "id": "hugo",
+     "position": [
+      -1.7,
+      0,
+      0.2
+     ],
+     "taille": 1.1,
+     "expression": "rire"
+    }
+   ],
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Prochain contrôle, je vise dix. Pas un point de plus.",
+   "decor": "cour",
+   "cadrage": "large",
+   "cible": "heros",
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0.4,
+      0,
+      -1.0
+     ],
+     "taille": 2.0,
+     "expression": "determine",
+     "anim": "pointe"
+    },
+    {
+     "id": "hugo",
+     "position": [
+      -1.7,
+      0,
+      0.2
+     ],
+     "taille": 1.1,
+     "expression": "content"
+    }
+   ],
+   "parlant": "heros",
+   "texteEcran": "10/20",
+   "pauseApres": 1.2,
+   "zoom": 1.45
+  }
+ ]
+}

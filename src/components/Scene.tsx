@@ -228,7 +228,7 @@ export const Scene: React.FC<{ plan: PlanCalcule; script: Script; mots: MotCalcu
 
   const etats = new Map<string, Etat>();
   plan.personnages.forEach((p) => etats.set(p.id, etatA(p, frame, plan.duree, plan.personnages)));
-  const tailles = new Map(plan.personnages.map((p) => [p.id, script.personnages[p.id]?.taille ?? 1] as [string, number]));
+  const tailles = new Map(plan.personnages.map((p) => [p.id, p.taille ?? script.personnages[p.id]?.taille ?? 1] as [string, number]));
   const cam = calculerCamera(plan, frame, etats, tailles);
 
   return (
@@ -279,7 +279,7 @@ export const Scene: React.FC<{ plan: PlanCalcule; script: Script; mots: MotCalcu
             gesteParole={p.parle || plan.parlant === p.id ? parleLisse : 0}
             pop={pop}
             regard={p.regard}
-            tenue={script.personnages[p.id] ?? {}}
+            tenue={p.taille ? { ...(script.personnages[p.id] ?? {}), taille: p.taille } : script.personnages[p.id] ?? {}}
             expression={expression}
             position={e.pos}
             rotationY={rotY}
