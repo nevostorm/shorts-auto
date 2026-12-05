@@ -16,6 +16,14 @@ Propriétaire : Pierre. Claude code, teste et pilote ; Pierre crée les comptes,
   lui est propre et intrigue (gros plan, texte fort, moment clé), sans « Dans mon monde… » en ouverture : entrer
   directement dans l'action, poser la règle en une phrase juste après. Conseiller à Pierre une couverture avec un
   gros titre à la publication.
+- **Accroche obligatoire (stats du 05/12 : ~50 % des spectateurs partent à 0:01 ; 98 % des vues viennent de
+  « Pour toi », chaque vidéo repart de zéro)** : plan 1 = 1,5-2 s tirées du MOMENT LE PLUS FOU de l'histoire (gros
+  plan, mouvement « choc », phrase choc), puis plan 2 « Comment j'en suis arrivé là ? » et l'histoire depuis le début.
+  Champ `accroche` du script (« ligne 1\nLIGNE 2 ») = bandeau lisible dès l'image 0 pendant 2,5 s ; le texteEcran du
+  plan 1 est affiché dès l'image 0 (pas de ressort) ; whoosh à l'image 0.
+- **Public réel (stats TikTok du 05/12)** : 82 % femmes, 18-24 ans 42 %, 25-34 ans 29 % (les < 18 ans n'apparaissent
+  pas dans les stats). Décision de Pierre : on reste sur les ados pour l'instant (échantillon trop faible), on testera
+  des histoires avec des héroïnes.
 - **Qualité avant vitesse** (confirmé le 29/11) : environ 3 h de rendu par vidéo acceptées, 3 vidéos par semaine. Ne pas sacrifier la qualité pour accélérer.
 
 ## Cohérence (règle de Pierre, 30/11) — PRIORITAIRE

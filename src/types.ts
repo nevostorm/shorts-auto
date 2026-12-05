@@ -92,6 +92,8 @@ export type Plan = {
 
 export type Script = {
   titre: string;
+  // bandeau d'accroche affiché DÈS l'image 0 pendant ~2,5 s (en haut, au-dessus du texteEcran) ; « \n » = retour à la ligne
+  accroche?: string;
   personnages: Record<string, Tenue>;
   plans: Plan[];
   audio?: string; // chemin dans public/ (voix off), optionnel

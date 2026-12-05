@@ -4,7 +4,7 @@ import type { Script } from "./types";
 import "./lib/polices";
 import { calculerTimeline, FPS } from "./lib/timeline";
 import { Scene } from "./components/Scene";
-import { Flash, SousTitres, TexteEcran } from "./components/Overlays";
+import { Accroche, Flash, SousTitres, TexteEcran } from "./components/Overlays";
 
 // Image 3D déjà rendue par Blender (public/<fond>/<image globale sur 5 chiffres>.png) : remplace <Scene>.
 // Remotion n'ajoute alors que les textes (sous-titres, texteEcran, flash) et les bruitages.
@@ -27,11 +27,12 @@ export const Short: React.FC<{ script: Script; fond?: string }> = ({ script, fon
         return (
           <Sequence key={i} from={plan.debut} durationInFrames={plan.duree} name={`Plan ${i + 1}`}>
             {fond ? <FondImages dossier={fond} debut={plan.debut} /> : <Scene plan={plan} script={script} mots={mots} />}
-            {plan.texteEcran && <TexteEcran texte={plan.texteEcran} />}
+            {plan.texteEcran && <TexteEcran texte={plan.texteEcran} immediat={i === 0} />}
             {flash && <Flash />}
             {/* bruitages automatiques : « whoosh » sur les flashs, « pop » sur les textes */}
             {flash && <Audio src={staticFile("sons/whoosh.wav")} volume={0.25} />}
-            {plan.texteEcran && <Audio src={staticFile("sons/pop.wav")} volume={0.5} />}
+            {plan.texteEcran && i > 0 && <Audio src={staticFile("sons/pop.wav")} volume={0.5} />}
+            {i === 0 && <Audio src={staticFile("sons/whoosh.wav")} volume={0.45} />}
             {plan.sons?.map((s, k) => (
               <Sequence key={k} from={Math.round((s.a ?? 0) * plan.duree)}>
                 <Audio src={staticFile(`sons/${s.son}.wav`)} volume={s.volume ?? 0.6} />
@@ -63,6 +64,11 @@ export const Short: React.FC<{ script: Script; fond?: string }> = ({ script, fon
         );
       })}
       <SousTitres mots={mots} />
+      {script.accroche && (
+        <Sequence from={0} durationInFrames={76} name="Accroche">
+          <Accroche texte={script.accroche} />
+        </Sequence>
+      )}
       {script.audio && <Audio src={staticFile(script.audio)} />}
     </AbsoluteFill>
   );

@@ -32,10 +32,11 @@ export const SousTitres: React.FC<{ mots: MotCalcule[] }> = ({ mots }) => {
 };
 
 /** Gros texte d'effet ("BOUH", "MINUIT") qui apparaît avec un rebond. */
-export const TexteEcran: React.FC<{ texte: string }> = ({ texte }) => {
+export const TexteEcran: React.FC<{ texte: string; immediat?: boolean }> = ({ texte, immediat }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const s = spring({ frame, fps, config: { damping: 8, stiffness: 180 } });
+  // immediat (1er plan) : déjà visible à l'image 0 (petite pulsation), sinon il « pousse » avec un ressort
+  const s = immediat ? 1 + 0.06 * Math.sin(frame * 0.5) * Math.exp(-frame / 20) : spring({ frame, fps, config: { damping: 8, stiffness: 180 } });
   const rot = interpolate(frame, [0, 10], [-8, -4], { extrapolateRight: "clamp" });
   return (
     <AbsoluteFill style={{ justifyContent: "flex-start", alignItems: "center", paddingTop: 300 }}>
@@ -52,6 +53,22 @@ export const TexteEcran: React.FC<{ texte: string }> = ({ texte }) => {
         }}
       >
         {texte}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/** Bandeau d'accroche : lisible dès l'image 0 (c'est là que le spectateur décide de rester), disparaît vers 2,5 s. */
+export const Accroche: React.FC<{ texte: string }> = ({ texte }) => {
+  const frame = useCurrentFrame();
+  const o = interpolate(frame, [62, 75], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const [l1, ...reste] = texte.split("\n");
+  return (
+    <AbsoluteFill style={{ justifyContent: "flex-start", alignItems: "center", paddingTop: 140, opacity: o }}>
+      <div style={{ background: "white", borderRadius: 36, padding: "14px 38px 18px", boxShadow: "8px 10px 0 rgba(20,20,20,0.75)",
+        textAlign: "center", fontFamily: POLICE, fontWeight: 900, lineHeight: 1.08, maxWidth: 960 }}>
+        <div style={{ fontSize: 58, color: "#111" }}>{l1}</div>
+        {reste.length > 0 && <div style={{ fontSize: 84, color: "#ff3b3b" }}>{reste.join(" ")}</div>}
       </div>
     </AbsoluteFill>
   );
