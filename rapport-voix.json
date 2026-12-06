@@ -1,0 +1,200 @@
+[
+ {
+  "plan": 0,
+  "parlant": "sarah",
+  "moteur": "qwen",
+  "attendu": "Ce matin, je me suis réveillée dans le corps de Kevin.",
+  "entendu": "Ce matin, je me suis réveillée dans le corps de Kevin.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 1,
+  "parlant": "sarah",
+  "moteur": "qwen",
+  "attendu": "Comment j'en suis arrivée là ?",
+  "entendu": "Comment j'en suis arrivé là ?",
+  "score": 0.83,
+  "prise": 1
+ },
+ {
+  "plan": 2,
+  "parlant": "sarah",
+  "moteur": "qwen",
+  "attendu": "Chez nous, chaque nuit, tu échanges ton corps avec la personne qui a le plus pensé à toi dans la journée.",
+  "entendu": "Chez nous, chaque nuit, tu échanges ton corps avec la personne qui a le plus pensé à toi dans la journée.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 3,
+  "parlant": "sarah",
+  "moteur": "qwen",
+  "attendu": "Le matin, tu découvres qui c'était.",
+  "entendu": "Le matin, tu découvres qui c'était.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 4,
+  "parlant": "sarah",
+  "moteur": "qwen",
+  "attendu": "Lundi, c'était ma mère. Elle s'inquiète beaucoup.",
+  "entendu": "Lundi, c'était ma mère. Elle s'inquiète beaucoup.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 5,
+  "parlant": "sarah",
+  "moteur": "qwen",
+  "attendu": "Non, je ne suis la maman de personne. Enfin si, mais pas aujourd'hui.",
+  "entendu": "Non, je ne suis la maman de personne. Enfin si, mais pas aujourd'hui.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 6,
+  "parlant": "sarah",
+  "moteur": "qwen",
+  "attendu": "Le prof m'a même demandé de signer mon propre carnet.",
+  "entendu": "Le prof m'a même demandé de signer mon propre carnet.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 7,
+  "parlant": "sarah",
+  "moteur": "qwen",
+  "attendu": "Pendant ce temps, ma mère passait mon contrôle de maths. Dix-huit sur vingt.",
+  "entendu": "Pendant ce temps, ma mère passait mon contrôle de maths, 18 sur 20.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 8,
+  "parlant": "sarah",
+  "moteur": "qwen",
+  "attendu": "Mardi : le prof de maths. J'avais oublié mon devoir.",
+  "entendu": "Mardi, le prof de maths, j'avais oublié mon devoir.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 9,
+  "parlant": "sarah",
+  "moteur": "qwen",
+  "attendu": "Bon. Plus de devoirs. Pour personne. Jamais.",
+  "entendu": "Bon, plus de devoir, pour personne, jamais.",
+  "score": 0.86,
+  "prise": 1
+ },
+ {
+  "plan": 10,
+  "parlant": "sarah",
+  "moteur": "qwen",
+  "attendu": "Mercredi : Kevin. Il avait pensé à moi toute la journée.",
+  "entendu": "Mercredi, Kevin, il avait pensé à moi toute la journée.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 11,
+  "parlant": "sarah",
+  "moteur": "qwen",
+  "attendu": "J'ai ouvert son téléphone. Quarante photos… de mon goûter.",
+  "entendu": "J'ai ouvert son téléphone, 40 photos de mon goûter.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 12,
+  "parlant": "kevin",
+  "moteur": "qwen",
+  "attendu": "Il est trop bon, ton goûter !",
+  "entendu": "Il est trop bon ton goûter.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 13,
+  "parlant": "sarah",
+  "moteur": "qwen",
+  "attendu": "Jeudi, j'ai voulu choisir qui penserait à moi. Alors j'ai été gentille avec tout le monde.",
+  "entendu": "Je dis, j'ai voulu choisir qui penseraient à moi, alors j'ai été gentil avec tout le monde.",
+  "score": 0.81,
+  "prise": 1
+ },
+ {
+  "plan": 14,
+  "parlant": "sarah",
+  "moteur": "qwen",
+  "attendu": "Hugo, lui, n'a jamais pensé à moi. Pas une seule nuit.",
+  "entendu": "Hugo, lui, n'a jamais pensé à moi, pas une seule nuit.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 15,
+  "parlant": "sarah",
+  "moteur": "qwen",
+  "attendu": "J'ai même donné des miettes au pigeon de la cour.",
+  "entendu": "J'ai même donné des miettes au pigeon de la cour.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 16,
+  "parlant": "sarah",
+  "moteur": "qwen",
+  "attendu": "Grosse erreur.",
+  "entendu": "Grosse erreur.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 17,
+  "parlant": "sarah",
+  "moteur": "qwen",
+  "attendu": "Vendredi matin. Rou… rou ?",
+  "entendu": "Vendredi matin, roux, roux",
+  "score": 0.5,
+  "prise": 1
+ },
+ {
+  "plan": 18,
+  "parlant": "sarah",
+  "moteur": "qwen",
+  "attendu": "Le pigeon avait pensé à moi toute la journée. Enfin, surtout à mes miettes.",
+  "entendu": "Le pigeon avait pensé à moi toute la journée. Enfin, surtout à mes miettes.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 19,
+  "parlant": "sarah",
+  "moteur": "qwen",
+  "attendu": "Pendant ce temps, mon corps picorait les miettes de la cantine.",
+  "entendu": "Pendant ce temps, mon corps picorait les miettes de la cantine.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 20,
+  "parlant": "sarah",
+  "moteur": "qwen",
+  "attendu": "Au moins, aujourd'hui, je sais voler.",
+  "entendu": "Au moins, aujourd'hui, je sais voler.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 21,
+  "parlant": "sarah",
+  "moteur": "qwen",
+  "attendu": "Et toi, qui pense le plus à toi ? Identifie-le en commentaire.",
+  "entendu": "Et toi, qui pense le plus à toi ? Identifiez-le en commentaire.",
+  "score": 0.92,
+  "prise": 1
+ }
+]
