@@ -89,12 +89,14 @@ export type Plan = {
   prononciation?: string; // texte réellement lu par la synthèse vocale si l'orthographe pose problème
   pauseApres?: number; // secondes de silence après la réplique (temps de réaction)
   parlant?: string; // qui lit ce texte (id de personnage) ; défaut : le narrateur. Sa bouche bouge.
+  voixDe?: string; // voix qui lit ce plan si ≠ du corps qui parle (échange de corps)
 };
 
 export type Script = {
   titre: string;
   // bandeau d'accroche affiché DÈS l'image 0 pendant ~2,5 s (en haut, au-dessus du texteEcran) ; « \n » = retour à la ligne
   accroche?: string;
+  voixNarrateur?: string; // voix de la narration (défaut « narrateur ») : ex. « sarah » pour une héroïne narratrice
   personnages: Record<string, Tenue>;
   plans: Plan[];
   audio?: string; // chemin dans public/ (voix off), optionnel

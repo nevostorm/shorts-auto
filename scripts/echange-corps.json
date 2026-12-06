@@ -1,0 +1,613 @@
+{
+ "titre": "Chaque nuit, j'échange mon corps avec celui qui pense le plus à moi 😳",
+ "accroche": "ELLE SE RÉVEILLE\nDANS SON CORPS",
+ "voixNarrateur": "sarah",
+ "personnages": {
+  "sarah": {
+   "peau": "#f0c9a8",
+   "haut": "#9b59b6",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#a0442b",
+   "coiffure": "longue"
+  },
+  "kevin": {
+   "peau": "#f0c9a8",
+   "haut": "#2ecc71",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#3b2a1a",
+   "coiffure": "courte",
+   "accessoires": [
+    "casquette"
+   ]
+  },
+  "hugo": {
+   "peau": "#f6d2b8",
+   "haut": "#e74c3c",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#e2c27a",
+   "coiffure": "boucles"
+  },
+  "mere": {
+   "peau": "#eab892",
+   "haut": "#e67e22",
+   "typeHaut": "chemise",
+   "bas": "#34495e",
+   "cheveux": "#5a3a22",
+   "coiffure": "chignon",
+   "accessoires": [
+    "lunettes"
+   ]
+  },
+  "prof": {
+   "peau": "#d9a27c",
+   "haut": "#7f8c8d",
+   "typeHaut": "chemise",
+   "bas": "#34495e",
+   "cheveux": "#3b3b3b",
+   "coiffure": "courte",
+   "accessoires": [
+    "lunettes"
+   ]
+  }
+ },
+ "plans": [
+  {
+   "texte": "Ce matin, je me suis réveillée dans le corps de Kevin.",
+   "decor": "chambre",
+   "cadrage": "moyen",
+   "cible": "kevin",
+   "mouvement": "choc",
+   "personnages": [
+    {
+     "id": "kevin",
+     "position": [
+      0,
+      0,
+      1
+     ],
+     "anim": "bras-leves",
+     "expression": "terrifie"
+    }
+   ],
+   "parlant": "kevin",
+   "voixDe": "sarah",
+   "flash": false
+  },
+  {
+   "texte": "Comment j'en suis arrivée là ?",
+   "decor": "chambre",
+   "cadrage": "gros-plan",
+   "cible": "sarah",
+   "personnages": [
+    {
+     "id": "sarah",
+     "position": [
+      0,
+      0,
+      1
+     ],
+     "expression": "gene"
+    }
+   ],
+   "pauseApres": 0.2
+  },
+  {
+   "texte": "Chez nous, chaque nuit, tu échanges ton corps avec la personne qui a le plus pensé à toi dans la journée.",
+   "decor": "place",
+   "cadrage": "large",
+   "cible": "sarah",
+   "personnages": [
+    {
+     "id": "sarah",
+     "position": [
+      0,
+      0,
+      2.5
+     ],
+     "expression": "neutre"
+    }
+   ],
+   "mouvement": "avant"
+  },
+  {
+   "texte": "Le matin, tu découvres qui c'était.",
+   "decor": "chambre",
+   "cadrage": "moyen",
+   "cible": "sarah",
+   "personnages": [
+    {
+     "id": "sarah",
+     "position": [
+      0,
+      0,
+      1
+     ],
+     "anim": "reflechit",
+     "expression": "malicieux"
+    }
+   ],
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Lundi, c'était ma mère. Elle s'inquiète beaucoup.",
+   "decor": "classe",
+   "cadrage": "large",
+   "cible": "mere",
+   "personnages": [
+    {
+     "id": "mere",
+     "position": [
+      0,
+      0,
+      1.2
+     ],
+     "expression": "gene"
+    },
+    {
+     "id": "hugo",
+     "position": [
+      -1.8,
+      0,
+      0.4
+     ],
+     "expression": "choque",
+     "regardeVers": "mere"
+    }
+   ],
+   "texteEcran": "LUNDI",
+   "mouvement": "avant"
+  },
+  {
+   "texte": "Non, je ne suis la maman de personne. Enfin si, mais pas aujourd'hui.",
+   "decor": "classe",
+   "cadrage": "gros-plan",
+   "cible": "mere",
+   "personnages": [
+    {
+     "id": "mere",
+     "position": [
+      0,
+      0,
+      1.2
+     ],
+     "anim": "haussement",
+     "expression": "gene"
+    }
+   ],
+   "parlant": "mere",
+   "voixDe": "sarah",
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Le prof m'a même demandé de signer mon propre carnet.",
+   "decor": "classe",
+   "cadrage": "moyen",
+   "cible": "mere",
+   "personnages": [
+    {
+     "id": "mere",
+     "position": [
+      0,
+      0,
+      1.2
+     ],
+     "anim": "tend",
+     "expression": "gene"
+    }
+   ],
+   "objets": [
+    {
+     "type": "livre",
+     "position": [
+      0.5,
+      1.6,
+      1.9
+     ],
+     "rotationY": -20
+    }
+   ],
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Pendant ce temps, ma mère passait mon contrôle de maths. Dix-huit sur vingt.",
+   "decor": "classe",
+   "cadrage": "moyen",
+   "cible": "sarah",
+   "personnages": [
+    {
+     "id": "sarah",
+     "position": [
+      0,
+      0,
+      1
+     ],
+     "anim": "victoire",
+     "expression": "fier"
+    }
+   ],
+   "texteEcran": "18/20",
+   "sons": [
+    {
+     "son": "vrai",
+     "volume": 0.35
+    }
+   ],
+   "pauseApres": 0.3,
+   "zoom": 1.5
+  },
+  {
+   "texte": "Mardi : le prof de maths. J'avais oublié mon devoir.",
+   "decor": "classe",
+   "cadrage": "large",
+   "cible": "prof",
+   "personnages": [
+    {
+     "id": "prof",
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "expression": "malicieux",
+     "anim": "mains-hanches"
+    }
+   ],
+   "texteEcran": "MARDI",
+   "mouvement": "avant"
+  },
+  {
+   "texte": "Bon. Plus de devoirs. Pour personne. Jamais.",
+   "decor": "classe",
+   "cadrage": "contre-plongee",
+   "cible": "prof",
+   "personnages": [
+    {
+     "id": "prof",
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "anim": "pointe",
+     "expression": "determine"
+    }
+   ],
+   "parlant": "prof",
+   "voixDe": "sarah",
+   "sons": [
+    {
+     "son": "applaudissements",
+     "a": 0.7,
+     "volume": 0.35
+    }
+   ],
+   "pauseApres": 0.4
+  },
+  {
+   "texte": "Mercredi : Kevin. Il avait pensé à moi toute la journée.",
+   "decor": "cour",
+   "cadrage": "moyen",
+   "cible": "kevin",
+   "personnages": [
+    {
+     "id": "kevin",
+     "position": [
+      0,
+      0,
+      1
+     ],
+     "anim": "telephone",
+     "tient": "telephone",
+     "expression": "amoureux"
+    }
+   ],
+   "texteEcran": "MERCREDI",
+   "zoom": 1.5
+  },
+  {
+   "texte": "J'ai ouvert son téléphone. Quarante photos… de mon goûter.",
+   "decor": "cour",
+   "cadrage": "objet",
+   "personnages": [],
+   "objets": [
+    {
+     "type": "telephone",
+     "position": [
+      0,
+      1.2,
+      2
+     ],
+     "taille": 1.8
+    }
+   ],
+   "cibleObjet": 0,
+   "texteEcran": "40 PHOTOS",
+   "mouvement": "choc",
+   "sons": [
+    {
+     "son": "pop",
+     "volume": 0.4
+    }
+   ],
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Il est trop bon, ton goûter !",
+   "decor": "cour",
+   "cadrage": "gros-plan",
+   "cible": "sarah",
+   "personnages": [
+    {
+     "id": "sarah",
+     "position": [
+      0,
+      0,
+      1
+     ],
+     "anim": "victoire",
+     "expression": "content"
+    }
+   ],
+   "parlant": "sarah",
+   "voixDe": "kevin",
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Jeudi, j'ai voulu choisir qui penserait à moi. Alors j'ai été gentille avec tout le monde.",
+   "decor": "cour",
+   "cadrage": "large",
+   "cible": "sarah",
+   "personnages": [
+    {
+     "id": "sarah",
+     "position": [
+      0,
+      0,
+      1
+     ],
+     "anim": "salut",
+     "expression": "content"
+    },
+    {
+     "id": "hugo",
+     "position": [
+      -1.8,
+      0,
+      0.2
+     ],
+     "expression": "content",
+     "regardeVers": "sarah"
+    }
+   ],
+   "texteEcran": "JEUDI"
+  },
+  {
+   "texte": "Hugo, lui, n'a jamais pensé à moi. Pas une seule nuit.",
+   "decor": "cour",
+   "cadrage": "moyen",
+   "cible": "hugo",
+   "personnages": [
+    {
+     "id": "hugo",
+     "position": [
+      0,
+      0,
+      1
+     ],
+     "anim": "telephone",
+     "tient": "telephone",
+     "expression": "neutre"
+    }
+   ],
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "J'ai même donné des miettes au pigeon de la cour.",
+   "decor": "cour",
+   "cadrage": "large",
+   "cible": "sarah",
+   "personnages": [
+    {
+     "id": "sarah",
+     "position": [
+      -0.8,
+      0,
+      0.8
+     ],
+     "anim": "tend",
+     "expression": "content",
+     "rotationY": 60
+    }
+   ],
+   "objets": [
+    {
+     "type": "pigeon",
+     "position": [
+      1.3,
+      0.63,
+      1.5
+     ],
+     "taille": 1.4,
+     "rotationY": 180
+    }
+   ]
+  },
+  {
+   "texte": "Grosse erreur.",
+   "decor": "cour",
+   "cadrage": "objet",
+   "personnages": [],
+   "objets": [
+    {
+     "type": "pigeon",
+     "position": [
+      0,
+      0.72,
+      2
+     ],
+     "taille": 1.6,
+     "rotationY": -20
+    }
+   ],
+   "cibleObjet": 0,
+   "mouvement": "choc",
+   "sons": [
+    {
+     "son": "faux",
+     "volume": 0.4
+    }
+   ],
+   "pauseApres": 0.4
+  },
+  {
+   "texte": "Vendredi matin. Rou… rou ?",
+   "decor": "chambre",
+   "cadrage": "objet",
+   "personnages": [],
+   "objets": [
+    {
+     "type": "pigeon",
+     "position": [
+      0,
+      0.72,
+      2
+     ],
+     "taille": 1.6,
+     "rotationY": 10
+    }
+   ],
+   "cibleObjet": 0,
+   "texteEcran": "VENDREDI",
+   "mouvement": "avant",
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Le pigeon avait pensé à moi toute la journée. Enfin, surtout à mes miettes.",
+   "decor": "chambre",
+   "cadrage": "large",
+   "cible": "sarah",
+   "personnages": [
+    {
+     "id": "sarah",
+     "position": [
+      0,
+      0,
+      0.6
+     ],
+     "anim": "tremble",
+     "expression": "etourdi"
+    }
+   ],
+   "objets": [
+    {
+     "type": "pigeon",
+     "position": [
+      1.4,
+      0.45,
+      1.8
+     ],
+     "rotationY": 200
+    }
+   ],
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Pendant ce temps, mon corps picorait les miettes de la cantine.",
+   "decor": "cantine",
+   "cadrage": "moyen",
+   "cible": "sarah",
+   "personnages": [
+    {
+     "id": "sarah",
+     "position": [
+      0,
+      0,
+      1
+     ],
+     "anim": "salut",
+     "expression": "etourdi"
+    },
+    {
+     "id": "hugo",
+     "position": [
+      1.8,
+      0,
+      0.4
+     ],
+     "expression": "choque",
+     "regardeVers": "sarah"
+    }
+   ],
+   "mouvement": "orbite"
+  },
+  {
+   "texte": "Au moins, aujourd'hui, je sais voler.",
+   "decor": "cour",
+   "cadrage": "large",
+   "cible": "hugo",
+   "personnages": [
+    {
+     "id": "hugo",
+     "position": [
+      0,
+      0,
+      0.5
+     ],
+     "expression": "surpris",
+     "regard": 0.6
+    }
+   ],
+   "objets": [
+    {
+     "type": "pigeon",
+     "position": [
+      0.8,
+      0.45,
+      1.8
+     ],
+     "rotationY": 0,
+     "deplacement": {
+      "vers": [
+       5,
+       8,
+       0
+      ],
+      "debut": 0.35,
+      "fin": 0.95
+     }
+    }
+   ],
+   "sons": [
+    {
+     "son": "whoosh",
+     "a": 0.4,
+     "volume": 0.4
+    }
+   ],
+   "pauseApres": 0.4
+  },
+  {
+   "texte": "Et toi, qui pense le plus à toi ? Identifie-le en commentaire.",
+   "decor": "cour",
+   "cadrage": "moyen",
+   "cible": "sarah",
+   "personnages": [
+    {
+     "id": "sarah",
+     "position": [
+      0,
+      0,
+      1
+     ],
+     "anim": "pointe",
+     "expression": "malicieux"
+    }
+   ],
+   "texteEcran": "ET TOI ?",
+   "pauseApres": 1.2
+  }
+ ]
+}

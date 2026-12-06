@@ -60,7 +60,7 @@ jobs:
               raise SystemExit(f"::error::Nombre de plans différent ({len(ancien)} → {len(nouveau)}) : rendu complet nécessaire")
           a_refaire = []
           for i, (a, n) in enumerate(zip(ancien, nouveau), start=1):
-              for k in ("texte", "prononciation", "pauseApres", "parlant", "emotion"):
+              for k in ("texte", "prononciation", "pauseApres", "parlant", "emotion", "voixDe"):
                   if a.get(k) != n.get(k):
                       raise SystemExit(f"::error::Plan {i} : « {k} » modifié → la voix change, rendu complet nécessaire")
               if a != n:

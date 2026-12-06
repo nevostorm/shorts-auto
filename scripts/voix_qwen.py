@@ -85,7 +85,7 @@ def lignes(script_path: str, moteur: str, dossier: str, tranche: str | None = No
             return w.squeeze(0).numpy(), m.sr
 
     for i, plan in plans:
-        qui = plan.get("parlant", "narrateur")
+        qui = voix_de(plan, script)
         if qui == "foule":  # plusieurs voix fixées qui lisent ensemble, légèrement décalées
             pistes = []
             for k, membre in enumerate(script.get("foule", FOULE)):
@@ -117,8 +117,14 @@ def lignes(script_path: str, moteur: str, dossier: str, tranche: str | None = No
                    "score": round(s, 2), "prise": prise}, open(sortie / f"{i}.json", "w"), ensure_ascii=False)
 
 
+def voix_de(plan: dict, script: dict) -> str:
+    """Voix qui lit le plan : `voixDe` (échange de corps : le corps de Kevin avec la voix de Sarah), sinon le personnage
+    qui parle, sinon la voix du narrateur du script (`voixNarrateur`, défaut « narrateur »)."""
+    return plan.get("voixDe") or plan.get("parlant") or script.get("voixNarrateur", "narrateur")
+
+
 def voix_manquantes(script: dict) -> list[str]:
-    qui = {p.get("parlant", "narrateur") for p in script["plans"]}
+    qui = {voix_de(p, script) for p in script["plans"]}
     if "foule" in qui:
         qui = (qui - {"foule"}) | set(script.get("foule", FOULE))
     return sorted(q for q in qui if not (VOIX / f"{q}.wav").exists())
