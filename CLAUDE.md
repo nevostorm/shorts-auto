@@ -8,6 +8,23 @@ La chaîne et toutes les créations ont un but **uniquement lucratif** : chaque 
 couverture, horaire, format) doit **maximiser les vues et les abonnements**. Juger chaque idée sur ce critère, avec les
 statistiques TikTok comme référence, et le dire franchement quand une idée plaît mais risque de faire peu de vues.
 
+## Chantier AUTOMATISATION (décidé le 21/12) — À FAIRE, dans cet ordre
+Le projet vit sur GitHub (nevostorm/shorts-auto) et tourne sur GitHub Actions : AUCUN dossier local n'est nécessaire
+sur le PC de Pierre. Budget 0 €. Clés et jetons : secrets GitHub uniquement, jamais dans la conversation.
+Délégation (07/12) : Claude propose les sujets, fixe jours et heures de publication ; 5 vidéos/semaine visées ;
+Pierre garde la double validation (script + vidéo finie) tant que les vues ne décollent pas.
+1. **Stats TikTok** : Claude in Chrome sur le PC perso de Pierre (connecté à TikTok Studio). Créer une tâche
+   programmée hebdomadaire qui relève par vidéo : vues, temps moyen, % vu en entier, rétention à 1-3 s, audience,
+   sources de trafic → tableau comparatif + conclusions (accroche, durée, sujet). Le PC doit être allumé, Chrome ouvert.
+   (L'API officielle TikTok ne donne ni rétention ni audience : non retenue.)
+2. **Envoi YouTube en privé** : Pierre crée un projet Google Cloud + YouTube Data API v3 + identifiant OAuth (Claude le
+   guide écran par écran), met client id / secret / jeton de rafraîchissement en secrets GitHub. Claude ajoute un
+   workflow `publier-youtube.yml` : vidéo de `rendu/<histoire>` (version SANS musique Content ID) + titre + description
+   → mise en ligne en privé (projet non audité = privé obligatoire) ; Pierre clique « Public ».
+3. **Brouillon TikTok** (gain faible, en dernier) : compte TikTok for Developers + appli + Content Posting API
+   (envoi en brouillon / « inbox »). Refus possible de TikTok. Pierre ajoute couverture + son tendance et publie.
+Toujours manuel : clic final de publication, couverture, son tendance. Vidéo d'essai : la plus récente déjà validée.
+
 ## Décisions éditoriales (validées par Pierre le 28/11/2026)
 - **Ligne** : mondes absurdes variés — « Dans ce monde / cette école / cette famille… » + une règle bizarre et ses conséquences, narration à la 1re personne.
 - **Public** : ados 13-17 ans. Humour collège/lycée, rien de choquant, pas de contenu « conçu pour enfants ».
