@@ -66,6 +66,10 @@ Toujours manuel : clic final de publication, couverture, son tendance. Vidéo d'
   (ni clignement, ni bouche, ni `reaction`). Correction : `image_visage.update_tag()` dans `personnage.py`. Le même code servait aux
   vidéos Blender précédentes, sans doute touchées aussi. À CONTRÔLER sur chaque rendu : bouche ouverte quand on parle, réactions visibles.
 - Refaire toute l'image en gardant la voix : `scripts/a-refaire.txt` (histoire, run) + push → `refaire-image.yml` (~3 h 20).
+- **Musique (21/12)** : Pixabay (licence gratuite, usage commercial sur les réseaux OK ; NE PAS mettre les MP3 dans le dépôt public,
+  la licence interdit de les redistribuer seuls). Récupération via Chrome → Téléchargements de Pierre → device_stage_files.
+  Mixage après rendu, sans recalcul : ffmpeg, musique à 0,32, sidechaincompress sur la voix, fondu de 4 s à la fin.
+  Fil rouge : « Mysterious Fairytale Journey » (Pixabay 563853). Jamais de convertisseur YouTube MP3 (droits + son coupé par TikTok).
 - **Prochaine vidéo : `horloge.md`** (script choisi et validé par Pierre le 21/12). Suite : décor de l'horloge, images fixes à montrer.
 
 ## Décisions éditoriales (validées par Pierre le 28/11/2026)
