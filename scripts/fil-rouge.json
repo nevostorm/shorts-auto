@@ -1,0 +1,4717 @@
+{
+ "titre": "Dans cette ville, un fil rouge te relie à ton grand amour. Le mien descend dans le vide 😳",
+ "sousTitres": "groupes",
+ "echantillons": 4,
+ "personnages": {
+  "heros": {
+   "peau": "#eab892",
+   "haut": "#348ed7",
+   "typeHaut": "sweat",
+   "bas": "#23283c",
+   "cheveux": "#5a3a22",
+   "coiffure": "boucles"
+  },
+  "sarah": {
+   "peau": "#f0c9a8",
+   "haut": "#9b59b6",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#a0442b",
+   "coiffure": "longue"
+  },
+  "hugo": {
+   "peau": "#f6d2b8",
+   "haut": "#e74c3c",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#e2c27a",
+   "coiffure": "boucles"
+  },
+  "kevin": {
+   "peau": "#f0c9a8",
+   "haut": "#2ecc71",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#3b2a1a",
+   "coiffure": "courte",
+   "accessoires": [
+    "casquette"
+   ]
+  },
+  "maire": {
+   "peau": "#e8b996",
+   "haut": "#2c3e50",
+   "typeHaut": "costume",
+   "bas": "#2c3e50",
+   "cheveux": "#9a9a9a",
+   "coiffure": "courte",
+   "accessoires": [
+    "echarpe-maire",
+    "moustache"
+   ]
+  },
+  "boulangere": {
+   "peau": "#d9a27c",
+   "haut": "#fafafa",
+   "typeHaut": "chemise",
+   "bas": "#8a2d45",
+   "cheveux": "#7a4a26",
+   "coiffure": "chignon"
+  },
+  "ines": {
+   "peau": "#b97a56",
+   "haut": "#f39c12",
+   "typeHaut": "sweat",
+   "bas": "#34495e",
+   "cheveux": "#1a1a1a",
+   "coiffure": "chignon"
+  },
+  "amie": {
+   "peau": "#c98d63",
+   "haut": "#ff7fa8",
+   "typeHaut": "sweat",
+   "bas": "#34495e",
+   "cheveux": "#2a1a12",
+   "coiffure": "longue"
+  },
+  "facteur": {
+   "peau": "#e8b996",
+   "haut": "#f1c40f",
+   "typeHaut": "chemise",
+   "bas": "#1f3a5f",
+   "cheveux": "#4a3426",
+   "coiffure": "courte",
+   "accessoires": [
+    "kepi",
+    "moustache"
+   ]
+  },
+  "h0": {
+   "peau": "#f6d2b8",
+   "haut": "#2ecc71",
+   "typeHaut": "chemise",
+   "bas": "#1f4f7a",
+   "cheveux": "#c9a15a",
+   "coiffure": "boucles",
+   "accessoires": [
+    "casquette"
+   ]
+  },
+  "h1": {
+   "peau": "#8d5a3b",
+   "haut": "#f1c40f",
+   "typeHaut": "sweat",
+   "bas": "#1f4f7a",
+   "cheveux": "#1a1a1a",
+   "coiffure": "longue",
+   "accessoires": []
+  },
+  "h2": {
+   "peau": "#8d5a3b",
+   "haut": "#1abc9c",
+   "typeHaut": "sweat",
+   "bas": "#23283c",
+   "cheveux": "#e2c27a",
+   "coiffure": "chignon",
+   "accessoires": []
+  },
+  "h3": {
+   "peau": "#f6d2b8",
+   "haut": "#ff7fa8",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#c9a15a",
+   "coiffure": "courte",
+   "accessoires": []
+  },
+  "h4": {
+   "peau": "#d9a27c",
+   "haut": "#f1c40f",
+   "typeHaut": "chemise",
+   "bas": "#5d6d7e",
+   "cheveux": "#a0442b",
+   "coiffure": "longue",
+   "accessoires": []
+  },
+  "h5": {
+   "peau": "#6b4430",
+   "haut": "#9b59b6",
+   "typeHaut": "sweat",
+   "bas": "#2c3e50",
+   "cheveux": "#1a1a1a",
+   "coiffure": "courte",
+   "accessoires": []
+  },
+  "h6": {
+   "peau": "#b97a56",
+   "haut": "#e67e22",
+   "typeHaut": "chemise",
+   "bas": "#3b3b3b",
+   "cheveux": "#2a1c14",
+   "coiffure": "chignon",
+   "accessoires": []
+  },
+  "h7": {
+   "peau": "#8d5a3b",
+   "haut": "#e67e22",
+   "typeHaut": "chemise",
+   "bas": "#23283c",
+   "cheveux": "#2a1c14",
+   "coiffure": "courte",
+   "accessoires": []
+  },
+  "h8": {
+   "peau": "#d9a27c",
+   "haut": "#34495e",
+   "typeHaut": "tshirt",
+   "bas": "#5d6d7e",
+   "cheveux": "#c9a15a",
+   "coiffure": "courte",
+   "accessoires": [
+    "lunettes"
+   ]
+  },
+  "h9": {
+   "peau": "#d9a27c",
+   "haut": "#ecf0f1",
+   "typeHaut": "chemise",
+   "bas": "#2c3e50",
+   "cheveux": "#4a2f1d",
+   "coiffure": "boucles",
+   "accessoires": []
+  },
+  "h10": {
+   "peau": "#f6d2b8",
+   "haut": "#1abc9c",
+   "typeHaut": "tshirt",
+   "bas": "#7b5e3b",
+   "cheveux": "#1a1a1a",
+   "coiffure": "courte",
+   "accessoires": []
+  },
+  "h11": {
+   "peau": "#6b4430",
+   "haut": "#9b59b6",
+   "typeHaut": "tshirt",
+   "bas": "#3b3b3b",
+   "cheveux": "#7a4a26",
+   "coiffure": "courte",
+   "accessoires": []
+  },
+  "h12": {
+   "peau": "#d9a27c",
+   "haut": "#9b59b6",
+   "typeHaut": "chemise",
+   "bas": "#3b3b3b",
+   "cheveux": "#1a1a1a",
+   "coiffure": "longue",
+   "accessoires": [
+    "lunettes"
+   ]
+  },
+  "h13": {
+   "peau": "#f6d2b8",
+   "haut": "#e67e22",
+   "typeHaut": "sweat",
+   "bas": "#2c3e50",
+   "cheveux": "#7a4a26",
+   "coiffure": "courte",
+   "accessoires": []
+  },
+  "h14": {
+   "peau": "#8d5a3b",
+   "haut": "#3498db",
+   "typeHaut": "sweat",
+   "bas": "#7b5e3b",
+   "cheveux": "#e2c27a",
+   "coiffure": "longue",
+   "accessoires": []
+  },
+  "h15": {
+   "peau": "#d9a27c",
+   "haut": "#34495e",
+   "typeHaut": "sweat",
+   "bas": "#5d6d7e",
+   "cheveux": "#a0442b",
+   "coiffure": "chignon",
+   "accessoires": [
+    "casquette"
+   ]
+  },
+  "h16": {
+   "peau": "#eab892",
+   "haut": "#9b59b6",
+   "typeHaut": "tshirt",
+   "bas": "#5d6d7e",
+   "cheveux": "#c9a15a",
+   "coiffure": "courte",
+   "accessoires": [
+    "lunettes"
+   ]
+  },
+  "h17": {
+   "peau": "#eab892",
+   "haut": "#1abc9c",
+   "typeHaut": "tshirt",
+   "bas": "#1f4f7a",
+   "cheveux": "#c9a15a",
+   "coiffure": "longue",
+   "accessoires": []
+  },
+  "h18": {
+   "peau": "#b97a56",
+   "haut": "#ecf0f1",
+   "typeHaut": "sweat",
+   "bas": "#2c3e50",
+   "cheveux": "#a0442b",
+   "coiffure": "boucles",
+   "accessoires": []
+  },
+  "h19": {
+   "peau": "#6b4430",
+   "haut": "#ff7fa8",
+   "typeHaut": "sweat",
+   "bas": "#3b3b3b",
+   "cheveux": "#e2c27a",
+   "coiffure": "courte",
+   "accessoires": [
+    "casquette"
+   ]
+  },
+  "h20": {
+   "peau": "#f6d2b8",
+   "haut": "#34495e",
+   "typeHaut": "tshirt",
+   "bas": "#3b3b3b",
+   "cheveux": "#4a2f1d",
+   "coiffure": "courte",
+   "accessoires": []
+  },
+  "h21": {
+   "peau": "#8d5a3b",
+   "haut": "#e74c3c",
+   "typeHaut": "tshirt",
+   "bas": "#3b3b3b",
+   "cheveux": "#4a2f1d",
+   "coiffure": "courte",
+   "accessoires": []
+  },
+  "h22": {
+   "peau": "#d9a27c",
+   "haut": "#34495e",
+   "typeHaut": "chemise",
+   "bas": "#5d6d7e",
+   "cheveux": "#e2c27a",
+   "coiffure": "chignon",
+   "accessoires": [
+    "lunettes"
+   ]
+  },
+  "h23": {
+   "peau": "#6b4430",
+   "haut": "#34495e",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#c9a15a",
+   "coiffure": "longue",
+   "accessoires": []
+  },
+  "h24": {
+   "peau": "#eab892",
+   "haut": "#34495e",
+   "typeHaut": "tshirt",
+   "bas": "#5d6d7e",
+   "cheveux": "#a0442b",
+   "coiffure": "courte",
+   "accessoires": []
+  },
+  "h25": {
+   "peau": "#d9a27c",
+   "haut": "#f1c40f",
+   "typeHaut": "sweat",
+   "bas": "#23283c",
+   "cheveux": "#4a2f1d",
+   "coiffure": "longue",
+   "accessoires": []
+  },
+  "h26": {
+   "peau": "#8d5a3b",
+   "haut": "#e67e22",
+   "typeHaut": "sweat",
+   "bas": "#23283c",
+   "cheveux": "#a0442b",
+   "coiffure": "boucles",
+   "accessoires": []
+  },
+  "h27": {
+   "peau": "#8d5a3b",
+   "haut": "#34495e",
+   "typeHaut": "tshirt",
+   "bas": "#3b3b3b",
+   "cheveux": "#a0442b",
+   "coiffure": "courte",
+   "accessoires": []
+  },
+  "h28": {
+   "peau": "#8d5a3b",
+   "haut": "#34495e",
+   "typeHaut": "sweat",
+   "bas": "#5d6d7e",
+   "cheveux": "#2a1c14",
+   "coiffure": "longue",
+   "accessoires": []
+  },
+  "h29": {
+   "peau": "#f6d2b8",
+   "haut": "#ecf0f1",
+   "typeHaut": "tshirt",
+   "bas": "#23283c",
+   "cheveux": "#c9a15a",
+   "coiffure": "boucles",
+   "accessoires": []
+  },
+  "h30": {
+   "peau": "#eab892",
+   "haut": "#34495e",
+   "typeHaut": "tshirt",
+   "bas": "#23283c",
+   "cheveux": "#2a1c14",
+   "coiffure": "boucles",
+   "accessoires": [
+    "lunettes"
+   ]
+  },
+  "h31": {
+   "peau": "#b97a56",
+   "haut": "#e74c3c",
+   "typeHaut": "chemise",
+   "bas": "#7b5e3b",
+   "cheveux": "#c9a15a",
+   "coiffure": "chignon",
+   "accessoires": []
+  },
+  "h32": {
+   "peau": "#8d5a3b",
+   "haut": "#1abc9c",
+   "typeHaut": "tshirt",
+   "bas": "#3b3b3b",
+   "cheveux": "#e2c27a",
+   "coiffure": "longue",
+   "accessoires": []
+  },
+  "h33": {
+   "peau": "#b97a56",
+   "haut": "#1abc9c",
+   "typeHaut": "tshirt",
+   "bas": "#1f4f7a",
+   "cheveux": "#a0442b",
+   "coiffure": "boucles",
+   "accessoires": []
+  },
+  "h34": {
+   "peau": "#b97a56",
+   "haut": "#e74c3c",
+   "typeHaut": "tshirt",
+   "bas": "#3b3b3b",
+   "cheveux": "#4a2f1d",
+   "coiffure": "chignon",
+   "accessoires": []
+  },
+  "h35": {
+   "peau": "#8d5a3b",
+   "haut": "#34495e",
+   "typeHaut": "tshirt",
+   "bas": "#5d6d7e",
+   "cheveux": "#2a1c14",
+   "coiffure": "longue",
+   "accessoires": []
+  },
+  "h36": {
+   "peau": "#8d5a3b",
+   "haut": "#2ecc71",
+   "typeHaut": "tshirt",
+   "bas": "#3b3b3b",
+   "cheveux": "#c9a15a",
+   "coiffure": "chignon",
+   "accessoires": []
+  },
+  "h37": {
+   "peau": "#eab892",
+   "haut": "#3498db",
+   "typeHaut": "tshirt",
+   "bas": "#5d6d7e",
+   "cheveux": "#4a2f1d",
+   "coiffure": "longue",
+   "accessoires": []
+  },
+  "h38": {
+   "peau": "#f6d2b8",
+   "haut": "#1abc9c",
+   "typeHaut": "chemise",
+   "bas": "#2c3e50",
+   "cheveux": "#e2c27a",
+   "coiffure": "chignon",
+   "accessoires": []
+  },
+  "h39": {
+   "peau": "#b97a56",
+   "haut": "#ff7fa8",
+   "typeHaut": "sweat",
+   "bas": "#23283c",
+   "cheveux": "#c9a15a",
+   "coiffure": "boucles",
+   "accessoires": [
+    "lunettes"
+   ]
+  }
+ },
+ "plans": [
+  {
+   "texte": "Dans cette ville, un fil rouge te relie à la personne que tu vas aimer.",
+   "decor": "falaises",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0,
+      25,
+      54
+     ],
+     [
+      0,
+      19,
+      44
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      0,
+      -8
+     ],
+     [
+      0,
+      -2,
+      -12
+     ]
+    ],
+    "fov": 64
+   },
+   "personnages": [],
+   "reglagesDecor": {
+    "fil_kevin": true,
+    "habitants": 34,
+    "zone_libre": null,
+    "zone_fils": [
+     26,
+     60
+    ]
+   },
+   "flash": false
+  },
+  {
+   "texte": "Et cette année, le brouillard monte.",
+   "decor": "falaises",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0,
+      15,
+      16
+     ],
+     [
+      0,
+      12.5,
+      12
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      -13,
+      -14
+     ],
+     [
+      0,
+      -12,
+      -16
+     ]
+    ],
+    "fov": 66
+   },
+   "personnages": [],
+   "reglagesDecor": {
+    "brume": [
+     -7,
+     4.2
+    ],
+    "zone_fils": [
+     -20,
+     60
+    ],
+    "zone_libre": null
+   },
+   "flash": false,
+   "sons": [
+    {
+     "son": "grince",
+     "a": 0.1,
+     "volume": 0.12
+    }
+   ]
+  },
+  {
+   "texte": "Le fil apparaît un matin, aux deux poignets en même temps.",
+   "decor": "falaises",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -16.6,
+      6.6,
+      8.6
+     ],
+     [
+      -15.8,
+      6.3,
+      7.8
+     ]
+    ],
+    "vers": [
+     [
+      -7,
+      2.8,
+      -1.6
+     ],
+     [
+      -6.4,
+      2.8,
+      -1.6
+     ]
+    ],
+    "fov": 60
+   },
+   "personnages": [
+    {
+     "id": "h30",
+     "position": [
+      -11.4,
+      0,
+      0
+     ],
+     "rotationY": 62,
+     "anim": "regarde-poignet",
+     "expression": "surpris"
+    },
+    {
+     "id": "h31",
+     "position": [
+      10.8,
+      0,
+      -5
+     ],
+     "rotationY": -72,
+     "anim": "regarde-poignet",
+     "expression": "surpris"
+    }
+   ],
+   "fils": [
+    {
+     "chemin": [
+      "h30:D",
+      "h31:G"
+     ],
+     "part": true,
+     "tension": 0.93,
+     "pousse": [
+      0.3,
+      0.62
+     ]
+    }
+   ],
+   "reglagesDecor": {
+    "zone_droite": [
+     -13,
+     4
+    ],
+    "zone_fils": [
+     -22,
+     60
+    ]
+   },
+   "flash": false,
+   "sons": [
+    {
+     "son": "corde",
+     "a": 0.62,
+     "volume": 0.8
+    }
+   ]
+  },
+  {
+   "texte": "Et il ne casse jamais. Alors ici, on s'en sert pour tout.",
+   "decor": "falaises",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -3.5,
+      9,
+      -1
+     ],
+     [
+      2.5,
+      8.4,
+      -3
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      6,
+      -19
+     ],
+     [
+      0,
+      6,
+      -19
+     ]
+    ],
+    "fov": 56
+   },
+   "personnages": [],
+   "reglagesDecor": {
+    "zone_fils": [
+     -15,
+     60
+    ]
+   },
+   "flash": false
+  },
+  {
+   "texte": "La boulangère livre ses croissants par-dessus le Grand Vide.",
+   "decor": "falaises",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -17.5,
+      7,
+      12
+     ],
+     [
+      -15.5,
+      6.6,
+      11
+     ]
+    ],
+    "vers": [
+     [
+      -5,
+      2.4,
+      -4
+     ],
+     [
+      -3,
+      2.4,
+      -4
+     ]
+    ],
+    "fov": 58
+   },
+   "personnages": [
+    {
+     "id": "boulangere",
+     "position": [
+      -11,
+      0,
+      0
+     ],
+     "rotationY": 62,
+     "anim": "salut",
+     "expression": "content"
+    }
+   ],
+   "fils": [
+    {
+     "chemin": [
+      "boulangere:G",
+      [
+       11,
+       5.5,
+       -9
+      ]
+     ],
+     "part": true,
+     "tension": 0.93,
+     "porte": [
+      {
+       "type": "panier",
+       "u": [
+        0.05,
+        0.75
+       ]
+      }
+     ]
+    }
+   ],
+   "flash": false
+  },
+  {
+   "texte": "Et Hugo a trouvé son amoureuse en quatre secondes. Elle habitait en face.",
+   "decor": "falaises",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      15.6,
+      6.6,
+      -6
+     ],
+     [
+      14.8,
+      6.2,
+      -5.4
+     ]
+    ],
+    "vers": [
+     [
+      -3,
+      2.8,
+      0
+     ],
+     [
+      -5,
+      2.8,
+      0
+     ]
+    ],
+    "fov": [
+     58,
+     48
+    ]
+   },
+   "personnages": [
+    {
+     "id": "hugo",
+     "position": [
+      -10.7,
+      0,
+      0
+     ],
+     "rotationY": 90,
+     "anim": "salut",
+     "expression": "amoureux"
+    },
+    {
+     "id": "amie",
+     "position": [
+      11.2,
+      0,
+      -1.5
+     ],
+     "rotationY": -80,
+     "anim": "salut",
+     "expression": "amoureux"
+    }
+   ],
+   "fils": [
+    {
+     "chemin": [
+      "hugo:G",
+      "amie:G"
+     ],
+     "part": true,
+     "tension": 0.94
+    }
+   ],
+   "reglagesDecor": {
+    "zone_droite": [
+     -11,
+     14
+    ]
+   },
+   "flash": false
+  },
+  {
+   "texte": "Puis un matin, le mien est apparu.",
+   "decor": "falaises",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -7.41,
+      4.6,
+      5.21
+     ],
+     [
+      -8.69,
+      4.6,
+      4.25
+     ]
+    ],
+    "vers": [
+     -13,
+     3.3,
+     1
+    ],
+    "fov": 42
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -13,
+      0,
+      1
+     ],
+     "rotationY": 45,
+     "anim": "regarde-poignet",
+     "expression": "amoureux"
+    }
+   ],
+   "fils": [
+    {
+     "chemin": [
+      "heros:D",
+      [
+       -12.2,
+       0.07,
+       3
+      ],
+      [
+       -9.4,
+       0.12,
+       6
+      ]
+     ],
+     "part": true,
+     "tension": 0.45,
+     "pousse": [
+      0.1,
+      0.8
+     ]
+    }
+   ],
+   "reglagesDecor": {
+    "habitants": 16
+   },
+   "flash": true,
+   "sons": [
+    {
+     "son": "vrai",
+     "a": 0.35,
+     "volume": 0.3
+    }
+   ]
+  },
+  {
+   "texte": "Il est allé jusqu'au bord du Vide. Et là… il est descendu.",
+   "decor": "falaises",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -17,
+      5.2,
+      6.5
+     ],
+     [
+      -6.2,
+      8.6,
+      6.8
+     ]
+    ],
+    "vers": [
+     [
+      -12.4,
+      1.2,
+      0
+     ],
+     [
+      -8.4,
+      -3.4,
+      -1.2
+     ]
+    ],
+    "fov": 60
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -14,
+      0,
+      -0.4
+     ],
+     "rotationY": 80,
+     "anim": "idle",
+     "expression": "surpris"
+    }
+   ],
+   "fils": [
+    {
+     "chemin": [
+      "heros:D",
+      [
+       -11.5,
+       0.07,
+       -0.9
+      ],
+      [
+       -8.7,
+       0.12,
+       -1.0
+      ],
+      [
+       -7.2,
+       -2.5,
+       -1.0
+      ],
+      [
+       -7.2,
+       -46,
+       -1.0
+      ]
+     ],
+     "part": true,
+     "tension": 0.7,
+     "pousse": [
+      0,
+      0.85
+     ]
+    }
+   ],
+   "reglagesDecor": {
+    "habitants": 16
+   },
+   "flash": false
+  },
+  {
+   "texte": "Tout droit. Dans le brouillard.",
+   "decor": "falaises",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -3.4,
+      9.5,
+      5.5
+     ],
+     [
+      -3.0,
+      10.5,
+      4.8
+     ]
+    ],
+    "vers": [
+     [
+      -9.6,
+      -1,
+      -1.0
+     ],
+     [
+      -8.4,
+      -5,
+      -1.4
+     ]
+    ],
+    "fov": 72
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -10.3,
+      0,
+      0
+     ],
+     "rotationY": 60,
+     "anim": "regarde-bas",
+     "expression": "choque"
+    }
+   ],
+   "fils": [
+    {
+     "chemin": [
+      "heros:D",
+      [
+       -8.7,
+       0.12,
+       -1.0
+      ],
+      [
+       -7.2,
+       -2.5,
+       -1.0
+      ],
+      [
+       -7.2,
+       -46,
+       -1.0
+      ]
+     ],
+     "part": true,
+     "tension": 0.97
+    }
+   ],
+   "reglagesDecor": {
+    "habitants": 16
+   },
+   "flash": false,
+   "texteEcran": "EN BAS ?!",
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Sauf qu'en bas, tout le monde le sait, il n'y a personne. Le maire a même interdit de regarder.",
+   "decor": "falaises",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -2.6,
+      5.6,
+      8.5
+     ],
+     [
+      -4.2,
+      5.2,
+      7
+     ]
+    ],
+    "vers": [
+     [
+      -12,
+      2.8,
+      -2.6
+     ],
+     [
+      -11.8,
+      2.8,
+      -2.8
+     ]
+    ],
+    "fov": 54
+   },
+   "personnages": [
+    {
+     "id": "maire",
+     "position": [
+      -14,
+      0,
+      -1.4
+     ],
+     "rotationY": 52,
+     "anim": "bras-croises",
+     "expression": "fier",
+     "bracelet": "G"
+    }
+   ],
+   "reglagesDecor": {
+    "panneau": "INTERDIT\nDE REGARDER\nEN BAS",
+    "habitants": 16
+   },
+   "flash": false
+  },
+  {
+   "texte": "Il est amoureux d'un caillou !",
+   "decor": "falaises",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -7.57,
+      4.5,
+      5.56
+     ],
+     [
+      -8.36,
+      4.5,
+      4.94
+     ]
+    ],
+    "vers": [
+     -13.4,
+     3.3,
+     1
+    ],
+    "fov": 44
+   },
+   "personnages": [
+    {
+     "id": "kevin",
+     "position": [
+      -13.4,
+      0,
+      1
+     ],
+     "rotationY": 48,
+     "anim": "main-poche",
+     "expression": "rire"
+    }
+   ],
+   "reglagesDecor": {
+    "habitants": 16
+   },
+   "flash": false,
+   "parlant": "kevin"
+  },
+  {
+   "texte": "Toute la ville a rigolé. Surtout Kevin, une main dans la poche.",
+   "decor": "falaises",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -5.2,
+      5.4,
+      11
+     ],
+     [
+      -6.6,
+      5,
+      9.4
+     ]
+    ],
+    "vers": [
+     [
+      -13.4,
+      2.6,
+      0
+     ],
+     [
+      -13.2,
+      2.6,
+      0
+     ]
+    ],
+    "fov": 54
+   },
+   "personnages": [
+    {
+     "id": "kevin",
+     "position": [
+      -11.2,
+      0,
+      1.6
+     ],
+     "rotationY": 40,
+     "anim": "main-poche",
+     "expression": "rire"
+    },
+    {
+     "id": "hugo",
+     "position": [
+      -13.8,
+      0,
+      0
+     ],
+     "rotationY": 50,
+     "anim": "moque",
+     "expression": "rire",
+     "bracelet": "G"
+    },
+    {
+     "id": "boulangere",
+     "position": [
+      -16.2,
+      0,
+      1.4
+     ],
+     "rotationY": 55,
+     "anim": "moque",
+     "expression": "rire",
+     "bracelet": "G"
+    },
+    {
+     "id": "h0",
+     "position": [
+      -16.6,
+      0,
+      -3
+     ],
+     "rotationY": 50,
+     "anim": "moque",
+     "expression": "rire",
+     "bracelet": "G"
+    },
+    {
+     "id": "h1",
+     "position": [
+      -12.6,
+      0,
+      -3.6
+     ],
+     "rotationY": 45,
+     "anim": "moque",
+     "expression": "rire",
+     "bracelet": "G"
+    }
+   ],
+   "reglagesDecor": {
+    "habitants": 16,
+    "humeur": "rire"
+   },
+   "flash": false
+  },
+  {
+   "texte": "Un fil qui descend, ça n'existe pas !",
+   "decor": "falaises",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -8.45,
+      4.6,
+      5.05
+     ],
+     [
+      -8.99,
+      4.6,
+      4.46
+     ]
+    ],
+    "vers": [
+     -13,
+     3.8,
+     0
+    ],
+    "fov": 42
+   },
+   "personnages": [
+    {
+     "id": "maire",
+     "position": [
+      -13,
+      0,
+      0
+     ],
+     "rotationY": 50,
+     "anim": "haussement",
+     "expression": "fier",
+     "bracelet": "G"
+    }
+   ],
+   "reglagesDecor": {
+    "habitants": 16
+   },
+   "flash": false,
+   "parlant": "maire"
+  },
+  {
+   "texte": "J'ai voulu le couper. Les ciseaux ont cassé. Même la hache.",
+   "decor": "falaises",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -6.4,
+      5.8,
+      9.4
+     ],
+     [
+      -7.4,
+      5,
+      8
+     ]
+    ],
+    "vers": [
+     [
+      -13.4,
+      1.7,
+      0.4
+     ],
+     [
+      -13.3,
+      1.5,
+      0.6
+     ]
+    ],
+    "fov": 52
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -15,
+      0,
+      -0.8
+     ],
+     "rotationY": 60,
+     "anim": "essouffle",
+     "expression": "etourdi"
+    }
+   ],
+   "fils": [
+    {
+     "chemin": [
+      "heros:D",
+      [
+       -12.6,
+       0.07,
+       0.4
+      ],
+      [
+       -8.7,
+       0.12,
+       0.6
+      ],
+      [
+       -7.65,
+       -2.5,
+       0.6
+      ],
+      [
+       -7.65,
+       -46,
+       0.6
+      ]
+     ],
+     "part": true,
+     "tension": 0.9
+    }
+   ],
+   "reglagesDecor": {
+    "habitants": 16
+   },
+   "flash": false,
+   "objets": [
+    {
+     "type": "ciseaux-casses",
+     "position": [
+      -12.2,
+      0,
+      1.9
+     ],
+     "rotationY": 25,
+     "taille": 1.15
+    },
+    {
+     "type": "hache-cassee",
+     "position": [
+      -14.2,
+      0,
+      2.6
+     ],
+     "rotationY": -20,
+     "taille": 1.1
+    },
+    {
+     "type": "ciseaux-casses",
+     "position": [
+      -11.2,
+      0,
+      -1.3
+     ],
+     "rotationY": 160,
+     "taille": 0.9
+    }
+   ],
+   "sons": [
+    {
+     "son": "casse",
+     "a": 0.5,
+     "volume": 0.55
+    },
+    {
+     "son": "casse",
+     "a": 0.85,
+     "volume": 0.8
+    }
+   ]
+  },
+  {
+   "texte": "Mais ce soir-là, le fil a bougé.",
+   "decor": "falaises-nuit",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      1.5,
+      5,
+      11
+     ],
+     [
+      0,
+      4.6,
+      10
+     ]
+    ],
+    "vers": [
+     [
+      -10,
+      2.0,
+      -1
+     ],
+     [
+      -9.6,
+      1.8,
+      -1
+     ]
+    ],
+    "fov": 52
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -9.2,
+      0,
+      0
+     ],
+     "rotationY": 72,
+     "anim": "assis-bord",
+     "expression": "triste",
+     "reaction": {
+      "a": 0.66,
+      "expression": "surpris"
+     }
+    }
+   ],
+   "fils": [
+    {
+     "chemin": [
+      "heros:D",
+      [
+       -6.9,
+       -3,
+       -1.6
+      ],
+      [
+       -6.9,
+       -46,
+       -1.6
+      ]
+     ],
+     "part": true,
+     "tension": 0.95,
+     "coups": [
+      0.68
+     ]
+    }
+   ],
+   "reglagesDecor": {
+    "habitants": 6
+   },
+   "flash": true,
+   "sons": [
+    {
+     "son": "corde",
+     "a": 0.68,
+     "volume": 0.8
+    }
+   ]
+  },
+  {
+   "texte": "Trois petits coups.",
+   "decor": "falaises-nuit",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -3.6,
+      3.4,
+      3.6
+     ],
+     [
+      -4.4,
+      3.2,
+      2.8
+     ]
+    ],
+    "vers": [
+     [
+      -8.1,
+      1.7,
+      -0.9
+     ],
+     [
+      -8.1,
+      1.7,
+      -0.9
+     ]
+    ],
+    "fov": 42
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -9.2,
+      0,
+      0
+     ],
+     "rotationY": 72,
+     "anim": "assis-bord",
+     "expression": "surpris"
+    }
+   ],
+   "fils": [
+    {
+     "chemin": [
+      "heros:D",
+      [
+       -6.9,
+       -3,
+       -1.6
+      ],
+      [
+       -6.9,
+       -46,
+       -1.6
+      ]
+     ],
+     "part": true,
+     "tension": 0.95,
+     "coups": [
+      0.25,
+      0.47,
+      0.69
+     ]
+    }
+   ],
+   "reglagesDecor": {
+    "habitants": 6
+   },
+   "flash": false,
+   "pauseApres": 0.5,
+   "sons": [
+    {
+     "son": "corde",
+     "a": 0.25,
+     "volume": 1
+    },
+    {
+     "son": "corde",
+     "a": 0.47,
+     "volume": 1
+    },
+    {
+     "son": "corde",
+     "a": 0.69,
+     "volume": 1
+    }
+   ]
+  },
+  {
+   "texte": "J'ai tiré trois fois.",
+   "decor": "falaises-nuit",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -3,
+      4,
+      5.4
+     ],
+     [
+      -3.8,
+      3.8,
+      4.6
+     ]
+    ],
+    "vers": [
+     [
+      -8.9,
+      2.5,
+      -0.3
+     ],
+     [
+      -8.9,
+      2.5,
+      -0.3
+     ]
+    ],
+    "fov": 46
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -9.2,
+      0,
+      0
+     ],
+     "rotationY": 72,
+     "anim": "assis-bord",
+     "expression": "determine"
+    }
+   ],
+   "fils": [
+    {
+     "chemin": [
+      "heros:D",
+      [
+       -6.9,
+       -3,
+       -1.6
+      ],
+      [
+       -6.9,
+       -46,
+       -1.6
+      ]
+     ],
+     "part": true,
+     "tension": 0.95,
+     "coups": [
+      0.2,
+      0.34,
+      0.48
+     ],
+     "sens": "part"
+    }
+   ],
+   "reglagesDecor": {
+    "habitants": 6
+   },
+   "flash": false,
+   "pauseApres": 1.0,
+   "sons": [
+    {
+     "son": "corde",
+     "a": 0.2,
+     "volume": 0.5
+    },
+    {
+     "son": "corde",
+     "a": 0.34,
+     "volume": 0.5
+    },
+    {
+     "son": "corde",
+     "a": 0.48,
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "texte": "Trois coups m'ont répondu.",
+   "decor": "falaises-nuit",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -5.2,
+      7.4,
+      3.6
+     ],
+     [
+      -5.6,
+      8,
+      3
+     ]
+    ],
+    "vers": [
+     [
+      -7.4,
+      -4,
+      -1.6
+     ],
+     [
+      -7.6,
+      -2.5,
+      -1.6
+     ]
+    ],
+    "fov": 62
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -9.2,
+      0,
+      0
+     ],
+     "rotationY": 72,
+     "anim": "assis-bord",
+     "expression": "choque"
+    }
+   ],
+   "fils": [
+    {
+     "chemin": [
+      "heros:D",
+      [
+       -6.9,
+       -3,
+       -1.6
+      ],
+      [
+       -6.9,
+       -46,
+       -1.6
+      ]
+     ],
+     "part": true,
+     "tension": 0.95,
+     "coups": [
+      0.4,
+      0.58,
+      0.76
+     ]
+    }
+   ],
+   "reglagesDecor": {
+    "habitants": 6
+   },
+   "flash": false,
+   "pauseApres": 0.3,
+   "sons": [
+    {
+     "son": "corde",
+     "a": 0.4,
+     "volume": 1
+    },
+    {
+     "son": "corde",
+     "a": 0.58,
+     "volume": 1
+    },
+    {
+     "son": "corde",
+     "a": 0.76,
+     "volume": 1
+    }
+   ]
+  },
+  {
+   "texte": "Il y a quelqu'un !",
+   "decor": "falaises-nuit",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -3.55,
+      4.2,
+      4.3
+     ],
+     [
+      -4.59,
+      4.2,
+      3.7
+     ]
+    ],
+    "vers": [
+     -11,
+     3.4,
+     0
+    ],
+    "fov": 50
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -11,
+      0,
+      0
+     ],
+     "rotationY": 60,
+     "anim": "victoire",
+     "expression": "rire"
+    }
+   ],
+   "fils": [
+    {
+     "chemin": [
+      "heros:D",
+      [
+       -8.7,
+       0.12,
+       -1.0
+      ],
+      [
+       -7.65,
+       -2.5,
+       -1.0
+      ],
+      [
+       -7.65,
+       -46,
+       -1.0
+      ]
+     ],
+     "part": true,
+     "tension": 0.8
+    }
+   ],
+   "reglagesDecor": {
+    "habitants": 6
+   },
+   "flash": false,
+   "parlant": "heros",
+   "emotion": 0.7
+  },
+  {
+   "texte": "Personne ne m'a cru. Mais Kevin, lui, est devenu tout blanc.",
+   "decor": "falaises",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -5.4,
+      5.2,
+      9.6
+     ],
+     [
+      -7.4,
+      4.8,
+      6.6
+     ]
+    ],
+    "vers": [
+     [
+      -13,
+      2.8,
+      0
+     ],
+     [
+      -12.2,
+      3.6,
+      0.8
+     ]
+    ],
+    "fov": [
+     52,
+     40
+    ]
+   },
+   "personnages": [
+    {
+     "id": "kevin",
+     "position": [
+      -12,
+      0,
+      0.8
+     ],
+     "rotationY": 44,
+     "anim": "main-poche",
+     "expression": "rire",
+     "reaction": {
+      "a": 0.5,
+      "expression": "terrifie"
+     }
+    },
+    {
+     "id": "hugo",
+     "position": [
+      -14.8,
+      0,
+      -0.6
+     ],
+     "rotationY": 50,
+     "anim": "haussement",
+     "expression": "confus",
+     "bracelet": "G"
+    },
+    {
+     "id": "maire",
+     "position": [
+      -15.6,
+      0,
+      -3.8
+     ],
+     "rotationY": 50,
+     "anim": "bras-croises",
+     "expression": "fier",
+     "bracelet": "G"
+    }
+   ],
+   "reglagesDecor": {
+    "habitants": 16
+   },
+   "flash": false
+  },
+  {
+   "texte": "Pendant un mois, chaque soir, on s'est dit bonne nuit comme ça.",
+   "decor": "falaises-nuit",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      7,
+      9,
+      13
+     ],
+     [
+      10,
+      11,
+      17
+     ]
+    ],
+    "vers": [
+     [
+      -10,
+      1,
+      -2
+     ],
+     [
+      -10,
+      1.5,
+      -3
+     ]
+    ],
+    "fov": 58
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -9.2,
+      0,
+      0
+     ],
+     "rotationY": 72,
+     "anim": "assis-bord",
+     "expression": "content"
+    }
+   ],
+   "fils": [
+    {
+     "chemin": [
+      "heros:D",
+      [
+       -6.9,
+       -3,
+       -1.6
+      ],
+      [
+       -6.9,
+       -46,
+       -1.6
+      ]
+     ],
+     "part": true,
+     "tension": 0.95,
+     "coups": [
+      0.35,
+      0.5,
+      0.65
+     ]
+    }
+   ],
+   "reglagesDecor": {
+    "habitants": 10
+   },
+   "flash": false,
+   "sons": [
+    {
+     "son": "corde",
+     "a": 0.35,
+     "volume": 0.8
+    },
+    {
+     "son": "corde",
+     "a": 0.5,
+     "volume": 0.8
+    },
+    {
+     "son": "corde",
+     "a": 0.65,
+     "volume": 0.8
+    }
+   ]
+  },
+  {
+   "texte": "Et puis un soir : dix coups. Vingt coups.",
+   "decor": "falaises-soir",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -9.07,
+      4.4,
+      3.39
+     ],
+     [
+      -10.26,
+      4.4,
+      2.65
+     ]
+    ],
+    "vers": [
+     -14.5,
+     3.1,
+     0
+    ],
+    "fov": 42
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -14.5,
+      0,
+      0
+     ],
+     "rotationY": 72,
+     "anim": "regarde-poignet",
+     "expression": "peur"
+    }
+   ],
+   "fils": [
+    {
+     "chemin": [
+      "heros:D",
+      [
+       -8.7,
+       0.12,
+       -1.2
+      ],
+      [
+       -7.65,
+       -2.5,
+       -1.2
+      ],
+      [
+       -7.65,
+       -46,
+       -1.2
+      ]
+     ],
+     "part": true,
+     "tension": [
+      [
+       0,
+       0.75
+      ],
+      [
+       1,
+       0.98
+      ]
+     ],
+     "coups": [
+      0.12,
+      0.2,
+      0.28,
+      0.36,
+      0.44,
+      0.52,
+      0.6,
+      0.68,
+      0.76,
+      0.84,
+      0.92
+     ]
+    }
+   ],
+   "reglagesDecor": {
+    "habitants": 16
+   },
+   "flash": true,
+   "sons": [
+    {
+     "son": "corde",
+     "a": 0.12,
+     "volume": 0.7
+    },
+    {
+     "son": "corde",
+     "a": 0.2,
+     "volume": 0.7
+    },
+    {
+     "son": "corde",
+     "a": 0.28,
+     "volume": 0.7
+    },
+    {
+     "son": "corde",
+     "a": 0.36,
+     "volume": 0.7
+    },
+    {
+     "son": "corde",
+     "a": 0.44,
+     "volume": 0.7
+    },
+    {
+     "son": "corde",
+     "a": 0.52,
+     "volume": 0.7
+    },
+    {
+     "son": "corde",
+     "a": 0.6,
+     "volume": 0.7
+    },
+    {
+     "son": "corde",
+     "a": 0.68,
+     "volume": 0.7
+    },
+    {
+     "son": "corde",
+     "a": 0.76,
+     "volume": 0.7
+    },
+    {
+     "son": "corde",
+     "a": 0.84,
+     "volume": 0.7
+    },
+    {
+     "son": "corde",
+     "a": 0.92,
+     "volume": 0.7
+    }
+   ]
+  },
+  {
+   "texte": "Le fil s'est tendu, et il m'a traîné jusqu'au bord !",
+   "decor": "falaises-soir",
+   "cadrage": "large",
+   "mouvement": "secousse",
+   "camera": {
+    "de": [
+     [
+      -7,
+      4.6,
+      9
+     ],
+     [
+      -4.4,
+      4.4,
+      8
+     ]
+    ],
+    "vers": [
+     [
+      -15,
+      2.2,
+      0
+     ],
+     [
+      -10.4,
+      1.8,
+      0
+     ]
+    ],
+    "fov": 54
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -18,
+      0,
+      0
+     ],
+     "rotationY": 90,
+     "anim": "tire",
+     "expression": "terrifie",
+     "deplacement": {
+      "vers": [
+       -10.3,
+       0,
+       0
+      ],
+      "debut": 0.12,
+      "fin": 0.9,
+      "anim": "tire"
+     }
+    }
+   ],
+   "fils": [
+    {
+     "chemin": [
+      "heros:M",
+      [
+       -8.7,
+       0.12,
+       0
+      ],
+      [
+       -7.65,
+       -2.5,
+       0
+      ],
+      [
+       -7.65,
+       -46,
+       0
+      ]
+     ],
+     "part": true,
+     "tension": 1,
+     "tremble": 0.06
+    }
+   ],
+   "reglagesDecor": {
+    "habitants": 16
+   },
+   "flash": false,
+   "sons": [
+    {
+     "son": "grince",
+     "a": 0.15,
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "texte": "Hugo ! Aide-moi !",
+   "decor": "falaises-soir",
+   "cadrage": "large",
+   "mouvement": "secousse",
+   "camera": {
+    "de": [
+     [
+      -5.67,
+      4.8,
+      3.69
+     ],
+     [
+      -6.3,
+      4.8,
+      3.2
+     ]
+    ],
+    "vers": [
+     -10.4,
+     3.4,
+     0
+    ],
+    "fov": 44
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -10.4,
+      0,
+      0
+     ],
+     "rotationY": 90,
+     "anim": "tire",
+     "expression": "terrifie"
+    }
+   ],
+   "fils": [
+    {
+     "chemin": [
+      "heros:M",
+      [
+       -8.7,
+       0.12,
+       0
+      ],
+      [
+       -7.65,
+       -2.5,
+       0
+      ],
+      [
+       -7.65,
+       -46,
+       0
+      ]
+     ],
+     "part": true,
+     "tension": 1,
+     "tremble": 0.06
+    }
+   ],
+   "reglagesDecor": {
+    "habitants": 16
+   },
+   "flash": false,
+   "parlant": "heros",
+   "emotion": 0.8
+  },
+  {
+   "texte": "On a tiré à deux. Beaucoup trop lourd.",
+   "decor": "falaises-soir",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -3,
+      5,
+      9.4
+     ],
+     [
+      -3.8,
+      4.8,
+      8.6
+     ]
+    ],
+    "vers": [
+     [
+      -12.6,
+      2.2,
+      -0.2
+     ],
+     [
+      -12.4,
+      2.2,
+      -0.2
+     ]
+    ],
+    "fov": 52
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -11.6,
+      0,
+      0
+     ],
+     "rotationY": 90,
+     "anim": "tire",
+     "expression": "peur",
+     "deplacement": {
+      "vers": [
+       -10.7,
+       0,
+       0
+      ],
+      "debut": 0.5,
+      "fin": 0.95,
+      "anim": "tire"
+     }
+    },
+    {
+     "id": "hugo",
+     "position": [
+      -14.3,
+      0,
+      0
+     ],
+     "rotationY": 90,
+     "anim": "tire",
+     "expression": "colere",
+     "deplacement": {
+      "vers": [
+       -13.4,
+       0,
+       0
+      ],
+      "debut": 0.5,
+      "fin": 0.95,
+      "anim": "tire"
+     }
+    }
+   ],
+   "fils": [
+    {
+     "chemin": [
+      "hugo:M",
+      "heros:M",
+      [
+       -8.7,
+       0.12,
+       0
+      ],
+      [
+       -7.65,
+       -2.5,
+       0
+      ],
+      [
+       -7.65,
+       -46,
+       0
+      ]
+     ],
+     "part": true,
+     "tension": 1,
+     "tremble": 0.04
+    }
+   ],
+   "reglagesDecor": {
+    "habitants": 16
+   },
+   "flash": false,
+   "sons": [
+    {
+     "son": "grince",
+     "a": 0.55,
+     "volume": 0.4
+    }
+   ]
+  },
+  {
+   "texte": "La boulangère, le maire, toute la rue est venue.",
+   "decor": "falaises-soir",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -2,
+      6.5,
+      13
+     ],
+     [
+      -4,
+      6.6,
+      15
+     ]
+    ],
+    "vers": [
+     [
+      -14,
+      2.0,
+      -0.5
+     ],
+     [
+      -15,
+      2.0,
+      -0.5
+     ]
+    ],
+    "fov": 60
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -11,
+      0,
+      0
+     ],
+     "rotationY": 90,
+     "anim": "tire",
+     "expression": "peur"
+    },
+    {
+     "id": "hugo",
+     "position": [
+      -13.7,
+      0,
+      0
+     ],
+     "rotationY": 90,
+     "anim": "tire",
+     "expression": "colere"
+    },
+    {
+     "id": "boulangere",
+     "position": [
+      -16.4,
+      0,
+      0
+     ],
+     "rotationY": 90,
+     "anim": "tire",
+     "expression": "colere"
+    },
+    {
+     "id": "maire",
+     "position": [
+      -19.1,
+      0,
+      0
+     ],
+     "rotationY": 90,
+     "anim": "tire",
+     "expression": "peur"
+    },
+    {
+     "id": "h0",
+     "position": [
+      -21.8,
+      0,
+      0
+     ],
+     "rotationY": 90,
+     "anim": "tire",
+     "expression": "colere"
+    },
+    {
+     "id": "kevin",
+     "position": [
+      -11.7,
+      0,
+      -6.8
+     ],
+     "rotationY": 30,
+     "anim": "main-poche",
+     "expression": "gene"
+    }
+   ],
+   "fils": [
+    {
+     "chemin": [
+      "h0:M",
+      "maire:M",
+      "boulangere:M",
+      "hugo:M",
+      "heros:M",
+      [
+       -8.7,
+       0.12,
+       0
+      ],
+      [
+       -7.65,
+       -2.5,
+       0
+      ],
+      [
+       -7.65,
+       -46,
+       0
+      ]
+     ],
+     "part": true,
+     "tension": 1,
+     "tremble": 0.03
+    }
+   ],
+   "flash": false
+  },
+  {
+   "texte": "Ça ne suffisait pas. Kevin restait derrière, la main dans la poche.",
+   "decor": "falaises-soir",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -17.4,
+      5.6,
+      11.4
+     ],
+     [
+      -17,
+      5.2,
+      10.4
+     ]
+    ],
+    "vers": [
+     [
+      -15.4,
+      2.3,
+      0
+     ],
+     [
+      -16,
+      2.5,
+      1
+     ]
+    ],
+    "fov": [
+     54,
+     48
+    ]
+   },
+   "personnages": [
+    {
+     "id": "kevin",
+     "position": [
+      -15.6,
+      0,
+      3.4
+     ],
+     "rotationY": -28,
+     "anim": "main-poche",
+     "expression": "gene"
+    },
+    {
+     "id": "heros",
+     "position": [
+      -11,
+      0,
+      0
+     ],
+     "rotationY": 90,
+     "anim": "tire",
+     "expression": "peur"
+    },
+    {
+     "id": "hugo",
+     "position": [
+      -13.7,
+      0,
+      0
+     ],
+     "rotationY": 90,
+     "anim": "tire",
+     "expression": "colere"
+    },
+    {
+     "id": "boulangere",
+     "position": [
+      -16.4,
+      0,
+      0
+     ],
+     "rotationY": 90,
+     "anim": "tire",
+     "expression": "colere"
+    },
+    {
+     "id": "maire",
+     "position": [
+      -19.1,
+      0,
+      0
+     ],
+     "rotationY": 90,
+     "anim": "tire",
+     "expression": "peur"
+    },
+    {
+     "id": "h0",
+     "position": [
+      -21.8,
+      0,
+      0
+     ],
+     "rotationY": 90,
+     "anim": "tire",
+     "expression": "colere"
+    }
+   ],
+   "fils": [
+    {
+     "chemin": [
+      "h0:M",
+      "maire:M",
+      "boulangere:M",
+      "hugo:M",
+      "heros:M",
+      [
+       -8.7,
+       0.12,
+       0
+      ],
+      [
+       -7.65,
+       -2.5,
+       0
+      ],
+      [
+       -7.65,
+       -46,
+       0
+      ]
+     ],
+     "part": true,
+     "tension": 1,
+     "tremble": 0.03
+    }
+   ],
+   "reglagesDecor": {
+    "habitants": 16
+   },
+   "flash": false
+  },
+  {
+   "texte": "Kevin ! À deux mains !",
+   "decor": "falaises-soir",
+   "cadrage": "large",
+   "mouvement": "secousse",
+   "camera": {
+    "de": [
+     [
+      -6.36,
+      4.7,
+      -3.13
+     ],
+     [
+      -7.02,
+      4.7,
+      -2.68
+     ]
+    ],
+    "vers": [
+     -11,
+     3.5,
+     0
+    ],
+    "fov": 44
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -11,
+      0,
+      0
+     ],
+     "rotationY": 90,
+     "anim": "tire",
+     "expression": "colere"
+    },
+    {
+     "id": "hugo",
+     "position": [
+      -13.7,
+      0,
+      0
+     ],
+     "rotationY": 90,
+     "anim": "tire",
+     "expression": "colere"
+    }
+   ],
+   "fils": [
+    {
+     "chemin": [
+      "hugo:M",
+      "heros:M",
+      [
+       -8.7,
+       0.12,
+       0
+      ],
+      [
+       -7.65,
+       -2.5,
+       0
+      ],
+      [
+       -7.65,
+       -46,
+       0
+      ]
+     ],
+     "part": true,
+     "tension": 1,
+     "tremble": 0.05
+    }
+   ],
+   "reglagesDecor": {
+    "habitants": 16
+   },
+   "flash": false,
+   "parlant": "heros",
+   "emotion": 0.8
+  },
+  {
+   "texte": "Alors, Kevin a sorti sa main.",
+   "decor": "falaises-soir",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -11.7,
+      4.6,
+      8.25
+     ],
+     [
+      -11.8,
+      4.6,
+      8.08
+     ]
+    ],
+    "vers": [
+     [
+      -14.5,
+      4.75,
+      3.4
+     ],
+     [
+      -14.5,
+      3.7,
+      3.4
+     ]
+    ],
+    "fov": 40
+   },
+   "personnages": [
+    {
+     "id": "kevin",
+     "position": [
+      -14.5,
+      0,
+      3.4
+     ],
+     "rotationY": 40,
+     "anim": "main-poche",
+     "expression": "triste",
+     "reaction": {
+      "a": 0.42,
+      "anim": "montre-poignet"
+     }
+    }
+   ],
+   "fils": [
+    {
+     "chemin": [
+      "kevin:G",
+      [
+       -12.4,
+       0.07,
+       5.4
+      ],
+      [
+       -9.6,
+       0.1,
+       8
+      ]
+     ],
+     "part": true,
+     "tension": 0.6,
+     "apparait": 0.46
+    }
+   ],
+   "reglagesDecor": {
+    "habitants": 16
+   },
+   "flash": false,
+   "pauseApres": 0.8,
+   "sons": [
+    {
+     "son": "corde",
+     "a": 0.55,
+     "volume": 0.6
+    }
+   ]
+  },
+  {
+   "texte": "Il avait un fil. Et le sien aussi descendait.",
+   "decor": "falaises-soir",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -9.4,
+      4.8,
+      8.6
+     ],
+     [
+      -3.6,
+      8,
+      7
+     ]
+    ],
+    "vers": [
+     [
+      -13.6,
+      2.8,
+      3
+     ],
+     [
+      -8.6,
+      -3,
+      0.6
+     ]
+    ],
+    "fov": 56
+   },
+   "personnages": [
+    {
+     "id": "kevin",
+     "position": [
+      -14,
+      0,
+      2.6
+     ],
+     "rotationY": 60,
+     "anim": "montre-poignet",
+     "expression": "triste"
+    }
+   ],
+   "fils": [
+    {
+     "chemin": [
+      "kevin:G",
+      [
+       -11.4,
+       0.07,
+       3
+      ],
+      [
+       -8.7,
+       0.12,
+       1.4
+      ],
+      [
+       -7.2,
+       -2.5,
+       1.4
+      ],
+      [
+       -7.2,
+       -46,
+       1.4
+      ]
+     ],
+     "part": true,
+     "tension": 0.75
+    }
+   ],
+   "reglagesDecor": {
+    "habitants": 16
+   },
+   "flash": false
+  },
+  {
+   "texte": "Ça fait un an. J'avais trop honte.",
+   "decor": "falaises-soir",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -8.09,
+      4.4,
+      4.58
+     ],
+     [
+      -8.92,
+      4.4,
+      4.02
+     ]
+    ],
+    "vers": [
+     -13.4,
+     3.6,
+     1
+    ],
+    "fov": 42
+   },
+   "personnages": [
+    {
+     "id": "kevin",
+     "position": [
+      -13.4,
+      0,
+      1
+     ],
+     "rotationY": 46,
+     "anim": "montre-poignet",
+     "expression": "gene"
+    }
+   ],
+   "fils": [
+    {
+     "chemin": [
+      "kevin:G",
+      [
+       -11.6,
+       0.07,
+       3.4
+      ],
+      [
+       -9.6,
+       0.1,
+       5
+      ]
+     ],
+     "part": true,
+     "tension": 0.6
+    }
+   ],
+   "reglagesDecor": {
+    "habitants": 16
+   },
+   "flash": false,
+   "parlant": "kevin",
+   "pauseApres": 0.4
+  },
+  {
+   "texte": "Toute la ville a tiré sur les deux fils.",
+   "decor": "falaises-soir",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0,
+      9.5,
+      12
+     ],
+     [
+      -1.5,
+      11,
+      13.5
+     ]
+    ],
+    "vers": [
+     [
+      -13,
+      1.2,
+      -2.5
+     ],
+     [
+      -13,
+      1.2,
+      -2.5
+     ]
+    ],
+    "fov": 58
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -11,
+      0,
+      0
+     ],
+     "rotationY": 90,
+     "anim": "tire",
+     "expression": "determine"
+    },
+    {
+     "id": "hugo",
+     "position": [
+      -13.7,
+      0,
+      0
+     ],
+     "rotationY": 90,
+     "anim": "tire",
+     "expression": "determine"
+    },
+    {
+     "id": "maire",
+     "position": [
+      -16.4,
+      0,
+      0
+     ],
+     "rotationY": 90,
+     "anim": "tire",
+     "expression": "colere"
+    },
+    {
+     "id": "h0",
+     "position": [
+      -19.1,
+      0,
+      0
+     ],
+     "rotationY": 90,
+     "anim": "tire",
+     "expression": "determine"
+    },
+    {
+     "id": "kevin",
+     "position": [
+      -11,
+      0,
+      -5
+     ],
+     "rotationY": 90,
+     "anim": "tire",
+     "expression": "determine"
+    },
+    {
+     "id": "boulangere",
+     "position": [
+      -13.7,
+      0,
+      -5
+     ],
+     "rotationY": 90,
+     "anim": "tire",
+     "expression": "colere"
+    },
+    {
+     "id": "h1",
+     "position": [
+      -16.4,
+      0,
+      -5
+     ],
+     "rotationY": 90,
+     "anim": "tire",
+     "expression": "determine"
+    },
+    {
+     "id": "h2",
+     "position": [
+      -19.1,
+      0,
+      -5
+     ],
+     "rotationY": 90,
+     "anim": "tire",
+     "expression": "colere"
+    }
+   ],
+   "fils": [
+    {
+     "chemin": [
+      "h0:M",
+      "maire:M",
+      "hugo:M",
+      "heros:M",
+      [
+       -8.7,
+       0.12,
+       0
+      ],
+      [
+       -7.2,
+       -2.5,
+       0
+      ],
+      [
+       -7.2,
+       -46,
+       0
+      ]
+     ],
+     "part": true,
+     "tension": 1,
+     "tremble": 0.03
+    },
+    {
+     "chemin": [
+      "h2:M",
+      "h1:M",
+      "boulangere:M",
+      "kevin:M",
+      [
+       -8.7,
+       0.12,
+       -5
+      ],
+      [
+       -7.2,
+       -2.5,
+       -5
+      ],
+      [
+       -7.2,
+       -46,
+       -5
+      ]
+     ],
+     "part": true,
+     "tension": 1,
+     "tremble": 0.03
+    }
+   ],
+   "flash": true
+  },
+  {
+   "texte": "Et soudain, le mien est devenu tout mou.",
+   "decor": "falaises-soir",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -3.4,
+      4.8,
+      7.4
+     ],
+     [
+      -4.2,
+      4.4,
+      6.6
+     ]
+    ],
+    "vers": [
+     [
+      -10.8,
+      1.9,
+      -0.2
+     ],
+     [
+      -10.6,
+      1.8,
+      -0.2
+     ]
+    ],
+    "fov": 50
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -12.6,
+      0,
+      0
+     ],
+     "rotationY": 80,
+     "anim": "tire",
+     "expression": "determine",
+     "reaction": {
+      "a": 0.55,
+      "anim": "idle",
+      "expression": "choque"
+     }
+    }
+   ],
+   "fils": [
+    {
+     "chemin": [
+      "heros:D",
+      [
+       -8.7,
+       0.12,
+       -0.8
+      ],
+      [
+       -7.3,
+       -2.5,
+       -0.8
+      ],
+      [
+       -7.3,
+       -46,
+       -0.8
+      ]
+     ],
+     "part": true,
+     "tension": [
+      [
+       0,
+       1
+      ],
+      [
+       0.45,
+       1
+      ],
+      [
+       0.6,
+       0.3
+      ]
+     ]
+    }
+   ],
+   "reglagesDecor": {
+    "habitants": 16
+   },
+   "flash": false,
+   "pauseApres": 0.4
+  },
+  {
+   "texte": "Mais un fil ne casse jamais. Alors s'il était mou…",
+   "decor": "falaises-soir",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -7.23,
+      4.5,
+      3.1
+     ],
+     [
+      -8.27,
+      4.5,
+      2.5
+     ]
+    ],
+    "vers": [
+     -12.6,
+     3.4,
+     0
+    ],
+    "fov": 42
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -12.6,
+      0,
+      0
+     ],
+     "rotationY": 70,
+     "anim": "regarde-poignet",
+     "expression": "triste",
+     "reaction": {
+      "a": 0.6,
+      "expression": "confus"
+     }
+    }
+   ],
+   "fils": [
+    {
+     "chemin": [
+      "heros:D",
+      [
+       -8.7,
+       0.12,
+       -0.8
+      ],
+      [
+       -7.3,
+       -2.5,
+       -0.8
+      ],
+      [
+       -7.3,
+       -46,
+       -0.8
+      ]
+     ],
+     "part": true,
+     "tension": 0.3
+    }
+   ],
+   "reglagesDecor": {
+    "habitants": 16
+   },
+   "flash": false,
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "C'est qu'elle était arrivée.",
+   "decor": "falaises-soir",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -14.6,
+      3.6,
+      4
+     ],
+     [
+      -13.4,
+      3.1,
+      3.2
+     ]
+    ],
+    "vers": [
+     [
+      -8.8,
+      0.5,
+      0.5
+     ],
+     [
+      -8.8,
+      0.7,
+      0.5
+     ]
+    ],
+    "fov": 50
+   },
+   "personnages": [
+    {
+     "id": "sarah",
+     "position": [
+      -8.15,
+      -6.4,
+      0
+     ],
+     "rotationY": -78,
+     "anim": "agrippe",
+     "expression": "determine",
+     "deplacement": {
+      "vers": [
+       -8.15,
+       -3.9,
+       0
+      ],
+      "debut": 0.25,
+      "fin": 0.75,
+      "anim": "agrippe"
+     },
+     "rotationFixe": true
+    }
+   ],
+   "fils": [
+    {
+     "chemin": [
+      [
+       -14.5,
+       0.08,
+       -4
+      ],
+      [
+       -11,
+       0.08,
+       -2.4
+      ],
+      [
+       -8.7,
+       0.12,
+       -2
+      ],
+      [
+       -7.65,
+       -2.5,
+       -2
+      ],
+      [
+       -7.65,
+       -46,
+       -2
+      ]
+     ],
+     "part": true,
+     "tension": 0.35
+    }
+   ],
+   "reglagesDecor": {
+    "habitants": 16
+   },
+   "flash": false
+  },
+  {
+   "texte": "Tu en as mis, du temps !",
+   "decor": "falaises-soir",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -17.5,
+      5.6,
+      5
+     ],
+     [
+      -16.2,
+      5.2,
+      4
+     ]
+    ],
+    "vers": [
+     [
+      -8.6,
+      1.0,
+      -0.5
+     ],
+     [
+      -8.6,
+      1.2,
+      -0.5
+     ]
+    ],
+    "fov": 48
+   },
+   "personnages": [
+    {
+     "id": "sarah",
+     "position": [
+      -8.15,
+      -3.5,
+      0
+     ],
+     "rotationY": -78,
+     "anim": "agrippe",
+     "expression": "malicieux"
+    }
+   ],
+   "fils": [
+    {
+     "chemin": [
+      [
+       -14.5,
+       0.08,
+       -4
+      ],
+      [
+       -11,
+       0.08,
+       -2.4
+      ],
+      [
+       -8.7,
+       0.12,
+       -2
+      ],
+      [
+       -7.65,
+       -2.5,
+       -2
+      ],
+      [
+       -7.65,
+       -46,
+       -2
+      ]
+     ],
+     "part": true,
+     "tension": 0.35
+    }
+   ],
+   "reglagesDecor": {
+    "habitants": 16
+   },
+   "flash": false,
+   "parlant": "sarah",
+   "emotion": 0.5
+  },
+  {
+   "texte": "Et derrière Sarah, accrochée à nos fils, il y avait toute une ville.",
+   "decor": "falaises-soir",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      2,
+      7,
+      12
+     ],
+     [
+      5.5,
+      9.5,
+      16
+     ]
+    ],
+    "vers": [
+     [
+      -8.5,
+      -5,
+      -3
+     ],
+     [
+      -7.5,
+      -5.5,
+      -4
+     ]
+    ],
+    "fov": 68
+   },
+   "personnages": [
+    {
+     "id": "sarah",
+     "position": [
+      -10.6,
+      0,
+      3.2
+     ],
+     "rotationY": 70,
+     "anim": "salut",
+     "expression": "content",
+     "bracelet": "G"
+    },
+    {
+     "id": "heros",
+     "position": [
+      -13,
+      0,
+      -0.5
+     ],
+     "rotationY": 90,
+     "anim": "tire",
+     "expression": "choque"
+    },
+    {
+     "id": "hugo",
+     "position": [
+      -15.7,
+      0,
+      -0.5
+     ],
+     "rotationY": 90,
+     "anim": "tire",
+     "expression": "surpris"
+    },
+    {
+     "id": "kevin",
+     "position": [
+      -13,
+      0,
+      -9
+     ],
+     "rotationY": 90,
+     "anim": "tire",
+     "expression": "choque"
+    },
+    {
+     "id": "maire",
+     "position": [
+      -15.7,
+      0,
+      -9
+     ],
+     "rotationY": 90,
+     "anim": "tire",
+     "expression": "choque"
+    },
+    {
+     "id": "h4",
+     "position": [
+      -7.4,
+      -7.2,
+      -1.45
+     ],
+     "rotationY": 40,
+     "anim": "grimpe",
+     "expression": "content"
+    },
+    {
+     "id": "h5",
+     "position": [
+      -5.55,
+      -10.1,
+      -1.45
+     ],
+     "rotationY": 40,
+     "anim": "grimpe-coucou",
+     "expression": "rire"
+    },
+    {
+     "id": "h6",
+     "position": [
+      -7.4,
+      -13.0,
+      -1.45
+     ],
+     "rotationY": 40,
+     "anim": "grimpe",
+     "expression": "surpris"
+    },
+    {
+     "id": "h7",
+     "position": [
+      -5.55,
+      -15.9,
+      -1.45
+     ],
+     "rotationY": 40,
+     "anim": "grimpe-coucou",
+     "expression": "rire"
+    },
+    {
+     "id": "h8",
+     "position": [
+      -7.4,
+      -18.8,
+      -1.45
+     ],
+     "rotationY": 40,
+     "anim": "grimpe",
+     "expression": "fier"
+    },
+    {
+     "id": "h9",
+     "position": [
+      -5.55,
+      -21.7,
+      -1.45
+     ],
+     "rotationY": 40,
+     "anim": "grimpe-coucou",
+     "expression": "content"
+    },
+    {
+     "id": "h10",
+     "position": [
+      -7.4,
+      -24.6,
+      -1.45
+     ],
+     "rotationY": 40,
+     "anim": "grimpe",
+     "expression": "content"
+    },
+    {
+     "id": "h11",
+     "position": [
+      -5.55,
+      -27.5,
+      -1.45
+     ],
+     "rotationY": 40,
+     "anim": "grimpe-coucou",
+     "expression": "rire"
+    },
+    {
+     "id": "h12",
+     "position": [
+      -7.4,
+      -30.4,
+      -1.45
+     ],
+     "rotationY": 40,
+     "anim": "grimpe",
+     "expression": "surpris"
+    },
+    {
+     "id": "h13",
+     "position": [
+      -5.55,
+      -33.3,
+      -1.45
+     ],
+     "rotationY": 40,
+     "anim": "grimpe-coucou",
+     "expression": "rire"
+    },
+    {
+     "id": "h14",
+     "position": [
+      -7.4,
+      -36.2,
+      -1.45
+     ],
+     "rotationY": 40,
+     "anim": "grimpe",
+     "expression": "fier"
+    },
+    {
+     "id": "h15",
+     "position": [
+      -5.55,
+      -39.1,
+      -1.45
+     ],
+     "rotationY": 40,
+     "anim": "grimpe-coucou",
+     "expression": "content"
+    },
+    {
+     "id": "h16",
+     "position": [
+      -7.4,
+      -42.0,
+      -1.45
+     ],
+     "rotationY": 40,
+     "anim": "grimpe",
+     "expression": "content"
+    },
+    {
+     "id": "h17",
+     "position": [
+      -5.55,
+      -44.9,
+      -1.45
+     ],
+     "rotationY": 40,
+     "anim": "grimpe-coucou",
+     "expression": "rire"
+    },
+    {
+     "id": "h18",
+     "position": [
+      -7.4,
+      -8.5,
+      -9.95
+     ],
+     "rotationY": 40,
+     "anim": "grimpe",
+     "expression": "content"
+    },
+    {
+     "id": "h19",
+     "position": [
+      -5.55,
+      -11.4,
+      -9.95
+     ],
+     "rotationY": 40,
+     "anim": "grimpe-coucou",
+     "expression": "rire"
+    },
+    {
+     "id": "h20",
+     "position": [
+      -7.4,
+      -14.3,
+      -9.95
+     ],
+     "rotationY": 40,
+     "anim": "grimpe",
+     "expression": "surpris"
+    },
+    {
+     "id": "h21",
+     "position": [
+      -5.55,
+      -17.2,
+      -9.95
+     ],
+     "rotationY": 40,
+     "anim": "grimpe-coucou",
+     "expression": "rire"
+    },
+    {
+     "id": "h22",
+     "position": [
+      -7.4,
+      -20.1,
+      -9.95
+     ],
+     "rotationY": 40,
+     "anim": "grimpe",
+     "expression": "fier"
+    },
+    {
+     "id": "h23",
+     "position": [
+      -5.55,
+      -23.0,
+      -9.95
+     ],
+     "rotationY": 40,
+     "anim": "grimpe-coucou",
+     "expression": "content"
+    },
+    {
+     "id": "h24",
+     "position": [
+      -7.4,
+      -25.9,
+      -9.95
+     ],
+     "rotationY": 40,
+     "anim": "grimpe",
+     "expression": "content"
+    },
+    {
+     "id": "h25",
+     "position": [
+      -5.55,
+      -28.8,
+      -9.95
+     ],
+     "rotationY": 40,
+     "anim": "grimpe-coucou",
+     "expression": "rire"
+    },
+    {
+     "id": "h26",
+     "position": [
+      -7.4,
+      -31.7,
+      -9.95
+     ],
+     "rotationY": 40,
+     "anim": "grimpe",
+     "expression": "surpris"
+    },
+    {
+     "id": "h27",
+     "position": [
+      -5.55,
+      -34.6,
+      -9.95
+     ],
+     "rotationY": 40,
+     "anim": "grimpe-coucou",
+     "expression": "rire"
+    },
+    {
+     "id": "h28",
+     "position": [
+      -7.4,
+      -37.5,
+      -9.95
+     ],
+     "rotationY": 40,
+     "anim": "grimpe",
+     "expression": "fier"
+    },
+    {
+     "id": "h29",
+     "position": [
+      -5.55,
+      -40.4,
+      -9.95
+     ],
+     "rotationY": 40,
+     "anim": "grimpe-coucou",
+     "expression": "content"
+    },
+    {
+     "id": "h30",
+     "position": [
+      -7.4,
+      -43.3,
+      -9.95
+     ],
+     "rotationY": 40,
+     "anim": "grimpe",
+     "expression": "content"
+    },
+    {
+     "id": "h31",
+     "position": [
+      -5.55,
+      -46.2,
+      -9.95
+     ],
+     "rotationY": 40,
+     "anim": "grimpe-coucou",
+     "expression": "rire"
+    }
+   ],
+   "fils": [
+    {
+     "chemin": [
+      "hugo:M",
+      "heros:M",
+      [
+       -8.7,
+       0.12,
+       -0.5
+      ],
+      [
+       -6.7,
+       -2.5,
+       -0.5
+      ],
+      [
+       -6.7,
+       -46,
+       -0.5
+      ]
+     ],
+     "part": true,
+     "tension": 1
+    },
+    {
+     "chemin": [
+      "maire:M",
+      "kevin:M",
+      [
+       -8.7,
+       0.12,
+       -9
+      ],
+      [
+       -6.7,
+       -2.5,
+       -9
+      ],
+      [
+       -6.7,
+       -46,
+       -9
+      ]
+     ],
+     "part": true,
+     "tension": 1
+    }
+   ],
+   "reglagesDecor": {
+    "zone_fils": [
+     -24,
+     60
+    ]
+   },
+   "flash": false,
+   "pauseApres": 0.4
+  },
+  {
+   "texte": "En bas, l'eau montait. Elle poussait le brouillard. Vos fils étaient la seule sortie.",
+   "decor": "falaises-soir",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -6.03,
+      4.6,
+      4.63
+     ],
+     [
+      -7.36,
+      4.6,
+      3.73
+     ]
+    ],
+    "vers": [
+     -12,
+     3.7,
+     0.6
+    ],
+    "fov": 44
+   },
+   "personnages": [
+    {
+     "id": "sarah",
+     "position": [
+      -12,
+      0,
+      0.6
+     ],
+     "rotationY": 50,
+     "anim": "idle",
+     "expression": "triste"
+    },
+    {
+     "id": "h5",
+     "position": [
+      -14.8,
+      0,
+      -3.2
+     ],
+     "rotationY": 50,
+     "anim": "essouffle",
+     "expression": "ko"
+    },
+    {
+     "id": "h6",
+     "position": [
+      -10.6,
+      0,
+      -4
+     ],
+     "rotationY": 60,
+     "anim": "idle",
+     "expression": "content"
+    }
+   ],
+   "fils": [
+    {
+     "chemin": [
+      "sarah:G",
+      [
+       -10.8,
+       0.07,
+       3.6
+      ],
+      [
+       -13.5,
+       0.07,
+       6
+      ]
+     ],
+     "part": true,
+     "tension": 0.4
+    }
+   ],
+   "reglagesDecor": {
+    "habitants": 16
+   },
+   "flash": false,
+   "parlant": "sarah"
+  },
+  {
+   "texte": "Au bout du fil de Kevin : Inès. Un an qu'elle tirait, sans réponse.",
+   "decor": "falaises-soir",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -12.3,
+      5,
+      9.6
+     ],
+     [
+      -12.3,
+      4.7,
+      8.6
+     ]
+    ],
+    "vers": [
+     [
+      -12.3,
+      2.9,
+      0
+     ],
+     [
+      -12.3,
+      3,
+      0
+     ]
+    ],
+    "fov": 48
+   },
+   "personnages": [
+    {
+     "id": "kevin",
+     "position": [
+      -14,
+      0,
+      0
+     ],
+     "rotationY": 48,
+     "anim": "idle",
+     "expression": "gene"
+    },
+    {
+     "id": "ines",
+     "position": [
+      -10.6,
+      0,
+      0
+     ],
+     "rotationY": -42,
+     "anim": "bras-croises",
+     "expression": "furieux"
+    }
+   ],
+   "fils": [
+    {
+     "chemin": [
+      "kevin:D",
+      "ines:D"
+     ],
+     "part": true,
+     "tension": 0.55
+    }
+   ],
+   "reglagesDecor": {
+    "habitants": 16
+   },
+   "flash": false,
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Euh… salut ?",
+   "decor": "falaises-soir",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -10.31,
+      4.6,
+      5.47
+     ],
+     [
+      -10.76,
+      4.6,
+      4.81
+     ]
+    ],
+    "vers": [
+     -14,
+     3.7,
+     0
+    ],
+    "fov": 44
+   },
+   "personnages": [
+    {
+     "id": "kevin",
+     "position": [
+      -14,
+      0,
+      0
+     ],
+     "rotationY": 48,
+     "anim": "idle",
+     "expression": "gene"
+    },
+    {
+     "id": "ines",
+     "position": [
+      -10.6,
+      0,
+      0
+     ],
+     "rotationY": -42,
+     "anim": "bras-croises",
+     "expression": "furieux"
+    }
+   ],
+   "fils": [
+    {
+     "chemin": [
+      "kevin:D",
+      "ines:D"
+     ],
+     "part": true,
+     "tension": 0.55
+    }
+   ],
+   "reglagesDecor": {
+    "habitants": 16
+   },
+   "flash": false,
+   "parlant": "kevin",
+   "pauseApres": 0.5
+  },
+  {
+   "texte": "Depuis, la ville d'en bas vit avec nous.",
+   "decor": "falaises",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0,
+      25,
+      54
+     ],
+     [
+      0,
+      19,
+      44
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      0,
+      -8
+     ],
+     [
+      0,
+      -2,
+      -12
+     ]
+    ],
+    "fov": 64
+   },
+   "personnages": [],
+   "reglagesDecor": {
+    "habitants": 76,
+    "pas": 2.5,
+    "zone_libre": null,
+    "zone_fils": [
+     26,
+     60
+    ],
+    "humeur": "content"
+   },
+   "flash": true
+  },
+  {
+   "texte": "Et chaque soir, avec Sarah, on se dit bonne nuit. Trois petits coups.",
+   "decor": "falaises-nuit",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      4.5,
+      4.8,
+      0.6
+     ],
+     [
+      3.4,
+      4.5,
+      0.4
+     ]
+    ],
+    "vers": [
+     [
+      -9.2,
+      1.7,
+      0
+     ],
+     [
+      -9.2,
+      1.7,
+      0
+     ]
+    ],
+    "fov": 60
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -9.2,
+      0,
+      2.7
+     ],
+     "rotationY": 100,
+     "anim": "assis-bord",
+     "expression": "content"
+    },
+    {
+     "id": "sarah",
+     "position": [
+      -9.2,
+      0,
+      -2.7
+     ],
+     "rotationY": 80,
+     "anim": "assis-bord",
+     "expression": "content"
+    }
+   ],
+   "fils": [
+    {
+     "chemin": [
+      "heros:D",
+      "sarah:G"
+     ],
+     "part": true,
+     "tension": 0.8,
+     "coups": [
+      0.62,
+      0.7,
+      0.78
+     ]
+    }
+   ],
+   "reglagesDecor": {
+    "habitants": 6,
+    "lampe": [
+     -3,
+     5.5,
+     0,
+     26
+    ]
+   },
+   "flash": false,
+   "texteEcran": "FIN",
+   "pauseApres": 1.0,
+   "sons": [
+    {
+     "son": "corde",
+     "a": 0.62,
+     "volume": 0.8
+    },
+    {
+     "son": "corde",
+     "a": 0.7,
+     "volume": 0.8
+    },
+    {
+     "son": "corde",
+     "a": 0.78,
+     "volume": 0.8
+    }
+   ]
+  },
+  {
+   "texte": "Enfin… presque.",
+   "decor": "falaises-nuit",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     3.4,
+     4.5,
+     0.4
+    ],
+    "vers": [
+     -9.2,
+     1.7,
+     0
+    ],
+    "fov": 60
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -9.2,
+      0,
+      2.7
+     ],
+     "rotationY": 100,
+     "anim": "assis-bord",
+     "expression": "surpris"
+    },
+    {
+     "id": "sarah",
+     "position": [
+      -9.2,
+      0,
+      -2.7
+     ],
+     "rotationY": 80,
+     "anim": "assis-bord",
+     "expression": "surpris"
+    }
+   ],
+   "fils": [
+    {
+     "chemin": [
+      "heros:D",
+      "sarah:G"
+     ],
+     "part": true,
+     "tension": 0.8
+    }
+   ],
+   "reglagesDecor": {
+    "habitants": 6,
+    "lampe": [
+     -3,
+     5.5,
+     0,
+     26
+    ]
+   },
+   "flash": false,
+   "texteEcran": "FIN",
+   "texteChute": true,
+   "sons": [
+    {
+     "son": "whoosh",
+     "a": 0.3,
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "texte": "Ce matin, le facteur a reçu son fil.",
+   "decor": "falaises",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -6.7,
+      4.6,
+      5.25
+     ],
+     [
+      -7.53,
+      4.6,
+      4.69
+     ]
+    ],
+    "vers": [
+     -13,
+     3.7,
+     1
+    ],
+    "fov": 46
+   },
+   "personnages": [
+    {
+     "id": "facteur",
+     "position": [
+      -13,
+      0,
+      1
+     ],
+     "rotationY": 48,
+     "anim": "regarde-poignet",
+     "expression": "surpris",
+     "reaction": {
+      "a": 0.66,
+      "anim": "regarde-haut",
+      "expression": "choque"
+     }
+    }
+   ],
+   "fils": [
+    {
+     "chemin": [
+      "facteur:D",
+      [
+       -12.4,
+       90,
+       0.4
+      ]
+     ],
+     "part": true,
+     "tension": 1
+    }
+   ],
+   "reglagesDecor": {
+    "habitants": 16
+   },
+   "flash": true
+  },
+  {
+   "texte": "Il monte. Tout droit. Vers le ciel.",
+   "decor": "falaises",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -7.5,
+      3,
+      7
+     ],
+     [
+      -8.6,
+      2.2,
+      5.6
+     ]
+    ],
+    "vers": [
+     [
+      -12.8,
+      5,
+      0.8
+     ],
+     [
+      -12.2,
+      26,
+      0.2
+     ]
+    ],
+    "fov": [
+     56,
+     66
+    ]
+   },
+   "personnages": [
+    {
+     "id": "facteur",
+     "position": [
+      -13,
+      0,
+      1
+     ],
+     "rotationY": 48,
+     "anim": "regarde-haut",
+     "expression": "choque"
+    }
+   ],
+   "fils": [
+    {
+     "chemin": [
+      "facteur:D",
+      [
+       -12.4,
+       90,
+       0.4
+      ]
+     ],
+     "part": true,
+     "tension": 1
+    }
+   ],
+   "reglagesDecor": {
+    "nuages_haut": true,
+    "habitants": 16
+   },
+   "flash": false
+  },
+  {
+   "texte": "À ton avis, qui est au bout ?",
+   "decor": "falaises",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -9.2,
+      12.5,
+      5.6
+     ],
+     [
+      -9.6,
+      11.4,
+      4.8
+     ]
+    ],
+    "vers": [
+     [
+      -12.8,
+      4.2,
+      0.8
+     ],
+     [
+      -12.8,
+      4.4,
+      0.8
+     ]
+    ],
+    "fov": 50
+   },
+   "personnages": [
+    {
+     "id": "facteur",
+     "position": [
+      -13,
+      0,
+      1
+     ],
+     "rotationY": 48,
+     "anim": "regarde-haut",
+     "expression": "choque"
+    }
+   ],
+   "fils": [
+    {
+     "chemin": [
+      "facteur:D",
+      [
+       -12.4,
+       90,
+       0.4
+      ]
+     ],
+     "part": true,
+     "tension": 1,
+     "coups": [
+      0.56,
+      0.68,
+      0.8
+     ]
+    }
+   ],
+   "reglagesDecor": {
+    "nuages_haut": true,
+    "habitants": 20
+   },
+   "flash": false,
+   "pauseApres": 0.8,
+   "sons": [
+    {
+     "son": "corde",
+     "a": 0.56,
+     "volume": 1
+    },
+    {
+     "son": "corde",
+     "a": 0.68,
+     "volume": 1
+    },
+    {
+     "son": "corde",
+     "a": 0.8,
+     "volume": 1
+    }
+   ]
+  }
+ ],
+ "ambiances": [
+  {
+   "fichier": "sons/vent.wav",
+   "dePlan": 1,
+   "aPlan": 14,
+   "volume": 0.1,
+   "boucle": true
+  },
+  {
+   "fichier": "sons/nuit.wav",
+   "dePlan": 15,
+   "aPlan": 19,
+   "volume": 0.14,
+   "boucle": true
+  },
+  {
+   "fichier": "sons/vent.wav",
+   "dePlan": 20,
+   "aPlan": 21,
+   "volume": 0.08,
+   "boucle": true
+  },
+  {
+   "fichier": "sons/vent.wav",
+   "dePlan": 22,
+   "aPlan": 41,
+   "volume": 0.2,
+   "boucle": true
+  },
+  {
+   "fichier": "sons/nuit.wav",
+   "dePlan": 42,
+   "aPlan": 43,
+   "volume": 0.14,
+   "boucle": true
+  },
+  {
+   "fichier": "sons/vent.wav",
+   "dePlan": 44,
+   "aPlan": 46,
+   "volume": 0.12,
+   "boucle": true
+  }
+ ]
+}

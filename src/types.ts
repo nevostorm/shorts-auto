@@ -83,6 +83,7 @@ export type Plan = {
   cibleObjet?: number; // cadrage "objet" : index de l'objet filmé en gros plan
   personnages: PersonnageDansPlan[];
   texteEcran?: string; // gros texte d'effet : "BOUH", "MINUIT"...
+  texteChute?: boolean; // le texteEcran, déjà affiché au plan d'avant, se décroche et tombe
   texteDecor?: string; // texte peint dans le décor : tableau, enseigne, écran de cinéma, menu…
   flash?: boolean; // flash blanc au début du plan (défaut : true sauf 1er plan)
   sons?: { son: string; a?: number; volume?: number }[]; // bruitages (public/sons/<son>.wav) à `a` (0..1 du plan)
@@ -100,7 +101,10 @@ export type Script = {
   personnages: Record<string, Tenue>;
   plans: Plan[];
   audio?: string; // chemin dans public/ (voix off), optionnel
-  musiques?: { fichier: string; dePlan: number; aPlan?: number; volume?: number; depuis?: number }[]; // plans numérotés à partir de 1
+  musiques?: { fichier: string; dePlan: number; aPlan?: number; volume?: number; depuis?: number; boucle?: boolean }[];
+  ambiances?: { fichier: string; dePlan: number; aPlan?: number; volume?: number; depuis?: number; boucle?: boolean }[]; // fonds sonores du dépôt (vent, nuit)
+  sousTitres?: "groupes"; // 2-4 mots au tiers bas ; défaut : mot par mot au centre
+  echantillons?: number; // qualité Blender (défaut 8) // plans numérotés à partir de 1
   voix?: Record<string, { modele: string; locuteur?: number; vitesse?: number }>; // voix Piper par personnage (+ "narrateur")
   dureeAudio?: number; // durée totale de la voix off (s), pauses comprises
   mots?: MotHorodate[]; // horodatage mot par mot (fourni par ElevenLabs), optionnel

@@ -79,7 +79,8 @@ def etat_a(p, f, duree, tous, profondeur=0):
         pos = tuple(depart[i] + (v[i] - depart[i]) * k for i in range(3))
         en_mvt = d0 <= f < d1
         if en_mvt:
-            rot_mvt = math.atan2(v[0] - depart[0], v[2] - depart[2])
+            # une montée ou une glissade garde l'orientation du personnage
+            rot_mvt = None if p.get("rotationFixe") else math.atan2(v[0] - depart[0], v[2] - depart[2])
             anim_mvt = dep.get("anim", "marche")
     reac = p.get("reaction")
     reac_a = reac["a"] * duree if reac else math.inf

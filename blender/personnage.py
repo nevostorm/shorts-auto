@@ -63,7 +63,7 @@ def reperes(P, respire=0.0, hoche=0.0, rebond=1.0):
         r[("bras_avant", cote)] = avant
         r[("jambe", cote)] = base @ T(cote * 0.5, 2.05, 0) @ R(-(P.jambeG if cote == -1 else P.jambeD), 0, 0)
         # coude (0,8 sous l'épaule) et genou (0,88 sous la hanche) : sans effet pour les gestes à membres droits
-        r[("avbras", cote)] = r[("bras", cote)] @ T(0, -0.8, 0) @ R(-(P.coudeG if cote == -1 else P.coudeD), 0, 0) @ T(0, 0.8, 0)
+        r[("avbras", cote)] = r[("bras", cote)] @ T(0, -0.8, 0) @ R(-(P.coudeG if cote == -1 else P.coudeD), 0, P.rentreG if cote == -1 else 0) @ T(0, 0.8, 0)
         r[("tibia", cote)] = r[("jambe", cote)] @ T(0, -0.88, 0) @ R(P.genouG if cote == -1 else P.genouD, 0, 0) @ T(0, 0.88, 0)
         r[("bras_avant", cote)] = avant + (P.coudeG if cote == -1 else P.coudeD)
     return r

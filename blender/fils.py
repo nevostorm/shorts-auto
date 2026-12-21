@@ -10,6 +10,9 @@ Champ `fils` d'un plan (liste) :
   tremble  : amplitude de vibration (fil trop tendu), nombre ou [[seconde, valeur], …]
   rayon    : 0,07 par défaut
   porte    : objets accrochés : {"type": "panier", "u": [0.1, 0.9], "couleur": …} (u = part du fil, départ → arrivée)
+  part     : true = tous les temps ci-dessus sont des fractions du plan (0 → 1) au lieu de secondes
+  pousse   : [début, fin] en fraction du plan : le fil pousse depuis le premier point
+  apparait : fraction du plan avant laquelle le fil est invisible
 Le fil ne traverse jamais le sol : il se pose dessus (decor.hauteur_sol).
 """
 import math
@@ -127,8 +130,12 @@ class Fil:
     def courbe(self, f, duree):
         """Points du fil à l'image f (N points, espacés régulièrement)."""
         t = f / FPS
+        # temps donnés en fraction du plan → secondes
+        e = duree / FPS if self.s.get("part") else 1.0
+        cle = lambda v: [[x * e, y] for x, y in v] if isinstance(v, list) else v
+        coups = [c * e for c in self.s.get("coups") or []]
         nds = self._noeuds()
-        tension = valeur(self.s.get("tension"), t, 0.9)
+        tension = valeur(cle(self.s.get("tension")), t, 0.9)
         morceaux = []
         for i, (a, b) in enumerate(zip(nds, nds[1:])):
             u = np.linspace(0, 1, 120)[:, None]
@@ -152,13 +159,17 @@ class Fil:
         n1 = self.N * 3 // 4
         s = np.linspace(0, L, self.N) if L <= 40 else np.concatenate((np.linspace(0, pres, n1, endpoint=False), np.linspace(pres, L, self.N - n1)))
         P = np.stack([np.interp(s, d, P[:, k]) for k in range(3)], 1)
+        # angles adoucis (bord de la falaise) : moyenne sur ~1 unité, extrémités intactes
+        Q = np.stack([np.mean([np.interp(np.clip(s + dd, 0, L), s, P[:, k]) for dd in np.linspace(-0.55, 0.55, 7)], 0) for k in range(3)], 1)
+        w = (np.clip(s / 0.8, 0, 1) * np.clip((L - s) / 0.8, 0, 1))[:, None] * (0.0 if any(isinstance(q, str) and q.endswith(":M") for q in self.s["chemin"][1:]) else 1.0)
+        P = P * (1 - w) + Q * w
         attache = np.clip(s / 0.8, 0, 1) * np.clip((L - s) / 0.8, 0, 1)
         dep = np.zeros(len(s))
-        tr = valeur(self.s.get("tremble"), t, 0)
+        tr = valeur(cle(self.s.get("tremble")), t, 0)
         if tr:
             dep += tr * np.sin(s * 1.3) * math.sin(f * 2.4)
         # coups : bosse qui court le long du fil (12 images de trajet sur 22 unités), puis petite vibration
-        for tc in self.s.get("coups") or []:
+        for tc in coups:
             k = (t - tc) / 0.4
             pos = -k * 22 if self.s.get("sens", "arrive") == "arrive" else (k * 22)
             if -1 <= k <= 1 and 0 <= pos <= L:
@@ -181,7 +192,14 @@ class Fil:
         return P
 
     def poser(self, f, duree):
+        k = f / max(1, duree)
+        self.ob.hide_render = k < self.s.get("apparait", 0)
         P = self.courbe(f, duree)
+        if self.s.get("pousse"):
+            a, b = self.s["pousse"]
+            q = max(0.004, min(1.0, (k - a) / max(1e-6, b - a)))
+            x = np.linspace(0, 1, len(P))
+            P = np.stack([np.interp(x * q, x, P[:, c]) for c in range(3)], 1)
         t = np.gradient(P, axis=0)
         t /= np.maximum(np.linalg.norm(t, axis=1, keepdims=True), 1e-9)
         # repère transporté le long du fil (pas de torsion, même quand il pend à la verticale)

@@ -1,4 +1,4 @@
-# « Dans cette ville, on vit sur les aiguilles d'une horloge géante » (BROUILLON, à valider par Pierre)
+# « Dans cette ville, on vit sur les aiguilles d'une horloge géante » (script choisi par Pierre le 21/12)
 
 **Règle du monde** (jamais modifiée)
 - La ville est bâtie sur les trois aiguilles d'une horloge géante couchée. Elles tournent toujours dans le même sens.

@@ -43,8 +43,8 @@ Toujours manuel : clic final de publication, couverture, son tendance. Vidéo d'
   dans `__UNIVERSAL_DATA_FOR_REHYDRATION__` → `video.subtitleInfos`).
 - **Analyse détaillée** : `scripts/brouillons/analyse-concurrents.md` (À LIRE avant d'écrire un script : danger dans les 5 premières
   secondes, indice, compte à rebours, preuve visuelle, dernière phrase qui agrandit le monde).
-  Brouillons à valider : `vers-le-ciel.md`, `horloge.md`. Outils et décors à venir : `outils-et-decors.md`.
-- **Décor « falaises » / « falaises-nuit »** (21/12, À VALIDER par Pierre) : `blender/decors_falaises.py` (réglages dans l'en-tête :
+  Brouillon en réserve : `vers-le-ciel.md`. Outils et décors à venir : `outils-et-decors.md`.
+- **Décor « falaises » / « falaises-soir » / « falaises-nuit »** (VALIDÉ par Pierre le 21/12 ; la version soir est ajoutée après, à confirmer) : `blender/decors_falaises.py` (réglages dans l'en-tête :
   `reglagesDecor` du plan). Fils : `blender/fils.py`, champ `fils` du plan (chemin, tension, coups, tremble, porte ; voir l'en-tête).
   Caméra libre : champ `camera` {de, vers, fov} (deux positions = mouvement). Bracelet ajouté tout seul au poignet relié.
   Gestes calculés ajoutés : `tire`, `grimpe`, `grimpe-coucou`, `agrippe`, `main-poche`, `assis-bord`, `regarde-poignet`, `regarde-bas`.
@@ -53,7 +53,13 @@ Toujours manuel : clic final de publication, couverture, son tendance. Vidéo d'
   Ces champs n'existent PAS dans le moteur Remotion de secours : le fil rouge se rend uniquement en Blender.
 - **Temps** : 74-110 s/image à 8 éch. (2 cœurs) → ~6 h estimées pour 2 min 19, trop près de la limite de 350 min par machine.
   Prévoir 4 éch. (41-45 s/image, identique à l'œil) → ~3 h estimées. Ajouter « falaises » à `couts.json` avant production.
-- Reste pour le fil rouge : ciseaux et hache cassés, plan du facteur (fil qui monte), foule d'en bas au plan 40, puis le JSON.
+- **Fil rouge** : `python blender/ecrire_fil_rouge.py` écrit `scripts/fil-rouge.json` (46 plans ; NE PAS modifier le JSON à la main).
+  Phrases du brouillard ajoutées avec l'accord de Pierre (21/12). Production lancée le 21/12 depuis la branche `mixamo`
+  (push de `scripts/a-rendre.txt` : le workflow accepte main, blender et mixamo) → `rendu/fil-rouge`.
+  Champs de script ajoutés : `sousTitres: "groupes"` (2-4 mots au tiers bas), `echantillons`, `ambiances` (boucles vent/nuit),
+  `texteChute` ; fils : `part`, `pousse`, `apparait` ; perso : `rotationFixe`. Sons fabriqués : `scripts/sons_synthese.py`.
+  Vidéo SANS musique (aucune musique utilisable dans le dépôt).
+- **Prochaine vidéo : `horloge.md`** (script choisi et validé par Pierre le 21/12). Suite : décor de l'horloge, images fixes à montrer.
 
 ## Décisions éditoriales (validées par Pierre le 28/11/2026)
 - **Ligne** : mondes absurdes variés — « Dans ce monde / cette école / cette famille… » + une règle bizarre et ses conséquences, narration à la 1re personne.

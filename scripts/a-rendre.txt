@@ -2,7 +2,6 @@
 # (utile depuis une session Claude sans accès à `gh workflow run`).
 # etape=voix    : voix seule → branche voix/<histoire> (MP3 + rapport de contrôle)
 # etape=complet : voix + vidéo → branches voix/<histoire> et rendu/<histoire>
-histoire=super-pouvoir
-morceaux=10
-etape=voix
-# relance du test : 2026-12-02T11:49:37Z
+histoire=fil-rouge
+moteur=blender
+etape=complet

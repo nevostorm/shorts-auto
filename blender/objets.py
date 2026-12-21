@@ -39,6 +39,17 @@ def construire(lot, type_, couleur=None, base=None):
             maille(geo.tore(0.95 - (-0.85 - y) * 0.32, 0.055, 6, 24), T(0, y, 0) @ R(math.pi / 2, 0, 0), matiere("#9a6432", 0.9))
         for i, (x, z) in enumerate(((-0.45, 0.1), (0.1, 0.42), (0.45, -0.1), (-0.05, -0.4), (0.0, 0.05))):
             maille(geo.tore(0.24, 0.13, 8, 14, math.pi * 1.2), T(x, -0.72 + 0.05 * (i % 2), z) @ R(1.1, i * 1.3, 0.3), matiere("#e09a3e", 0.6))
+    elif type_ == "ciseaux-casses":
+        # posés à plat : deux moitiés séparées, une lame brisée
+        for x, r, c in ((-0.45, 0.5, "#e67e22"), (0.5, -0.9, "#e67e22")):
+            maille(geo.tore(0.24, 0.075, 8, 18), T(x, 0.09, 0.55) @ R(math.pi / 2, 0, 0), matiere(c, 0.5))
+            B((0.17, 0.08, 0.95), (x, 0.09, -0.12), c="#cfd6dc", rot=(0, r * 0.3, 0), r=0.03, rug=0.3)
+        B((0.17, 0.08, 0.5), (0.95, 0.07, -0.75), c="#cfd6dc", rot=(0, 1.1, 0), r=0.03, rug=0.3)
+    elif type_ == "hache-cassee":
+        B((0.2, 0.2, 1.5), (0, 0.12, 0.5), c="#9b6a3f", r=0.07)
+        B((0.2, 0.2, 0.8), (0.55, 0.12, -0.75), c="#9b6a3f", r=0.07, rot=(0, 0.7, 0))
+        B((0.95, 0.16, 0.6), (1.0, 0.12, -1.15), c="#b9c2c9", r=0.05, rot=(0, 0.7, 0), rug=0.35)
+        B((0.32, 0.14, 0.24), (0.15, 0.09, -1.5), c="#b9c2c9", r=0.04, rot=(0, 0.3, 0), rug=0.35)
     elif type_ == "linge-tshirt":
         # linge pendu : origine = fil
         c = couleur or "#3498db"

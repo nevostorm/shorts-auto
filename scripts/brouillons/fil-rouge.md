@@ -12,6 +12,9 @@ le traversent. Au fond, un brouillard épais. Version jour, version nuit (fils l
 
 **Voix** : narrateur, héros, Hugo (muet), Kevin, maire, boulangère (muette), Sarah. Toutes déjà fixées, aucun casting.
 
+> Phrases ajoutées le 21/12 avec l'accord de Pierre : « Et cette année, le brouillard monte. » (après le plan 1), « Le maire a même
+> interdit de regarder. » (plan 9), « Elle poussait le brouillard. » (plan 37). Version finale : `scripts/fil-rouge.json`.
+
 ## 1. Le monde (vers 0:00)
 1. Narrateur : Dans cette ville, un fil rouge te relie à la personne que tu vas aimer. *(plan large en mouvement : les deux falaises, le Vide, les centaines de fils. Détail caché : un seul fil descend dans le brouillard, celui de Kevin)*
 2. Narrateur : Il apparaît un matin, aux deux poignets en même temps. *(deux fenêtres face à face, un fil se tend entre les deux)*

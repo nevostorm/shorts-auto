@@ -1,0 +1,48 @@
+"""Bruitages et ambiances fabriqués (aucune licence) : public/sons/{corde,casse,grince,vent,nuit}.wav — numpy + scipy."""
+import wave
+from pathlib import Path
+import numpy as np
+from scipy.signal import butter, sosfilt
+SR = 44100
+D = Path(__file__).resolve().parent.parent / "public" / "sons"
+g = np.random.default_rng(7)
+
+
+def ecrire(nom, x, crete=0.8):
+    x = x / np.abs(x).max() * crete
+    with wave.open(str(D / f"{nom}.wav"), "wb") as f:
+        f.setnchannels(1); f.setsampwidth(2); f.setframerate(SR); f.writeframes((x * 32767).astype(np.int16).tobytes())
+
+
+def filtre(x, bas, haut):
+    return sosfilt(butter(2, [bas, haut], "band", fs=SR, output="sos"), x)
+
+
+def boucle(x, fondu):
+    """Raccorde la fin sur le début : la boucle ne claque pas."""
+    n = int(fondu * SR); r = np.sqrt(np.linspace(0, 1, n))
+    y = x[n:].copy(); y[-n:] = y[-n:] * r[::-1] + x[:n] * r
+    return y
+
+
+t = np.arange(int(0.5 * SR)) / SR
+# coup sur le fil : corde pincée grave + petit choc
+ecrire("corde", sum(np.sin(2 * np.pi * 146 * k * t * (1 + 0.012 * np.exp(-t * 30))) * np.exp(-t * (7 + 4 * k)) / k for k in range(1, 7))
+       + 0.5 * filtre(g.normal(size=t.size), 300, 2500) * np.exp(-t * 120))
+# outil qui casse : métal bref et éclats
+ecrire("casse", sum(np.sin(2 * np.pi * f * t) * np.exp(-t * a) for f, a in ((1870, 16), (2930, 22), (4210, 30), (640, 25)))
+       + 2 * filtre(g.normal(size=t.size), 1500, 9000) * np.exp(-t * 35))
+# fil trop tendu : grincement
+t2 = np.arange(int(1.4 * SR)) / SR
+ph = 2 * np.pi * np.cumsum(95 + 60 * t2 + 10 * np.sin(2 * np.pi * 5 * t2)) / SR
+ecrire("grince", filtre(np.sign(np.sin(ph)) * (0.6 + 0.4 * g.random(t2.size)), 350, 2200) * np.sin(np.pi * t2 / 1.4) ** 0.6, 0.6)
+# vent du Vide (boucle 16 s)
+n = 18 * SR; T = np.arange(n) / SR
+b = g.normal(size=n)
+ecrire("vent", boucle(filtre(b, 120, 500) * (0.7 + 0.3 * np.sin(2 * np.pi * T / 8)) + 0.35 * filtre(b, 500, 1100) * (0.5 + 0.5 * np.sin(2 * np.pi * T / 5.3 + 1)), 2), 0.6)
+# nuit : grillons + vent léger (boucle 16 s)
+cri = np.zeros(n)
+for f, per, dec in ((4300, 0.62, 0), (4750, 0.81, 0.3), (3900, 1.07, 0.5)):
+    c = ((T + dec) % per) < 0.2
+    cri += np.sin(2 * np.pi * f * T) * c * (0.5 + 0.5 * np.sin(2 * np.pi * 38 * T)) * np.sin(np.pi * np.clip(((T + dec) % per) / 0.2, 0, 1))
+ecrire("nuit", boucle(0.25 * cri / 3 + 1.2 * filtre(g.normal(size=n), 100, 380), 2), 0.6)

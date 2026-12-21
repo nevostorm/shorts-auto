@@ -31,13 +31,50 @@ export const SousTitres: React.FC<{ mots: MotCalcule[] }> = ({ mots }) => {
   );
 };
 
+/**
+ * Sous-titres groupés (format « monde visible », script.sousTitres = "groupes") : 2 à 4 mots en capitales, au tiers bas,
+ * comme les vidéos concurrentes qui marchent. Un groupe s'arrête à la ponctuation ou vers 17 lettres.
+ */
+export const SousTitresGroupes: React.FC<{ mots: MotCalcule[] }> = ({ mots }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const groupes: { texte: string; debut: number; fin: number }[] = [];
+  let g: MotCalcule[] = [];
+  const clore = () => {
+    if (g.length) groupes.push({ texte: g.map((m) => m.mot).join(" "), debut: g[0].debut, fin: g[g.length - 1].debut + g[g.length - 1].duree });
+    g = [];
+  };
+  mots.forEach((m) => {
+    const vide = g.length > 0 && m.debut - (g[g.length - 1].debut + g[g.length - 1].duree) > 4;
+    const signe = /^[?!:…]+$/.test(m.mot);
+    if (!signe && (vide || g.length >= 4 || g.map((x) => x.mot).join(" ").length + m.mot.length > 17)) clore();
+    g.push(m);
+    if (/[.!?…,:]$/.test(m.mot)) clore();
+  });
+  clore();
+  const a = [...groupes].reverse().find((x) => frame >= x.debut && frame < x.fin + 5);
+  if (!a) return null;
+  const pop = spring({ frame: frame - a.debut, fps, config: { damping: 14, stiffness: 240 }, durationInFrames: 7 });
+  return (
+    <AbsoluteFill style={{ justifyContent: "flex-start", alignItems: "center", paddingTop: 1290 }}>
+      <div style={{ fontFamily: POLICE, fontWeight: 900, fontSize: 88, lineHeight: 1.08, color: "white", textAlign: "center", maxWidth: 900,
+        textTransform: "uppercase", WebkitTextStroke: "18px black", paintOrder: "stroke fill", transform: `scale(${0.88 + pop * 0.12})` }}>
+        {a.texte}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 /** Gros texte d'effet ("BOUH", "MINUIT") qui apparaît avec un rebond. */
-export const TexteEcran: React.FC<{ texte: string; immediat?: boolean }> = ({ texte, immediat }) => {
+export const TexteEcran: React.FC<{ texte: string; immediat?: boolean; chute?: boolean }> = ({ texte, immediat, chute }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   // immediat (1er plan) : déjà visible à l'image 0 (petite pulsation), sinon il « pousse » avec un ressort
-  const s = immediat ? 1 + 0.06 * Math.sin(frame * 0.5) * Math.exp(-frame / 20) : spring({ frame, fps, config: { damping: 8, stiffness: 180 } });
-  const rot = interpolate(frame, [0, 10], [-8, -4], { extrapolateRight: "clamp" });
+  // chute : le texte est déjà là, se décroche d'un côté puis tombe hors de l'écran
+  const t = Math.max(0, frame - 14);
+  const tombe = chute ? 0.9 * t * t : 0;
+  const s = chute ? 1 : immediat ? 1 + 0.06 * Math.sin(frame * 0.5) * Math.exp(-frame / 20) : spring({ frame, fps, config: { damping: 8, stiffness: 180 } });
+  const rot = chute ? interpolate(frame, [0, 6, 14, 40], [-4, 14, 9, 40], { extrapolateRight: "clamp" }) : interpolate(frame, [0, 10], [-8, -4], { extrapolateRight: "clamp" });
   return (
     <AbsoluteFill style={{ justifyContent: "flex-start", alignItems: "center", paddingTop: 300 }}>
       <div
@@ -48,7 +85,7 @@ export const TexteEcran: React.FC<{ texte: string; immediat?: boolean }> = ({ te
           color: "#ff4a3d",
           WebkitTextStroke: "16px white",
           paintOrder: "stroke fill",
-          transform: `scale(${s}) rotate(${rot}deg)`,
+          transform: `translateY(${tombe}px) scale(${s}) rotate(${rot}deg)`,
           textShadow: "0 10px 0 rgba(0,0,0,0.4)",
         }}
       >

@@ -11,6 +11,12 @@ Réglages (champ `reglagesDecor` d'un plan) :
   linge     : cordes à linge sur les fils proches (True)  zone_libre : [z0, z1] sans figurant près du bord gauche
   fil_kevin : un fil caché qui descend dans la brume (False ; plan 1 seulement)
   zone_fils : [z0, z1] sans aucun fil du décor (zone de jeu devant la caméra ; [24, 60] pour un plan large)
+  zone_droite : [z0, z1] sans figurant sur la falaise droite (None)
+  brume     : [décalage de départ, vitesse] de la nappe de brume, en unités et unités/s ([0, 0])
+  pas       : écart entre habitants le long du Vide (5,2)
+  lampe     : [x, y, z, intensité] lampe d'appoint (None)
+  panneau   : texte de la pancarte au bord du Vide (None)
+  nuages_haut : nuages au-dessus de la place, pour le fil qui monte (False)
   humeur    : expression imposée aux figurants
 """
 import math
@@ -127,7 +133,8 @@ def _maison(b, seed, nuit):
 
 def falaises(scene, collection, nuit=False, habitants=28, nb_fils=150, linge=True, zone_libre=(-11, 14),
              zone_fils=(-14, 60),
-             fil_kevin=False, humeur=None, **_):
+             fil_kevin=False, humeur=None, soir=False, zone_droite=None, brume=(0, 0), panneau=None,
+             nuages_haut=False, pas=5.2, lampe=None, **_):
     d = decors.Decor(scene, collection, nuit)
     b = d.b
     libre = lambda a, q: max(a[2], q[2]) < zone_fils[0] or min(a[2], q[2]) > zone_fils[1]
@@ -136,6 +143,12 @@ def falaises(scene, collection, nuit=False, habitants=28, nb_fils=150, linge=Tru
         B.point(collection, (-17, 9, 7), 60, "#cfd9ff", 34, portee_typique=9)
         geo.regler_brouillard("#33437e", 55, 170, haut=-9, bas=-34)
         fond = "#33437e"
+    elif soir:
+        # fin de journée : soleil rasant orangé depuis le large, brume dorée
+        B.ciel(scene, "#5a6fc0", "#ffd2a6", sol_hemi="#a8958e", ciel_hemi="#efe2f2", force_hemi=1.3)
+        B.soleil(collection, (8, 13, 22), 3.0, "#ffc596", 3.0)
+        geo.regler_brouillard("#f7cfae", 75, 230, haut=-9, bas=-36)
+        fond = "#f7cfae"
     else:
         B.ciel(scene, "#4d9fea", "#dcecf6", force_hemi=1.25)
         B.soleil(collection, (16, 22, 17), 2.7, "#fff0d8", 3.0)
@@ -149,12 +162,26 @@ def falaises(scene, collection, nuit=False, habitants=28, nb_fils=150, linge=Tru
 
     # --- fond du Vide : sol uni couleur de brume + nuages
     b.plan_sol((420, 420), (0, -48, -60), fond)
+    nappe = geo.Lot("nappe")
     for i in range(46):
         x = (random(f"nx{i}") - 0.5) * 24
         z = 30 - random(f"nz{i}") * 170
         t = 3.5 + random(f"nt{i}") * 4
-        b.maille(geo.sphere(1, 20, 12), (x, -27.5 - random(f"ny{i}") * 5, z), c="#6f82bd" if nuit else "#ffffff",
-                 echelle=(t, t * 0.42, t * 1.15), ombre=False)
+        nappe.ajouter(geo.sphere(1, 20, 12), T(x, -27.5 - random(f"ny{i}") * 5, z) @ S(t, t * 0.42, t * 1.15),
+                      geo.matiere("#6f82bd" if nuit else "#ffe9d6" if soir else "#ffffff", 0.9))
+    nappe = nappe.objet(collection)
+    nappe.visible_shadow = False
+    if nuages_haut:
+        for i in range(16):
+            t = 3 + random(f"ht{i}") * 4
+            b.maille(geo.sphere(1, 20, 12), (-12.5 + (random(f"hx{i}") - 0.5) * 20, 44 + random(f"hy{i}") * 7, -3 + (random(f"hz3{i}") - 0.5) * 20),
+                     c="#ffffff", echelle=(t, t * 0.5, t), ombre=False)
+    if lampe:  # lampe d'appoint [x, y, z, intensité] pour éclairer des visages la nuit
+        B.point(collection, tuple(lampe[:3]), lampe[3], "#ffe6c8", 30, portee_typique=6)
+    if panneau:
+        with b.groupe((-BORD - 1.5, 0, -4.6), (0, 0.55, 0)):
+            b.bloc((0.22, 3.2, 0.22), (0, 1.6, -0.12), "#7a5030", r=0.05)
+        B.panneau(d, panneau, (3.4, 1.7), T(-BORD - 1.5, 3.3, -4.6) @ R(0, 0.55, 0), fond="#fff4d6", couleur="#c62828", bord="#7a5030")
 
     # --- falaises, bordures, sols
     parois = [_modele(collection, f"paroi{v}", lambda b_, v=v: _paroi(b_, v)) for v in range(4)]
@@ -214,9 +241,11 @@ def falaises(scene, collection, nuit=False, habitants=28, nb_fils=150, linge=Tru
     gens = []
     for i in range(habitants):
         s = -1 if i % 2 else 1
-        z = 12 - (i // 2) * 5.2 + (random(f"hz{i}") - 0.5) * 3
+        z = 12 - (i // 2) * pas + (random(f"hz{i}") - 0.5) * 3
         if s == -1 and zone_libre and zone_libre[0] < z < zone_libre[1]:
             z = zone_libre[0] - 2 - random(f"hz2{i}") * 60
+        if s == 1 and zone_droite and zone_droite[0] < z < zone_droite[1]:
+            z = zone_droite[0] - 2 - random(f"hz2{i}") * 60
         x = s * (BORD + 1.4 + random(f"hx{i}") ** 2 * 7)
         gens.append({
             "tenue": dict(decors.figurant(700 + i)), "pos": (x, 0, z),
@@ -264,9 +293,14 @@ def falaises(scene, collection, nuit=False, habitants=28, nb_fils=150, linge=Tru
 
     # fils tenus au poignet par les habitants (posés après la foule)
     poser_base = d.poser
+    coul_brume, dist_brume = fond, (55, 170) if nuit else (75, 230)
 
     def poser(frame):
         poser_base(frame)
+        dy = brume[0] + brume[1] * frame / 30
+        if dy or frame == 0:
+            geo.regler_brouillard(coul_brume, *dist_brume, haut=-9 + dy, bas=(-34 if nuit else -36) + dy)
+            nappe.location.z = dy
         if d.foule and monde.ob is None:
             for i, p in enumerate(d.foule.persos):
                 a = p.point("G")

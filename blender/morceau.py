@@ -110,7 +110,7 @@ def main():
     r.add_argument("debut", type=int)
     r.add_argument("fin", type=int)
     r.add_argument("dossier")
-    r.add_argument("--ech", type=int, default=8)
+    r.add_argument("--ech", type=int, default=0)  # 0 = champ « echantillons » du script, sinon 8
     r.add_argument("--res", type=float, default=1.0)
     r.add_argument("--seuil", type=float, default=0.01)
     r.add_argument("--prefiltre", default="ACCURATE")
@@ -123,7 +123,7 @@ def main():
         print(f"{total} images, {len(m)} morceaux de {min(x['fin'] - x['debut'] + 1 for x in m)} à "
               f"{max(x['fin'] - x['debut'] + 1 for x in m)} images", file=sys.stderr)
     else:
-        reg = {"ech": a.ech, "res": a.res, "seuil": a.seuil, "rebonds": 6, "debruiteur": "oidn",
+        reg = {"ech": a.ech or script.get("echantillons", 8), "res": a.res, "seuil": a.seuil, "rebonds": 6, "debruiteur": "oidn",
                "prefiltre": a.prefiltre, "visage": 1024}
         rendre(script, a.debut, a.fin, Path(a.dossier), reg)
 
