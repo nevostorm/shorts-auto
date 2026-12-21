@@ -39,6 +39,21 @@ Toujours manuel : clic final de publication, couverture, son tendance. Vidéo d'
     s'enchaînent et montent en intensité (chaque 15-20 s, un nouvel événement qui relance), retournement, chute
     qui découle de la règle. Une règle + une seule conséquence ne suffit plus.
 - vidIQ est connecté (outil d'analyse de la concurrence et des tendances).
+- vidIQ consomme des crédits à chaque recherche : demander l'accord de Pierre avant. TikTok via Chrome = gratuit (transcriptions
+  dans `__UNIVERSAL_DATA_FOR_REHYDRATION__` → `video.subtitleInfos`).
+- **Analyse détaillée** : `scripts/brouillons/analyse-concurrents.md` (À LIRE avant d'écrire un script : danger dans les 5 premières
+  secondes, indice, compte à rebours, preuve visuelle, dernière phrase qui agrandit le monde).
+  Brouillons à valider : `vers-le-ciel.md`, `horloge.md`. Outils et décors à venir : `outils-et-decors.md`.
+- **Décor « falaises » / « falaises-nuit »** (21/12, À VALIDER par Pierre) : `blender/decors_falaises.py` (réglages dans l'en-tête :
+  `reglagesDecor` du plan). Fils : `blender/fils.py`, champ `fils` du plan (chemin, tension, coups, tremble, porte ; voir l'en-tête).
+  Caméra libre : champ `camera` {de, vers, fov} (deux positions = mouvement). Bracelet ajouté tout seul au poignet relié.
+  Gestes calculés ajoutés : `tire`, `grimpe`, `grimpe-coucou`, `agrippe`, `main-poche`, `assis-bord`, `regarde-poignet`, `regarde-bas`.
+  Fil qui pend : passer à BORD - 1,35 au moins, sinon il entre dans la roche (`descente()` dans l'exemple).
+  Exemples : `python blender/controle/falaises/faire_controle.py` puis `plan.py` ; planche : `blender/controle/falaises/planche.jpg`.
+  Ces champs n'existent PAS dans le moteur Remotion de secours : le fil rouge se rend uniquement en Blender.
+- **Temps** : 74-110 s/image à 8 éch. (2 cœurs) → ~6 h estimées pour 2 min 19, trop près de la limite de 350 min par machine.
+  Prévoir 4 éch. (41-45 s/image, identique à l'œil) → ~3 h estimées. Ajouter « falaises » à `couts.json` avant production.
+- Reste pour le fil rouge : ciseaux et hache cassés, plan du facteur (fil qui monte), foule d'en bas au plan 40, puis le JSON.
 
 ## Décisions éditoriales (validées par Pierre le 28/11/2026)
 - **Ligne** : mondes absurdes variés — « Dans ce monde / cette école / cette famille… » + une règle bizarre et ses conséquences, narration à la 1re personne.
@@ -240,6 +255,8 @@ Ordre : 1. voix Qwen (TERMINÉ le 02/12) → 2. rendu Blender (TERMINÉ le 03/12
 - `essouffle` = fin de « court-fatigue » (arrêt + mains sur les genoux), joué une fois. `telephone` : 250 premières
   images (il tourne le dos ensuite), téléphone dans l'autre main. `parle` = personnage ASSIS qui parle : utilisé pour
   `assis` + parole ; debout qui parle = idle Mixamo + bras de parole procéduraux. Objets tenus : suivent la main, restent droits.
+- Corrigé le 21/12 : tête et pieds piquaient vers l'avant de profil (seuls les membres sont alignés sur la direction de l'os Mixamo).
+  Après tout changement de corps : `python blender/mixamo.py recaler`. Coudes et genoux : deux blocs qui se chevauchent.
 - À faire : rendre une vraie vidéo avec Mixamo (super-pouvoir ou le fil rouge) avant la fusion dans main.
 
 ### Autres décisions en attente
