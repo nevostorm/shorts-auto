@@ -146,7 +146,7 @@ plan("Ça ne suffisait pas. Kevin restait derrière, la main dans la poche.", S,
      {"de": [[-17.4, 5.6, 11.4], [-17, 5.2, 10.4]], "vers": [[-15.4, 2.3, 0], [-16, 2.5, 1]], "fov": [54, 48]},
      [p("kevin", -15.6, 3.4, -28, "main-poche", "gene")] + FILE, [FFILE], SEUL)
 h = p("heros", -11, 0, 90, "tire", "colere")
-plan("Kevin ! À deux mains !", S, face(h, 34, (5.6, 4.8), 4.7, 3.5, 44), [h, FILE[1]], [fil("hugo:M", "heros:M", *descente(0), tension=1, tremble=0.05)],
+plan("Kevin ! Avec tes deux mains !", S, face(h, 34, (5.6, 4.8), 4.7, 3.5, 44), [h, FILE[1]], [fil("hugo:M", "heros:M", *descente(0), tension=1, tremble=0.05)],
      SEUL, mouvement="secousse", parlant="heros", emotion=0.8)
 k = p("kevin", -14.5, 3.4, 40, "main-poche", "triste", reaction={"a": 0.42, "anim": "montre-poignet"})
 plan("Alors, Kevin a sorti sa main.", S, {**face(k, -10, (5.6, 5.4), 4.6, 4.6, 40), "vers": [[-14.5, 4.75, 3.4], [-14.5, 3.7, 3.4]]}, [k], [fil("kevin:G", [-12.4, 0.07, 5.4], [-9.6, 0.1, 8], tension=0.6, apparait=0.46)],

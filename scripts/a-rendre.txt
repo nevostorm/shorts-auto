@@ -5,3 +5,4 @@
 histoire=fil-rouge
 moteur=blender
 etape=complet
+# relance : réplique « deux mains » plus claire
