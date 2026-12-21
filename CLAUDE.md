@@ -25,6 +25,20 @@ Pierre garde la double validation (script + vidéo finie) tant que les vues ne d
    (envoi en brouillon / « inbox »). Refus possible de TikTok. Pierre ajoute couverture + son tendance et publie.
 Toujours manuel : clic final de publication, couverture, son tendance. Vidéo d'essai : la plus récente déjà validée.
 
+## Format « monde visible » (validé par Pierre le 21/12) — FORMAT EN COURS
+- Un décor UNIQUE et spectaculaire par vidéo, qui montre le monde absurde (au lieu de multiplier les décors).
+- Sujet n° 1 dans ce format : « le fil rouge » (script à écrire / valider par Pierre).
+- Analyse concurrence du 21/12 (vidéos qui marchent chez les concurrents) :
+  - plan 1 = plan LARGE du monde + « Dans cette ville… » en GROS sous-titres (remplace, pour ce format, l'accroche
+    « moment le plus fou » et l'interdiction d'ouvrir sur « Dans… » des décisions du 03-05/12) ;
+  - durée : jusqu'à 2 min 20 (la cible ~75 s ne s'applique plus à ce format) ;
+  - musique intégrée au rendu : OK (TikTok seulement ; YouTube abandonné, donc pas de contrainte Content ID).
+  - Remarque de Pierre : les deux vidéos qui ont marché ont des histoires PLUS COMPLEXES que les nôtres, avec assez
+    d'événements pour tenir deux minutes. → Écrire des scripts avec une vraie progression : plusieurs péripéties qui
+    s'enchaînent et montent en intensité (chaque 15-20 s, un nouvel événement qui relance), retournement, chute
+    qui découle de la règle. Une règle + une seule conséquence ne suffit plus.
+- vidIQ est connecté (outil d'analyse de la concurrence et des tendances).
+
 ## Décisions éditoriales (validées par Pierre le 28/11/2026)
 - **Ligne** : mondes absurdes variés — « Dans ce monde / cette école / cette famille… » + une règle bizarre et ses conséquences, narration à la 1re personne.
 - **Public** : ados 13-17 ans. Humour collège/lycée, rien de choquant, pas de contenu « conçu pour enfants ».

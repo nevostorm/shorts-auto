@@ -13,11 +13,12 @@ la caméra, donc c'est sa main DROITE au sens Mixamo : brasG -> mixamorig:Right*
 import math
 import numpy as np
 import bpy
-from mathutils import Matrix, Vector
+from mathutils import Matrix, Quaternion, Vector
 
 import geo
 import visage
 import objets
+import mixamo
 from geo import T, R, S, matiere, assombrir
 from poses import REPOS, gestes_parole, pose_de
 
@@ -302,9 +303,57 @@ class Personnage:
         return self.objets[cle]
 
     # ---------- pose à une image ----------
+    def _mats_procedural(self, P, respire, hoche, rebond):
+        """Matrices des os (espace du squelette) pour une pose procédurale (poses.py)."""
+        rp = reperes(P, respire, hoche, rebond)
+        return {nom: geo.vers_blender(rp[rep] @ self.rest[rep].inverted()) @ self.os_rest[nom]
+                for nom, (_, _, _, rep) in OS.items()}, rp
+
+    def _mats_mixamo(self, anim, f, decalage, hoche, rebond):
+        """Matrices des os pour l'image f d'un geste Mixamo (voir mixamo.py pour la transposition)."""
+        q, h, dirs = mixamo.image(anim, f, decalage)
+        mats = {}
+        for i, nom in enumerate(OS):
+            parent = OS[nom][0]
+            r0 = self.os_rest[nom]
+            u = r0.col[1].to_3d().normalized()
+            c = u.rotation_difference(Vector(dirs[i]))
+            rot = Quaternion(q[i]) @ c @ r0.to_quaternion()
+            if parent is None:
+                tete = r0.translation + Vector(h) * r0.translation.z
+            else:
+                tete = (mats[parent] @ self.os_rest[parent].inverted() @ r0).translation
+            m = rot.to_matrix().to_4x4()
+            m.translation = tete
+            mats[nom] = m
+        if hoche or rebond != 1:
+            mats["Head"] = mats["Head"] @ Matrix.Rotation(hoche, 4, "X") @ Matrix.Diagonal((rebond, rebond, rebond, 1))
+        return mats
+
+    def _source(self, anim, f, debut, graine, pose, geste_parole, respire, hoche, rebond):
+        """Matrices des os pour le geste `anim` (Mixamo s'il existe, sinon procédural)."""
+        if pose is None and mixamo.a_geste(anim):
+            # geste lancé pendant le plan : il part de son début (victoire : les bras montent) ;
+            # geste tenu depuis le début du plan : départ décalé selon le personnage (foule variée)
+            mats = self._mats_mixamo(anim, f - debut, graine * 13 if debut == 0 else 0, hoche, rebond)
+            if geste_parole > 0 and anim == "assis" and mixamo.a_geste("parle"):
+                # assis qui parle : geste Mixamo « parle » (personnage assis qui discute avec les mains)
+                mats = melanger_mats(mats, self._mats_mixamo("parle", f, graine * 13, hoche, rebond), geste_parole)
+            elif geste_parole > 0 and anim == "idle":
+                # debout qui parle : les bras prennent les gestes de parole procéduraux (le reste du corps garde Mixamo)
+                P = gestes_parole(pose_de("idle", f, graine), "idle", 1.0, f, graine)
+                bras = self._mats_procedural(P, respire, hoche, rebond)[0]
+                mats = melanger_mats(mats, bras, geste_parole * 0.85, os_=BRAS)
+            return mats
+        P = gestes_parole(pose or pose_de(anim, f, graine), anim, geste_parole, f, graine)
+        return self._mats_procedural(P, respire, hoche, rebond)[0]
+
     def poser(self, frame, position=(0, 0, 0), rotation_y=0.0, anim="idle", expression="neutre", graine=0,
               regard=0.0, parole=0.0, pop=99, pose=None, tient=None, couleur_objet=None, visible=True, opacite=1.0,
-              geste_parole=0.0):
+              geste_parole=0.0, debut=0, fondu=None, graine_pose=None):
+        """fondu = (geste précédent, début de ce geste, k 0→1) pendant une transition de geste ;
+        debut = image où le geste actuel a commencé (gestes Mixamo joués une fois) ;
+        graine_pose = graine des gestes (défaut : len de l'id, comme plan.py)."""
         visible = visible and opacite > 0.003
         self.arm.hide_render = not visible
         self.corps.hide_render = not visible
@@ -312,20 +361,26 @@ class Personnage:
         if self.corps.get("transparence") != tr:
             self.corps["transparence"] = tr
             self.corps.update_tag()
-        P = gestes_parole(pose or pose_de(anim, frame, graine), anim, geste_parole, frame, graine)
+        g = graine if graine_pose is None else graine_pose
         respire = math.sin((frame + graine * 7) / 12) * 0.025
         rebond = 1 + math.sin((pop / 12) * math.pi) * 0.09 * (1 - pop / 12) if pop < 12 else 1
         hoche = parole * 0.04 * math.sin(frame * 0.6)
-        tremble = math.sin(frame * 2.1) * 0.05 if anim == "tremble" else 0
+        clip = pose is None and mixamo.a_geste(anim)
+        tremble = math.sin(frame * 2.1) * 0.05 if anim == "tremble" and not clip else 0
         e = self.tenue.get("taille", 1) or 1
         racine = T(position[0] + tremble, position[1], position[2]) @ R(0, rotation_y, 0) @ S(e)
         self.arm.matrix_world = geo.vers_blender(racine)
 
-        rp = reperes(P, respire, hoche, rebond)
-        pose_mat = {}
-        for nom, (parent, _, _, rep) in OS.items():
-            delta = rp[rep] @ self.rest[rep].inverted()
-            pose_mat[nom] = geo.vers_blender(delta) @ self.os_rest[nom]
+        pose_mat = self._source(anim, frame, debut, g, pose, geste_parole, respire, hoche, rebond)
+        if fondu:
+            avant, debut_avant, k = fondu
+            if k < 1:
+                pa = self._source(avant, frame, debut_avant, g, None, geste_parole, respire, hoche, rebond)
+                pose_mat = melanger_mats(pa, pose_mat, k)
+        # chaque os part du bout de son parent (après un fondu, les positions interpolées divergeraient)
+        for nom, (parent, _, _, _) in OS.items():
+            if parent is not None:
+                pose_mat[nom].translation = (pose_mat[parent] @ self.os_rest[parent].inverted() @ self.os_rest[nom]).translation
         pb = self.arm.pose.bones
         for nom, (parent, _, _, _) in OS.items():
             if parent is None:
@@ -336,7 +391,7 @@ class Personnage:
 
         self._maj_visage(expression, frame, graine, regard, parole)
 
-        # objet dans la main droite du code (x > 0) ; à deux mains, recentré devant le corps
+        # objet dans la main droite du code (x > 0, os Left*) ; à deux mains, recentré devant le corps
         for ob in self.objets.values():
             ob.hide_render = True
         if tient and visible:
@@ -344,6 +399,41 @@ class Personnage:
             ob.hide_render = False
             ob["transparence"] = self.corps["transparence"]
             deux = anim in ("tend", "lit")
-            avant = rp[("bras_avant", 1)]
-            m = racine @ rp[("bras", 1)] @ T(-0.75 if deux else 0, -2.15, 0.25 if deux else 0.15) @ R(avant, 0, 0)
+            if clip and not deux:
+                # suit la main (point de prise au bout de la main), mais reste droit (téléphone, trophée, ballon…)
+                main, cote = ("RightHand", -1) if anim in MAIN_DROITE else ("LeftHand", 1)
+                delta = geo.CONV_INV @ pose_mat[main] @ self.os_rest[main].inverted() @ geo.CONV
+                prise = (delta @ self.rest[("bras", cote)] @ T(0, -2.15, 0.15)).translation
+                m = racine @ T(*prise)
+            else:
+                P = gestes_parole(pose or pose_de(anim, frame, g), anim, geste_parole, frame, g)
+                rp = reperes(P, respire, hoche, rebond)
+                avant = rp[("bras_avant", 1)]
+                m = racine @ rp[("bras", 1)] @ T(-0.75 if deux else 0, -2.15, 0.25 if deux else 0.15) @ R(avant, 0, 0)
             ob.matrix_world = geo.vers_blender(m)
+
+
+# gestes Mixamo où l'objet est dans l'autre main (os Right*, x < 0)
+MAIN_DROITE = {"telephone"}
+BRAS = {f"{c}{n}" for c in ("Left", "Right") for n in ("Shoulder", "Arm", "ForeArm", "Hand")}
+
+
+def melanger_mats(a, b, k, os_=None):
+    """Fondu os par os entre deux poses (k peut dépasser 1 légèrement : geste qui va un peu trop loin).
+    os_ : n'appliquer le fondu qu'à ces os (les autres gardent a ; positions recalculées le long de la chaîne)."""
+    out = {}
+    for nom in a:
+        if os_ is not None and nom not in os_:
+            out[nom] = a[nom].copy()
+            continue
+        ma, mb = a[nom], b[nom]
+        qa, qb = ma.to_quaternion(), mb.to_quaternion()
+        if qa.dot(qb) < 0:
+            qb.negate()
+        d = qa.rotation_difference(qb)
+        ax, ang = d.to_axis_angle()
+        q = qa @ Quaternion(ax, ang * k)
+        m = q.to_matrix().to_4x4()
+        m.translation = ma.translation.lerp(mb.translation, k)
+        out[nom] = m
+    return out
