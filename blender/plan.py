@@ -33,7 +33,7 @@ import objets
 from geo import T, R, S
 from hasard import random
 from personnage import Personnage
-from poses import rebondi
+from poses import pose_de, melange, rebondi
 
 FPS = 30
 L, H = 1080, 1920
@@ -287,16 +287,7 @@ class RenduPlan:
         """0 → 1 : part des images voisines (±9) où un mot est prononcé (gestes des mains pendant la parole)."""
         return lisse(sum(1 for d in range(-9, 10) if self.parole(f + d) > 0) / 19)
 
-    def anim_a(self, p, f):
-        """Geste du personnage p à l'image f (mis en cache : sert à retrouver le début de chaque geste)."""
-        cle = (p["id"], f)
-        if cle not in self._anims:
-            self._anims[cle] = etat_a(p, f, self.plan["duree"], self.plan["personnages"])["anim"]
-        return self._anims[cle]
-
     def poser(self, f):
-        if not hasattr(self, "_anims"):
-            self._anims = {}
         plan = self.plan
         duree = plan["duree"]
         tous = plan["personnages"]
@@ -310,18 +301,12 @@ class RenduPlan:
         for p in tous:
             e = etats[p["id"]]
             g_pose = len(p["id"])
-            # début du geste actuel (gestes Mixamo joués une fois) et fondu depuis le geste précédent
-            debut = f
-            while debut > 0 and self.anim_a(p, debut - 1) == e["anim"]:
-                debut -= 1
-            fondu = None
-            if 0 < f - debut + 1 <= FONDU and debut > 0:
-                avant = self.anim_a(p, debut - 1)
-                d = f - debut + 1
-                debut_avant = debut - 1
-                while debut_avant > 0 and self.anim_a(p, debut_avant - 1) == avant:
-                    debut_avant -= 1
-                fondu = (avant, debut_avant, rebondi((d - 0.5) / FONDU))
+            pose = pose_de(e["anim"], f, g_pose)
+            for d in range(1, FONDU + 1):
+                avant = etat_a(p, f - d, duree, tous)["anim"]
+                if f - d >= 0 and avant != e["anim"]:
+                    pose = melange(pose_de(avant, f, g_pose), pose, rebondi((d - 0.5) / FONDU))
+                    break
             rot = angle_lisse([etat_a(p, max(0, f - d), duree, tous)["rotY"] for d in (0, 2, 4, 6)])
             if p.get("fondu"):
                 a0, a1 = duree * 0.15, duree * 0.75
@@ -336,8 +321,7 @@ class RenduPlan:
             graine = sum(ord(ch) for ch in p["id"])
             parle = p.get("parle") or plan.get("parlant") == p["id"]
             self.persos[p["id"]].poser(f, e["pos"], rot, e["anim"], expr, graine=graine, regard=p.get("regard", 0),
-                                       parole=parole if parle else 0, pop=pop, debut=debut, fondu=fondu,
-                                       graine_pose=g_pose, tient=p.get("tient"),
+                                       parole=parole if parle else 0, pop=pop, pose=pose, tient=p.get("tient"),
                                        geste_parole=self.parle_lisse(f) if parle else 0,
                                        couleur_objet=p.get("couleurObjet"), opacite=opacite)
 
