@@ -109,7 +109,7 @@ Dans `scripts/a-rendre.txt`, ne pas mettre `morceaux=10` : vide = 20 en Blender.
 Objectif : base solide pour le long terme (monétisation TikTok), sans arrêter la chaîne.
 Organisation : production des vidéos sur `main` (outil actuel) ; migration Blender sur une branche `blender` ;
 une conversation par chantier. Pierre répond dès qu'un travail est terminé.
-Ordre : 1. voix Qwen (TERMINÉ le 02/12) → 2. rendu Blender (TERMINÉ le 03/12) → 3. squelette + animations Mixamo → 4. bible de la série → 5. épisode 1 de la série.
+Ordre : 1. voix Qwen (TERMINÉ le 02/12) → 2. rendu Blender (TERMINÉ le 03/12) → 3. squelette + animations Mixamo (fait le 21/12, à valider) → 4. bible de la série → 5. épisode 1 de la série.
 
 ### 1. Voix : Qwen3-TTS (décidé le 01/12)
 - Essai comparatif à l'aveugle (branche `essais-voix`, script `scripts/essai_voix.py` sur la branche `essai-voix`) :
@@ -223,6 +223,23 @@ Ordre : 1. voix Qwen (TERMINÉ le 02/12) → 2. rendu Blender (TERMINÉ le 03/12
   gestes tenus, `gestesParole()` = mains qui accompagnent la parole (personnage qui parle en idle/marche, lissé sur
   ±9 images), transitions de geste avec léger dépassement (`rebondi`, au lieu de `lisse`).
 - Mixamo : nécessite un compte Adobe → Pierre télécharge ~15 FBX (liste à lui fournir), Claude les intègre.
+
+### 3. Animations Mixamo (21/12, branche `mixamo`, À VALIDER par Pierre avant fusion dans main)
+- 21 FBX fournis par Pierre (zip). Les FBX ne vont PAS dans le dépôt public : seul `blender/mixamo/gestes.npz`
+  (mouvements déjà transposés, ~1 Mo) y est. Régénérer : `python blender/mixamo.py convertir <dossier fbx>`.
+- `mixamo.py` : transposition par directions (chaque os pointe comme l'os Mixamo, malgré notre repos bras le long du
+  corps et nos proportions), dérive de l'orientation retirée (le perso garde sa rotationY), hanches sur place pour les
+  boucles, calage au sol par geste (point le plus bas du perso = 0). `personnage.py` : geste Mixamo s'il existe, sinon
+  procédural (`poses.py`) ; fondus os par os (`melanger_mats`, avec dépassement) ; geste lancé en cours de plan = départ
+  au début de l'animation, sinon décalé par personnage (foule variée). `plan.py` passe `debut` et `fondu`.
+  Désactiver : `MIXAMO=0`. Contrôle : `python blender/planche_mixamo.py <dossier> [gestes]` → `blender/controle/mixamo/`.
+- Fichiers qui ne correspondaient pas à leur nom : « pointe » = accroupi qui se cache les yeux → geste `accroupi` ;
+  « tombe » = chute dans le vide à plat ventre (en l'air) → geste `chute`. `pointe` et `tombe` restent procéduraux,
+  comme `tend`, `bras-croises`, `bras-leves`, `mains-hanches`, `lit`, `ecoute` (pas de FBX).
+- `essouffle` = fin de « court-fatigue » (arrêt + mains sur les genoux), joué une fois. `telephone` : 250 premières
+  images (il tourne le dos ensuite), téléphone dans l'autre main. `parle` = personnage ASSIS qui parle : utilisé pour
+  `assis` + parole ; debout qui parle = idle Mixamo + bras de parole procéduraux. Objets tenus : suivent la main, restent droits.
+- À faire : rendre une vraie vidéo avec Mixamo (super-pouvoir ou le fil rouge) avant la fusion dans main.
 
 ### Autres décisions en attente
 - Aperçus rapides : pour une correction, montrer seulement les plans modifiés (`PLANS=` de planche.mjs, ~1-3 min) avant le
