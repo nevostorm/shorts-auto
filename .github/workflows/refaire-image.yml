@@ -1,0 +1,44 @@
+# Refait TOUTE l'image d'une vidéo en gardant la voix d'un run de production (moins de 2 jours environ) :
+# utile après une correction du moteur 3D. Script inchangé obligatoire (la voix et la chronologie viennent du run).
+# Lancement : modifier scripts/a-refaire.txt (histoire=…, run=…) et pousser.
+name: Refaire l'image
+on:
+  push:
+    branches: [main, mixamo]
+    paths: [scripts/a-refaire.txt]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  voix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      histoire: ${{ steps.lire.outputs.histoire }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: lire
+        run: grep -E '^(histoire|run)=[A-Za-z0-9-]+$' scripts/a-refaire.txt >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          name: voix-preparee
+          run-id: ${{ steps.lire.outputs.run }}
+          github-token: ${{ github.token }}
+          path: reprise
+      - run: find reprise -type f | head; test -f reprise/out/props.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voix-preparee
+          retention-days: 3
+          path: reprise/
+  rendu:
+    needs: voix
+    uses: ./.github/workflows/rendu.yml
+    with:
+      histoire: ${{ needs.voix.outputs.histoire }}
+      morceaux: "20"
+      moteur: blender
+      voix_artefact: voix-preparee
+    permissions:
+      contents: write
+      actions: read

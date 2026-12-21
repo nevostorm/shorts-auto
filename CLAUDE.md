@@ -62,6 +62,10 @@ Toujours manuel : clic final de publication, couverture, son tendance. Vidéo d'
 - **Vidéos de plus de 100 Mo** (fil rouge = 131 Mo) : GitHub refuse le fichier, la branche `rendu/<histoire>` contient alors
   `<histoire>.mp4.part00`, `.part01`… → `cat <histoire>.mp4.part* > <histoire>.mp4`. Run fini sans branche : `scripts/a-recuperer.txt`
   (histoire, run) + push → `recuperer.yml`, sans recalcul. `retouche.yml` n'est PAS encore adapté aux vidéos découpées.
+- **Visages figés (corrigé le 21/12)** : avec les données persistantes, Cycles gardait le visage de la 1re image de chaque plan
+  (ni clignement, ni bouche, ni `reaction`). Correction : `image_visage.update_tag()` dans `personnage.py`. Le même code servait aux
+  vidéos Blender précédentes, sans doute touchées aussi. À CONTRÔLER sur chaque rendu : bouche ouverte quand on parle, réactions visibles.
+- Refaire toute l'image en gardant la voix : `scripts/a-refaire.txt` (histoire, run) + push → `refaire-image.yml` (~3 h 20).
 - **Prochaine vidéo : `horloge.md`** (script choisi et validé par Pierre le 21/12). Suite : décor de l'horloge, images fixes à montrer.
 
 ## Décisions éditoriales (validées par Pierre le 28/11/2026)

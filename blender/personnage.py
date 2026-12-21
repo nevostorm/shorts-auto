@@ -295,13 +295,15 @@ class Personnage:
 
     def _maj_visage(self, expression, frame, graine, regard, parole):
         a = self.cache_visage.image(expression, self.peau, frame, graine, regard, parole)
-        cle = id(a)
-        if getattr(self, "_derniere_image", None) == cle:
+        if getattr(self, "_derniere_image", None) is a:
             return
-        self._derniere_image = cle
+        self._derniere_image = a
         px = (a[::-1].astype(np.float32) / 255.0).ravel()
         self.image_visage.pixels.foreach_set(px)
         self.image_visage.update()
+        # sans ce signal, Cycles (données persistantes) garde le visage de la 1re image rendue pendant tout le plan :
+        # ni clignement, ni bouche qui parle, ni changement d'expression (découvert le 21/12 sur le fil rouge)
+        self.image_visage.update_tag()
 
     # ---------- objet tenu ----------
     def _objet(self, type_, couleur):
