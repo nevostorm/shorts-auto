@@ -1,0 +1,37 @@
+# Recopie la vidéo d'un run de production déjà terminé (artefact « video-<histoire> ») sur la branche rendu/<histoire>.
+# Lancement : modifier scripts/a-recuperer.txt (histoire=…, run=…) et pousser. Aucun recalcul d'image.
+name: Récupérer une vidéo
+on:
+  push:
+    branches: [main, mixamo]
+    paths: [scripts/a-recuperer.txt]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  recuperer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - id: lire
+        run: grep -E '^(histoire|run)=[A-Za-z0-9-]+$' scripts/a-recuperer.txt >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          name: video-${{ steps.lire.outputs.histoire }}
+          run-id: ${{ steps.lire.outputs.run }}
+          github-token: ${{ github.token }}
+          path: publi
+      - name: Publier (GitHub refuse les fichiers de plus de 100 Mo, la vidéo est découpée sans perte)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HISTOIRE: ${{ steps.lire.outputs.histoire }}
+        run: |
+          cd publi
+          if [ "$(stat -c %s "$HISTOIRE.mp4")" -gt 95000000 ]; then split -b 90000000 -d "$HISTOIRE.mp4" "$HISTOIRE.mp4.part" && rm "$HISTOIRE.mp4"; fi
+          ls -la
+          git init -q -b "rendu/$HISTOIRE"
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add . && git commit -q -m "Rendu $HISTOIRE"
+          git push -f -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "rendu/$HISTOIRE"

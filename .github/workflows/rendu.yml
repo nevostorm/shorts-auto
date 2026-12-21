@@ -299,6 +299,8 @@ jobs:
         run: |
           mkdir publi && cd publi && git init -q -b "rendu/$HISTOIRE$SUFFIXE"
           cp "../out/$HISTOIRE.mp4" ../out/"$HISTOIRE"-planche-*.png .
+          # GitHub refuse les fichiers de plus de 100 Mo : découpage sans perte (recoller : cat <histoire>.mp4.part* > <histoire>.mp4)
+          if [ "$(stat -c %s "$HISTOIRE.mp4")" -gt 95000000 ]; then split -b 90000000 -d "$HISTOIRE.mp4" "$HISTOIRE.mp4.part" && rm "$HISTOIRE.mp4"; fi
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           git add . && git commit -q -m "Rendu $HISTOIRE ($GITHUB_RUN_ID)"

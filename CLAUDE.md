@@ -59,6 +59,9 @@ Toujours manuel : clic final de publication, couverture, son tendance. Vidéo d'
   Champs de script ajoutés : `sousTitres: "groupes"` (2-4 mots au tiers bas), `echantillons`, `ambiances` (boucles vent/nuit),
   `texteChute` ; fils : `part`, `pousse`, `apparait` ; perso : `rotationFixe`. Sons fabriqués : `scripts/sons_synthese.py`.
   Vidéo SANS musique (aucune musique utilisable dans le dépôt).
+- **Vidéos de plus de 100 Mo** (fil rouge = 131 Mo) : GitHub refuse le fichier, la branche `rendu/<histoire>` contient alors
+  `<histoire>.mp4.part00`, `.part01`… → `cat <histoire>.mp4.part* > <histoire>.mp4`. Run fini sans branche : `scripts/a-recuperer.txt`
+  (histoire, run) + push → `recuperer.yml`, sans recalcul. `retouche.yml` n'est PAS encore adapté aux vidéos découpées.
 - **Prochaine vidéo : `horloge.md`** (script choisi et validé par Pierre le 21/12). Suite : décor de l'horloge, images fixes à montrer.
 
 ## Décisions éditoriales (validées par Pierre le 28/11/2026)
