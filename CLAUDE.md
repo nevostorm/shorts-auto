@@ -27,7 +27,8 @@ Toujours manuel : clic final de publication, couverture, son tendance. Vidéo d'
 
 ## Format « monde visible » (validé par Pierre le 21/12) — FORMAT EN COURS
 - Un décor UNIQUE et spectaculaire par vidéo, qui montre le monde absurde (au lieu de multiplier les décors).
-- Sujet n° 1 dans ce format : « le fil rouge » (script à écrire / valider par Pierre).
+- Sujet n° 1 : « le fil rouge », script VALIDÉ par Pierre le 21/12 → `scripts/brouillons/fil-rouge.md` (branche `mixamo`).
+  Suite : décor des deux falaises + fil animé, images fixes à montrer à Pierre AVANT tout rendu complet, puis JSON.
 - Analyse concurrence du 21/12 (vidéos qui marchent chez les concurrents) :
   - plan 1 = plan LARGE du monde + « Dans cette ville… » en GROS sous-titres (remplace, pour ce format, l'accroche
     « moment le plus fou » et l'interdiction d'ouvrir sur « Dans… » des décisions du 03-05/12) ;
