@@ -4,6 +4,7 @@ Animations Mixamo sur nos personnages (chantier 3).
 Les FBX de Mixamo ne sont PAS dans le dépôt (public) : Pierre les garde ; on n'y met que les
 mouvements déjà transposés sur notre squelette (blender/mixamo/gestes.npz), régénérables par :
   python blender/mixamo.py convertir <dossier des .fbx> [blender/mixamo/gestes.npz]
+  python blender/mixamo.py recaler      (hauteurs au sol seulement, sans les FBX)
 
 Transposition « par directions » (robuste aux poses de repos différentes : Mixamo est en T, nos
 bras pendent le long du corps) : pour chaque os, D(t) = rotation monde de l'os Mixamo à l'image t
@@ -251,8 +252,18 @@ def longueur(anim):
     return len(_charger()[anim]["rot"])
 
 
+def recaler(fichier=FICHIER):
+    """Recalcule seulement la hauteur au sol de chaque geste (après un changement de corps ou de transposition)."""
+    z = np.load(fichier)
+    donnees = {k: z[k] for k in z.files}
+    _caler_sol(donnees)
+    np.savez_compressed(fichier, **donnees)
+
+
 if __name__ == "__main__":
     if len(sys.argv) >= 3 and sys.argv[1] == "convertir":
         convertir(sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else FICHIER)
+    elif len(sys.argv) == 2 and sys.argv[1] == "recaler":
+        recaler()
     else:
         print(__doc__)

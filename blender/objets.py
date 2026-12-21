@@ -30,6 +30,31 @@ def construire(lot, type_, couleur=None, base=None):
         B((0.94, 0.8, 0.18), c=ruban, r=0.03)
         B((0.34, 0.22, 0.14), (-0.16, 0.48, 0), rot=(0, 0, 0.5), c=ruban, r=0.08)
         B((0.34, 0.22, 0.14), (0.16, 0.48, 0), rot=(0, 0, -0.5), c=ruban, r=0.08)
+    elif type_ == "panier":
+        # panier de croissants suspendu à un fil : origine = crochet
+        B((0.07, 0.95, 0.07), (-0.42, -0.5, 0), c="#8b5a33", rot=(0, 0, -0.75), r=0.03)
+        B((0.07, 0.95, 0.07), (0.42, -0.5, 0), c="#8b5a33", rot=(0, 0, 0.75), r=0.03)
+        maille(geo.cylindre(0.95, 0.7, 0.75, 20), T(0, -1.2, 0), matiere("#c48a4c", 0.9))
+        for y in (-0.88, -1.15, -1.42):
+            maille(geo.tore(0.95 - (-0.85 - y) * 0.32, 0.055, 6, 24), T(0, y, 0) @ R(math.pi / 2, 0, 0), matiere("#9a6432", 0.9))
+        for i, (x, z) in enumerate(((-0.45, 0.1), (0.1, 0.42), (0.45, -0.1), (-0.05, -0.4), (0.0, 0.05))):
+            maille(geo.tore(0.24, 0.13, 8, 14, math.pi * 1.2), T(x, -0.72 + 0.05 * (i % 2), z) @ R(1.1, i * 1.3, 0.3), matiere("#e09a3e", 0.6))
+    elif type_ == "linge-tshirt":
+        # linge pendu : origine = fil
+        c = couleur or "#3498db"
+        B((0.95, 1.25, 0.1), (0, -0.7, 0), c=c, r=0.04, rug=0.95)
+        B((0.5, 0.42, 0.1), (-0.62, -0.32, 0), c=c, r=0.04, rot=(0, 0, 0.35), rug=0.95)
+        B((0.5, 0.42, 0.1), (0.62, -0.32, 0), c=c, r=0.04, rot=(0, 0, -0.35), rug=0.95)
+        for x in (-0.35, 0.35):
+            B((0.09, 0.28, 0.16), (x, -0.05, 0), c="#d9a866", r=0.03)
+    elif type_ == "linge-drap":
+        B((1.7, 1.9, 0.07), (0, -1.0, 0), c=couleur or "#fafafa", r=0.03, rug=0.95)
+        for x in (-0.7, 0.7):
+            B((0.09, 0.28, 0.16), (x, -0.05, 0), c="#d9a866", r=0.03)
+    elif type_ == "linge-chaussette":
+        B((0.32, 0.75, 0.12), (0, -0.42, 0), c=couleur or "#f1c40f", r=0.05, rug=0.95)
+        B((0.55, 0.3, 0.12), (0.12, -0.82, 0), c=couleur or "#f1c40f", r=0.06, rug=0.95)
+        B((0.09, 0.28, 0.16), (0, -0.05, 0), c="#d9a866", r=0.03)
     elif type_ == "livre":
         B((0.9, 1.2, 0.22), c=couleur or "#2f6fb5", r=0.03)
         B((0.82, 1.14, 0.18), (0.04, 0, 0), c="#fbf6e9", r=0.02)

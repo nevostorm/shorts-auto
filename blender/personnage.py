@@ -40,12 +40,12 @@ for cote, nom in ((1, "Left"), (-1, "Right")):
     OS.update({
         f"{nom}Shoulder": ("Spine2", (0.55 * cote, 3.88, 0), (x, 3.88, 0), "torse"),
         f"{nom}Arm": (f"{nom}Shoulder", (x, 3.88, 0), (x, 3.08, 0), ("bras", cote)),
-        f"{nom}ForeArm": (f"{nom}Arm", (x, 3.08, 0), (x, 2.31, 0), ("bras", cote)),
-        f"{nom}Hand": (f"{nom}ForeArm", (x, 2.31, 0), (x, 1.89, 0), ("bras", cote)),
+        f"{nom}ForeArm": (f"{nom}Arm", (x, 3.08, 0), (x, 2.31, 0), ("avbras", cote)),
+        f"{nom}Hand": (f"{nom}ForeArm", (x, 2.31, 0), (x, 1.89, 0), ("avbras", cote)),
         f"{nom}UpLeg": ("Hips", (0.5 * cote, 2.05, 0), (0.5 * cote, 1.17, 0), ("jambe", cote)),
-        f"{nom}Leg": (f"{nom}UpLeg", (0.5 * cote, 1.17, 0), (0.5 * cote, 0.28, 0), ("jambe", cote)),
-        f"{nom}Foot": (f"{nom}Leg", (0.5 * cote, 0.28, 0), (0.5 * cote, 0.08, 0.45), ("jambe", cote)),
-        f"{nom}ToeBase": (f"{nom}Foot", (0.5 * cote, 0.08, 0.45), (0.5 * cote, 0.08, 0.66), ("jambe", cote)),
+        f"{nom}Leg": (f"{nom}UpLeg", (0.5 * cote, 1.17, 0), (0.5 * cote, 0.28, 0), ("tibia", cote)),
+        f"{nom}Foot": (f"{nom}Leg", (0.5 * cote, 0.28, 0), (0.5 * cote, 0.08, 0.45), ("tibia", cote)),
+        f"{nom}ToeBase": (f"{nom}Foot", (0.5 * cote, 0.08, 0.45), (0.5 * cote, 0.08, 0.66), ("tibia", cote)),
     })
 COTE_NOM = {1: "Left", -1: "Right"}
 
@@ -62,6 +62,10 @@ def reperes(P, respire=0.0, hoche=0.0, rebond=1.0):
         r[("bras", cote)] = torse @ T(cote * 1.52, 0.86, 0) @ R(0, -cote * dedans, cote * ecart) @ R(-avant, 0, 0)
         r[("bras_avant", cote)] = avant
         r[("jambe", cote)] = base @ T(cote * 0.5, 2.05, 0) @ R(-(P.jambeG if cote == -1 else P.jambeD), 0, 0)
+        # coude (0,8 sous l'épaule) et genou (0,88 sous la hanche) : sans effet pour les gestes à membres droits
+        r[("avbras", cote)] = r[("bras", cote)] @ T(0, -0.8, 0) @ R(-(P.coudeG if cote == -1 else P.coudeD), 0, 0) @ T(0, 0.8, 0)
+        r[("tibia", cote)] = r[("jambe", cote)] @ T(0, -0.88, 0) @ R(P.genouG if cote == -1 else P.genouD, 0, 0) @ T(0, 0.88, 0)
+        r[("bras_avant", cote)] = avant + (P.coudeG if cote == -1 else P.coudeD)
     return r
 
 
@@ -117,8 +121,10 @@ class Personnage:
         for cote in (-1, 1):
             n = COTE_NOM[cote]
             rj = rest[("jambe", cote)]
-            bloc((0.96, 1.78, 0.96), (0, -0.88, 0), bas, lambda V, n=n: [f"{n}UpLeg" if v[1] > 0 else f"{n}Leg" for v in V],
-                 rj, r=0.14, coupes=(-0.012, 0.012))
+            # cuisse et tibia : deux blocs arrondis qui se chevauchent au genou (articulation nette une fois pliée) ;
+            # le second est à peine plus fin (surfaces confondues = taches dans Cycles)
+            bloc((0.96, 1.19, 0.96), (0, -0.585, 0), bas, f"{n}UpLeg", rj, r=0.14)
+            bloc((0.952, 1.19, 0.952), (0, -1.175, 0), bas, f"{n}Leg", rj, r=0.14)
             bloc((1.0, 0.34, 1.16), (0, -1.88, 0.08), chaussures, f"{n}Foot", rj, r=0.13, rug=0.5)
             bloc((1.02, 0.09, 1.18), (0, -2.0, 0.08), "#f2f2f2", f"{n}Foot", rj, r=0.04)
 
@@ -131,11 +137,16 @@ class Personnage:
             n = COTE_NOM[cote]
             rb = rest[("bras", cote)]
             manche = peau if type_haut == "tshirt" else haut
-            bloc((0.94, 1.6, 0.94), (0, -0.78, 0), manche, lambda V, n=n: [f"{n}Arm" if v[1] > -0.02 else f"{n}ForeArm" for v in V],
-                 rb, r=0.14, coupes=(-0.032, -0.008))
+            bloc((0.94, 1.12, 0.94), (0, -0.54, 0), manche, f"{n}Arm", rb, r=0.14)
+            bloc((0.932, 1.1, 0.932), (0, -1.03, 0), manche, f"{n}ForeArm", rb, r=0.14)
             if type_haut == "tshirt":
                 bloc((0.98, 0.6, 0.98), (0, -0.25, 0), haut, f"{n}Arm", rb, r=0.14)
             bloc((0.86, 0.42, 0.86), (0, -1.78, 0), peau, f"{n}Hand", rb, r=0.16)
+            if f"fil-{'D' if cote == 1 else 'G'}" in (t.get("accessoires") or []):
+                # fil rouge noué au poignet : deux tours et un nœud devant
+                for dy, e in ((-1.47, 1.04), (-1.36, 1.02)):
+                    bloc((e, 0.12, e), (0, dy, 0), "#e3202c", f"{n}ForeArm", rb, r=0.055, rug=0.55)
+                bloc((0.26, 0.24, 0.16), (0, -1.42, 0.55), "#e3202c", f"{n}ForeArm", rb, r=0.075, rug=0.55)
 
         # tête : faces avant texturées par le visage
         rh = rest["tete"]
@@ -317,7 +328,10 @@ class Personnage:
             parent = OS[nom][0]
             r0 = self.os_rest[nom]
             u = r0.col[1].to_3d().normalized()
-            c = u.rotation_difference(Vector(dirs[i]))
+            # membres : amenés dans la direction de l'os Mixamo. Tronc, tête et pieds : seul le mouvement compte
+            # (chez Mixamo l'os de la tête penche vers l'avant et celui du pied vers le bas même au repos :
+            # s'aligner dessus faisait piquer du nez et des pieds tous nos personnages, visible de profil)
+            c = u.rotation_difference(Vector(dirs[i])) if nom.startswith(("Left", "Right")) and not nom.endswith(("Foot", "ToeBase")) else Quaternion()
             rot = Quaternion(q[i]) @ c @ r0.to_quaternion()
             if parent is None:
                 tete = r0.translation + Vector(h) * r0.translation.z
@@ -389,6 +403,7 @@ class Personnage:
                 ref = pose_mat[parent] @ self.os_rest[parent].inverted() @ self.os_rest[nom]
                 pb[PX + nom].matrix_basis = ref.inverted() @ pose_mat[nom]
 
+        self.pose_mat = pose_mat
         self._maj_visage(expression, frame, graine, regard, parole)
 
         # objet dans la main droite du code (x > 0, os Left*) ; à deux mains, recentré devant le corps
@@ -409,8 +424,19 @@ class Personnage:
                 P = gestes_parole(pose or pose_de(anim, frame, g), anim, geste_parole, frame, g)
                 rp = reperes(P, respire, hoche, rebond)
                 avant = rp[("bras_avant", 1)]
-                m = racine @ rp[("bras", 1)] @ T(-0.75 if deux else 0, -2.15, 0.25 if deux else 0.15) @ R(avant, 0, 0)
+                m = racine @ rp[("avbras", 1)] @ T(-0.75 if deux else 0, -2.15, 0.25 if deux else 0.15) @ R(avant, 0, 0)
             ob.matrix_world = geo.vers_blender(m)
+
+
+    def point(self, main):
+        """Point d'attache du fil après poser(), repère three du monde : "D" (x > 0) ou "G" = poignet, "M" = entre les paumes."""
+        def os_vers(nom, p):
+            m = geo.CONV_INV @ self.arm.matrix_world @ self.pose_mat[nom] @ self.os_rest[nom].inverted() @ geo.CONV
+            return (m @ Vector((*p, 1))).to_3d()
+        if main == "M":
+            return (os_vers("LeftHand", (1.52, 1.95, 0.1)) + os_vers("RightHand", (-1.52, 1.95, 0.1))) / 2
+        c = 1 if main == "D" else -1
+        return os_vers("LeftForeArm" if c == 1 else "RightForeArm", (c * 1.52, 2.46, 0.55))
 
 
 # gestes Mixamo où l'objet est dans l'autre main (os Right*, x < 0)

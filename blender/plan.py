@@ -30,6 +30,7 @@ import geo
 import rendu
 import decors
 import objets
+import fils
 from geo import T, R, S
 from hasard import random
 from personnage import Personnage
@@ -124,6 +125,16 @@ def camera_a(plan, f, etats, tailles):
     centre = tuple(sum(p[i] for p in positions) / len(positions) for i in range(3)) if positions else (0, 0, 0)
     amp = 0.1 if mvt == "secousse" else 0.25 * max(0, 1 - f / 14) if mvt == "choc" else 0
     tremble = ((random(f"sx{f}") - 0.5) * amp, (random(f"sy{f}") - 0.5) * amp, 0)
+
+    if plan.get("camera"):
+        # caméra libre (décors « monde visible ») : positions et points visés de départ et d'arrivée
+        c = plan["camera"]
+        q = lisse(k)
+        entre = lambda v: v if not isinstance(v[0], list) else [v[0][i] + (v[-1][i] - v[0][i]) * q for i in range(3)]
+        p, v = entre(c["de"]), entre(c["vers"])
+        fv = c.get("fov", 50)
+        fv = fv[0] + (fv[1] - fv[0]) * q if isinstance(fv, list) else fv
+        return tuple(p[i] + tremble[i] for i in range(3)), tuple(v), fv
 
     if plan["cadrage"] == "epaule":
         de = etats.get(plan.get("epauleDe", ""), {}).get("pos", centre)
@@ -238,7 +249,8 @@ class RenduPlan:
         t0 = time.time()
         self.decor = decors.construire(self.plan["decor"], self.scene, col, texte=self.plan.get("texteDecor"),
                                        foule_animee=not reglages.get("foule_figee"),
-                                       n_visage_foule=reglages.get("visage_foule", 256))
+                                       n_visage_foule=reglages.get("visage_foule", 256),
+                                       **(self.plan.get("reglagesDecor") or {}))
         # objets posés dans le décor (plan.objets) : un seul lot statique
         # objets qui se déplacent (deplacement) : un objet Blender chacun, replacé à chaque image
         self.mobiles = []
@@ -259,8 +271,13 @@ class RenduPlan:
             tenue = dict(script["personnages"].get(p["id"], {}))
             if p.get("taille"):
                 tenue["taille"] = p["taille"]  # taille propre à ce plan
+            # bracelet de fil rouge : ajouté au poignet d'où part un fil du plan (ou demandé par "bracelet")
+            liens = {f"fil-{m}" for m in fils.poignets(self.plan.get("fils"), p["id"])} | {f"fil-{m}" for m in p.get("bracelet", "")}
+            if liens:
+                tenue["accessoires"] = list(tenue.get("accessoires") or []) + sorted(liens)
             self.persos[p["id"]] = Personnage(p["id"], tenue, col,
                                               n_visage=reglages.get("visage", 1024))
+        self.fils = [fils.Fil(s, col, self.decor, self.persos) for s in self.plan.get("fils") or []]
         self.cam = rendu.camera(self.scene, (0, 5, 20), (0, 4, 0), fov=50)
         self.cam.data.clip_end = 300
         ech = reglages.get("res", 1.0)
@@ -340,6 +357,8 @@ class RenduPlan:
                                        graine_pose=g_pose, tient=p.get("tient"),
                                        geste_parole=self.parle_lisse(f) if parle else 0,
                                        couleur_objet=p.get("couleurObjet"), opacite=opacite)
+        for fil in self.fils:
+            fil.poser(f, duree)
 
     def rendre(self, f, chemin):
         self.poser(f)

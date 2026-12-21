@@ -1,0 +1,1545 @@
+{
+ "titre": "controle",
+ "personnages": {
+  "heros": {
+   "peau": "#eab892",
+   "haut": "#348ed7",
+   "typeHaut": "sweat",
+   "bas": "#23283c",
+   "cheveux": "#5a3a22",
+   "coiffure": "boucles"
+  },
+  "sarah": {
+   "peau": "#f0c9a8",
+   "haut": "#9b59b6",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#a0442b",
+   "coiffure": "longue"
+  },
+  "hugo": {
+   "peau": "#f6d2b8",
+   "haut": "#e74c3c",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#e2c27a",
+   "coiffure": "boucles"
+  },
+  "kevin": {
+   "peau": "#f0c9a8",
+   "haut": "#2ecc71",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#3b2a1a",
+   "coiffure": "courte",
+   "accessoires": [
+    "casquette"
+   ]
+  },
+  "maire": {
+   "peau": "#e8b996",
+   "haut": "#2c3e50",
+   "typeHaut": "costume",
+   "bas": "#2c3e50",
+   "cheveux": "#9a9a9a",
+   "coiffure": "courte",
+   "accessoires": [
+    "echarpe-maire",
+    "moustache"
+   ]
+  },
+  "boulangere": {
+   "peau": "#d9a27c",
+   "haut": "#fafafa",
+   "typeHaut": "chemise",
+   "bas": "#8a2d45",
+   "cheveux": "#7a4a26",
+   "coiffure": "chignon"
+  },
+  "ines": {
+   "peau": "#b97a56",
+   "haut": "#f39c12",
+   "typeHaut": "sweat",
+   "bas": "#34495e",
+   "cheveux": "#1a1a1a",
+   "coiffure": "chignon"
+  },
+  "h0": {
+   "peau": "#f6d2b8",
+   "haut": "#2ecc71",
+   "typeHaut": "chemise",
+   "bas": "#1f4f7a",
+   "cheveux": "#c9a15a",
+   "coiffure": "boucles",
+   "accessoires": [
+    "casquette"
+   ]
+  },
+  "h1": {
+   "peau": "#8d5a3b",
+   "haut": "#f1c40f",
+   "typeHaut": "sweat",
+   "bas": "#1f4f7a",
+   "cheveux": "#1a1a1a",
+   "coiffure": "longue",
+   "accessoires": []
+  },
+  "h2": {
+   "peau": "#8d5a3b",
+   "haut": "#1abc9c",
+   "typeHaut": "sweat",
+   "bas": "#23283c",
+   "cheveux": "#e2c27a",
+   "coiffure": "chignon",
+   "accessoires": []
+  },
+  "h3": {
+   "peau": "#f6d2b8",
+   "haut": "#ff7fa8",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#c9a15a",
+   "coiffure": "courte",
+   "accessoires": []
+  },
+  "h4": {
+   "peau": "#d9a27c",
+   "haut": "#f1c40f",
+   "typeHaut": "chemise",
+   "bas": "#5d6d7e",
+   "cheveux": "#a0442b",
+   "coiffure": "longue",
+   "accessoires": []
+  },
+  "h5": {
+   "peau": "#6b4430",
+   "haut": "#9b59b6",
+   "typeHaut": "sweat",
+   "bas": "#2c3e50",
+   "cheveux": "#1a1a1a",
+   "coiffure": "courte",
+   "accessoires": []
+  },
+  "h6": {
+   "peau": "#b97a56",
+   "haut": "#e67e22",
+   "typeHaut": "chemise",
+   "bas": "#3b3b3b",
+   "cheveux": "#2a1c14",
+   "coiffure": "chignon",
+   "accessoires": []
+  },
+  "h7": {
+   "peau": "#8d5a3b",
+   "haut": "#e67e22",
+   "typeHaut": "chemise",
+   "bas": "#23283c",
+   "cheveux": "#2a1c14",
+   "coiffure": "courte",
+   "accessoires": []
+  },
+  "h8": {
+   "peau": "#d9a27c",
+   "haut": "#34495e",
+   "typeHaut": "tshirt",
+   "bas": "#5d6d7e",
+   "cheveux": "#c9a15a",
+   "coiffure": "courte",
+   "accessoires": [
+    "lunettes"
+   ]
+  },
+  "h9": {
+   "peau": "#d9a27c",
+   "haut": "#ecf0f1",
+   "typeHaut": "chemise",
+   "bas": "#2c3e50",
+   "cheveux": "#4a2f1d",
+   "coiffure": "boucles",
+   "accessoires": []
+  },
+  "h10": {
+   "peau": "#f6d2b8",
+   "haut": "#1abc9c",
+   "typeHaut": "tshirt",
+   "bas": "#7b5e3b",
+   "cheveux": "#1a1a1a",
+   "coiffure": "courte",
+   "accessoires": []
+  },
+  "h11": {
+   "peau": "#6b4430",
+   "haut": "#9b59b6",
+   "typeHaut": "tshirt",
+   "bas": "#3b3b3b",
+   "cheveux": "#7a4a26",
+   "coiffure": "courte",
+   "accessoires": []
+  },
+  "h12": {
+   "peau": "#d9a27c",
+   "haut": "#9b59b6",
+   "typeHaut": "chemise",
+   "bas": "#3b3b3b",
+   "cheveux": "#1a1a1a",
+   "coiffure": "longue",
+   "accessoires": [
+    "lunettes"
+   ]
+  },
+  "h13": {
+   "peau": "#f6d2b8",
+   "haut": "#e67e22",
+   "typeHaut": "sweat",
+   "bas": "#2c3e50",
+   "cheveux": "#7a4a26",
+   "coiffure": "courte",
+   "accessoires": []
+  },
+  "h14": {
+   "peau": "#8d5a3b",
+   "haut": "#3498db",
+   "typeHaut": "sweat",
+   "bas": "#7b5e3b",
+   "cheveux": "#e2c27a",
+   "coiffure": "longue",
+   "accessoires": []
+  },
+  "h15": {
+   "peau": "#d9a27c",
+   "haut": "#34495e",
+   "typeHaut": "sweat",
+   "bas": "#5d6d7e",
+   "cheveux": "#a0442b",
+   "coiffure": "chignon",
+   "accessoires": [
+    "casquette"
+   ]
+  },
+  "h16": {
+   "peau": "#eab892",
+   "haut": "#9b59b6",
+   "typeHaut": "tshirt",
+   "bas": "#5d6d7e",
+   "cheveux": "#c9a15a",
+   "coiffure": "courte",
+   "accessoires": [
+    "lunettes"
+   ]
+  },
+  "h17": {
+   "peau": "#eab892",
+   "haut": "#1abc9c",
+   "typeHaut": "tshirt",
+   "bas": "#1f4f7a",
+   "cheveux": "#c9a15a",
+   "coiffure": "longue",
+   "accessoires": []
+  },
+  "h18": {
+   "peau": "#b97a56",
+   "haut": "#ecf0f1",
+   "typeHaut": "sweat",
+   "bas": "#2c3e50",
+   "cheveux": "#a0442b",
+   "coiffure": "boucles",
+   "accessoires": []
+  },
+  "h19": {
+   "peau": "#6b4430",
+   "haut": "#ff7fa8",
+   "typeHaut": "sweat",
+   "bas": "#3b3b3b",
+   "cheveux": "#e2c27a",
+   "coiffure": "courte",
+   "accessoires": [
+    "casquette"
+   ]
+  },
+  "h20": {
+   "peau": "#f6d2b8",
+   "haut": "#34495e",
+   "typeHaut": "tshirt",
+   "bas": "#3b3b3b",
+   "cheveux": "#4a2f1d",
+   "coiffure": "courte",
+   "accessoires": []
+  },
+  "h21": {
+   "peau": "#8d5a3b",
+   "haut": "#e74c3c",
+   "typeHaut": "tshirt",
+   "bas": "#3b3b3b",
+   "cheveux": "#4a2f1d",
+   "coiffure": "courte",
+   "accessoires": []
+  },
+  "h22": {
+   "peau": "#d9a27c",
+   "haut": "#34495e",
+   "typeHaut": "chemise",
+   "bas": "#5d6d7e",
+   "cheveux": "#e2c27a",
+   "coiffure": "chignon",
+   "accessoires": [
+    "lunettes"
+   ]
+  },
+  "h23": {
+   "peau": "#6b4430",
+   "haut": "#34495e",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#c9a15a",
+   "coiffure": "longue",
+   "accessoires": []
+  },
+  "h24": {
+   "peau": "#eab892",
+   "haut": "#34495e",
+   "typeHaut": "tshirt",
+   "bas": "#5d6d7e",
+   "cheveux": "#a0442b",
+   "coiffure": "courte",
+   "accessoires": []
+  },
+  "h25": {
+   "peau": "#d9a27c",
+   "haut": "#f1c40f",
+   "typeHaut": "sweat",
+   "bas": "#23283c",
+   "cheveux": "#4a2f1d",
+   "coiffure": "longue",
+   "accessoires": []
+  },
+  "h26": {
+   "peau": "#8d5a3b",
+   "haut": "#e67e22",
+   "typeHaut": "sweat",
+   "bas": "#23283c",
+   "cheveux": "#a0442b",
+   "coiffure": "boucles",
+   "accessoires": []
+  },
+  "h27": {
+   "peau": "#8d5a3b",
+   "haut": "#34495e",
+   "typeHaut": "tshirt",
+   "bas": "#3b3b3b",
+   "cheveux": "#a0442b",
+   "coiffure": "courte",
+   "accessoires": []
+  },
+  "h28": {
+   "peau": "#8d5a3b",
+   "haut": "#34495e",
+   "typeHaut": "sweat",
+   "bas": "#5d6d7e",
+   "cheveux": "#2a1c14",
+   "coiffure": "longue",
+   "accessoires": []
+  },
+  "h29": {
+   "peau": "#f6d2b8",
+   "haut": "#ecf0f1",
+   "typeHaut": "tshirt",
+   "bas": "#23283c",
+   "cheveux": "#c9a15a",
+   "coiffure": "boucles",
+   "accessoires": []
+  },
+  "h30": {
+   "peau": "#eab892",
+   "haut": "#34495e",
+   "typeHaut": "tshirt",
+   "bas": "#23283c",
+   "cheveux": "#2a1c14",
+   "coiffure": "boucles",
+   "accessoires": [
+    "lunettes"
+   ]
+  },
+  "h31": {
+   "peau": "#b97a56",
+   "haut": "#e74c3c",
+   "typeHaut": "chemise",
+   "bas": "#7b5e3b",
+   "cheveux": "#c9a15a",
+   "coiffure": "chignon",
+   "accessoires": []
+  },
+  "h32": {
+   "peau": "#8d5a3b",
+   "haut": "#1abc9c",
+   "typeHaut": "tshirt",
+   "bas": "#3b3b3b",
+   "cheveux": "#e2c27a",
+   "coiffure": "longue",
+   "accessoires": []
+  },
+  "h33": {
+   "peau": "#b97a56",
+   "haut": "#1abc9c",
+   "typeHaut": "tshirt",
+   "bas": "#1f4f7a",
+   "cheveux": "#a0442b",
+   "coiffure": "boucles",
+   "accessoires": []
+  },
+  "h34": {
+   "peau": "#b97a56",
+   "haut": "#e74c3c",
+   "typeHaut": "tshirt",
+   "bas": "#3b3b3b",
+   "cheveux": "#4a2f1d",
+   "coiffure": "chignon",
+   "accessoires": []
+  },
+  "h35": {
+   "peau": "#8d5a3b",
+   "haut": "#34495e",
+   "typeHaut": "tshirt",
+   "bas": "#5d6d7e",
+   "cheveux": "#2a1c14",
+   "coiffure": "longue",
+   "accessoires": []
+  },
+  "h36": {
+   "peau": "#8d5a3b",
+   "haut": "#2ecc71",
+   "typeHaut": "tshirt",
+   "bas": "#3b3b3b",
+   "cheveux": "#c9a15a",
+   "coiffure": "chignon",
+   "accessoires": []
+  },
+  "h37": {
+   "peau": "#eab892",
+   "haut": "#3498db",
+   "typeHaut": "tshirt",
+   "bas": "#5d6d7e",
+   "cheveux": "#4a2f1d",
+   "coiffure": "longue",
+   "accessoires": []
+  },
+  "h38": {
+   "peau": "#f6d2b8",
+   "haut": "#1abc9c",
+   "typeHaut": "chemise",
+   "bas": "#2c3e50",
+   "cheveux": "#e2c27a",
+   "coiffure": "chignon",
+   "accessoires": []
+  },
+  "h39": {
+   "peau": "#b97a56",
+   "haut": "#ff7fa8",
+   "typeHaut": "sweat",
+   "bas": "#23283c",
+   "cheveux": "#c9a15a",
+   "coiffure": "boucles",
+   "accessoires": [
+    "lunettes"
+   ]
+  }
+ },
+ "plans": [
+  {
+   "nom": "01-monde",
+   "texte": "Dans cette ville, un fil rouge te relie à la personne que tu vas aimer.",
+   "decor": "falaises",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0,
+      25,
+      54
+     ],
+     [
+      0,
+      19,
+      44
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      0,
+      -8
+     ],
+     [
+      0,
+      -2,
+      -12
+     ]
+    ],
+    "fov": 64
+   },
+   "personnages": [],
+   "fils": [],
+   "reglagesDecor": {
+    "fil_kevin": true,
+    "habitants": 34,
+    "zone_libre": null,
+    "zone_fils": [
+     26,
+     60
+    ]
+   }
+  },
+  {
+   "nom": "04-panier",
+   "texte": "La boulangère livre ses croissants par-dessus le Grand Vide.",
+   "decor": "falaises",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -17.5,
+      7,
+      12
+     ],
+     [
+      -15.5,
+      6.6,
+      11
+     ]
+    ],
+    "vers": [
+     [
+      -5,
+      2.4,
+      -4
+     ],
+     [
+      -3,
+      2.4,
+      -4
+     ]
+    ],
+    "fov": 58
+   },
+   "personnages": [
+    {
+     "id": "boulangere",
+     "position": [
+      -11,
+      0,
+      0
+     ],
+     "rotationY": 62,
+     "anim": "salut",
+     "expression": "content"
+    }
+   ],
+   "fils": [
+    {
+     "chemin": [
+      "boulangere:G",
+      [
+       11,
+       5.5,
+       -9
+      ]
+     ],
+     "tension": 0.93,
+     "porte": [
+      {
+       "type": "panier",
+       "u": [
+        0.05,
+        0.75
+       ]
+      }
+     ]
+    }
+   ],
+   "reglagesDecor": {}
+  },
+  {
+   "nom": "08-en-bas",
+   "texte": "Tout droit. Dans le brouillard.",
+   "decor": "falaises",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -3.4,
+      9.5,
+      5.5
+     ],
+     [
+      -3.0,
+      10.5,
+      4.8
+     ]
+    ],
+    "vers": [
+     [
+      -9.6,
+      -1,
+      -1.0
+     ],
+     [
+      -8.4,
+      -5,
+      -1.4
+     ]
+    ],
+    "fov": 72
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -10.3,
+      0,
+      0
+     ],
+     "rotationY": 60,
+     "anim": "regarde-bas",
+     "expression": "choque"
+    }
+   ],
+   "fils": [
+    {
+     "chemin": [
+      "heros:D",
+      [
+       -8.7,
+       0.12,
+       -1.0
+      ],
+      [
+       -7.2,
+       -2.5,
+       -1.0
+      ],
+      [
+       -7.2,
+       -46,
+       -1.0
+      ]
+     ],
+     "tension": 0.97
+    }
+   ],
+   "reglagesDecor": {}
+  },
+  {
+   "nom": "14-nuit",
+   "texte": "Mais ce soir-là, le fil a bougé.",
+   "decor": "falaises-nuit",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      1.5,
+      5,
+      11
+     ],
+     [
+      0,
+      4.6,
+      10
+     ]
+    ],
+    "vers": [
+     [
+      -10,
+      2.0,
+      -1
+     ],
+     [
+      -9.6,
+      1.8,
+      -1
+     ]
+    ],
+    "fov": 52
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -9.2,
+      0,
+      0
+     ],
+     "rotationY": 72,
+     "anim": "assis-bord",
+     "expression": "surpris"
+    }
+   ],
+   "fils": [
+    {
+     "chemin": [
+      "heros:D",
+      [
+       -6.9,
+       -3,
+       -1.6
+      ],
+      [
+       -6.9,
+       -46,
+       -1.6
+      ]
+     ],
+     "tension": 0.95,
+     "coups": [
+      1.0,
+      1.7,
+      2.4
+     ]
+    }
+   ],
+   "reglagesDecor": {}
+  },
+  {
+   "nom": "25-file",
+   "texte": "La boulangère, le maire, toute la rue est venue.",
+   "decor": "falaises",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -2,
+      6.5,
+      13
+     ],
+     [
+      -4,
+      6.6,
+      15
+     ]
+    ],
+    "vers": [
+     [
+      -14,
+      2.0,
+      -0.5
+     ],
+     [
+      -15,
+      2.0,
+      -0.5
+     ]
+    ],
+    "fov": 60
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -11,
+      0,
+      0
+     ],
+     "rotationY": 90,
+     "anim": "tire",
+     "expression": "peur"
+    },
+    {
+     "id": "hugo",
+     "position": [
+      -13.7,
+      0,
+      0
+     ],
+     "rotationY": 90,
+     "anim": "tire",
+     "expression": "colere"
+    },
+    {
+     "id": "boulangere",
+     "position": [
+      -16.4,
+      0,
+      0
+     ],
+     "rotationY": 90,
+     "anim": "tire",
+     "expression": "colere"
+    },
+    {
+     "id": "maire",
+     "position": [
+      -19.1,
+      0,
+      0
+     ],
+     "rotationY": 90,
+     "anim": "tire",
+     "expression": "peur"
+    },
+    {
+     "id": "h0",
+     "position": [
+      -21.8,
+      0,
+      0
+     ],
+     "rotationY": 90,
+     "anim": "tire",
+     "expression": "colere"
+    },
+    {
+     "id": "kevin",
+     "position": [
+      -11.7,
+      0,
+      -6.8
+     ],
+     "rotationY": 30,
+     "anim": "main-poche",
+     "expression": "gene"
+    }
+   ],
+   "fils": [
+    {
+     "chemin": [
+      "h0:M",
+      "maire:M",
+      "boulangere:M",
+      "hugo:M",
+      "heros:M",
+      [
+       -8.7,
+       0.12,
+       0
+      ],
+      [
+       -7.65,
+       -2.5,
+       0
+      ],
+      [
+       -7.65,
+       -46,
+       0
+      ]
+     ],
+     "tension": 1,
+     "tremble": 0.03
+    }
+   ],
+   "reglagesDecor": {}
+  },
+  {
+   "nom": "35-sarah",
+   "texte": "Tu en as mis, du temps !",
+   "decor": "falaises",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -17.5,
+      5.6,
+      5
+     ],
+     [
+      -16.2,
+      5.2,
+      4
+     ]
+    ],
+    "vers": [
+     [
+      -8.6,
+      1.0,
+      -0.5
+     ],
+     [
+      -8.6,
+      1.2,
+      -0.5
+     ]
+    ],
+    "fov": 48
+   },
+   "personnages": [
+    {
+     "id": "sarah",
+     "position": [
+      -8.15,
+      -3.5,
+      0
+     ],
+     "rotationY": -78,
+     "anim": "agrippe",
+     "expression": "fier"
+    },
+    {
+     "id": "heros",
+     "position": [
+      -13.4,
+      0,
+      -3.2
+     ],
+     "rotationY": 60,
+     "anim": "tire",
+     "expression": "choque"
+    }
+   ],
+   "fils": [
+    {
+     "chemin": [
+      "heros:M",
+      [
+       -8.7,
+       0.12,
+       -1.5
+      ],
+      [
+       -7.65,
+       -2.5,
+       -1.5
+      ],
+      [
+       -7.65,
+       -46,
+       -1.5
+      ]
+     ],
+     "tension": 0.8
+    }
+   ],
+   "reglagesDecor": {}
+  },
+  {
+   "nom": "36-toute-une-ville",
+   "texte": "Et derrière Sarah, accrochée à nos fils, il y avait toute une ville.",
+   "decor": "falaises",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      2,
+      7,
+      12
+     ],
+     [
+      5.5,
+      9.5,
+      16
+     ]
+    ],
+    "vers": [
+     [
+      -8.5,
+      -5,
+      -3
+     ],
+     [
+      -7.5,
+      -5.5,
+      -4
+     ]
+    ],
+    "fov": 68
+   },
+   "personnages": [
+    {
+     "id": "sarah",
+     "position": [
+      -10.6,
+      0,
+      3.2
+     ],
+     "rotationY": 70,
+     "anim": "salut",
+     "expression": "content",
+     "bracelet": "G"
+    },
+    {
+     "id": "heros",
+     "position": [
+      -13,
+      0,
+      -0.5
+     ],
+     "rotationY": 90,
+     "anim": "tire",
+     "expression": "choque"
+    },
+    {
+     "id": "hugo",
+     "position": [
+      -15.7,
+      0,
+      -0.5
+     ],
+     "rotationY": 90,
+     "anim": "tire",
+     "expression": "surpris"
+    },
+    {
+     "id": "kevin",
+     "position": [
+      -13,
+      0,
+      -9
+     ],
+     "rotationY": 90,
+     "anim": "tire",
+     "expression": "choque"
+    },
+    {
+     "id": "maire",
+     "position": [
+      -15.7,
+      0,
+      -9
+     ],
+     "rotationY": 90,
+     "anim": "tire",
+     "expression": "choque"
+    },
+    {
+     "id": "h4",
+     "position": [
+      -7.4,
+      -7.2,
+      -1.45
+     ],
+     "rotationY": 40,
+     "anim": "grimpe",
+     "expression": "content"
+    },
+    {
+     "id": "h5",
+     "position": [
+      -5.550000000000001,
+      -10.1,
+      -1.45
+     ],
+     "rotationY": 40,
+     "anim": "grimpe-coucou",
+     "expression": "rire"
+    },
+    {
+     "id": "h6",
+     "position": [
+      -7.4,
+      -13.0,
+      -1.45
+     ],
+     "rotationY": 40,
+     "anim": "grimpe",
+     "expression": "surpris"
+    },
+    {
+     "id": "h7",
+     "position": [
+      -5.550000000000001,
+      -15.899999999999999,
+      -1.45
+     ],
+     "rotationY": 40,
+     "anim": "grimpe-coucou",
+     "expression": "rire"
+    },
+    {
+     "id": "h8",
+     "position": [
+      -7.4,
+      -18.8,
+      -1.45
+     ],
+     "rotationY": 40,
+     "anim": "grimpe",
+     "expression": "fier"
+    },
+    {
+     "id": "h9",
+     "position": [
+      -5.550000000000001,
+      -21.7,
+      -1.45
+     ],
+     "rotationY": 40,
+     "anim": "grimpe-coucou",
+     "expression": "content"
+    },
+    {
+     "id": "h10",
+     "position": [
+      -7.4,
+      -24.599999999999998,
+      -1.45
+     ],
+     "rotationY": 40,
+     "anim": "grimpe",
+     "expression": "content"
+    },
+    {
+     "id": "h11",
+     "position": [
+      -5.550000000000001,
+      -27.5,
+      -1.45
+     ],
+     "rotationY": 40,
+     "anim": "grimpe-coucou",
+     "expression": "rire"
+    },
+    {
+     "id": "h12",
+     "position": [
+      -7.4,
+      -30.4,
+      -1.45
+     ],
+     "rotationY": 40,
+     "anim": "grimpe",
+     "expression": "surpris"
+    },
+    {
+     "id": "h13",
+     "position": [
+      -5.550000000000001,
+      -33.3,
+      -1.45
+     ],
+     "rotationY": 40,
+     "anim": "grimpe-coucou",
+     "expression": "rire"
+    },
+    {
+     "id": "h14",
+     "position": [
+      -7.4,
+      -36.2,
+      -1.45
+     ],
+     "rotationY": 40,
+     "anim": "grimpe",
+     "expression": "fier"
+    },
+    {
+     "id": "h15",
+     "position": [
+      -5.550000000000001,
+      -39.1,
+      -1.45
+     ],
+     "rotationY": 40,
+     "anim": "grimpe-coucou",
+     "expression": "content"
+    },
+    {
+     "id": "h16",
+     "position": [
+      -7.4,
+      -42.0,
+      -1.45
+     ],
+     "rotationY": 40,
+     "anim": "grimpe",
+     "expression": "content"
+    },
+    {
+     "id": "h17",
+     "position": [
+      -5.550000000000001,
+      -44.9,
+      -1.45
+     ],
+     "rotationY": 40,
+     "anim": "grimpe-coucou",
+     "expression": "rire"
+    },
+    {
+     "id": "h18",
+     "position": [
+      -7.4,
+      -8.5,
+      -9.95
+     ],
+     "rotationY": 40,
+     "anim": "grimpe",
+     "expression": "content"
+    },
+    {
+     "id": "h19",
+     "position": [
+      -5.550000000000001,
+      -11.4,
+      -9.95
+     ],
+     "rotationY": 40,
+     "anim": "grimpe-coucou",
+     "expression": "rire"
+    },
+    {
+     "id": "h20",
+     "position": [
+      -7.4,
+      -14.3,
+      -9.95
+     ],
+     "rotationY": 40,
+     "anim": "grimpe",
+     "expression": "surpris"
+    },
+    {
+     "id": "h21",
+     "position": [
+      -5.550000000000001,
+      -17.2,
+      -9.95
+     ],
+     "rotationY": 40,
+     "anim": "grimpe-coucou",
+     "expression": "rire"
+    },
+    {
+     "id": "h22",
+     "position": [
+      -7.4,
+      -20.1,
+      -9.95
+     ],
+     "rotationY": 40,
+     "anim": "grimpe",
+     "expression": "fier"
+    },
+    {
+     "id": "h23",
+     "position": [
+      -5.550000000000001,
+      -23.0,
+      -9.95
+     ],
+     "rotationY": 40,
+     "anim": "grimpe-coucou",
+     "expression": "content"
+    },
+    {
+     "id": "h24",
+     "position": [
+      -7.4,
+      -25.9,
+      -9.95
+     ],
+     "rotationY": 40,
+     "anim": "grimpe",
+     "expression": "content"
+    },
+    {
+     "id": "h25",
+     "position": [
+      -5.550000000000001,
+      -28.8,
+      -9.95
+     ],
+     "rotationY": 40,
+     "anim": "grimpe-coucou",
+     "expression": "rire"
+    },
+    {
+     "id": "h26",
+     "position": [
+      -7.4,
+      -31.7,
+      -9.95
+     ],
+     "rotationY": 40,
+     "anim": "grimpe",
+     "expression": "surpris"
+    },
+    {
+     "id": "h27",
+     "position": [
+      -5.550000000000001,
+      -34.599999999999994,
+      -9.95
+     ],
+     "rotationY": 40,
+     "anim": "grimpe-coucou",
+     "expression": "rire"
+    },
+    {
+     "id": "h28",
+     "position": [
+      -7.4,
+      -37.5,
+      -9.95
+     ],
+     "rotationY": 40,
+     "anim": "grimpe",
+     "expression": "fier"
+    },
+    {
+     "id": "h29",
+     "position": [
+      -5.550000000000001,
+      -40.4,
+      -9.95
+     ],
+     "rotationY": 40,
+     "anim": "grimpe-coucou",
+     "expression": "content"
+    },
+    {
+     "id": "h30",
+     "position": [
+      -7.4,
+      -43.3,
+      -9.95
+     ],
+     "rotationY": 40,
+     "anim": "grimpe",
+     "expression": "content"
+    },
+    {
+     "id": "h31",
+     "position": [
+      -5.550000000000001,
+      -46.199999999999996,
+      -9.95
+     ],
+     "rotationY": 40,
+     "anim": "grimpe-coucou",
+     "expression": "rire"
+    }
+   ],
+   "fils": [
+    {
+     "chemin": [
+      "hugo:M",
+      "heros:M",
+      [
+       -8.7,
+       0.12,
+       -0.5
+      ],
+      [
+       -6.7,
+       -2.5,
+       -0.5
+      ],
+      [
+       -6.7,
+       -46,
+       -0.5
+      ]
+     ],
+     "tension": 1
+    },
+    {
+     "chemin": [
+      "maire:M",
+      "kevin:M",
+      [
+       -8.7,
+       0.12,
+       -9
+      ],
+      [
+       -6.7,
+       -2.5,
+       -9
+      ],
+      [
+       -6.7,
+       -46,
+       -9
+      ]
+     ],
+     "tension": 1
+    }
+   ],
+   "reglagesDecor": {
+    "zone_fils": [
+     -24,
+     60
+    ]
+   }
+  },
+  {
+   "nom": "fil-tendu",
+   "texte": "un deux trois quatre",
+   "decor": "falaises",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     -8.5,
+     4.8,
+     10.5
+    ],
+    "vers": [
+     -12,
+     2.2,
+     0
+    ],
+    "fov": 52
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -14.6,
+      0,
+      0
+     ],
+     "rotationY": 62,
+     "anim": "idle",
+     "expression": "surpris"
+    }
+   ],
+   "fils": [
+    {
+     "chemin": [
+      "heros:D",
+      [
+       -8.7,
+       0.12,
+       -0.4
+      ],
+      [
+       -7.65,
+       -2.5,
+       -0.4
+      ],
+      [
+       -7.65,
+       -46,
+       -0.4
+      ]
+     ],
+     "tension": 1,
+     "tremble": 0.05
+    }
+   ],
+   "reglagesDecor": {}
+  },
+  {
+   "nom": "fil-mou",
+   "texte": "un deux trois quatre",
+   "decor": "falaises",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     -8.5,
+     4.8,
+     10.5
+    ],
+    "vers": [
+     -12,
+     2.2,
+     0
+    ],
+    "fov": 52
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -14.6,
+      0,
+      0
+     ],
+     "rotationY": 62,
+     "anim": "idle",
+     "expression": "surpris"
+    }
+   ],
+   "fils": [
+    {
+     "chemin": [
+      "heros:D",
+      [
+       -8.7,
+       0.12,
+       -0.4
+      ],
+      [
+       -7.65,
+       -2.5,
+       -0.4
+      ],
+      [
+       -7.65,
+       -46,
+       -0.4
+      ]
+     ],
+     "tension": 0.25
+    }
+   ],
+   "reglagesDecor": {}
+  },
+  {
+   "nom": "fil-coup",
+   "texte": "un deux trois quatre",
+   "decor": "falaises",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     -8.5,
+     4.8,
+     10.5
+    ],
+    "vers": [
+     -12,
+     2.2,
+     0
+    ],
+    "fov": 52
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -14.6,
+      0,
+      0
+     ],
+     "rotationY": 62,
+     "anim": "idle",
+     "expression": "surpris"
+    }
+   ],
+   "fils": [
+    {
+     "chemin": [
+      "heros:D",
+      [
+       -8.7,
+       0.12,
+       -0.4
+      ],
+      [
+       -7.65,
+       -2.5,
+       -0.4
+      ],
+      [
+       -7.65,
+       -46,
+       -0.4
+      ]
+     ],
+     "tension": 0.95,
+     "coups": [
+      0.75
+     ]
+    }
+   ],
+   "reglagesDecor": {}
+  }
+ ]
+}

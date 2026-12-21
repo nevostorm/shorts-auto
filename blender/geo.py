@@ -78,13 +78,14 @@ def matiere(c, rugosite=0.75, metal=0.0, emission=None, force_emission=0.0, basi
     return m
 
 
-_BROUILLARD = {"couleur": "#ffffff", "pres": 1e8, "loin": 2e8}
+_BROUILLARD = {"couleur": "#ffffff", "pres": 1e8, "loin": 2e8, "haut": -1e8, "bas": -2e8}
 
 
-def regler_brouillard(couleur, pres, loin):
+def regler_brouillard(couleur, pres, loin, haut=-1e8, bas=-2e8):
     """Brouillard linéaire de three.js (THREE.Fog) : smoothstep(pres, loin, profondeur vue), vu par la caméra
-    seulement. Réglé par le décor ; vaut pour toutes les matières (groupe de nœuds partagé)."""
-    _BROUILLARD.update(couleur=couleur, pres=pres, loin=loin)
+    seulement. Réglé par le décor ; vaut pour toutes les matières (groupe de nœuds partagé).
+    `haut` / `bas` : brume d'altitude (décor des falaises) ; nulle au-dessus de y = haut, totale sous y = bas."""
+    _BROUILLARD.update(couleur=couleur, pres=pres, loin=loin, haut=haut, bas=bas)
     g = bpy.data.node_groups.get("brouillard")
     if g:
         _regler_groupe(g)
@@ -94,6 +95,8 @@ def _regler_groupe(g):
     g.nodes["couleur"].outputs[0].default_value = (*lineaire(_BROUILLARD["couleur"]), 1)
     g.nodes["profondeur"].inputs["From Min"].default_value = _BROUILLARD["pres"]
     g.nodes["profondeur"].inputs["From Max"].default_value = _BROUILLARD["loin"]
+    g.nodes["altitude"].inputs["From Min"].default_value = -_BROUILLARD["haut"]
+    g.nodes["altitude"].inputs["From Max"].default_value = -_BROUILLARD["bas"]
 
 
 def _groupe_brouillard():
@@ -118,7 +121,22 @@ def _groupe_brouillard():
     em = n.new("ShaderNodeEmission")
     mix = n.new("ShaderNodeMixShader")
     g.links.new(cam.outputs["View Z Depth"], mr.inputs["Value"])
-    g.links.new(mr.outputs["Result"], mul.inputs[0])
+    pos = n.new("ShaderNodeNewGeometry")
+    sep = n.new("ShaderNodeSeparateXYZ")
+    neg = n.new("ShaderNodeMath")
+    neg.operation = "MULTIPLY"
+    neg.inputs[1].default_value = -1.0
+    alt = n.new("ShaderNodeMapRange")
+    alt.name = "altitude"
+    alt.interpolation_type = "SMOOTHSTEP"
+    maxi = n.new("ShaderNodeMath")
+    maxi.operation = "MAXIMUM"
+    g.links.new(pos.outputs["Position"], sep.inputs[0])
+    g.links.new(sep.outputs["Z"], neg.inputs[0])
+    g.links.new(neg.outputs[0], alt.inputs["Value"])
+    g.links.new(mr.outputs["Result"], maxi.inputs[0])
+    g.links.new(alt.outputs["Result"], maxi.inputs[1])
+    g.links.new(maxi.outputs[0], mul.inputs[0])
     g.links.new(lp.outputs["Is Camera Ray"], mul.inputs[1])
     g.links.new(coul.outputs[0], em.inputs["Color"])
     g.links.new(mul.outputs[0], mix.inputs["Fac"])

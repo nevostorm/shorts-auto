@@ -23,6 +23,10 @@ class Pose:
     couche: float = 0.0
     avance: float = 0.0
     roulis: float = 0.0  # bascule latérale du corps (report du poids d'une jambe sur l'autre)
+    coudeG: float = 0.0  # flexion du coude (> 0 : l'avant-bras monte vers l'avant)
+    coudeD: float = 0.0
+    genouG: float = 0.0  # flexion du genou (> 0 : le pied part vers l'arrière)
+    genouD: float = 0.0
 
 
 BASE = Pose()
@@ -49,7 +53,7 @@ GESTES = [
 
 # gestes figés : on leur ajoute un peu de vie (respiration des bras, report du poids, regard)
 CYCLIQUES = {"idle", "marche", "court", "victoire", "salut", "applaudit", "moque", "lance", "danse", "tremble", "saute",
-             "tombe", "allonge", "essouffle"}
+             "tombe", "allonge", "essouffle", "tire", "grimpe", "grimpe-coucou", "agrippe"}
 
 
 def pose_de(anim, f, g=0):
@@ -158,6 +162,40 @@ def _pose_brute(anim, f, g):
         return p(brasG=(0.9 + s(1.7, 0.08), 0, 0.6), brasD=(0.9 + s(1.7, 0.08, 1), 0, 0.6), tete=(0, 0, s(1.3, 0.04)), buste=(0.05, 0))
     if anim == "saute":
         return p(y=abs(s(0.17, 0.75)), brasG=(0.4, 0.5 + s(0.17, 0.3)), brasD=(0.4, 0.5 + s(0.17, 0.3)), jambeG=s(0.17, 0.2), jambeD=-s(0.17, 0.2))
+    # --- fil rouge (21/12) : gestes sans animation Mixamo, coudes et genoux pliés
+    if anim == "tire":
+        # tire sur le fil, face au Vide, penché en arrière : effort en deux temps (on tire, on reprend appui)
+        c = math.sin(f * 0.16)  # toute la file tire ensemble (pas de décalage par personnage)
+        e = 0.5 + 0.5 * c
+        return p(couche=-0.20 - 0.10 * e, brasG=(1.15 - 0.25 * e, 0, 0.42), brasD=(1.0 - 0.25 * e, 0, 0.42),
+                 coudeG=0.25 + 0.45 * e, coudeD=0.35 + 0.45 * e, jambeG=0.62, jambeD=0.12, genouG=0.35 + 0.1 * e, genouD=0.45,
+                 y=-0.12, buste=(0.06, 0), tete=(0.12 - 0.12 * e, 0, s(0.3, 0.03)))
+    if anim == "grimpe":
+        # monte le long du fil : une main puis l'autre, genoux qui suivent
+        c = s(0.14)
+        return p(brasG=(2.45 + 0.35 * c, 0, 0.42), brasD=(2.45 - 0.35 * c, 0, 0.42), coudeG=0.35 - 0.3 * c, coudeD=0.35 + 0.3 * c,
+                 jambeG=0.75 - 0.35 * c, jambeD=0.75 + 0.35 * c, genouG=1.25 - 0.35 * c, genouD=1.25 + 0.35 * c,
+                 tete=(-0.32, 0, s(0.07, 0.04)), roulis=0.05 * c)
+    if anim == "grimpe-coucou":
+        # accroché au fil d'une main (G), tourné vers la caméra, l'autre main salue
+        return p(brasG=(2.95 + s(0.09, 0.05), 0.02), brasD=(2.3, 0.5 + s(0.3, 0.3)), coudeD=0.3, jambeG=0.5 + s(0.09, 0.12), jambeD=0.15 - s(0.09, 0.12),
+                 genouG=0.9, genouD=0.5, tete=(-0.25, 0, s(0.07, 0.05)))
+    if anim == "agrippe":
+        # accrochée au rebord : avant-bras posés à plat sur le bord, le corps pend dans le vide
+        return p(brasG=(1.95 + s(0.12, 0.04), 0.06, 0), brasD=(1.95 + s(0.12, 0.04, 1), 0.06, 0), coudeG=-0.38, coudeD=-0.38,
+                 jambeG=s(0.1, 0.12), jambeD=-s(0.1, 0.12), genouG=0.3, genouD=0.3, tete=(-0.12, 0, s(0.06, 0.05)))
+    if anim == "main-poche":
+        # main G (x < 0) enfoncée dans la poche
+        return p(brasG=(-0.38, 0.16, 0), coudeG=0.62, brasD=(0.05 + s(0.07, 0.03), 0.06), roulis=0.03, tete=(0.03, 0.05, 0))
+    if anim == "assis-bord":
+        # assis au bord du Vide, jambes pendantes (bord sous les genoux)
+        return p(jambeG=1.5 + s(0.05, 0.05), jambeD=1.5 + s(0.05, 0.05, 2), genouG=1.35 + s(0.05, 0.12), genouD=1.35 + s(0.05, 0.12, 2),
+                 y=-1.55, brasG=(0.35, 0.1, 0), brasD=(0.75, 0.02, 0.25), coudeD=0.75, coudeG=0.2, buste=(0.05, 0), tete=(0.16, 0, 0))
+    if anim == "regarde-bas":
+        # penché au-dessus du Vide
+        return p(buste=(0.38, 0), tete=(0.42, 0, 0), brasD=(0.75, 0.1, 0.1), coudeD=0.5, brasG=(-0.35, 0.35), jambeG=-0.1, jambeD=0.12)
+    if anim == "regarde-poignet":
+        return p(brasD=(1.0, 0, 0.45), coudeD=1.0, brasG=(0.1, 0.1), tete=(0.2, 0.22, 0.05), buste=(0.03, 0.05))
     return BASE
 
 
@@ -178,6 +216,10 @@ def melange(a, b, k):
         couche=_mix(a.couche, b.couche, k),
         avance=_mix(a.avance, b.avance, k),
         roulis=_mix(a.roulis, b.roulis, k),
+        coudeG=_mix(a.coudeG, b.coudeG, k),
+        coudeD=_mix(a.coudeD, b.coudeD, k),
+        genouG=_mix(a.genouG, b.genouG, k),
+        genouD=_mix(a.genouD, b.genouD, k),
     )
 
 

@@ -404,6 +404,11 @@ def _salles():
     return decors_salles
 
 
+def _falaises():
+    import decors_falaises
+    return decors_falaises.falaises
+
+
 DECORS = {
     "rue-jour": lambda s, c, **k: rue(s, c, False, **k),
     "rue-nuit": lambda s, c, **k: rue(s, c, True, **k),
@@ -425,10 +430,12 @@ DECORS = {
     "stade": lambda s, c, **k: _salles().stade(s, c, **k),
     "bibliotheque": lambda s, c, **k: _salles().bibliotheque(s, c, **k),
     "maternite": lambda s, c, **k: _salles().maternite(s, c, **k),
+    "falaises": lambda s, c, **k: _falaises()(s, c, False, **k),
+    "falaises-nuit": lambda s, c, **k: _falaises()(s, c, True, **k),
     "cinema": lambda s, c, **k: _salles().cinema(s, c, **k),
     "cinema-ecran": lambda s, c, **k: _salles().cinema_ecran(s, c, **k),
 }
-NUIT = {"rue-nuit", "mairie-nuit", "place-nuit", "chambre-nuit", "salon-nuit", "cinema", "cinema-ecran"}
+NUIT = {"falaises-nuit", "rue-nuit", "mairie-nuit", "place-nuit", "chambre-nuit", "salon-nuit", "cinema", "cinema-ecran"}
 
 
 def construire(nom, scene, collection, texte=None, n_visage_foule=256, foule_animee=True, **k):
