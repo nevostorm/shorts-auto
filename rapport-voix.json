@@ -1,0 +1,416 @@
+[
+ {
+  "plan": 0,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Dans cette ville, un fil rouge te relie à la personne que tu vas aimer.",
+  "entendu": "Dans cette ville, un fil rouge te relit à la personne que tu vas aimer.",
+  "score": 0.93,
+  "prise": 1
+ },
+ {
+  "plan": 1,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Et cette année, le brouillard monte.",
+  "entendu": "Et cette année, le brouillard monte.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 2,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Le fil apparaît un matin, aux deux poignets en même temps.",
+  "entendu": "Le fil apparaît un matin, aux deux poignées en même temps.",
+  "score": 0.91,
+  "prise": 1
+ },
+ {
+  "plan": 3,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Et il ne casse jamais. Alors ici, on s'en sert pour tout.",
+  "entendu": "Et il ne casse jamais. Alors ici, on s'en sert pour tout.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 4,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "La boulangère livre ses croissants par-dessus le Grand Vide.",
+  "entendu": "La boulangère livre ses croissants par-dessus le grand vide.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 5,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Et Hugo a trouvé son amoureuse en quatre secondes. Elle habitait en face.",
+  "entendu": "Et Hugo a trouvé son amoureuse en 4 secondes. Elle habitait en face.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 6,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Puis un matin, le mien est apparu.",
+  "entendu": "Puis un matin, le mien est apparu.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 7,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Il est allé jusqu'au bord du Vide. Et là… il est descendu.",
+  "entendu": "Il est allé jusqu'au bord du vide. Et là, il est descendu.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 8,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Tout droit. Dans le brouillard.",
+  "entendu": "Tout droit dans le brouillard.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 9,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Sauf qu'en bas, tout le monde le sait, il n'y a personne. Le maire a même interdit de regarder.",
+  "entendu": "Sauf qu'en bas, tout le monde le sait, il n'y a personne. Le maire a même interdit de regarder.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 10,
+  "parlant": "kevin",
+  "moteur": "qwen",
+  "attendu": "Il est amoureux d'un caillou !",
+  "entendu": "Il est amoureux d'un caillou.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 11,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Toute la ville a rigolé. Surtout Kevin, une main dans la poche.",
+  "entendu": "Toute la ville a rigolé. Surtout, Kevin, une main dans la poche.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 12,
+  "parlant": "maire",
+  "moteur": "qwen",
+  "attendu": "Un fil qui descend, ça n'existe pas !",
+  "entendu": "Un fil qui descend, ça n'existe pas.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 13,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "J'ai voulu le couper. Les ciseaux ont cassé. Même la hache.",
+  "entendu": "J'ai voulu le couper. Les ciseaux ont cassé. Même la hache.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 14,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Mais ce soir-là, le fil a bougé.",
+  "entendu": "Mais ce soir-là, le fil a bougé.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 15,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Trois petits coups.",
+  "entendu": "Trois petits coups",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 16,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "J'ai tiré trois fois.",
+  "entendu": "J'ai tiré trois fois.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 17,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Trois coups m'ont répondu.",
+  "entendu": "Trois coups m'ont répondu.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 18,
+  "parlant": "heros",
+  "moteur": "chatterbox",
+  "attendu": "Il y a quelqu'un !",
+  "entendu": "Il y a quelqu'un.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 19,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Personne ne m'a cru. Mais Kevin, lui, est devenu tout blanc.",
+  "entendu": "Personne ne m'a cru, mais Kevin, lui, est devenu tout blanc.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 20,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Pendant un mois, chaque soir, on s'est dit bonne nuit comme ça.",
+  "entendu": "Pendant un mois, chaque soir, on s'est dit bonne nuit comme ça.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 21,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Et puis un soir : dix coups. Vingt coups.",
+  "entendu": "Et puis un soir, dix coups, vingt coups !",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 22,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Le fil s'est tendu, et il m'a traîné jusqu'au bord !",
+  "entendu": "Le fil s'étendu et il m'a traîné jusqu'au bord.",
+  "score": 0.88,
+  "prise": 1
+ },
+ {
+  "plan": 23,
+  "parlant": "heros",
+  "moteur": "chatterbox",
+  "attendu": "Hugo ! Aide-moi !",
+  "entendu": "Hugo, aide-moi.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 24,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "On a tiré à deux. Beaucoup trop lourd.",
+  "entendu": "On a tiré à deux, beaucoup trop lourd.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 25,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "La boulangère, le maire, toute la rue est venue.",
+  "entendu": "La boulangère, le maire, toute la rue est venue.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 26,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Ça ne suffisait pas. Kevin restait derrière, la main dans la poche.",
+  "entendu": "Ça ne suffisait pas, Kevin restait derrière la main dans la poche.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 27,
+  "parlant": "heros",
+  "moteur": "chatterbox",
+  "attendu": "Kevin ! Avec tes deux mains !",
+  "entendu": "Que va, avec tes deux mains ?",
+  "score": 0.73,
+  "prise": 1
+ },
+ {
+  "plan": 28,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Alors, Kevin a sorti sa main.",
+  "entendu": "Alors, Kevin a sorti sa main.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 29,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Il avait un fil. Et le sien aussi descendait.",
+  "entendu": "Il avait un fil et le sien aussi descendait.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 30,
+  "parlant": "kevin",
+  "moteur": "qwen",
+  "attendu": "Ça fait un an. J'avais trop honte.",
+  "entendu": "Ça fait un an. J'avais trop honte.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 31,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Toute la ville a tiré sur les deux fils.",
+  "entendu": "Toute la ville a tiré sur les deux fils.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 32,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Et soudain, le mien est devenu tout mou.",
+  "entendu": "Et soudain, le mien est devenu tout mou !",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 33,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Mais un fil ne casse jamais. Alors s'il était mou…",
+  "entendu": "Mais un fil ne casse jamais. Alors s'il était mou...",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 34,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "C'est qu'elle était arrivée.",
+  "entendu": "C'est qu'elle était arrivée.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 35,
+  "parlant": "sarah",
+  "moteur": "chatterbox",
+  "attendu": "Tu en as mis, du temps !",
+  "entendu": "Tu en as mis du temps.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 36,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Et derrière Sarah, accrochée à nos fils, il y avait toute une ville.",
+  "entendu": "Et derrière Sarah, accrochée à nos fils, il y avait toute une ville.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 37,
+  "parlant": "sarah",
+  "moteur": "qwen",
+  "attendu": "En bas, l'eau montait. Elle poussait le brouillard. Vos fils étaient la seule sortie.",
+  "entendu": "En bas, l'eau montait. Elle poussait le brouillard. Vos fils étaient la seule sortie.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 38,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Au bout du fil de Kevin : Inès. Un an qu'elle tirait, sans réponse.",
+  "entendu": "Au bout du fil de Kevin, Ines, un an qu'elle tirait sans réponse.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 39,
+  "parlant": "kevin",
+  "moteur": "qwen",
+  "attendu": "Euh… salut ?",
+  "entendu": "Euh... Salut !",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 40,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Depuis, la ville d'en bas vit avec nous.",
+  "entendu": "Depuis, la ville d'en bas vit avec nous.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 41,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Et chaque soir, avec Sarah, on se dit bonne nuit. Trois petits coups.",
+  "entendu": "Et chaque soir, avec Sarah, on se dit bonne nuit. Trois petits coups.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 42,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Enfin… presque.",
+  "entendu": "Enfin, presque.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 43,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Ce matin, le facteur a reçu son fil.",
+  "entendu": "Ce matin, le facteur a reçu son fil.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 44,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Il monte. Tout droit. Vers le ciel.",
+  "entendu": "Ils montent tout droit vers le ciel.",
+  "score": 0.71,
+  "prise": 1
+ },
+ {
+  "plan": 45,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "À ton avis, qui est au bout ?",
+  "entendu": "À ton avis, qui est au bout ?",
+  "score": 1.0,
+  "prise": 1
+ }
+]
