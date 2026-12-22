@@ -70,6 +70,10 @@ Toujours manuel : clic final de publication, couverture, son tendance. Vidéo d'
   la licence interdit de les redistribuer seuls). Récupération via Chrome → Téléchargements de Pierre → device_stage_files.
   Mixage après rendu, sans recalcul : ffmpeg, musique à 0,32, sidechaincompress sur la voix, fondu de 4 s à la fin.
   Fil rouge : « Mysterious Fairytale Journey » (Pixabay 563853). Jamais de convertisseur YouTube MP3 (droits + son coupé par TikTok).
+- **Publier sur TikTok (rodé le 22/12)** : Chrome « Browser 2 » (ed596c50…) = compte @histoires__absurdes. `finaliser.py` → SendUserFile → `device_commit_files`
+  vers Téléchargements → Pierre choisit la vidéo dans la page Importer (envoi par Claude limité à 3,8 Mo) → Claude met description, hashtags
+  (Entrée après chacun), couverture (file_upload), heure, puis « Programmer ». La « vérification de contenu » peut planter : facultative.
+  Fil rouge PROGRAMMÉ le 22/12 à 18 h 30 (son -14 LUFS). Option « Contenu généré par IA » laissée désactivée, à trancher par Pierre.
 - **Prochaine vidéo : `horloge.md`** (script choisi et validé par Pierre le 21/12).
 - **Décor « horloge »** (fait le 22/12, images montrées à Pierre, aucune correction demandée) : `blender/decors_horloge.py`, réglages dans l'en-tête. `repere` =
   aiguille qui reste immobile à y = 0, pointée vers -z (personnages et caméra se placent dessus, le reste tourne autour).
