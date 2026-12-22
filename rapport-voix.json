@@ -1,0 +1,461 @@
+[
+ {
+  "plan": 0,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Dans cette ville, on vit sur les aiguilles d'une horloge géante.",
+  "entendu": "Dans cette ville, on vit sur les aiguilles d'une horloge géante.",
+  "score": 1.0,
+  "prise": 2
+ },
+ {
+  "plan": 1,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Et cette semaine, la mienne est en train de casser.",
+  "entendu": "Et cette semaine, la mienne est en train de casser.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 2,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Les riches vivent sur la petite aiguille. Un tour en cent ans.",
+  "entendu": "Les riches vivent sur la petite aiguille, un tour en cent ans.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 3,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Leur thé ne bouge même pas.",
+  "entendu": "Leur thé ne bouge même pas.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 4,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Les gens normaux, sur la grande. Un tour par heure.",
+  "entendu": "Les gens normaux sur la grande. Un tour par heure.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 5,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Et nous, sur la trotteuse.",
+  "entendu": "Et nous sur la trotteuse.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 6,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Un tour par minute.",
+  "entendu": "Un tour par minute.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 7,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Pour aller à l'école, il faut sauter quand on croise la grande aiguille.",
+  "entendu": "Pour aller à l'école, il faut sauter quand on croise la grande aiguille.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 8,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Kevin rate une fois sur deux.",
+  "entendu": "Kevin rate une fois sur deux.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 9,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Moi, on m'appelle Tic. Parce que je compte tout le temps.",
+  "entendu": "Moi, on m'appelle Tic, parce que je compte tout le temps.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 10,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Les secondes, les pas, les tours.",
+  "entendu": "Les secondes, les pas, les tours.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 11,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Le chiffre sept est caché sous une bâche.",
+  "entendu": "Le chiffre 7 est caché sous une bâche.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 12,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "« Travaux », dit le maire. Depuis cent ans.",
+  "entendu": "Travaux, dit le maire, depuis cent ans.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 13,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Et le maire porte toujours un casque sur les oreilles.",
+  "entendu": "Et le maire porte toujours un casque sur les oreilles.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 14,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Il dit que c'est la mode.",
+  "entendu": "Il dit que c'est la mode.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 15,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Mamie dit : une horloge, ça sert toujours à quelque chose.",
+  "entendu": "Mamidi, une horloge, ça sert toujours à quelque chose.",
+  "score": 0.84,
+  "prise": 1
+ },
+ {
+  "plan": 16,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Lundi, notre tour a duré soixante et une secondes.",
+  "entendu": "Lundi, notre tour a duré 60 et une seconde.",
+  "score": 0.89,
+  "prise": 1
+ },
+ {
+  "plan": 17,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Personne n'a remarqué. Sauf moi.",
+  "entendu": "Personne n'a remarqué. Sauf moi.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 18,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Mardi, soixante-dix.",
+  "entendu": "Mardi 70",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 19,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Les gens étaient contents : la soupe restait dans les bols !",
+  "entendu": "Les gens étaient contents. La soupe restait dans les bols.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 20,
+  "parlant": "maire",
+  "moteur": "chatterbox",
+  "attendu": "C'est le progrès !",
+  "entendu": "C'est le progrès !",
+  "score": 1.0,
+  "prise": 3
+ },
+ {
+  "plan": 21,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Jeudi, quatre-vingt-dix.",
+  "entendu": "Jeudi 90.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 22,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Et la trotteuse a plié.",
+  "entendu": "Et la trotteuse a plié.",
+  "score": 1.0,
+  "prise": 2
+ },
+ {
+  "plan": 23,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Vendredi, trois maisons ne tenaient plus que par un clou.",
+  "entendu": "Vendredi, trois maisons ne tenaient plus que par un clou.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 24,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Dont la nôtre.",
+  "entendu": "dont la nôtre.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 25,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Si une aiguille force, c'est que quelque chose la retient.",
+  "entendu": "Si une aiguille force, c'est que quelque chose la retient.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 26,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Avec Hugo, on a sauté sur la grande aiguille.",
+  "entendu": "Avec Hugo, on a sauté sur la grande aiguille.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 27,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Puis sur la petite.",
+  "entendu": "Puis sur la petite.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 28,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Derrière la maison du maire, il y avait des chaînes.",
+  "entendu": "Derrière la maison du maire, il y avait des chaînes.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 29,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Énormes. Accrochées au cadran.",
+  "entendu": "Énorme ! Accroché au cadran !",
+  "score": 0.5,
+  "prise": 1
+ },
+ {
+  "plan": 30,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Le maire empêchait la petite aiguille d'arriver au sept.",
+  "entendu": "Le maire empêchait la petite aiguille d'arriver au set.",
+  "score": 0.9,
+  "prise": 1
+ },
+ {
+  "plan": 31,
+  "parlant": "heros",
+  "moteur": "chatterbox",
+  "attendu": "Lâchez tout ! Notre rue va tomber !",
+  "entendu": "Lâchez tout, notre rue va tomber.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 32,
+  "parlant": "maire",
+  "moteur": "chatterbox",
+  "attendu": "Vous ne comprenez pas ! Regardez d'abord sous la bâche !",
+  "entendu": "Vous ne comprenez pas ! Regardez d'abord sous la bâche et en...",
+  "score": 0.91,
+  "prise": 1
+ },
+ {
+  "plan": 33,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Mais une maison a glissé.",
+  "entendu": "Mais une maison a glissé !",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 34,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "On n'avait plus le temps.",
+  "entendu": "On avait plus le temps.",
+  "score": 0.91,
+  "prise": 1
+ },
+ {
+  "plan": 35,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "J'ai tiré la goupille.",
+  "entendu": "J'ai tiré la goupille.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 36,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Les chaînes ont sauté.",
+  "entendu": "Les chaînes ont sauté.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 37,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "La trotteuse s'est redressée.",
+  "entendu": "La trotteuse s'est redressée.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 38,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Toute la rue a crié de joie.",
+  "entendu": "Toute la rue a crié de joie.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 39,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Et la petite aiguille est arrivée sur le sept.",
+  "entendu": "Et la petite aiguille est arrivée sur le 7.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 40,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "La bâche est tombée.",
+  "entendu": "La bâche est tombée.",
+  "score": 1.0,
+  "prise": 2
+ },
+ {
+  "plan": 41,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Dessous, il y avait un dessin.",
+  "entendu": "Dessous, il y avait un dessin.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 42,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Le maire a remis son casque.",
+  "entendu": "Le maire a remis son casque.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 43,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Mamie dit : une horloge, ça sert toujours à quelque chose.",
+  "entendu": "Mamy dit, une horloge, ça sert toujours à quelque chose.",
+  "score": 0.9,
+  "prise": 3
+ },
+ {
+  "plan": 44,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Ce n'était pas une horloge.",
+  "entendu": "Ce n'était pas une horloge.",
+  "score": 1.0,
+  "prise": 2
+ },
+ {
+  "plan": 45,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "C'était un réveil.",
+  "entendu": "C'était un réveil.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 46,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Au-dessus des nuages, quelque chose a grogné.",
+  "entendu": "Au-dessus des nuages, quelque chose a grogné.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 47,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Et une main est descendue. Grande comme le ciel.",
+  "entendu": "et une main est descendue, grande comme le ciel.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 48,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Elle a appuyé sur le bouton.",
+  "entendu": "Elle a appuyé sur le bouton.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 49,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Le maire a regardé sa montre. Il était tout blanc.",
+  "entendu": "Le maire a regardé sa montre. Il était tout blanc.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 50,
+  "parlant": "maire",
+  "moteur": "qwen",
+  "attendu": "Il a dit… encore cinq minutes.",
+  "entendu": "Il a dit, encore 5 minutes !",
+  "score": 1.0,
+  "prise": 1
+ }
+]
