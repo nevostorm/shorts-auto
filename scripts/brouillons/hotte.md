@@ -20,7 +20,7 @@
 10. Et il répète : à Noël, chacun finit par trouver sa place.
 ## 3. La nuit commence
 11. 20 heures. Premier arrêt. La maison du boulanger. *(tout tremble)*
-12. 21 heures. Trois d'un coup. 22 heures, toute la rue des riches.
+12. 21 heures. Trois arrêts d'un coup. 22 heures, toute la rue des riches.
 13. Kevin s'est caché sous son lit. Elle a pris le lit. Et la maison.
 14. À 23 heures, elle s'est arrêtée au-dessus de chez Hugo.
 15. Hugo : Aide-moi !

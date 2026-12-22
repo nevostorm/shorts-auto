@@ -286,7 +286,7 @@ class RenduPlan:
             lot = geo.Lot("objets")
             for i, o in enumerate(self.plan["objets"]):
                 rs = R(0, math.radians(o.get("rotationY", 0)), 0) @ S(o.get("taille", 1))
-                if o.get("deplacement") or o.get("porteur"):
+                if o.get("deplacement") or o.get("porteur") or o.get("sur"):
                     l2 = geo.Lot(f"objet-{i}")
                     objets.construire(l2, o["type"], o.get("couleur"), rs)
                     self.mobiles.append((o, l2.objet(col)))
@@ -360,6 +360,10 @@ class RenduPlan:
         self.decor.poser(f)
         for o, ob in self.mobiles:
             if o.get("porteur"):
+                continue
+            if o.get("sur"):  # objet accroché à un élément mobile du décor (main de la hotte)
+                pos, lac = self.decor.monde(o["sur"], f, o["position"])
+                ob.matrix_world = geo.vers_blender(T(*pos) @ R(0, lac, 0))
                 continue
             ob.location = (geo.CONV @ Vector((*position_objet(o, f, duree), 1))).to_3d()
         parole = self.parole(f)

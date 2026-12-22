@@ -127,8 +127,11 @@ Toujours manuel : clic final de publication, couverture, son tendance. Vidéo d'
   Leçon : ne jamais sculpter une main ou un corps réaliste à la formule → partir d'un modèle CC0. Héros accroché au doigt : [7.4, 4.3, 0.4] (voir faire_controle.py).
   Accroché au gant : `"sur": "main"` + anim `suspendu`. Nouvel accessoire : `bonnet-#couleur`. Personnage à créer : `lea` (dort, `assis` + `endormi`), voir faire_controle.py.
   Temps : 60-120 s/image à 8 éch. (2 cœurs) → produire à 4 éch.
-  SUITE : `blender/ecrire_hotte.py` (modèle : `ecrire_horloge.py`) → `scripts/hotte.json`, plan 30 (gros plan étiquette + stylo) à fabriquer, `verifier_plans.py`,
-  mouvement de la main à contrôler, production depuis `mixamo` le 23/12 au matin AU PLUS TARD, puis `finaliser.py --etalonner --garder-sombre` + musique magic-forest 473582.
+  Décors et main v3 VALIDÉS par Pierre le 22/12. **Production lancée le 22/12 au soir** depuis `mixamo` (55 plans, `python blender/ecrire_hotte.py` ; NE PAS modifier
+  le JSON à la main) → `rendu/hotte`. Images de tous les plans et mouvement de la main contrôlés (planche : `blender/controle/hotte/planche-plans.jpg`).
+  Texte corrigé pour la règle « une maison par arrêt » : « Trois arrêts d'un coup » (au lieu de « Trois d'un coup »). Étiquette finale : « TOI », écrite au feutre.
+  Réglages ajoutés : `etiquette`, `ecrit`, `stylo`, `perron`, `autres`, `guirlandes`, `lampe_bas` ; salon-noel : `bouge` ; objet `"sur": "main"`. Sons : grelots, stylo.
+  SUITE : contrôler le rapport de voix et la vidéo, `finaliser.py --etalonner --garder-sombre` + musique magic-forest 473582 (Téléchargements de Pierre).
   Pierre doit valider la vidéo et sélectionner le fichier dans TikTok Studio le 23/12 au soir. Étiquette IA activée comme l'horloge.
 - **Image et son soignés (consigne permanente de Pierre, 22/12)** : luminosité, contraste et équilibre musique/paroles à contrôler sur CHAQUE vidéo avant livraison.
   Commande : `finaliser.py <dossier> <h> <sortie> --etalonner --musique m.mp3 [--ecart 18] [--garder-sombre secondes] [--couper …] [--bruitages … --sons …]`.

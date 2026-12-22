@@ -14,7 +14,11 @@ Réglages (`reglagesDecor`) ; * = valeur fixe, [départ, vitesse/s] ou {"de", "a
               origine de la main = pied de la maison qu'elle tient ; personnages accrochés : "sur": "main"
   ombre     : 0..1* ombre de la main sur la ville ; lampe : [x, y, z, intensité] ; humeur : expression des figurants
   trembler  : amplitude* de la secousse de tout le tas (arrêts du traîneau)
-« salon-noel » : maison = {"nom", "pos", "taille", "rot"} posée au sol ; main = idem ; étiquette et chaussette au nom de LÉA.
+  etiquette : étiquette collée sur la maison du héros : "" (vierge) ou un mot ; perron : True = rabat de carton devant sa porte (on y tient à deux)
+  autres    : {"3": ["JULES", 12]} = autre prénom et autre papier pour une maison (arrêts des années passées) ; guirlandes : False = sans celles tendues en l'air
+  lampe_bas : place de la lampe du bas (à écarter quand la main passe au centre, sinon elle la brûle)
+  ecrit     : 0..1* le stylo tenu par la main écrit « TOI » sur l'étiquette du héros (la main suit la plume, `pos` est ignoré) ; stylo : True = stylo en main
+« salon-noel » : maison = {"nom", "pos", "taille", "rot", "bouge": amplitude*, "etiquette"} posée au sol ; main = idem ; personnages "sur": "main" (taille 0.17) ; étiquette et chaussette au nom de LÉA.
 """
 import math
 from pathlib import Path
@@ -31,8 +35,8 @@ from decors_horloge import _val
 
 HAUT, RS = 150.0, 66.0
 ETAGES = [(25.0, 10.0, 3, 46), (38.5, 22.0, 5, 62), (50.0, 35.0, 7, 72), (58.0, 49.0, 7, 72)]  # rayon, hauteur, nombre, demi-angle
-PRENOMS = ["TOM", "INÈS", "NOAH", "JADE", "ADAM", "LINA", "HUGO", "EMMA", "LÉO", "ROSE", "SAMI", "ALICE", "YANIS", "ZOÉ", "ENZO", "MAYA",
-           "PAUL", "SARA", "LUCAS", "NINA", "MALO", "EVA", "ILYES", "LOLA", "THÉO", "ANNA"]
+PRENOMS = ["MALO", "EVA", "NOAH", "JADE", "ADAM", "LINA", "HUGO", "EMMA", "LÉO", "ROSE", "SAMI", "ALICE", "YANIS", "ZOÉ", "ENZO", "MAYA",
+           "PAUL", "SARA", "LUCAS", "NINA", "TOM", "INÈS", "ILYES", "LOLA", "THÉO", "ANNA"]
 PAPIERS = [("#d8343c", "#fff3dc"), ("#1f8a56", "#f7d774"), ("#2f66c4", "#ffffff"), ("#e9a62b", "#c4262e"), ("#7a45b5", "#f7d774"),
            ("#f4efe4", "#d8343c"), ("#e0668f", "#ffffff"), ("#1c9aa3", "#fff3dc")]
 AMPOULES = ["#ffcf5a", "#ff5a4d", "#5ad17a", "#5aa9ff", "#ff8ad0"]
@@ -69,6 +73,48 @@ def paquet(b, t, papier, ruban, motif, seed, couvercle=True):
                 b.bloc((0.12, 0.62, 0.05), (x, y, f), ruban, r=0.01, rot=(0, 0, a))
     if couvercle:
         b.bloc((w + 0.8, 1.3, p + 0.8), (0, h - 0.35, 0), geo.assombrir(papier, 0.86) if motif != 1 else papier, r=0.14, rug=0.55)
+
+
+PLUME = np.array([2.2, 6.2, 6.6])   # de la pointe du stylo au point de pincement (repère de la main)
+
+
+def stylo(b, haut=7.6):
+    """Gros stylo tenu par la main : pointe en PINCE - PLUME."""
+    from mathutils import Vector
+    d = PLUME / np.linalg.norm(PLUME)
+    q = Vector((0, 1, 0)).rotation_difference(Vector(d)).to_euler("XYZ")
+    pince = np.array([0, haut + 1.9, 0])
+    pointe = pince - PLUME
+    lg = float(np.linalg.norm(PLUME)) + 5.0
+    from mathutils import Matrix
+    with b.groupe(tuple(pointe), tuple(q)):
+        b.maille(geo.cylindre(0.34, 0.03, 1.1, 24), (0, 0.55, 0), c="#e9c46a", rug=0.25, metal=0.7)
+        b.maille(geo.cylindre(0.52, 0.34, 0.8, 24), (0, 1.5, 0), c="#f0c64e", rug=0.3, metal=0.6)
+        b.maille(geo.cylindre(0.52, 0.52, lg - 1.9, 24), (0, 1.9 + (lg - 1.9) / 2, 0), c="#1f7a45", rug=0.3)
+        b.maille(geo.cylindre(0.57, 0.57, 0.5, 24), (0, lg * 0.62, 0), c="#f0c64e", rug=0.3, metal=0.6)
+        b.maille(geo.sphere(0.54, 20, 12), (0, lg, 0), c="#f0c64e", rug=0.3, metal=0.6)
+
+
+def _traits_toi():
+    """« TOI » en traits de feutre, coordonnées de l'étiquette (3,1 × 1,35) ; None = plume levée."""
+    arc = [(0.02 + 0.40 * math.sin(a), 0.42 * math.cos(a)) for a in np.linspace(0, -2 * math.pi, 23)]
+    traits = [[(-1.15, 0.40), (-0.50, 0.42)], [(-0.82, 0.40), (-0.84, -0.42)], arc, [(0.80, 0.42), (0.79, -0.42)]]
+    pts = []
+    for tr in traits:
+        L = [np.array(p) for p in tr]
+        for p, q in zip(L, L[1:]):
+            n = max(1, int(np.linalg.norm(q - p) / 0.035))
+            pts += [(*(p + (q - p) * i / n), True) for i in range(n)]
+        pts.append((*L[-1], True))
+        pts.append(None)
+    out = []
+    for i, p in enumerate(pts[:-1]):
+        if p is None:
+            a, c = pts[i - 1], pts[i + 1]
+            out += [(a[0] + (c[0] - a[0]) * u, a[1] + (c[1] - a[1]) * u, False) for u in np.linspace(0.15, 0.85, 5)]
+        else:
+            out.append(p)
+    return out
 
 
 def maison_cadeau(b, nom, seed, rang=0):
@@ -297,17 +343,28 @@ def _etiquette(d, parent, texte, m, t=(3.1, 1.35)):
     p.matrix_basis = geo.vers_blender(m)
 
 
-def _maison_objet(d, nom, seed, rang, etiquette):
+def _maison_objet(d, nom, seed, rang, etiquette, perron=False):
     lot = geo.Lot(f"maison-{nom}")
     b = B.Briques(lot)
     w, h, p = maison_cadeau(b, nom, seed, rang)
     me = T(2.35, h - 1.95, p / 2 + 0.5) @ R(0.1, 0, -0.1)
-    if etiquette:
+    if perron:  # rabat de carton : le devant de la boîte, déplié
+        b.bloc((8.2, 0.22, 3.4), (0, -0.1, p / 2 + 1.7), "#b5864f", r=0.06, rug=0.8)
+    if etiquette is not None:
         b.lot.ajouter(geo.bloc_arrondi((3.3, 1.5, 0.12), 0.05, 3), me @ T(0, 0, -0.08), geo.matiere("#e9d7ac", 0.8))
         b.bloc((0.07, 1.0, 0.07), (1.0, h - 1.0, p / 2 + 0.5), "#fff6df", r=0.02, rot=(0, 0, 0.5))
     o = lot.objet(d.col)
-    if etiquette:
-        _etiquette(d, o, etiquette, me @ T(0, 0, 0.01))
+    if etiquette is not None:
+        _etiquette(d, o, " " if etiquette in ("", "TOI") else etiquette, me @ T(0, 0, 0.01))
+        if etiquette == "TOI":  # écrit au feutre par la main
+            le = geo.Lot("encre")
+            for x, y, pose in _traits_toi():
+                if pose:
+                    with B.Briques(le).groupe((0, 0, 0)):
+                        le.ajouter(geo.sphere(0.075, 12, 8), me @ T(x, y, 0.05) @ S(1, 1, 0.35), geo.matiere("#c4232d", 0.4))
+            e = le.objet(d.col)
+            e.parent = o
+            e.matrix_basis = geo.vers_blender(T())
     o["haut"] = h
     return o
 
@@ -323,6 +380,8 @@ def _creer_main(d, main, maisons):
     lm = geo.Lot("main")
     tenue = maisons.get(main.get("tient"))
     gant(B.Briques(lm), main.get("ouverte", 0), main.get("bras", (0, 0)), main.get("haut", tenue["haut"] if tenue else 7.6), main.get("tourne", -50))
+    if main.get("stylo"):
+        stylo(B.Briques(lm), main.get("haut", 7.6))
     o = lm.objet(d.col)
     if tenue:
         tenue.parent = o
@@ -330,7 +389,8 @@ def _creer_main(d, main, maisons):
     return o
 
 
-def hotte(scene, collection, prises=0, absentes=(), vide=False, habitants=22, main=None, ombre=0, lampe=None, humeur=None, trembler=0, **_):
+def hotte(scene, collection, prises=0, absentes=(), vide=False, habitants=22, main=None, ombre=0, lampe=None, humeur=None, trembler=0,
+          etiquette=None, perron=False, ecrit=None, autres=None, guirlandes=True, lampe_bas=(0, 15, 6), **_):
     d = decors.Decor(scene, collection, True)
     d.portee = 900
     d.duree = 90
@@ -338,7 +398,7 @@ def hotte(scene, collection, prises=0, absentes=(), vide=False, habitants=22, ma
     lune = B.soleil(collection, (-10, 30, 16), 1.1, "#c9d6ff", 5)
     chaud = B.soleil(collection, (14, 14, 22), 0.95, "#ffe6c4", 8)
     lampes = [B.point(collection, p, i, "#ffdcb0", rayon=5.0) for p, i in
-              (((0, 15, 6), 130), ((-22, 27, 8), 260), ((22, 27, 8), 260), ((-30, 58, 14), 700), ((30, 58, 14), 700), ((-30, 92, 20), 900), ((30, 92, 20), 900))]
+              ((tuple(lampe_bas), 130), ((-22, 27, 8), 260), ((22, 27, 8), 260), ((-30, 58, 14), 700), ((30, 58, 14), 700), ((-30, 92, 20), 900), ((30, 92, 20), 900))]
     if lampe:
         B.point(collection, tuple(lampe[:3]), lampe[3], "#ffe2b8", rayon=1.5)
     geo.regler_brouillard("#4a1c3c", 90, 420)
@@ -380,7 +440,7 @@ def hotte(scene, collection, prises=0, absentes=(), vide=False, habitants=22, ma
     collection.objects.link(tas)
     lt = geo.Lot("paquets")
     bt = B.Briques(lt)
-    prevues = [("heros", (-9.5, 0, -7.5), math.radians(24), 2, -1, None), ("maire", (-27, 0, 7), math.radians(72), 5, 0, None)]
+    prevues = [("heros", (-9.5, 0, -7.5), math.radians(24), 2, -1, etiquette), ("maire", (-27, 0, 7), math.radians(72), 5, 0, None)]
     if not vide:
         prevues.append(("hugo", (9.5, 0, -8.5), math.radians(-22), 4, 0, "LÉA"))
         n = 0
@@ -411,8 +471,9 @@ def hotte(scene, collection, prises=0, absentes=(), vide=False, habitants=22, ma
                         bt.bloc((0.28, 1.9, 0.28), (-6.8 + q * 2.72, haut + 0.95, 6.2), "#ffffff" if q % 2 else "#d8343c", r=0.1)
                     bt.bloc((13.9, 0.26, 0.26), (0, haut + 1.85, 6.2), "#ffffff", r=0.1)
                 if n >= prises:
-                    prevues.append((str(n), (x + math.sin(th) * 2.2, haut, z - math.cos(th) * 2.2), -th, n + 7, 1 if e == 3 else 0, PRENOMS[n % len(PRENOMS)]))
-                    if random(f"ha{n}") < habitants / 24:
+                    eti, graine = (autres or {}).get(str(n), (PRENOMS[n % len(PRENOMS)], n + 7))
+                    prevues.append((str(n), (x + math.sin(th) * 2.2, haut, z - math.cos(th) * 2.2), -th, graine, 1 if e == 3 else 0, eti))
+                    if random(f"ha{n}") < habitants / 24 and str(n) not in absentes and str(n) != (main or {}).get("tient"):
                         for q in range(1 + int(random(f"hc{n}") * 2)):
                             dx = (random(f"hx{n}{q}") - 0.5) * 6 + (3 if q else -2.5)
                             rr = ray - 3.7
@@ -431,12 +492,12 @@ def hotte(scene, collection, prises=0, absentes=(), vide=False, habitants=22, ma
     for nom, pos, lacet, seed, rang, eti in prevues:
         if nom in absentes:
             continue
-        ob = _maison_objet(d, nom, seed, rang, eti)
+        ob = _maison_objet(d, nom, seed, rang, eti, perron and nom == "heros")
         ob.parent = tas
         ob.matrix_basis = geo.vers_blender(T(*pos) @ R(0, lacet, 0))
         maisons[nom], places[nom] = ob, (pos, lacet)
     # guirlandes tendues d'une paroi à l'autre
-    for i, (y, a, c, cr) in enumerate(((78, -1.35, 1.2, 16), (98, -1.0, 1.5, 18), (64, -1.75, 1.75, 20))):
+    for i, (y, a, c, cr) in enumerate(((78, -1.35, 1.2, 16), (98, -1.0, 1.5, 18), (64, -1.75, 1.75, 20)) if guirlandes else ()):
         r = RS * 0.98
         _guirlande(bt, (math.sin(a) * r, y, -math.cos(a) * r), (math.sin(c) * r, y + 6, -math.cos(c) * r), cr, 34, i, 0.75)
     # rue du bas : lampadaires en sucre d'orge, petits paquets, confettis de papier
@@ -472,8 +533,30 @@ def hotte(scene, collection, prises=0, absentes=(), vide=False, habitants=22, ma
             bn.maille(geo.sphere(0.22 + 0.16 * random(f"nt{i}"), 8, 6), (math.sin(a) * r, (random(f"ny{i}") + q) * 120, math.cos(a) * r), c="#ffffff", emissif="#dfe6ff", force=0.7)
     neige = lneige.objet(collection)
     neige.visible_shadow = False
+    for i, mat in enumerate(neige.data.materials):  # un flocon tout près de l'objectif = grosse boule blanche : invisible à moins de 16 unités
+        mat = neige.data.materials[i] = mat.copy()
+        nt = mat.node_tree
+        sortie = next(x for x in nt.nodes if x.type == "OUTPUT_MATERIAL" and x.is_active_output)
+        origine = sortie.inputs["Surface"].links[0].from_socket
+        lp, cmp_, tr, mix = (nt.nodes.new(k) for k in ("ShaderNodeLightPath", "ShaderNodeMath", "ShaderNodeBsdfTransparent", "ShaderNodeMixShader"))
+        cmp_.operation = "GREATER_THAN"
+        cmp_.inputs[1].default_value = 16
+        nt.links.new(lp.outputs["Ray Length"], cmp_.inputs[0])
+        nt.links.new(cmp_.outputs[0], mix.inputs[0])
+        nt.links.new(tr.outputs[0], mix.inputs[1])
+        nt.links.new(origine, mix.inputs[2])
+        nt.links.new(mix.outputs[0], sortie.inputs["Surface"])
 
     ob_main = _creer_main(d, main, maisons) if main else None
+    traits, encres = [], []
+    if ecrit is not None:  # l'encre : une goutte de feutre par point, montrée au passage de la plume
+        traits = _traits_toi()
+        carton = T(*places["heros"][0]) @ R(0, places["heros"][1], 0) @ T(2.35, maisons["heros"]["haut"] - 1.95, 3.9) @ R(0.1, 0, -0.1)
+        for i, (x, y, pose) in enumerate(traits):
+            if pose:
+                le2 = geo.Lot(f"encre-{i}")
+                B.Briques(le2).maille(geo.sphere(0.075, 12, 8), (0, 0, 0), c="#c4232d", rug=0.4, echelle=(1, 1, 0.35))
+                encres.append((i, le2.objet(collection), carton @ T(x, y, 0.04)))
     decors.ecarter  # (figurants déjà espacés)
     d.gens = gens
     base = d.poser
@@ -496,7 +579,21 @@ def hotte(scene, collection, prises=0, absentes=(), vide=False, habitants=22, ma
         s = v(trembler)
         tas.matrix_world = geo.vers_blender(T(s * math.sin(t * 41), s * 0.5 * abs(math.sin(t * 53)), s * 0.6 * math.sin(t * 37)) @ R(0, 0, s * 0.004 * math.sin(t * 29)))
         neige.matrix_world = geo.vers_blender(T(1.5 * math.sin(t * 0.7), -((t * 7) % 120), 0))
-        if ob_main:
+        if ob_main and traits:
+            e = max(0.0, min(1.0, v(ecrit))) * (len(traits) - 1)
+            i = min(int(e), len(traits) - 2)
+            a, c = traits[i], traits[i + 1]
+            x, y = a[0] + (c[0] - a[0]) * (e - i), a[1] + (c[1] - a[1]) * (e - i)
+            leve = 0.05 if a[2] and c[2] else 0.35
+            if v(ecrit) <= 0:
+                leve = 0.9
+            pt = np.array((carton @ T(x, y, leve)).translation)
+            lac = math.radians(v(main.get("lacet", 0)))
+            off = np.array((R(0, lac, 0) @ T(*(np.array([0, main.get("haut", 7.6) + 1.9, 0]) - PLUME))).translation)
+            ob_main.matrix_world = geo.vers_blender(T(*(pt - off)) @ R(0, lac, 0))
+            for k, o, m in encres:
+                o.matrix_world = geo.vers_blender(m if k <= e and v(ecrit) > 0 else T(0, -400, 0))
+        elif ob_main:
             _poser_main(ob_main, main, v)
         q = v(ombre)
         for l, e in energies:
@@ -555,7 +652,7 @@ def salon_noel(scene, collection, maison=None, main=None, **k):
     maisons = {}
     m = maison or (main or {}).get("maison")
     if m:
-        o = _maison_objet(d, m.get("nom", "hugo"), m.get("seed", 4), m.get("rang", 0), m.get("etiquette", "LÉA"))
+        o = _maison_objet(d, m.get("nom", "hugo"), m.get("seed", 4), m.get("rang", 0), m.get("etiquette", "LÉA"), m.get("perron", False))
         maisons[m.get("nom", "hugo")] = o
         o.matrix_world = geo.vers_blender(T(*m.get("pos", (-4, 0, 1))) @ R(0, math.radians(m.get("rot", 0)), 0) @ S(m.get("taille", 0.3)))
     ob = None
@@ -563,7 +660,20 @@ def salon_noel(scene, collection, maison=None, main=None, **k):
         ob = _creer_main(d, main, maisons)
     base = d.poser
 
+    def monde(nom, frame, pos):
+        v = lambda q: _val(q, frame / 30, d.duree)
+        x, y, z = (v(q) for q in main["pos"])
+        lac = math.radians(v(main.get("lacet", 0)))
+        return tuple((T(x, y, z) @ R(0, lac, 0) @ S(main.get("taille", 0.3)) @ T(*pos)).translation), lac
+    d.monde = monde
+
     def poser(frame):
+        if m and m.get("bouge"):
+            t = frame / 30
+            s = _val(m["bouge"], t, d.duree)
+            x, y, z = m.get("pos", (-4, 0, 1))
+            maisons[m.get("nom", "hugo")].matrix_world = geo.vers_blender(
+                T(x + s * 0.05 * math.sin(t * 38), y + s * 0.13 * abs(math.sin(t * 15)), z) @ R(0, math.radians(m.get("rot", 0)) + s * 0.05 * math.sin(t * 27), s * 0.07 * math.sin(t * 30)) @ S(m.get("taille", 0.3)))
         if ob:
             v = lambda q: _val(q, frame / 30, d.duree)
             x, y, z = (v(q) for q in main["pos"])

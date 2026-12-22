@@ -82,3 +82,16 @@ ecrire("grogne", np.tanh(3 * filtre(np.sign(np.sin(ph)) * (0.7 + 0.5 * np.sin(2 
 u = np.arange(int(3.0 * SR)) / SR
 ecrire("bong", sum(np.sin(2 * np.pi * f * u) * np.exp(-u * a) * v for f, a, v in ((58, 2.2, 1), (87, 2.6, 0.7), (139, 3.5, 0.5), (233, 5, 0.3)))
        + filtre(g.normal(size=u.size), 60, 900) * np.exp(-u * 28), 0.95)
+# ---- la hotte (22/12) : grelots du traîneau, stylo sur le carton
+def grelots(duree, coups):
+    x = np.zeros(int(duree * SR))
+    for a in coups:
+        for f in (3150, 3720, 4480, 5230):
+            i = int((a + 0.02 * g.random()) * SR); v = np.arange(min(int(0.5 * SR), x.size - i)) / SR
+            x[i:i + v.size] += np.sin(2 * np.pi * f * (1 + 0.01 * g.normal()) * v) * np.exp(-v * 16) * (0.6 + 0.4 * g.random())
+    return x
+
+
+ecrire("grelots", grelots(2.2, [0, 0.18, 0.36, 0.54, 0.72, 0.9, 1.08, 1.35]), 0.7)
+u = np.arange(int(2.0 * SR)) / SR
+ecrire("stylo", filtre(g.normal(size=u.size), 1200, 5200) * np.abs(np.sin(2 * np.pi * 1.9 * u)) ** 0.7 * (0.6 + 0.4 * np.sin(2 * np.pi * 31 * u)) * np.minimum(1, (2.0 - u) / 0.1), 0.5)
