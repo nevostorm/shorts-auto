@@ -1,0 +1,497 @@
+[
+ {
+  "plan": 0,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Dans cette ville, on vit au fond de la hotte du Père Noël.",
+  "entendu": "Dans cette ville, on vit au fond de la hôte du Père Noël.",
+  "score": 0.92,
+  "prise": 1
+ },
+ {
+  "plan": 1,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Et ce soir, une main va descendre.",
+  "entendu": "Et ce soir, une main va descendre.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 2,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "À chaque arrêt, elle attrape une maison.",
+  "entendu": "À chaque arrêt, elle attrape une maison.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 3,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Avec les gens dedans.",
+  "entendu": "Avec les gens dedans.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 4,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Personne n'est jamais revenu.",
+  "entendu": "Personne n 'est jamais revenu.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 5,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Les riches vivent tout en haut, avec vue sur les étoiles.",
+  "entendu": "Les riches vivent tout en haut avec vue sur les étoiles.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 6,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Nous, tout au fond, dans le noir.",
+  "entendu": "Nous tout au fond dans le noir",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 7,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Alors ce soir, bizarrement, les riches veulent tous déménager en bas.",
+  "entendu": "Alors ce soir, bizarrement, les riches veulent tous déménager en bas.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 8,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Ici, chaque maison a une étiquette, avec un prénom dessus.",
+  "entendu": "Ici, chaque maison a une étiquette avec un prénom dessus.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 9,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Léa. Tom. Inès. Personne ne sait qui c'est.",
+  "entendu": "Léa, Tom, Inès. Personne ne sait qui c 'est.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 10,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "La nôtre n'en a pas.",
+  "entendu": "La nôtre n 'en a pas.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 11,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Alors à l'école, on m'appelle Sans-Nom.",
+  "entendu": "Alors à l 'école, on m 'appelle 100 ans.",
+  "score": 0.78,
+  "prise": 2
+ },
+ {
+  "plan": 12,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Le maire dit que c'est une erreur.",
+  "entendu": "Le maire dit que c 'est une erreur.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 13,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Mais il regarde toujours ailleurs.",
+  "entendu": "Mais il regarde toujours ailleurs.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 14,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Et il répète : à Noël, chacun finit par trouver sa place.",
+  "entendu": "Et il répète, à Noël, chacun finit par trouver sa place.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 15,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "20 heures. Premier arrêt.",
+  "entendu": "20h, premier arrêt.",
+  "score": 0.75,
+  "prise": 1
+ },
+ {
+  "plan": 16,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "La maison du boulanger.",
+  "entendu": "La Maison du Boulanger",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 17,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "21 heures. Trois arrêts d'un coup.",
+  "entendu": "21h. Trois arrêts d 'un coup.",
+  "score": 0.89,
+  "prise": 1
+ },
+ {
+  "plan": 18,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "22 heures, toute la rue des riches.",
+  "entendu": "22h, toute la rue des riches.",
+  "score": 0.88,
+  "prise": 1
+ },
+ {
+  "plan": 19,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Kevin s'est caché sous son lit.",
+  "entendu": "Kevin s 'est caché sous son lit.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 20,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Elle a pris le lit.",
+  "entendu": "Elle a pris le lit.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 21,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Et la maison.",
+  "entendu": "et la maison",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 22,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "À 23 heures, elle s'est arrêtée au-dessus de chez Hugo.",
+  "entendu": "À 23h, elle s 'est arrêtée au -dessus de chez Hugo.",
+  "score": 0.92,
+  "prise": 1
+ },
+ {
+  "plan": 23,
+  "parlant": "hugo",
+  "moteur": "chatterbox",
+  "attendu": "Aide-moi !",
+  "entendu": "Aide -moi.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 24,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "J'ai sauté.",
+  "entendu": "J 'ai sauté.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 25,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Et je me suis accroché au gant.",
+  "entendu": "Et je me suis accroché au gant.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 26,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "On est montés. Très haut.",
+  "entendu": "On est montés. Très haut.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 27,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Et pour la première fois, j'ai vu dehors.",
+  "entendu": "Et pour la première fois, j 'ai vu dehors.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 28,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Un salon. Un sapin.",
+  "entendu": "Un salon, un sapin.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 29,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Et une petite fille qui dormait sur le canapé.",
+  "entendu": "et une petite fille qui dormait sur le canapé.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 30,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "La main a posé la maison d'Hugo tout doucement.",
+  "entendu": "La main a posé la maison du go tout doucement.",
+  "score": 0.8,
+  "prise": 1
+ },
+ {
+  "plan": 31,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Sur l'étiquette, il y avait écrit : Léa.",
+  "entendu": "Sur l 'étiquette, il y avait écrit « Léa ».",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 32,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "On n'était pas des prisonniers.",
+  "entendu": "On n 'était pas des prisonniers.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 33,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "On était des cadeaux.",
+  "entendu": "On était des cadeaux.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 34,
+  "parlant": "hugo",
+  "moteur": "qwen",
+  "attendu": "Regarde… elle nous attendait.",
+  "entendu": "Regarde ! Elle nous attendait !",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 35,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Mais moi, la main m'a reposé dans la hotte.",
+  "entendu": "Mais moi, la main m 'a reposé dans la hôte.",
+  "score": 0.9,
+  "prise": 1
+ },
+ {
+  "plan": 36,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Il ne restait plus rien.",
+  "entendu": "Il ne restait plus rien.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 37,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Juste ma maison. Et celle du maire.",
+  "entendu": "Juste ma maison et celle du maire.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 38,
+  "parlant": "maire",
+  "moteur": "qwen",
+  "attendu": "Les maisons sans étiquette, personne ne les a demandées.",
+  "entendu": "Les maisons sans étiquette, personne ne les a demandé.",
+  "score": 0.89,
+  "prise": 1
+ },
+ {
+  "plan": 39,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Il le savait.",
+  "entendu": "Il le savait.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 40,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Parce que la sienne non plus n'en avait pas.",
+  "entendu": "Parce que la sienne non plus n 'en avait pas.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 41,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Depuis soixante ans.",
+  "entendu": "depuis 60 ans.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 42,
+  "parlant": "heros",
+  "moteur": "chatterbox",
+  "attendu": "Alors on reste ici ? Tous les ans ?",
+  "entendu": "Alors on reste ici, tous les ans.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 43,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Le maire n'a pas répondu.",
+  "entendu": "Le maire n 'a pas répondu.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 44,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Dernier arrêt. La main est descendue.",
+  "entendu": "Dernier arrêt. La main est descendue.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 45,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Elle a cherché.",
+  "entendu": "Elle a cherché.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 46,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Elle a touché mon toit. Et elle s'est arrêtée.",
+  "entendu": "Elle a touché mon toit et elle s 'est arrêtée.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 47,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Pas d'étiquette.",
+  "entendu": "Pas d 'étiquette.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 48,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Alors elle a pris un stylo.",
+  "entendu": "Alors elle a pris un stylo.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 49,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Et elle a écrit.",
+  "entendu": "Et elle a écrit...",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 50,
+  "parlant": "maire",
+  "moteur": "qwen",
+  "attendu": "À Noël, chacun finit par trouver sa place.",
+  "entendu": "À Noël, chacun finit par trouver sa place.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 51,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Ce soir, regarde bien sous ton sapin.",
+  "entendu": "Ce soir, regarde bien sous ton sapin.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 52,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Si un paquet bouge…",
+  "entendu": "Si un paquet bouge",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 53,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "ne le secoue pas.",
+  "entendu": "Ne le secoue pas.",
+  "score": 1.0,
+  "prise": 3
+ },
+ {
+  "plan": 54,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Sur l'étiquette, c'est ton prénom.",
+  "entendu": "Sur l 'étiquette, c 'est ton prénom.",
+  "score": 1.0,
+  "prise": 1
+ }
+]
