@@ -404,6 +404,11 @@ def _salles():
     return decors_salles
 
 
+def _horloge():
+    import decors_horloge
+    return decors_horloge.horloge
+
+
 def _falaises():
     import decors_falaises
     return decors_falaises.falaises
@@ -433,6 +438,7 @@ DECORS = {
     "falaises": lambda s, c, **k: _falaises()(s, c, False, **k),
     "falaises-soir": lambda s, c, **k: _falaises()(s, c, False, soir=True, **k),
     "falaises-nuit": lambda s, c, **k: _falaises()(s, c, True, **k),
+    "horloge": lambda s, c, **k: _horloge()(s, c, **k),
     "cinema": lambda s, c, **k: _salles().cinema(s, c, **k),
     "cinema-ecran": lambda s, c, **k: _salles().cinema_ecran(s, c, **k),
 }

@@ -6,12 +6,12 @@
 
 **Danger** : l'aiguille ralentit, plie, et va casser. **Phrase répétée** : « Mamie dit : une horloge, ça sert toujours à quelque chose. »
 **Décor unique** : cadran immense au-dessus des nuages, trois aiguilles couvertes de maisons, chiffres hauts comme des immeubles.
-**Voix** : narrateur, héros, Hugo, Kevin, maire (toutes fixées). Mamie : muette, ou casting à faire.
+**Voix** : narrateur, héros, Hugo, Kevin, maire (toutes fixées). Mamie : à l'image mais MUETTE, le narrateur cite sa phrase (22/12, pas de casting).
 
 ## 1. Le monde (0:00)
 1. Dans cette ville, on vit sur les aiguilles d'une horloge géante. *(plan large, tout tourne)*
 2. Et cette semaine, la mienne est en train de casser. *(fissure sous une maison)*
-3. Les riches vivent sur la petite aiguille. Un tour en douze heures. Leur thé ne bouge même pas.
+3. Les riches vivent sur la petite aiguille. Un tour en cent ans. Leur thé ne bouge même pas.
 4. Les gens normaux, sur la grande. Un tour par heure.
 5. Et nous, sur la trotteuse. Un tour par minute. *(écharpes à l'horizontale, la soupe part sur le mur)*
 6. Pour aller à l'école, il faut sauter quand on croise la grande aiguille. *(saut, cartables)* Kevin rate une fois sur deux.
@@ -31,7 +31,7 @@
 
 ## 4. Sous la bâche (1:08)
 16. Si une aiguille force, c'est que quelque chose la retient. *(il suit l'aiguille en courant)*
-17. Avec Hugo, on a sauté sur la grande aiguille. Puis sur la petite. *(deux sauts, de plus en plus hauts)*
+17. Avec Hugo, on a sauté sur la grande aiguille. Puis sur la petite. *(deux sauts vers le bas, par les escaliers suspendus)*
 18. Derrière la maison du maire, il y avait des chaînes. Énormes. Accrochées au cadran. *(preuve visuelle)*
 19. Le maire empêchait la petite aiguille d'arriver au sept.
 20. Héros : Lâchez tout ! Notre rue va tomber !
@@ -59,6 +59,9 @@
 - Une horloge a un seul mécanisme : retenir la petite aiguille freine aussi la trotteuse, qui plie car elle est la plus fine.
 - Le maire disait vrai au plan 21 et avait un vrai motif : pas un méchant gratuit. Le casque (9) s'explique au plan 27.
 - Le réveil sonne à sept heures parce que l'aiguille arrive au sept.
+- Petite aiguille = un tour en cent ans (corrigé le 22/12, au lieu de douze heures) : sinon elle passerait sur le sept deux fois par jour
+  et le réveil aurait déjà sonné. Cela explique aussi « Travaux. Depuis cent ans » : personne n'a jamais entendu la sonnerie.
+- Les chaînes ne se voient jamais avant le plan 18. Le bouton (plan 32) est le dôme doré du centre, visible dès le plan 1.
 ## À fabriquer
 Cadran + trois aiguilles qui tournent vraiment (maisons du décor falaises réutilisées), chaînes, bâche, main géante.
 ## Risque

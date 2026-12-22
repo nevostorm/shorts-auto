@@ -169,6 +169,28 @@ def construire(lot, type_, couleur=None, base=None):
         B((0.5, 0.2, 0.5), (0, -0.4, 0), c="#3a2a1d")
         maille(geo.cylindre(0.06, 0.1, 0.3, 12), T(0, -0.15, 0), matiere("#f4c542", 0.25, 0.9))
         maille(geo.cylindre(0.3, 0.12, 0.45, 20), T(0, 0.2, 0), matiere("#f4c542", 0.25, 0.9))
+    elif type_ == "table-the":  # table ronde nappée, théière et tasses parfaitement droites
+        maille(geo.cylindre(1.7, 1.95, 1.7, 32), T(0, 0.95, 0), matiere("#ffffff", 0.9))
+        maille(geo.cylindre(1.75, 1.75, 0.12, 32), T(0, 1.84, 0), matiere("#fdf3f6", 0.8))
+        por, ore = matiere("#ffffff", 0.2), matiere("#d8a634", 0.3, 0.6)
+        maille(geo.sphere(0.42, 24, 16), T(0, 2.28, 0), por)
+        maille(geo.cylindre(0.2, 0.26, 0.1, 20), T(0, 2.68, 0), ore)
+        maille(geo.sphere(0.09, 12, 8), T(0, 2.78, 0), ore)
+        maille(geo.cylindre(0.07, 0.13, 0.55, 12), T(0.52, 2.38, 0) @ R(0, 0, -0.8), por)
+        maille(geo.tore(0.22, 0.05, 8, 20), T(-0.46, 2.3, 0), ore)
+        for x, z in ((-0.95, 0.75), (0.95, 0.75), (0, -1.1)):
+            maille(geo.cylindre(0.42, 0.3, 0.06, 24), T(x, 1.94, z), por)
+            maille(geo.cylindre(0.26, 0.17, 0.32, 24), T(x, 2.12, z), por)
+            maille(geo.cylindre(0.22, 0.22, 0.02, 24), T(x, 2.275, z), matiere("#a4581c", 0.1))
+            maille(geo.tore(0.11, 0.03, 6, 14), T(x + 0.28, 2.12, z), ore)
+    elif type_ == "soupe":  # bol renversé par le vent, la soupe part à l'horizontale vers -x
+        s = matiere("#f08a24", 0.15)
+        maille(geo.cylindre(0.55, 0.28, 0.45, 28), T(0, 0, 0) @ R(0, 0, 1.15), matiere("#ffffff", 0.3))
+        for i in range(11):
+            t = 0.36 - i * 0.02 + 0.09 * math.sin(i * 2.3)
+            maille(geo.sphere(1, 16, 10), T(-0.45 - i * 0.36, 0.12 + 0.16 * math.sin(i * 1.1), 0.14 * math.sin(i * 1.9)) @ S(t * 1.5, t * 0.8, t), s)
+        for i in range(7):
+            maille(geo.sphere(0.1 + 0.03 * (i % 3), 10, 8), T(-1.2 - i * 0.5, 0.5 * math.sin(i * 2.7), 0.45 * math.cos(i * 1.7)), s)
     elif type_ in ("table", "arbre"):
         # mêmes meubles que les décors (Table de mobilier.tsx, Arbre de commun.tsx)
         import briques

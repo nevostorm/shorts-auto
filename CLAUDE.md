@@ -70,7 +70,19 @@ Toujours manuel : clic final de publication, couverture, son tendance. Vidéo d'
   la licence interdit de les redistribuer seuls). Récupération via Chrome → Téléchargements de Pierre → device_stage_files.
   Mixage après rendu, sans recalcul : ffmpeg, musique à 0,32, sidechaincompress sur la voix, fondu de 4 s à la fin.
   Fil rouge : « Mysterious Fairytale Journey » (Pixabay 563853). Jamais de convertisseur YouTube MP3 (droits + son coupé par TikTok).
-- **Prochaine vidéo : `horloge.md`** (script choisi et validé par Pierre le 21/12). Suite : décor de l'horloge, images fixes à montrer.
+- **Prochaine vidéo : `horloge.md`** (script choisi et validé par Pierre le 21/12).
+- **Décor « horloge »** (fait le 22/12, images montrées à Pierre, aucune correction demandée) : `blender/decors_horloge.py`, réglages dans l'en-tête. `repere` =
+  aiguille qui reste immobile à y = 0, pointée vers -z (personnages et caméra se placent dessus, le reste tourne autour).
+  Aiguilles empilées comme une vraie montre : petite en bas, trotteuse en haut → on saute vers le BAS, par des escaliers suspendus.
+  Le moyeu doré est le bouton du réveil. Chaînes visibles seulement à partir du plan 18 (`chaines: false` avant).
+  Accessoires ajoutés : `casque`, `cartable`, `echarpe-vent-#couleur` ; objets : `table-the`, `soupe`.
+  Exemples : `blender/controle/horloge/faire_controle.py` puis `plan.py` ; planche : `blender/controle/horloge/planche.jpg`.
+  Temps mesurés : 43-84 s/image à 8 éch. (2 cœurs). Ajouter « horloge » à `couts.json` avant production.
+- **Horloge, réglé le 22/12** (Pierre laisse Claude trancher la cohérence) : petite aiguille = « un tour en cent ans », Mamie muette.
+  Suite : écrire tous les plans (`blender/ecrire_horloge.py` → `scripts/horloge.json`, sur le modèle de `ecrire_fil_rouge.py`),
+  contrôler des images fixes ET le mouvement des aiguilles (pas encore vu en vidéo), puis production.
+- **Ne rien faire pour rien (Pierre, 22/12)** : viser la cohérence et la qualité, et éviter tout travail inutile (ex. : pas de casting
+  de voix pour un personnage que le narrateur peut citer). Trancher seul ces détails et le dire en une ligne.
 
 ## Décisions éditoriales (validées par Pierre le 28/11/2026)
 - **Ligne** : mondes absurdes variés — « Dans ce monde / cette école / cette famille… » + une règle bizarre et ses conséquences, narration à la 1re personne.

@@ -280,7 +280,7 @@ class RenduPlan:
                                               n_visage=reglages.get("visage", 1024))
         self.fils = [fils.Fil(s, col, self.decor, self.persos) for s in self.plan.get("fils") or []]
         self.cam = rendu.camera(self.scene, (0, 5, 20), (0, 4, 0), fov=50)
-        self.cam.data.clip_end = 300
+        self.cam.data.clip_end = getattr(self.decor, "portee", 300)
         ech = reglages.get("res", 1.0)
         rendu.reglages(self.scene, round(L * ech / 2) * 2, round(H * ech / 2) * 2, reglages.get("ech", 24))
         c = self.scene.cycles

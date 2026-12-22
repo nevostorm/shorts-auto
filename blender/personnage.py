@@ -250,6 +250,24 @@ class Personnage:
         elif a == "casquette":
             bloc((1.38, 0.42, 1.38), (0, 0.6, 0), "#d8342c", H, rh, r=0.18)
             bloc((1.05, 0.08, 0.55), (0, 0.44, 0.88), "#b52a23", H, rh, r=0.03)
+        elif a == "casque":  # casque audio du maire (horloge)
+            bloc((1.62, 0.16, 0.34), (0, 0.86, 0), "#23262e", H, rh, r=0.07)
+            for x in (-1, 1):
+                bloc((0.16, 0.95, 0.3), (x * 0.78, 0.42, 0), "#23262e", H, rh, r=0.06)
+                bloc((0.34, 0.78, 0.78), (x * 0.82, 0.0, 0), "#e2382c", H, rh, r=0.14)
+                bloc((0.12, 0.5, 0.5), (x * 1.0, 0.0, 0), "#23262e", H, rh, r=0.05)
+        elif a.startswith("echarpe-vent"):  # écharpe soufflée à l'horizontale vers l'arrière : "echarpe-vent-#couleur"
+            c = a.split("-")[-1] if "#" in a else "#f1c40f"
+            bloc((1.5, 0.42, 1.5), (0, -0.68, 0), c, H, rh, r=0.16)
+            for j, x in enumerate((-0.42, 0.42)):
+                for i in range(6 - j):
+                    bloc((0.56, 0.2, 0.8), (x, -0.62 + 0.1 * math.sin(i * 1.3 + j * 2), -1.0 - i * 0.6), c if i < 5 - j else "#fafafa",
+                         H, rh, r=0.05, rot=(0.21 * math.cos(i * 1.3 + j * 2), 0, 0))
+        elif a == "cartable":
+            g = T(0, 3.05, -0.72)
+            bloc((1.35, 1.5, 0.6), (0, 0, 0), "#e07a2e", "Spine2", g, r=0.16)
+            bloc((1.38, 0.62, 0.66), (0, 0.48, -0.02), "#b95d1c", "Spine2", g, r=0.14)
+            bloc((0.2, 0.3, 0.08), (0, 0.12, -0.35), "#f4d06a", "Spine2", g, r=0.03)
         elif a == "coiffe-infirmiere":
             bloc((1.1, 0.35, 0.9), (0, 0.78, 0.05), "#ffffff", H, rh, r=0.1)
             bloc((0.3, 0.22, 0.05), (0, 0.8, 0.52), "#e74c3c", H, rh, r=0.02)
