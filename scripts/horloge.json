@@ -1941,7 +1941,8 @@
    },
    "flash": false,
    "parlant": "maire",
-   "emotion": 0.5
+   "emotion": 0.5,
+   "finVoix": 1.05
   },
   {
    "texte": "Jeudi, quatre-vingt-dix.",
@@ -2807,7 +2808,8 @@
    },
    "flash": false,
    "parlant": "heros",
-   "emotion": 0.8
+   "emotion": 0.8,
+   "finVoix": 2.5
   },
   {
    "texte": "Vous ne comprenez pas ! Regardez d'abord sous la bâche !",

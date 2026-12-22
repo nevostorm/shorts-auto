@@ -45,7 +45,7 @@ ap.add_argument("histoire")
 ap.add_argument("sortie", type=Path)
 ap.add_argument("--musique")
 ap.add_argument("--volume", type=float, default=0.32)
-ap.add_argument("--couper", help="passage à retirer, en secondes : debut:fin (raccord image et son, vidéo réencodée CRF 16)")
+ap.add_argument("--couper", help="passages à retirer, en secondes : debut:fin,debut:fin (raccord image et son, vidéo réencodée CRF 16)")
 ap.add_argument("--titre")
 ap.add_argument("--image", type=float, default=0.5, help="instant de la vidéo, en secondes (sous-titres compris)")
 ap.add_argument("--fond", help="image Blender sans texte (blender/plan.py), préférable à --image")
@@ -59,11 +59,18 @@ if not src.exists():
         for q in sorted(a.dossier.glob(f"{a.histoire}.mp4.part*")):
             f.write(q.read_bytes())
 if a.couper:
-    d0, d1 = map(float, a.couper.split(":"))
+    coupes = [tuple(map(float, c.split(":"))) for c in a.couper.split(",")]
+    bornes = [0.0, *(t for c in coupes for t in c), 1e6]
+    gardes = list(zip(bornes[::2], bornes[1::2]))
+    n = len(gardes)
+    f = f"[0:v]split={n}" + "".join(f"[x{k}]" for k in range(n)) + f";[0:a]asplit={n}" + "".join(f"[y{k}]" for k in range(n)) + ";"
+    for k, (d0, d1) in enumerate(gardes):
+        fondu = f",afade=t=out:st={d1 - d0 - 0.03:.3f}:d=0.03" if k < n - 1 else ""
+        f += (f"[x{k}]trim={d0}:{d1},setpts=PTS-STARTPTS[v{k}];"
+              f"[y{k}]atrim={d0}:{d1},asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.03{fondu}[a{k}];")
+    f += "".join(f"[v{k}][a{k}]" for k in range(n)) + f"concat=n={n}:v=1:a=1[v][a]"
     neuf = a.sortie / f"{a.histoire}-coupee.mp4"
-    ff("-i", src, "-filter_complex", f"[0:v]split=2[x][y];[x]trim=end={d0},setpts=PTS-STARTPTS[v0];[y]trim=start={d1},setpts=PTS-STARTPTS[v1];"
-       f"[0:a]asplit=2[p][q];[p]atrim=end={d0},afade=t=out:st={d0 - 0.03}:d=0.03,asetpts=PTS-STARTPTS[a0];[q]atrim=start={d1},afade=t=in:st={d1}:d=0.03,asetpts=PTS-STARTPTS[a1];"
-       "[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][a]", "-map", "[v]", "-map", "[a]", "-r", "30", "-c:v", "libx264", "-crf", "16", "-preset", "medium",
+    ff("-i", src, "-filter_complex", f, "-map", "[v]", "-map", "[a]", "-r", "30", "-c:v", "libx264", "-crf", "16", "-preset", "medium",
        "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "256k", neuf)
     src = neuf
 duree = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(src)]))

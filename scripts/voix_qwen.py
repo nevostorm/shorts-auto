@@ -46,6 +46,13 @@ def score(attendu: str, entendu: str) -> float:
     return difflib.SequenceMatcher(None, normaliser(attendu), normaliser(entendu)).ratio()
 
 
+def couper_silence(a, sr):
+    """Retire le quasi-silence laissé par Chatterbox après la réplique (jusqu'à 2 s constatées), garde 0,12 s."""
+    n = int(0.02 * sr)
+    forts = [i for i in range(len(a) // n) if float((a[i * n:(i + 1) * n] ** 2).mean()) ** 0.5 > 0.006]
+    return a[: min(len(a), (forts[-1] + 1) * n + int(0.12 * sr))] if forts else a
+
+
 def couper_ajout(a, sr, mots, attendu):
     """Chatterbox ajoute parfois du charabia après la réplique : si Whisper entend toute la réplique puis d'autres mots,
     on coupe avant le premier mot en trop. mots = [(mot, début, fin)]. Renvoie (audio, texte entendu, coupé ?)."""
@@ -117,6 +124,7 @@ def lignes(script_path: str, moteur: str, dossier: str, tranche: str | None = No
             sf.write("/tmp/prise.wav", a, sr)
             ouis = [(w.word, w.start, w.end) for s in whisper.transcribe("/tmp/prise.wav", language="fr", word_timestamps=True)[0] for w in s.words]
             a, entendu, coupe = couper_ajout(a, sr, ouis, plan["texte"])
+            a = couper_silence(a, sr)
             if coupe:
                 print(f"plan {i} : mots ajoutés par la voix, coupés", flush=True)
             s = score(plan["texte"], entendu)

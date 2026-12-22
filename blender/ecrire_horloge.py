@@ -125,7 +125,7 @@ plan("Les gens étaient contents : la soupe restait dans les bols !", cam([10.6,
      [p("hugo", -0.8, -58.6, 70, "applaudit", "rire"), p("sarah", 2.0, -62, 20, "applaudit", "content"), p("kevin", 5.4, -61.6, -20, "victoire", "rire")], TROT, tb,
      reglages={**RUE, "trotteuse": [60, 5.14], "humeur": "rire"}, sons=[son("applaudissements", 0.35, 0.25)])
 m = p("maire", -1, -39.5, 38, "bras-leves", "rire")
-plan("C'est le progrès !", face(m, 8, (8.6, 7.6), 4.4, 3.7, 48), [m], PETITE, reglages={**RP, "petite": 206}, parlant="maire", emotion=0.5)
+plan("C'est le progrès !", face(m, 8, (8.6, 7.6), 4.4, 3.7, 48), [m], PETITE, reglages={**RP, "petite": 206}, parlant="maire", emotion=0.5, finVoix=1.05)
 plan("Jeudi, quatre-vingt-dix.", cam([30, 60, 150], [26, 50, 136], [18, 16, 10], [20, 16, 10], 62), reglages={"petite": PT, "grande": 330, "trotteuse": [140, 4], "fissure": 0.5, "pli": 3},
      texteEcran="90 s", sons=lent(0.2, 0.8))
 PLIE = {"fissure": 0.6, "penchees": 13, "trotteuse": [60, 4], "libre": [-150, -85]}
@@ -158,7 +158,7 @@ plan("Énormes. Accrochées au cadran.", cam([-47.5, 1.4, -39.5], [-45, 2.6, -37
 plan("Le maire empêchait la petite aiguille d'arriver au sept.", cam([-42, 84, 2], [-36, 72, -12], [-17, 0, -47], [-16, 0, -50], 60), repere=PETITE, reglages={**CH, "trotteuse": [292, 3.5]}, pauseApres=0.3)
 h = p("heros", 1.2, -52.2, 0, "tend", "colere")
 RD = {**CH, "libre": [-60, -34]}
-plan("Lâchez tout ! Notre rue va tomber !", face(h, 22, (7, 5.6), 4.7, 3.7, 46), [h], PETITE, mouvement="secousse", reglages={**RD, "trotteuse": [180, 3.5]}, parlant="heros", emotion=0.8)
+plan("Lâchez tout ! Notre rue va tomber !", face(h, 22, (7, 5.6), 4.7, 3.7, 46), [h], PETITE, mouvement="secousse", reglages={**RD, "trotteuse": [180, 3.5]}, parlant="heros", emotion=0.8, finVoix=2.5)
 m = p("maire-nu", -1, -39.5, 38, "bras-leves", "terrifie", parle=True)
 plan("Vous ne comprenez pas ! Regardez d'abord sous la bâche !", face(m, -8, (8.4, 6.8), 4.6, 3.8, 48), [m], PETITE, reglages=RD, parlant="maire", emotion=0.6, finVoix=3.05)
 plan("Mais une maison a glissé.", cam([22, 7, -118], [20, 5, -121], [2, -4, -134], [4, -6, -135], 58), repere=TROT, mouvement="secousse",
