@@ -69,6 +69,16 @@ REGLAGES = {
     # le fichier « tombe » est une chute dans le vide (à plat ventre, en l'air) : nouveau geste « chute » ;
     # « tombe » (tomber à la renverse) reste procédural
     "chute": {"fichier": "tombe", "en_l_air": True},
+    # ajoutés le 22/12 (noms neufs : les gestes calculés `pointe`, `tombe`, `tire`, `grimpe` ne changent pas)
+    "montre": {"boucle": False, "fin": 40},  # montre du doigt, bras gardé tendu
+    "trebuche": {"boucle": False, "lacet_fixe": "debut"},          # recule en trébuchant puis tombe assis
+    "se-releve": {"boucle": False, "lacet_fixe": "fin"},         # se relève du sol
+    "regarde-derriere": {"boucle": False},  # se retourne pour regarder derrière lui
+    "pleure": {"debut": 28, "fin": 165, "raccord": 15},  # la tête dans les mains
+    "pousse": {},                           # pousse un objet lourd, sur place (à combiner avec un déplacement)
+    "tire-corde": {"debut": 112, "fin": 288, "raccord": 12},                       # tire une corde à deux mains
+    "suspendu": {"en_l_air": True},         # accroché par les mains, dans le vide
+    "echelle": {"en_l_air": True},          # grimpe à une échelle, sur place
 }
 
 # ======================= conversion FBX -> gestes.npz (une fois) =======================
@@ -112,13 +122,20 @@ def convertir(dossier, sortie=FICHIER):
             hanches.append(tuple((h - h0) / h0.z))  # en hauteurs de hanches
         rots = np.array(rots, np.float32)
         hanches = np.array(hanches, np.float32)
-        rots, hanches = _face_camera(rots, hanches, boucle)
+        rots, hanches = _face_camera(rots, hanches, boucle, fixe=reg.get("lacet_fixe", False))
         # quaternions continus (pas de saut de signe : le fondu reste propre)
         for i in range(1, len(rots)):
             s = np.sign(np.sum(rots[i] * rots[i - 1], axis=1, keepdims=True))
             rots[i] *= np.where(s == 0, 1, s)
+        if k := reg.get("raccord", 0):  # boucle recoupée : la fin se fond dans le début sur k images
+            u = (np.arange(k) / k)[:, None]
+            m = rots[-k:] * (1 - u[..., None]) + rots[:k] * np.sign(np.sum(rots[-k:] * rots[:k], -1, keepdims=True)) * u[..., None]
+            rots = np.concatenate([m / np.linalg.norm(m, axis=-1, keepdims=True), rots[k:-k]]).astype(np.float32)
+            hanches = np.concatenate([hanches[-k:] * (1 - u) + hanches[:k] * u, hanches[k:-k]]).astype(np.float32)
         if boucle:
             hanches[:, 0:2] = 0.0  # sur place (x, y Blender = horizontal)
+            if reg.get("en_l_air"):  # échelle : on retire la montée, la scène gère le déplacement
+                hanches[:, 2] -= np.linspace(0, hanches[-1, 2] - hanches[0, 2], len(hanches))
         else:
             hanches[:, 0:2] -= hanches[0, 0:2]
         donnees[f"{nom_geste}.rot"] = rots
@@ -138,7 +155,7 @@ def _quat_mul(a, b):
                      w1 * y2 - x1 * z2 + y1 * w2 + z1 * x2, w1 * z2 + x1 * y2 - y1 * x2 + z1 * w2], -1)
 
 
-def _face_camera(rots, hanches, boucle, demi=15):
+def _face_camera(rots, hanches, boucle, demi=15, fixe=False):
     """Retire la dérive de l'orientation du corps (lissée sur ±demi images) : le personnage garde la
     direction voulue par la scène (rotationY) ; les balancements naturels restent."""
     q = rots[:, 0]  # hanches
@@ -147,6 +164,8 @@ def _face_camera(rots, hanches, boucle, demi=15):
     fx = 2 * (x * y - w * z) * -1
     fy = (1 - 2 * (x * x + z * z)) * -1
     lacet = np.unwrap(np.arctan2(fx, -fy))
+    if fixe:  # chute, relevé : le corps se couche, son « avant » n'a plus de sens ; on garde celui du départ (ou de la fin)
+        lacet = np.full_like(lacet, lacet[0] if fixe == "debut" else lacet[-1])
     n = len(lacet)
     k = np.ones(2 * demi + 1) / (2 * demi + 1)
     if boucle and n > 2 * demi:

@@ -111,8 +111,15 @@ Toujours manuel : clic final de publication, couverture, son tendance. Vidéo d'
     TOUJOURS vérifier sur la page l'absence de « Content ID Registered » (44 sur 49 l'avaient) : risque de réclamation. Celle du fil rouge est OK.
   - Chrome : seuls de vrais clics téléchargent (un clic par script est bloqué).
   - Écarté : ciels Poly Haven (photos, jurent avec les blocs), Sonniss (7 Go, trop lourd). Aucun plugin nécessaire.
-  - Reste : gestes Mixamo (Pierre doit se reconnecter) : pointing, falling back, getting up, pushing, hanging idle, crying, scared, looking behind, pulling rope, climbing.
-  - Horloge avec musique + bruitages livrée le 22/12 (2 min 05), À VALIDER.
+  - *Gestes Mixamo ajoutés le 22/12* (planche : `blender/controle/mixamo/planche-gestes-22-12.jpg`) : `montre` (doigt tendu, tenu), `trebuche` (recule et tombe assis,
+    recule d'environ 3,7 unités), `se-releve` (à enchaîner après), `regarde-derriere`, `pleure`, `pousse`, `tire-corde`, `suspendu`, `echelle` (ces deux-là en l'air :
+    régler la hauteur du perso ; la scène gère la montée). Pas encore vus dans une vraie vidéo. Réglages de conversion : `raccord`, `lacet_fixe` (mixamo.py).
+  - Horloge VALIDÉE par Pierre le 22/12. Version à publier : `horloge-TIKTOK-v2.mp4` + `horloge-couverture.jpg` (Téléchargements de Pierre), étalonnée, musique à 18 dB sous la voix.
+    À PROGRAMMER le mercredi 23/12 à 18 h 30, étiquette « Contenu généré par IA » ACTIVÉE (choix de Pierre pour l'horloge). Attend que Pierre sélectionne le fichier dans TikTok Studio.
+- **Image et son soignés (consigne permanente de Pierre, 22/12)** : luminosité, contraste et équilibre musique/paroles à contrôler sur CHAQUE vidéo avant livraison.
+  Commande : `finaliser.py <dossier> <h> <sortie> --etalonner --musique m.mp3 [--ecart 18] [--garder-sombre secondes] [--couper …] [--bruitages … --sons …]`.
+  `--etalonner` (`etalonner.py`) éclaircit les plans sombres et renforce les plans pâles, plan par plan (~5 min) ; `--garder-sombre` protège une nuit voulue.
+  La musique se règle seule à 18 dB sous la voix (avant : 13,5, trop forte). `--reprendre` : ne refait que le son (30 s). Regarder ensuite une planche avant/après.
 - **Ne rien faire pour rien (Pierre, 22/12)** : viser la cohérence et la qualité, et éviter tout travail inutile (ex. : pas de casting
   de voix pour un personnage que le narrateur peut citer). Trancher seul ces détails et le dire en une ligne.
 
