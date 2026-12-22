@@ -1,3 +1,6 @@
+> **ABANDONNÉ le 22/12** : monde déjà fait par au moins 7 comptes (@storyenblocs le 07/12, 197 700 vues, même début : riches dans les boules en or, pauvres en bas ; un compte anglais a même le chat).
+> Pris aussi : calendrier de l'avent, traîneau, luge, bouche du Père Noël, boule de neige, train dans la neige. Libre après 4 recherches (FR + EN) : la hotte → `hotte.md`.
+
 # « Dans cette ville, on vit dans les boules d'un sapin de Noël géant » (proposé le 22/12, À VALIDER par Pierre)
 
 **Objectif** : sortie le jeudi 24/12 vers midi (repli : le 25 vers 11 h). Format « monde visible », ~2 min.
