@@ -1,0 +1,100 @@
+[
+ {
+  "son": "ambience-city-daytime-birds",
+  "t": 0,
+  "volume": 1.0,
+  "de": 5,
+  "duree": 50
+ },
+ {
+  "son": "slide-whistle-up",
+  "t": 21.35,
+  "volume": 0.22,
+  "de": 0,
+  "duree": 2
+ },
+ {
+  "son": "boom-impact",
+  "t": 56.45,
+  "volume": 0.12,
+  "de": 0,
+  "duree": 3
+ },
+ {
+  "son": "crowd-shocked-reaction",
+  "t": 57.1,
+  "volume": 0.6,
+  "de": 0,
+  "duree": 2.6
+ },
+ {
+  "son": "chain-6073",
+  "t": 70.8,
+  "volume": 0.5,
+  "de": 0,
+  "duree": 2.6
+ },
+ {
+  "son": "chain-6073",
+  "t": 73.3,
+  "volume": 0.55,
+  "de": 6,
+  "duree": 2.2
+ },
+ {
+  "son": "crowdpanic",
+  "t": 86.6,
+  "volume": 0.16,
+  "de": 10,
+  "duree": 3.2
+ },
+ {
+  "son": "heartbeat-sound",
+  "t": 88.1,
+  "volume": 0.5,
+  "de": 0,
+  "duree": 3
+ },
+ {
+  "son": "chain-6073",
+  "t": 91.35,
+  "volume": 0.6,
+  "de": 3,
+  "duree": 2
+ },
+ {
+  "son": "boom-impact",
+  "t": 91.4,
+  "volume": 0.28,
+  "de": 0,
+  "duree": 3
+ },
+ {
+  "son": "crowd-cheer",
+  "t": 94.75,
+  "volume": 0.22,
+  "de": 0,
+  "duree": 3
+ },
+ {
+  "son": "magic-sparkle",
+  "t": 101,
+  "volume": 0.5,
+  "de": 0,
+  "duree": 2.2
+ },
+ {
+  "son": "crowdpanic",
+  "t": 116.5,
+  "volume": 0.16,
+  "de": 30,
+  "duree": 2.8
+ },
+ {
+  "son": "boom-impact",
+  "t": 120.7,
+  "volume": 0.45,
+  "de": 0,
+  "duree": 4
+ }
+]

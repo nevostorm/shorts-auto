@@ -22,7 +22,10 @@ def construire(lot, type_, couleur=None, base=None):
     def maille(forme, m, mat):
         lot.ajouter(forme, base @ m, mat)
 
-    if type_ == "cadeau":
+    if type_.startswith("kit:"):  # objets 3D des packs Kenney (voir kits.py)
+        import kits
+        kits.ajouter(lot, type_[4:], base)
+    elif type_ == "cadeau":
         c, ruban = couleur or "#e74c3c", "#f6d04d"
         B((0.9, 0.75, 0.9), c=c, r=0.06)
         B((0.98, 0.18, 0.98), (0, 0.3, 0), c=c, r=0.05)

@@ -99,6 +99,20 @@ Toujours manuel : clic final de publication, couverture, son tendance. Vidéo d'
   `retouche.yml` marche sans `gh` (`scripts/a-retoucher.txt`) et avec les vidéos de plus de 100 Mo (testé, ~50 min pour 3 plans) ; la voix coupe
   seule les mots inventés. Options À VALIDER par Pierre, inactives : `flou` d'un plan (0.12, arrière-plan flou, sans coût) et `motActif` du
   script (mot dit en jaune). Aperçus : `blender/controle/ameliorations/`.
+- **Bibliothèque téléchargée le 22/12** (accord de Pierre) :
+  - *Objets 3D Kenney (CC0, dans le dépôt)* : 822 objets, `{"type": "kit:food/burger", "taille": 3}` dans `objets` d'un plan ; packs food, train,
+    furniture, nature, car ; liste : `python blender/kits.py [mot]` ; essai : `blender/controle/kits/planche.jpg`. Utiles pour les villes « frigo » et « train ».
+  - *Bruitages Kenney (CC0, `public/sons`)* : pas-beton/bois/herbe/neige, porte-ouvre/ferme, choc-metal/bois/sourd, verre, cloche, pieces, page, tissu, coup, pierre, clic, bip, erreur, question.
+  - *Bruitages Pixabay (PAS dans le dépôt : licence ; Téléchargements de Pierre, à reprendre par device_stage_files)* : foule (choquée, joie, panique, rire), chaînes,
+    cœur, boum, tonnerre, porte, disque rayé, sifflet, trombone raté, étincelles, suspense, ville + oiseaux. Ajoutés APRÈS rendu :
+    `finaliser.py --bruitages scripts/bruitages-reels/<h>.json --sons <dossier>` (secondes AVANT coupe ; début des plans = détection de coupes ffmpeg).
+  - *Musiques Pixabay SANS dépôt Content ID (Téléchargements de Pierre)* : whimsical-cartoon-adventure 608929 (horloge), magic-forest 473582 (féerique),
+    darkly-playful 475352 (étrange), cinematic-tension 620587, comedy 625697, sad-piano 575883, cinematic-epic 576562, crime-music-box 178199 (inquiétant).
+    TOUJOURS vérifier sur la page l'absence de « Content ID Registered » (44 sur 49 l'avaient) : risque de réclamation. Celle du fil rouge est OK.
+  - Chrome : seuls de vrais clics téléchargent (un clic par script est bloqué).
+  - Écarté : ciels Poly Haven (photos, jurent avec les blocs), Sonniss (7 Go, trop lourd). Aucun plugin nécessaire.
+  - Reste : gestes Mixamo (Pierre doit se reconnecter) : pointing, falling back, getting up, pushing, hanging idle, crying, scared, looking behind, pulling rope, climbing.
+  - Horloge avec musique + bruitages livrée le 22/12 (2 min 05), À VALIDER.
 - **Ne rien faire pour rien (Pierre, 22/12)** : viser la cohérence et la qualité, et éviter tout travail inutile (ex. : pas de casting
   de voix pour un personnage que le narrateur peut citer). Trancher seul ces détails et le dire en une ligne.
 

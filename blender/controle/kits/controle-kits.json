@@ -1,0 +1,169 @@
+{
+ "titre": "kits",
+ "personnages": {
+  "heros": {
+   "peau": "#eab892",
+   "haut": "#348ed7",
+   "typeHaut": "sweat",
+   "bas": "#23283c",
+   "cheveux": "#5a3a22",
+   "coiffure": "boucles"
+  }
+ },
+ "plans": [
+  {
+   "texte": "Contrôle des objets Kenney",
+   "decor": "place",
+   "cadrage": "large",
+   "mouvement": "fixe",
+   "camera": {
+    "de": [
+     0,
+     8.5,
+     19
+    ],
+    "vers": [
+     0,
+     2.2,
+     0
+    ],
+    "fov": 58
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0.6,
+      0,
+      1.5
+     ],
+     "rotationY": 0,
+     "anim": "idle",
+     "expression": "content"
+    }
+   ],
+   "objets": [
+    {
+     "type": "kit:nature/tree_default",
+     "position": [
+      -7,
+      0,
+      -6
+     ],
+     "taille": 8,
+     "rotationY": 0
+    },
+    {
+     "type": "kit:nature/tree_pineRoundA",
+     "position": [
+      8,
+      0,
+      -7
+     ],
+     "taille": 9,
+     "rotationY": 0
+    },
+    {
+     "type": "kit:nature/rock_largeA",
+     "position": [
+      -8,
+      0,
+      1
+     ],
+     "taille": 3,
+     "rotationY": 0
+    },
+    {
+     "type": "kit:nature/flower_redA",
+     "position": [
+      -6,
+      0,
+      4
+     ],
+     "taille": 1.4,
+     "rotationY": 0
+    },
+    {
+     "type": "kit:nature/mushroom_redGroup",
+     "position": [
+      -4.6,
+      0,
+      5
+     ],
+     "taille": 1.4,
+     "rotationY": 0
+    },
+    {
+     "type": "kit:car/taxi",
+     "position": [
+      5.5,
+      0,
+      -1.5
+     ],
+     "taille": 7,
+     "rotationY": 25
+    },
+    {
+     "type": "kit:furniture/loungeSofa",
+     "position": [
+      -3.6,
+      0,
+      -2.5
+     ],
+     "taille": 5.5,
+     "rotationY": 0
+    },
+    {
+     "type": "kit:furniture/televisionVintage",
+     "position": [
+      7,
+      0,
+      3.2
+     ],
+     "taille": 2.4,
+     "rotationY": 0
+    },
+    {
+     "type": "kit:food/burger",
+     "position": [
+      -2.4,
+      0,
+      4.6
+     ],
+     "taille": 1.8,
+     "rotationY": 0
+    },
+    {
+     "type": "kit:food/watermelon",
+     "position": [
+      2.6,
+      0,
+      4.6
+     ],
+     "taille": 2,
+     "rotationY": 0
+    },
+    {
+     "type": "kit:food/donut-sprinkles",
+     "position": [
+      4.6,
+      0,
+      5
+     ],
+     "taille": 1.6,
+     "rotationY": 0
+    },
+    {
+     "type": "kit:food/ice-cream",
+     "position": [
+      0.4,
+      0,
+      5.6
+     ],
+     "taille": 1.6,
+     "rotationY": 0
+    }
+   ]
+  }
+ ]
+}

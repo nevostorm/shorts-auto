@@ -44,6 +44,8 @@ ap.add_argument("dossier", type=Path)
 ap.add_argument("histoire")
 ap.add_argument("sortie", type=Path)
 ap.add_argument("--musique")
+ap.add_argument("--bruitages", type=Path, help="JSON [{son, t, volume, de, duree}] : vrais bruitages ajoutés (t en secondes AVANT coupe ; son = bout du nom de fichier)")
+ap.add_argument("--sons", type=Path, help="dossier des bruitages (hors dépôt : licence Pixabay)")
 ap.add_argument("--volume", type=float, default=0.32)
 ap.add_argument("--couper", help="passages à retirer, en secondes : debut:fin,debut:fin (raccord image et son, vidéo réencodée CRF 16)")
 ap.add_argument("--titre")
@@ -80,6 +82,19 @@ if a.musique:  # la musique s'efface sous la voix, fondu de 4 s à la fin
            "[m][cle]sidechaincompress=threshold=0.03:ratio=6:attack=40:release=450[md];[v][md]amix=inputs=2:duration=first:normalize=0")
 else:
     entrees, mel = ["-i", src], "[0:a]aresample=48000"
+if a.bruitages:
+    coupes = [tuple(map(float, c.split(":"))) for c in a.couper.split(",")] if a.couper else []
+    n0, noms = entrees.count("-i"), ["[base]"]
+    mel += "[base]"
+    for k, b in enumerate(json.loads(a.bruitages.read_text())):
+        fichier = next(p for p in sorted(a.sons.iterdir()) if b["son"] in p.name)
+        t = b["t"] - sum(min(b["t"], f) - d for d, f in coupes if b["t"] > d)
+        entrees += ["-ss", b.get("de", 0), "-t", b["duree"], "-i", fichier]
+        fin = min(0.6, b["duree"] / 3)
+        mel += (f";[{n0 + k}:a]aresample=48000,aformat=channel_layouts=stereo,volume={b['volume']},afade=t=in:d=0.02,"
+                f"afade=t=out:st={b['duree'] - fin}:d={fin},adelay={round(t * 1000)}:all=1[b{k}]")
+        noms.append(f"[b{k}]")
+    mel += ";" + "".join(noms) + f"amix=inputs={len(noms)}:duration=first:normalize=0"
 mesure = json.loads(re.search(r"\{[^{}]*\}\s*$", ff(*entrees, "-filter_complex", f"{mel},loudnorm={NIVEAU}:print_format=json[a]", "-map", "[a]", "-t", duree, "-f", "null", "-").strip()).group())
 print(f"niveau d'origine : {mesure['input_i']} LUFS, crête {mesure['input_tp']} dB")
 reg = ":".join(f"measured_{k}={mesure['input_' + v]}" for k, v in (("I", "i"), ("TP", "tp"), ("LRA", "lra"), ("thresh", "thresh")))
