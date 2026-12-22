@@ -115,7 +115,9 @@ Toujours manuel : clic final de publication, couverture, son tendance. Vidéo d'
     recule d'environ 3,7 unités), `se-releve` (à enchaîner après), `regarde-derriere`, `pleure`, `pousse`, `tire-corde`, `suspendu`, `echelle` (ces deux-là en l'air :
     régler la hauteur du perso ; la scène gère la montée). Pas encore vus dans une vraie vidéo. Réglages de conversion : `raccord`, `lacet_fixe` (mixamo.py).
   - Horloge VALIDÉE par Pierre le 22/12. Version à publier : `horloge-TIKTOK-v2.mp4` + `horloge-couverture.jpg` (Téléchargements de Pierre), étalonnée, musique à 18 dB sous la voix.
-    À PROGRAMMER le mercredi 23/12 à 18 h 30, étiquette « Contenu généré par IA » ACTIVÉE (choix de Pierre pour l'horloge). Attend que Pierre sélectionne le fichier dans TikTok Studio.
+    PROGRAMMÉE le 23/12 à 18 h 30, étiquette « Contenu généré par IA » activée (choix de Pierre). Vérification TikTok plantée au bout de ~15 min, comme le fil rouge :
+    ne plus l'attendre ; tant qu'elle tourne, « Programmer » ouvre une fenêtre « Publier maintenant » (non testée : la désactiver plutôt).
+    SUITE : comparer les stats des deux vidéos « monde visible » (fil rouge, horloge), puis script suivant.
 - **Image et son soignés (consigne permanente de Pierre, 22/12)** : luminosité, contraste et équilibre musique/paroles à contrôler sur CHAQUE vidéo avant livraison.
   Commande : `finaliser.py <dossier> <h> <sortie> --etalonner --musique m.mp3 [--ecart 18] [--garder-sombre secondes] [--couper …] [--bruitages … --sons …]`.
   `--etalonner` (`etalonner.py`) éclaircit les plans sombres et renforce les plans pâles, plan par plan (~5 min) ; `--garder-sombre` protège une nuit voulue.
