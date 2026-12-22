@@ -10,7 +10,7 @@ Réglages (`reglagesDecor`) ; * = valeur fixe, [départ, vitesse/s] ou {"de", "a
   absentes  : liste de noms de maisons absentes
   vide      : True = il ne reste que les maisons du héros et du maire, plus aucun paquet (partie 5)
   habitants : nombre de figurants sur les étages
-  main      : None ou {"pos": [x*, y*, z*], "tient": nom de maison ou None, "ouverte": degrés, "lacet": degrés, "bras": [rx, rz]}
+  main      : None ou {"pos": [x*, y*, z*], "tient": nom de maison ou None, "ouverte": 0 (pince) à 1, "lacet": degrés, "bras": [rx, rz], "tourne": degrés}
               origine de la main = pied de la maison qu'elle tient ; personnages accrochés : "sur": "main"
   ombre     : 0..1* ombre de la main sur la ville ; lampe : [x, y, z, intensité] ; humeur : expression des figurants
   trembler  : amplitude* de la secousse de tout le tas (arrêts du traîneau)
@@ -112,28 +112,95 @@ def maison_cadeau(b, nom, seed, rang=0):
     return w, h, p
 
 
-def gant(b, ouverte=0.0, bras=(0, 0)):
-    """Main du Père Noël tenant une maison par les côtés ; origine = pied de la maison. ouverte = écartement en degrés ; bras = inclinaison de la manche."""
-    blanc, ombre = "#e6e4e1", "#d3cfca"
-    a = math.radians(ouverte)
-    b.bloc((17, 7.5, 13), (0, 16.6, 0), blanc, r=2.8, rug=0.8)
-    for s in (-1, 1):
-        with b.groupe((s * 6.6, 16, 0), (0, 0, s * a)):
-            if s > 0:
-                for i in range(4):
-                    z = -4.7 + i * 3.15
-                    b.bloc((3.6, 7.4, 2.95), (0.3, -4.0, z), blanc if i % 2 else ombre, r=1.2, rug=0.8)
-                    b.bloc((3.3, 5.6, 2.85), (-0.2, -8.9 + abs(i - 1.5) * 0.35, z), blanc if i % 2 else ombre, r=1.2, rot=(0, 0, 0.16), rug=0.8)
-            else:
-                b.bloc((4.2, 7.6, 4.4), (-0.3, -4.0, 1.2), blanc, r=1.6, rug=0.8)
-                b.bloc((3.8, 5.4, 4.1), (0.2, -8.6, 1.2), ombre, r=1.6, rot=(0, 0, -0.16), rug=0.8)
-    for x in (-4, 0, 4):  # coutures du dos
-        b.bloc((0.35, 0.3, 7), (x, 20.4, 0), ombre, r=0.12)
-    with b.groupe((0, 20, 0), (math.radians(bras[0]), 0, math.radians(bras[1]))):
-        for i in range(18):   # revers de fourrure
-            t = i * math.pi / 9
-            b.maille(geo.sphere(3.4, 20, 12), (math.cos(t) * 6.6, 4.2 + 0.5 * math.sin(i * 2.4), math.sin(t) * 5.6), c="#eceef4", rug=1.0)
-        b.maille(geo.cylindre(8.2, 7.4, 150, 40), (0, 80, 0), c="#b01f29", rug=0.9, echelle=(1, 1, 0.86))
+_cache_gant = {}
+
+
+def _forme_gant(ouverte):
+    """Gant du Père Noël d'un seul tenant : capsules fondues ensemble (voxels) puis lissées. Repère : point de pincement à l'origine,
+    poignet vers +y, pouce côté -x, largeur de la main le long de z (index devant). ouverte 0 = pince fermée, 1 = main ouverte."""
+    cle = round(ouverte, 2)
+    if cle in _cache_gant:
+        return _cache_gant[cle]
+    o = ouverte
+    doigts = [  # articulations de la base au bout, rayon base et bout
+        ([(3.7, 14.0, 5.0), (6.9 + 1.0 * o, 9.4, 4.7), (5.9 + 2.9 * o, 4.6 - 0.8 * o, 3.0), (1.95 + 5.6 * o, 1.6 - 2.4 * o, 0.6 + 2.0 * o)], 2.15, 1.95),
+        ([(4.4, 14.2, 1.5), (8.4 + 0.6 * o, 10.0, 1.2), (8.6 + 1.6 * o, 5.4 - 0.8 * o, 0.4), (5.9 + 3.8 * o, 2.9 - 3.0 * o, -0.6)], 2.2, 1.95),
+        ([(4.2, 14.4, -2.2), (8.6 + 0.4 * o, 10.8, -2.7), (9.3 + 1.2 * o, 6.7 - 0.6 * o, -3.3), (6.8 + 3.0 * o, 4.3 - 2.4 * o, -3.6)], 2.1, 1.85),
+        ([(3.6, 14.9, -5.5), (7.6 + 0.4 * o, 12.0, -6.4), (8.6 + 1.0 * o, 8.6 - 0.5 * o, -7.0), (6.6 + 2.6 * o, 6.4 - 1.8 * o, -7.2)], 1.85, 1.6),
+        ([(-0.2, 17.5, 3.4), (-4.2 - 0.8 * o, 12.4, 4.0), (-5.4 - 2.2 * o, 7.0, 2.8), (-2.1 - 4.6 * o, 1.7 - 1.0 * o, 0.5 + 0.8 * o)], 2.55, 2.1)]
+    bm = bpy.data.meshes.new("gant")
+    V, F = [], []
+
+    def boule(c, r, e=(1, 1, 1)):
+        v, _, f = geo.sphere(1.0, 20, 14)
+        k = len(V)
+        V.extend((np.array(v) * r * np.array(e) + np.array(c)).tolist())
+        F.extend([[k + q for q in g] for g in f])
+    for pts, r0, r1 in doigts:
+        P = [np.array(q, float) for q in pts]
+        n = 11
+        for a, (p, q) in enumerate(zip(P, P[1:])):
+            for t in range(n + (a == 2)):
+                u = (a + t / n) / 3
+                boule(p + (q - p) * t / n, r0 + (r1 - r0) * u + 0.13 * math.cos(u * 6 * math.pi) * (u > 0.1))
+    for t in np.linspace(0, 1, 12):  # paume et dos, puis poignet
+        boule((2.0 + 0.9 * (1 - t), 14.0 + 7.5 * t, -0.3), 1.0, (3.5 - 0.3 * t, 2.8, 7.0 - 1.9 * t))
+    boule((0.6, 16.6, 2.6), 1.0, (2.9, 3.6, 2.9))  # base du pouce
+    for t in np.linspace(0, 1, 8):
+        boule((1.8, 21.0 + 5 * t, -0.2), 1.0, (3.6, 2, 4.6))
+    bm.from_pydata([(x, -z, y) for x, y, z in V], [], F)  # repère Blender
+    ob = bpy.data.objects.new("gant", bm)
+    bpy.context.scene.collection.objects.link(ob)
+    m = ob.modifiers.new("v", "REMESH")
+    m.mode, m.voxel_size = "VOXEL", 0.24
+    l = ob.modifiers.new("l", "SMOOTH")
+    l.factor, l.iterations = 0.5, 7
+    dg = bpy.context.evaluated_depsgraph_get()
+    ev = ob.evaluated_get(dg)
+    me = ev.to_mesh()
+    nv = len(me.vertices)
+    co, no = np.empty(nv * 3), np.empty(nv * 3)
+    me.vertices.foreach_get("co", co)
+    me.vertices.foreach_get("normal", no)
+    faces = [list(p.vertices) for p in me.polygons]
+    co, no = co.reshape(-1, 3), no.reshape(-1, 3)
+    ev.to_mesh_clear()
+    bpy.data.objects.remove(ob)
+    bpy.data.meshes.remove(bm)
+    en_three = lambda a: np.stack([a[:, 0], a[:, 2], -a[:, 1]], -1)
+    _cache_gant[cle] = (en_three(co), en_three(no), faces)
+    return _cache_gant[cle]
+
+
+def gant(b, ouverte=0.0, bras=(0, 0), haut=7.6, tourne=-38):
+    """Main du Père Noël qui pince le nœud d'une maison haute de `haut` ; origine = pied de la maison.
+    ouverte : 0 (pince) à 1 ; bras = inclinaison de la manche ; tourne = angle de la main autour de la verticale."""
+    with b.groupe((0, haut + 2.5, 0), (0, math.radians(tourne), 0)):
+        b.maille(_forme_gant(ouverte), c="#dce2ef", rug=1.0)
+        for z in (3.4, 0.1, -3.2):  # trois coutures sur le dos du gant
+            P = [np.array((6.1 - 0.035 * (k - 3) ** 2, 14.6 + k * 0.66, z * (1 - 0.03 * k))) for k in range(8)]
+            for p, q in zip(P, P[1:]):
+                b.maille(geo.sphere(0.34, 10, 8), tuple((p + q) / 2), c="#c3c8d6", rug=0.9, echelle=(1.0, 1.7, 0.8))
+        with b.groupe((1.8, 22.6, -0.2), (math.radians(bras[0]), 0, math.radians(bras[1]))):
+            b.maille(geo.sphere(6.5, 32, 20), (0, 2.6, 0), c="#c0222d", rug=0.8)  # coude de la manche : cache le poignet quand le bras est incliné
+            for i in range(230):  # fourrure : petites touffes serrées
+                t, u = random(f"gfa{i}") * 6.283, random(f"gfb{i}") * 6.283
+                rr = 6.3 + 1.6 * math.cos(u)
+                b.maille(geo.sphere(0.95 + 0.45 * random(f"gfc{i}"), 10, 8), (math.cos(t) * rr, 1.6 + 1.9 * math.sin(u), math.sin(t) * rr * 1.05), c="#f4f7ff", rug=1.0, emissif="#dfe6ff", force=0.16)
+            b.maille(geo.tore(6.2, 2.0, 16, 40), (0, 1.6, 0), (math.pi / 2, 0, 0), c="#f4f4f6", rug=1.0, echelle=(1, 1.05, 1))
+            n, m = 48, 40   # manche de velours, plis doux
+            th, ys = np.linspace(0, 2 * math.pi, n, endpoint=False), np.linspace(2, 150, m)
+            VV, NN, FF = [], [], []
+            for y in ys:
+                for t in th:
+                    r = 6.9 + 0.022 * y + 0.35 * math.sin(y * 0.55 + 1.3 * math.sin(t)) + 0.2 * math.sin(3 * t + y * 0.2)
+                    VV.append([math.cos(t) * r, y, math.sin(t) * r])
+                    NN.append([math.cos(t), -0.19 * math.cos(y * 0.55 + 1.3 * math.sin(t)), math.sin(t)])
+            for a in range(m - 1):
+                for k in range(n):
+                    q = (k + 1) % n
+                    FF.append([a * n + k, (a + 1) * n + k, (a + 1) * n + q, a * n + q])
+            b.maille((np.array(VV), np.array(NN), FF), c="#c0222d", rug=0.8)
 
 
 def _sac(b):
@@ -210,6 +277,7 @@ def _maison_objet(d, nom, seed, rang, etiquette):
     o = lot.objet(d.col)
     if etiquette:
         _etiquette(d, o, etiquette, me @ T(0, 0, 0.01))
+    o["haut"] = h
     return o
 
 
@@ -222,9 +290,9 @@ def _poser_main(o, main, v):
 
 def _creer_main(d, main, maisons):
     lm = geo.Lot("main")
-    gant(B.Briques(lm), main.get("ouverte", 0), main.get("bras", (0, 0)))
-    o = lm.objet(d.col)
     tenue = maisons.get(main.get("tient"))
+    gant(B.Briques(lm), main.get("ouverte", 0), main.get("bras", (0, 0)), main.get("haut", tenue["haut"] if tenue else 7.6), main.get("tourne", -38))
+    o = lm.objet(d.col)
     if tenue:
         tenue.parent = o
         tenue.matrix_basis = geo.vers_blender(T())
