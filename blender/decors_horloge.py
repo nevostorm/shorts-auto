@@ -10,6 +10,8 @@ la grande (rayon 42-57) jusqu'au bout de la petite. Rien ne doit être construit
 Repère local d'une aiguille : plancher à y = 0, elle pointe vers -z, elle avance vers +x (sens horaire vu de dessus).
 
 Réglages (`reglagesDecor` d'un plan) ; un réglage noté * accepte une valeur fixe ou [départ, vitesse par seconde] :
+              ou {"de": a, "a": b, "u": [début, fin], "mode": "lisse|chute|choc"} (u = fractions 0..1 du plan)
+              ou, pour un angle, {"croise": angle, "u": 0.5, "v": 6} : l'aiguille passe par cet angle au milieu du plan
   repere    : "cadran" (défaut), "petite", "grande" ou "trotteuse". L'aiguille choisie reste IMMOBILE, pointée vers -z,
               plancher à y = 0 : personnages et caméra se placent dessus normalement, et c'est le reste qui tourne.
   petite, grande, trotteuse : angle* en degrés depuis midi (207 ; 40 ; [150, 6]). Vitesses toujours positives (règle du monde).
@@ -20,9 +22,12 @@ Réglages (`reglagesDecor` d'un plan) ; un réglage noté * accepte une valeur f
   penchees  : inclinaison* des trois dernières maisons (degrés) ; chacune ne tient plus que par un clou
   glisse    : décalage* de la dernière maison vers le vide
   lampadaire: {"de": [x, y, z], "vitesse": [vx, vy, vz], "rot": [départ, degrés/s]} lampadaire qui tombe (repère trotteuse)
-  chaines   : True (petite aiguille retenue) / False (lâchées)
-  bache     : True (le 7 est caché) / False (on voit le 7 et la cloche)
+  chaines   : True (petite aiguille retenue) / False (absentes) / {"lache": u} (elles sautent à la fraction u du plan)
+  goupille  : déplacement* de la goupille quand on la tire (0 = en place)
+  bache     : True (le 7 est caché) / False (on voit le 7 et la cloche) / {"tombe": [u0, u1]} (elle glisse dans les nuages)
+  ombre     : 0..1* ombre du géant sur toute la ville
   main      : hauteur* de la main géante au-dessus du bouton (None = absente ; 0 = appuyé)
+  lampe     : [x, y, z, intensité] lumière d'appoint (repère de la scène), pour les visages à l'ombre d'une aiguille
   humeur    : expression imposée aux habitants
 """
 import math
@@ -48,7 +53,14 @@ RN = 103.0                                   # rayon du centre des chiffres
 A7 = math.radians(210)
 
 
-def _val(v, t):
+def _val(v, t, duree=90):
+    if isinstance(v, dict):
+        if "croise" in v:  # passe par l'angle `croise` à la fraction `u` du plan, à `v` degrés par seconde
+            return v["croise"] + v["v"] * (t - v["u"] * duree / 30)
+        a, b = v.get("u", [0, 1])
+        k = max(0.0, min(1.0, (t * 30 / duree - a) / max(1e-6, b - a)))
+        k = {"chute": k * k, "choc": 1 - (1 - k) ** 3 * math.cos(k * 9)}.get(v.get("mode"), k * k * (3 - 2 * k))
+        return v["de"] + (v["a"] - v["de"]) * k
     return v[0] + v[1] * t if isinstance(v, (list, tuple)) else v
 
 
@@ -171,7 +183,7 @@ def _main(b):
 
 def horloge(scene, collection, repere="cadran", petite=207, grande=40, trotteuse=(150, 6), habitants=None, libre=None,
             fissure=0.0, pli=0, penchees=0, glisse=0, lampadaire=None, chaines=True, bache=True, main=None,
-            humeur=None, **_):
+            humeur=None, ombre=0, goupille=0, lampe=None, **_):
     d = decors.Decor(scene, collection, False)
     d.portee = 1400
     angles = {"cadran": 0, "petite": petite, "grande": grande, "trotteuse": trotteuse}
@@ -185,7 +197,12 @@ def horloge(scene, collection, repere="cadran", petite=207, grande=40, trotteuse
     nt.links.new(hauteur.outputs["Z"], k.inputs["Value"])  # dégradé selon le regard : l'horizon se fond dans la brume
     k.inputs["From Min"].default_value, k.inputs["From Max"].default_value = 0.0, 0.42
     B.soleil(collection, (15, 21, 15), 2.9, "#ffeccb", 2.5)
+    soleils = [(o.data, o.data.energy) for o in collection.objects if o.type == "LIGHT"]
+    fonds = [(n, n.inputs["Strength"].default_value) for n in nt.nodes if n.type == "BACKGROUND"]
     geo.regler_brouillard("#e4f0f8", 190, 760, haut=-16 - hr, bas=-62 - hr)
+
+    if lampe:
+        B.point(collection, tuple(lampe[:3]), lampe[3], "#fff1d8", rayon=1.5)
 
     # --- repères mobiles
     nœud = {}
@@ -245,7 +262,9 @@ def horloge(scene, collection, repere="cadran", petite=207, grande=40, trotteuse
     # le 7 : bâche ou cloche
     x7, z7 = math.sin(A7) * RN, -math.cos(A7) * RN
     xc, zc = math.sin(A7) * 79, -math.cos(A7) * 79
-    if not bache:
+    l_bache = geo.Lot("bache")
+    b_cadran, tombe = b, isinstance(bache, dict)
+    if not bache or tombe:
         with b.groupe((xc, 0, zc)):
             _cloche(b, 9.5)
     if bache:
@@ -259,6 +278,7 @@ def horloge(scene, collection, repere="cadran", petite=207, grande=40, trotteuse
             y = np.maximum(bosse(X, Z, x7, z7, 12.5, 15, 11), bosse(X, Z, xc, zc, 10, 10, 4.5))
             plis = 0.28 * np.sin(X * 0.9 + 1.2 * np.sin(Z * 0.35)) + 0.2 * np.sin(Z * 1.1 + X * 0.3)
             return np.where(y > 0.05, y + plis * np.clip(y / 5, 0, 1), y - 0.02)
+        b = B.Briques(l_bache)
         b.maille(_surface(toile, x7 - 19, xc + 16, zc - 16, z7 + 22, 150, 210), c="#3f7fc4", rug=0.7)
         for k in range(4):  # sangles
             z = z7 - 9 + k * 6
@@ -276,14 +296,11 @@ def horloge(scene, collection, repere="cadran", petite=207, grande=40, trotteuse
         with b.groupe((x7 + 1, 0, z7 + 22), (0, 0.1, 0)):
             for s in (-5, 5):
                 b.bloc((0.6, 7, 0.6), (s, 3.5, -0.4), "#7a5030", r=0.1)
-        parent(B.panneau(d, "TRAVAUX", (14, 4.6), T(0, -500, 0), fond="#f4c430", couleur="#23283c", bord="#23283c"), "cadran") \
+        obj_bache = l_bache.objet(collection)
+        parent(obj_bache, "cadran")
+        b = b_cadran
+        parent(B.panneau(d, "TRAVAUX", (14, 4.6), T(0, -500, 0), fond="#f4c430", couleur="#23283c", bord="#23283c"), obj_bache) \
             .matrix_basis = geo.vers_blender(T(x7 + 1, 6.2, z7 + 22) @ R(0, 0.1, 0) @ R(-0.12, 0, 0))
-    else:  # bâche tombée en tas
-        def tas(X, Z):
-            y = 3.4 * np.clip(1.15 - np.hypot((X - x7 + 25) / 9, (Z - z7) / 15), 0, 1)
-            return np.where(y > 0, y + 0.55 * np.sin(X * 1.3 + 2 * np.sin(Z * 0.5)) * np.clip(y, 0, 1) + 0.4 * np.sin(Z * 1.2 + X) * np.clip(y, 0, 1), y - 0.02)
-        b.maille(_surface(tas, x7 - 38, x7 - 12, z7 - 19, z7 + 19, 70, 90), c="#3f7fc4", rug=0.7)
-
     # axe et bouton (le moyeu est en fait le bouton du réveil)
     b.maille(geo.cylindre(5.2, 6.5, H["trotteuse"], 48), (0, H["trotteuse"] / 2, 0), c="#b58a2c", rug=0.35, metal=0.6)
     lb = geo.Lot("bouton")
@@ -447,21 +464,26 @@ def horloge(scene, collection, repere="cadran", petite=207, grande=40, trotteuse
             q.bloc((0.16, 7.6, 0.16), (5.35, 3.8, z), "#f6f1e6", r=0.04)
 
     # ================= chaînes =================
+    liens, pin = [], None
     if chaines:
         for r in (13, 25.5, 41):
             with bp.groupe((-14.2, 0, -r)):
                 bp.bloc((2.4, 0.8, 3.4), (0.4, 0.3, 0), "#555c68", r=0.15, metal=0.6, rug=0.4)
                 bp.maille(geo.tore(1.5, 0.45, 10, 24), (-0.2, 1.4, 0), c="#6f7783", rug=0.35, metal=0.75)
-            _chaine(bp, (-15.2, 1.2, -r), (-36, -4.2, -r - 1), 1.7, 0.5)
+            lc_ = geo.Lot(f"chaine{r}")  # pivote autour de son ancre quand elle lâche
+            _chaine(B.Briques(lc_), (20.8, 5.4, 1), (0, 0, 0), 1.7, 0.5)
+            liens.append((lc_.objet(collection), (-36, -4.2, -r - 1)))
             with bp.groupe((-37, -5, -r - 1)):  # ancre boulonnée dans le cadran
                 bp.maille(geo.cylindre(3.4, 3.8, 1.2, 8), (0, 0.6, 0), c="#555c68", rug=0.4, metal=0.6)
                 for k in range(6):
                     a = k * math.pi / 3
                     bp.maille(geo.cylindre(0.4, 0.4, 0.5, 6), (math.cos(a) * 2.7, 1.4, math.sin(a) * 2.7), c="#9aa2ad", rug=0.3, metal=0.7)
         # la goupille
-        with bp.groupe((-13.4, 0, -25.5)):
-            bp.bloc((0.6, 0.6, 5.4), (0, 1.4, 0.8), "#dd3b2f", r=0.2)
-            bp.maille(geo.tore(1.0, 0.24, 8, 24), (0, 1.4, 4.3), (0, math.pi / 2, 0), c="#dd3b2f", rug=0.45)
+        lp = geo.Lot("goupille")
+        bpn = B.Briques(lp)
+        bpn.bloc((5.4, 0.6, 0.6), (0.8, 0, 0), "#dd3b2f", r=0.2)
+        bpn.maille(geo.tore(1.0, 0.24, 8, 24), (4.3, 0, 0), (0, 0, 0), c="#dd3b2f", rug=0.45)
+        pin = parent(lp.objet(collection), "petite")
 
     # ================= lampadaire qui tombe, clous, main =================
     lamp = None
@@ -509,37 +531,72 @@ def horloge(scene, collection, repere="cadran", petite=207, grande=40, trotteuse
     d.gens = gens
     base = d.poser
 
-    def poser(frame):
+    def etat(frame):
+        """Matrices des aiguilles à une image (M = racines, Mb = morceau plié de la trotteuse, repère de la trotteuse)."""
         t = frame / 30
-        a = {n: math.radians(_val(v, t)) for n, v in angles.items()}
+        v = lambda x: _val(x, t, d.duree)
+        a = {n: math.radians(v(x)) for n, x in angles.items()}
         M = {n: T(0, H[n] - hr, 0) @ R(0, -(a[n] - a[repere]), 0) for n in H}
+        p = math.radians(v(pli))
+        Mb = T(0, 0, -PLI) @ T(0, -1.0, 0) @ R(-p, 0, 0) @ T(0, 1.0, 0) @ R(0, 0, -p * 0.35)
+        return t, v, a, M, Mb
+
+    def monde(n, frame, pos):
+        """Position et rotation (radians) dans la scène d'un point porté par l'aiguille n (personnages « sur »)."""
+        _, _, a, M, Mb = etat(frame)
+        x, y, z = pos
+        m = M[n]
+        if n == "trotteuse" and -z > PLI:
+            m, z = m @ Mb, z + PLI
+        return tuple((m @ T(x, y, z)).translation), -(a[n] - a[repere])
+    d.monde = monde
+    d.duree = 90
+
+    def poser(frame):
+        t, v, a, M, Mb = etat(frame)
         for n, e in nœud.items():
             e.matrix_world = geo.vers_blender(M[n])
-        p = math.radians(_val(pli, t))
-        Mb = T(0, 0, -PLI) @ T(0, -1.0, 0) @ R(-p, 0, 0) @ T(0, 1.0, 0) @ R(0, 0, -p * 0.35)
         bout.matrix_basis = geo.vers_blender(Mb)
-        pe, gl = math.radians(_val(penchees, t)), _val(glisse, t)
+        pe, gl = math.radians(v(penchees)), v(glisse)
         for k, (o, r) in enumerate(dernieres):
             f = (0, 0.7, 1.0, 1.25)[k]
             # la maison bascule vers le bord avant (+x) autour du bas de sa façade
-            o.matrix_basis = geo.vers_blender(T(-0.2 + (gl if k == 3 else 0), 0, -r) @ R(0, (0, 0.05, -0.07, 0.1)[k] * (1 if pe else 0), -pe * f) @ T(-3.1, 0, 0))
+            o.matrix_basis = geo.vers_blender(T(-0.2 + (gl if k == 3 else 0), 0, -r) @ R(0, (0, 0.05, -0.07, 0.1)[k] * min(1, pe * 8), -pe * f) @ T(-3.1, 0, 0))
         if lamp:
-            q, v, ro = lampadaire["de"], lampadaire.get("vitesse", (0, 0, 0)), _val(lampadaire.get("rot", 0), t)
-            lamp.matrix_basis = geo.vers_blender(T(*(q[i] + v[i] * t for i in range(3))) @ R(math.radians(ro) * 0.4, 0, -math.radians(ro)))
+            q, vi, ro = lampadaire["de"], lampadaire.get("vitesse", (0, 0, 0)), v(lampadaire.get("rot", 0))
+            lamp.matrix_basis = geo.vers_blender(T(*(q[i] + vi[i] * t for i in range(3))) @ R(math.radians(ro) * 0.4, 0, -math.radians(ro)))
+        # chaînes : ancrées au cadran, elles tombent dessus quand elles lâchent
+        lache = isinstance(chaines, dict)
+        s_l = t - (chaines["lache"] * d.duree / 30 if lache else 1e9)
+        ac = math.radians(_val(petite, 0, d.duree))
+        for k, (o, (x, y, z)) in enumerate(liens):
+            c = 0.0
+            if s_l > 0:
+                q = max(0, s_l - 0.06 * k)
+                haut = 3.2 * math.sin(min(1, q / 0.32) * math.pi)  # coup de fouet, puis chute
+                c = -math.radians(haut * 5) + 0.225 * min(1, q / 0.42) ** 2
+            o.matrix_world = geo.vers_blender(M["cadran"] @ T(0, H["petite"], 0) @ R(0, -ac, 0) @ T(x, y, z) @ R(0, 0, -c))
+        if pin:
+            pin.matrix_basis = geo.vers_blender(T(-13.4 + v(goupille), 1.4 + 0.12 * v(goupille), -25.5))
+        if tombe:
+            k = max(0.0, min(1.0, (t * 30 / d.duree - bache["tombe"][0]) / (bache["tombe"][1] - bache["tombe"][0])))
+            g = 210 * k * k
+            chute = 0.02 * max(0, g - 60) ** 2
+            obj_bache.matrix_basis = geo.vers_blender(T(math.sin(A7) * g, -chute, -math.cos(A7) * g))
+        o_ = v(ombre)
+        for lampe, e in soleils:
+            lampe.energy = e * (1 - 0.88 * o_)
+        for n_, e in fonds:
+            n_.inputs["Strength"].default_value = e * (1 - 0.5 * o_)
         enfonce = 0.0
         if geante:
-            y = max(0.0, _val(main, t))
+            y = max(0.0, v(main))
             enfonce = 2.6 * max(0.0, 1 - y / 2.6)
             geante.matrix_basis = geo.vers_blender(T(0, H["trotteuse"] + 6.7 + y - enfonce, 0) @ R(0, a[repere], 0))
         bouton.matrix_basis = geo.vers_blender(T(0, H["trotteuse"] - enfonce, 0))
         for g in gens:
-            n = g["aig"]
-            m = M[n]
-            x, y, z = g["loc"]
-            if n == "trotteuse" and -z > PLI:
-                m, z = m @ Mb, z + PLI
-            g["pos"] = tuple((m @ T(x, y, z)).translation)
-            g["rot"] = g["lacet"] - (a[n] - a[repere])
+            g["pos"], r_ = monde(g["aig"], frame, g["loc"])
+            g["rot"] = g["lacet"] + r_
         base(frame)
     d.poser = poser
     return d

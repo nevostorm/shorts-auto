@@ -1,0 +1,4307 @@
+{
+ "titre": "Dans cette ville, on vit sur les aiguilles d'une horloge géante. Et la mienne est en train de casser 😳",
+ "sousTitres": "groupes",
+ "echantillons": 4,
+ "personnages": {
+  "heros": {
+   "peau": "#eab892",
+   "haut": "#348ed7",
+   "typeHaut": "sweat",
+   "bas": "#23283c",
+   "cheveux": "#5a3a22",
+   "coiffure": "boucles"
+  },
+  "sarah": {
+   "peau": "#f0c9a8",
+   "haut": "#9b59b6",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#a0442b",
+   "coiffure": "longue"
+  },
+  "hugo": {
+   "peau": "#f6d2b8",
+   "haut": "#e74c3c",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#e2c27a",
+   "coiffure": "boucles"
+  },
+  "kevin": {
+   "peau": "#f0c9a8",
+   "haut": "#2ecc71",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#3b2a1a",
+   "coiffure": "courte",
+   "accessoires": [
+    "casquette"
+   ]
+  },
+  "maire": {
+   "peau": "#e8b996",
+   "haut": "#2c3e50",
+   "typeHaut": "costume",
+   "bas": "#2c3e50",
+   "cheveux": "#9a9a9a",
+   "coiffure": "courte",
+   "accessoires": [
+    "echarpe-maire",
+    "moustache",
+    "casque"
+   ]
+  },
+  "boulangere": {
+   "peau": "#d9a27c",
+   "haut": "#fafafa",
+   "typeHaut": "chemise",
+   "bas": "#8a2d45",
+   "cheveux": "#7a4a26",
+   "coiffure": "chignon"
+  },
+  "maire-nu": {
+   "peau": "#e8b996",
+   "haut": "#2c3e50",
+   "typeHaut": "costume",
+   "bas": "#2c3e50",
+   "cheveux": "#9a9a9a",
+   "coiffure": "courte",
+   "accessoires": [
+    "echarpe-maire",
+    "moustache"
+   ]
+  },
+  "maire-blanc": {
+   "peau": "#f3eeea",
+   "haut": "#2c3e50",
+   "typeHaut": "costume",
+   "bas": "#2c3e50",
+   "cheveux": "#9a9a9a",
+   "coiffure": "courte",
+   "accessoires": [
+    "echarpe-maire",
+    "moustache",
+    "casque"
+   ]
+  },
+  "mamie": {
+   "peau": "#f0c9a8",
+   "haut": "#8e6bbf",
+   "typeHaut": "chemise",
+   "bas": "#6b4a7a",
+   "cheveux": "#e6e6ea",
+   "coiffure": "chignon",
+   "accessoires": [
+    "lunettes"
+   ],
+   "taille": 0.9
+  },
+  "heros-vent": {
+   "peau": "#eab892",
+   "haut": "#348ed7",
+   "typeHaut": "sweat",
+   "bas": "#23283c",
+   "cheveux": "#5a3a22",
+   "coiffure": "boucles",
+   "accessoires": [
+    "echarpe-vent-#f1c40f"
+   ]
+  },
+  "heros-ecole": {
+   "peau": "#eab892",
+   "haut": "#348ed7",
+   "typeHaut": "sweat",
+   "bas": "#23283c",
+   "cheveux": "#5a3a22",
+   "coiffure": "boucles",
+   "accessoires": [
+    "cartable"
+   ]
+  },
+  "hugo-vent": {
+   "peau": "#f6d2b8",
+   "haut": "#e74c3c",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#e2c27a",
+   "coiffure": "boucles",
+   "accessoires": [
+    "echarpe-vent-#e74c3c"
+   ]
+  },
+  "hugo-ecole": {
+   "peau": "#f6d2b8",
+   "haut": "#e74c3c",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#e2c27a",
+   "coiffure": "boucles",
+   "accessoires": [
+    "cartable"
+   ]
+  },
+  "kevin-vent": {
+   "peau": "#f0c9a8",
+   "haut": "#2ecc71",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#3b2a1a",
+   "coiffure": "courte",
+   "accessoires": [
+    "casquette",
+    "echarpe-vent-#2ecc71"
+   ]
+  },
+  "kevin-ecole": {
+   "peau": "#f0c9a8",
+   "haut": "#2ecc71",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#3b2a1a",
+   "coiffure": "courte",
+   "accessoires": [
+    "casquette",
+    "cartable"
+   ]
+  },
+  "sarah-vent": {
+   "peau": "#f0c9a8",
+   "haut": "#9b59b6",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#a0442b",
+   "coiffure": "longue",
+   "accessoires": [
+    "echarpe-vent-#ff7fa8"
+   ]
+  },
+  "sarah-ecole": {
+   "peau": "#f0c9a8",
+   "haut": "#9b59b6",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#a0442b",
+   "coiffure": "longue",
+   "accessoires": [
+    "cartable"
+   ]
+  },
+  "mamie-vent": {
+   "peau": "#f0c9a8",
+   "haut": "#8e6bbf",
+   "typeHaut": "chemise",
+   "bas": "#6b4a7a",
+   "cheveux": "#e6e6ea",
+   "coiffure": "chignon",
+   "accessoires": [
+    "lunettes",
+    "echarpe-vent-#3498db"
+   ],
+   "taille": 0.9
+  },
+  "mamie-ecole": {
+   "peau": "#f0c9a8",
+   "haut": "#8e6bbf",
+   "typeHaut": "chemise",
+   "bas": "#6b4a7a",
+   "cheveux": "#e6e6ea",
+   "coiffure": "chignon",
+   "accessoires": [
+    "lunettes",
+    "cartable"
+   ],
+   "taille": 0.9
+  },
+  "h0": {
+   "peau": "#f6d2b8",
+   "haut": "#2ecc71",
+   "typeHaut": "chemise",
+   "bas": "#1f4f7a",
+   "cheveux": "#c9a15a",
+   "coiffure": "boucles",
+   "accessoires": [
+    "casquette"
+   ]
+  },
+  "h1": {
+   "peau": "#8d5a3b",
+   "haut": "#f1c40f",
+   "typeHaut": "sweat",
+   "bas": "#1f4f7a",
+   "cheveux": "#1a1a1a",
+   "coiffure": "longue",
+   "accessoires": []
+  },
+  "h2": {
+   "peau": "#8d5a3b",
+   "haut": "#1abc9c",
+   "typeHaut": "sweat",
+   "bas": "#23283c",
+   "cheveux": "#e2c27a",
+   "coiffure": "chignon",
+   "accessoires": []
+  },
+  "h3": {
+   "peau": "#f6d2b8",
+   "haut": "#ff7fa8",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#c9a15a",
+   "coiffure": "courte",
+   "accessoires": []
+  },
+  "h4": {
+   "peau": "#d9a27c",
+   "haut": "#f1c40f",
+   "typeHaut": "chemise",
+   "bas": "#5d6d7e",
+   "cheveux": "#a0442b",
+   "coiffure": "longue",
+   "accessoires": []
+  },
+  "h5": {
+   "peau": "#6b4430",
+   "haut": "#9b59b6",
+   "typeHaut": "sweat",
+   "bas": "#2c3e50",
+   "cheveux": "#1a1a1a",
+   "coiffure": "courte",
+   "accessoires": []
+  },
+  "h6": {
+   "peau": "#b97a56",
+   "haut": "#e67e22",
+   "typeHaut": "chemise",
+   "bas": "#3b3b3b",
+   "cheveux": "#2a1c14",
+   "coiffure": "chignon",
+   "accessoires": []
+  },
+  "h7": {
+   "peau": "#8d5a3b",
+   "haut": "#e67e22",
+   "typeHaut": "chemise",
+   "bas": "#23283c",
+   "cheveux": "#2a1c14",
+   "coiffure": "courte",
+   "accessoires": []
+  }
+ },
+ "plans": [
+  {
+   "texte": "Dans cette ville, on vit sur les aiguilles d'une horloge géante.",
+   "decor": "horloge",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      14,
+      176,
+      182
+     ],
+     [
+      10,
+      140,
+      146
+     ]
+    ],
+    "vers": [
+     [
+      2,
+      0,
+      14
+     ],
+     [
+      0,
+      0,
+      8
+     ]
+    ],
+    "fov": 74
+   },
+   "personnages": [],
+   "reglagesDecor": {
+    "repere": "cadran",
+    "petite": 203,
+    "grande": 287,
+    "trotteuse": [
+     146,
+     6
+    ],
+    "chaines": false
+   },
+   "flash": false
+  },
+  {
+   "texte": "Et cette semaine, la mienne est en train de casser.",
+   "decor": "horloge",
+   "cadrage": "large",
+   "mouvement": "secousse",
+   "camera": {
+    "de": [
+     [
+      16.5,
+      7.4,
+      -96
+     ],
+     [
+      13.6,
+      6.0,
+      -98
+     ]
+    ],
+    "vers": [
+     [
+      1.5,
+      1.6,
+      -106.5
+     ],
+     [
+      1.8,
+      2.0,
+      -107
+     ]
+    ],
+    "fov": 58
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      3.2,
+      0,
+      -109.5
+     ],
+     "rotationY": 45,
+     "anim": "regarde-bas",
+     "expression": "choque"
+    }
+   ],
+   "reglagesDecor": {
+    "repere": "trotteuse",
+    "petite": 207,
+    "grande": 300,
+    "trotteuse": [
+     60,
+     6
+    ],
+    "chaines": false,
+    "fissure": 0.55,
+    "pli": {
+     "de": 0.6,
+     "a": 2.2,
+     "u": [
+      0.25,
+      0.6
+     ],
+     "mode": "choc"
+    },
+    "libre": [
+     -125,
+     -88
+    ]
+   },
+   "flash": false,
+   "sons": [
+    {
+     "son": "casse",
+     "a": 0.25,
+     "volume": 0.5
+    },
+    {
+     "son": "grince",
+     "a": 0.3,
+     "volume": 0.45
+    }
+   ]
+  },
+  {
+   "texte": "Les riches vivent sur la petite aiguille. Un tour en cent ans.",
+   "decor": "horloge",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -20,
+      22,
+      -84
+     ],
+     [
+      -12,
+      18,
+      -78
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      1,
+      -34
+     ],
+     [
+      0,
+      1,
+      -36
+     ]
+    ],
+    "fov": 56
+   },
+   "personnages": [],
+   "reglagesDecor": {
+    "repere": "petite",
+    "petite": 207,
+    "grande": 60,
+    "trotteuse": [
+     300,
+     6
+    ],
+    "chaines": false,
+    "habitants": {
+     "petite": 9
+    }
+   },
+   "flash": false
+  },
+  {
+   "texte": "Leur thé ne bouge même pas.",
+   "decor": "horloge",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -1.5,
+      6.4,
+      -22
+     ],
+     [
+      -0.6,
+      5.4,
+      -24.6
+     ]
+    ],
+    "vers": [
+     [
+      0.5,
+      2.7,
+      -37
+     ],
+     [
+      0.5,
+      2.6,
+      -36
+     ]
+    ],
+    "fov": 54
+   },
+   "personnages": [
+    {
+     "id": "maire",
+     "position": [
+      -2.6,
+      0,
+      -35.6
+     ],
+     "rotationY": 70,
+     "anim": "assis",
+     "expression": "fier"
+    },
+    {
+     "id": "boulangere",
+     "position": [
+      3.4,
+      0,
+      -35.6
+     ],
+     "rotationY": -70,
+     "anim": "assis",
+     "expression": "content"
+    }
+   ],
+   "reglagesDecor": {
+    "repere": "petite",
+    "petite": 205,
+    "grande": 295,
+    "trotteuse": [
+     325,
+     6
+    ],
+    "chaines": false,
+    "libre": [
+     -45,
+     -20
+    ]
+   },
+   "flash": false,
+   "objets": [
+    {
+     "type": "table-the",
+     "position": [
+      0.4,
+      0,
+      -35.4
+     ],
+     "rotationY": 0
+    }
+   ]
+  },
+  {
+   "texte": "Les gens normaux, sur la grande. Un tour par heure.",
+   "decor": "horloge",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0.5,
+      7.5,
+      -70
+     ],
+     [
+      0.2,
+      6.6,
+      -62
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      3,
+      -30
+     ],
+     [
+      0,
+      3,
+      -28
+     ]
+    ],
+    "fov": 60
+   },
+   "personnages": [
+    {
+     "id": "h1",
+     "position": [
+      2.2,
+      0,
+      -50
+     ],
+     "rotationY": 200,
+     "anim": "marche",
+     "expression": "content",
+     "deplacement": {
+      "vers": [
+       2.2,
+       0,
+       -56
+      ],
+      "debut": 0,
+      "fin": 1,
+      "anim": "marche"
+     }
+    },
+    {
+     "id": "h2",
+     "position": [
+      -2.6,
+      0,
+      -46
+     ],
+     "rotationY": 30,
+     "anim": "telephone",
+     "expression": "neutre"
+    }
+   ],
+   "reglagesDecor": {
+    "repere": "grande",
+    "petite": 207,
+    "grande": 300,
+    "trotteuse": [
+     340,
+     6
+    ],
+    "chaines": false,
+    "habitants": {
+     "grande": 14
+    },
+    "libre": [
+     -70,
+     -40
+    ]
+   },
+   "flash": false
+  },
+  {
+   "texte": "Et nous, sur la trotteuse.",
+   "decor": "horloge",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      12.8,
+      6.6,
+      -102.5
+     ],
+     [
+      12.4,
+      6,
+      -104
+     ]
+    ],
+    "vers": [
+     [
+      2.8,
+      3.2,
+      -119
+     ],
+     [
+      2.8,
+      3.2,
+      -118.4
+     ]
+    ],
+    "fov": 58
+   },
+   "personnages": [
+    {
+     "id": "heros-vent",
+     "position": [
+      4.6,
+      0,
+      -111.6
+     ],
+     "rotationY": 60,
+     "anim": "salut",
+     "expression": "rire"
+    },
+    {
+     "id": "sarah-vent",
+     "position": [
+      4.6,
+      0,
+      -116.4
+     ],
+     "rotationY": 60,
+     "anim": "idle",
+     "expression": "gene"
+    },
+    {
+     "id": "hugo-vent",
+     "position": [
+      4.9,
+      0,
+      -124
+     ],
+     "rotationY": 60,
+     "anim": "bras-leves",
+     "expression": "rire"
+    },
+    {
+     "id": "kevin-vent",
+     "position": [
+      5.0,
+      0,
+      -129.5
+     ],
+     "rotationY": 60,
+     "anim": "idle",
+     "expression": "peur"
+    }
+   ],
+   "reglagesDecor": {
+    "repere": "trotteuse",
+    "petite": 207,
+    "grande": 310,
+    "trotteuse": [
+     60,
+     6
+    ],
+    "chaines": false,
+    "libre": [
+     -150,
+     -100
+    ]
+   },
+   "flash": false,
+   "sons": [
+    {
+     "son": "whoosh",
+     "a": 0.05,
+     "volume": 0.3
+    }
+   ]
+  },
+  {
+   "texte": "Un tour par minute.",
+   "decor": "horloge",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      2.0,
+      8.4,
+      -101
+     ],
+     [
+      2.2,
+      7.2,
+      -103.4
+     ]
+    ],
+    "vers": [
+     [
+      2.7,
+      3.4,
+      -117
+     ],
+     [
+      3.2,
+      3.4,
+      -114
+     ]
+    ],
+    "fov": 58
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      4.6,
+      0,
+      -112
+     ],
+     "rotationY": -8,
+     "anim": "tend",
+     "expression": "choque"
+    },
+    {
+     "id": "sarah-vent",
+     "position": [
+      4.6,
+      0,
+      -116.4
+     ],
+     "rotationY": 60,
+     "anim": "idle",
+     "expression": "gene"
+    },
+    {
+     "id": "hugo-vent",
+     "position": [
+      4.9,
+      0,
+      -124
+     ],
+     "rotationY": 60,
+     "anim": "bras-leves",
+     "expression": "rire"
+    },
+    {
+     "id": "kevin-vent",
+     "position": [
+      5.0,
+      0,
+      -129.5
+     ],
+     "rotationY": 60,
+     "anim": "idle",
+     "expression": "peur"
+    }
+   ],
+   "reglagesDecor": {
+    "repere": "trotteuse",
+    "petite": 207,
+    "grande": 310,
+    "trotteuse": [
+     68,
+     6
+    ],
+    "chaines": false,
+    "libre": [
+     -150,
+     -100
+    ]
+   },
+   "flash": false,
+   "objets": [
+    {
+     "type": "soupe",
+     "position": [
+      4.0,
+      3.95,
+      -110.3
+     ],
+     "rotationY": 0
+    }
+   ],
+   "sons": [
+    {
+     "son": "boing",
+     "a": 0.1,
+     "volume": 0.35
+    }
+   ]
+  },
+  {
+   "texte": "Pour aller à l'école, il faut sauter quand on croise la grande aiguille.",
+   "decor": "horloge",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      17,
+      9,
+      -44
+     ],
+     [
+      15,
+      7.6,
+      -46
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      5,
+      -64
+     ],
+     [
+      0.5,
+      4,
+      -64
+     ]
+    ],
+    "fov": 62
+   },
+   "personnages": [
+    {
+     "id": "heros-ecole",
+     "position": [
+      8.899999999999999,
+      -10.9,
+      -66.0
+     ],
+     "rotationY": 20,
+     "anim": "idle",
+     "expression": "determine",
+     "sur": "trotteuse",
+     "saut": {
+      "debut": 0.42,
+      "fin": 0.56,
+      "vers": [
+       1.2,
+       0,
+       -57.5
+      ],
+      "bond": 2.6,
+      "rot": 45,
+      "apres": "victoire"
+     },
+     "reaction": {
+      "a": 0.56,
+      "expression": "rire"
+     }
+    },
+    {
+     "id": "hugo-ecole",
+     "position": [
+      8.899999999999999,
+      -10.9,
+      -63.2
+     ],
+     "rotationY": 20,
+     "anim": "idle",
+     "expression": "content",
+     "sur": "trotteuse",
+     "saut": {
+      "debut": 0.6,
+      "fin": 0.76,
+      "vers": [
+       7.0,
+       0,
+       -61.5
+      ],
+      "bond": 2.6,
+      "rot": 30,
+      "apres": "salut"
+     },
+     "reaction": {
+      "a": 0.6,
+      "expression": "rire"
+     }
+    },
+    {
+     "id": "sarah-ecole",
+     "position": [
+      -5.6,
+      0,
+      -66.5
+     ],
+     "rotationY": 50,
+     "anim": "applaudit",
+     "expression": "rire"
+    }
+   ],
+   "reglagesDecor": {
+    "repere": "grande",
+    "petite": 207,
+    "grande": 40,
+    "trotteuse": {
+     "croise": 31,
+     "u": 0.5,
+     "v": 6
+    },
+    "chaines": false,
+    "libre": [
+     -75,
+     -40
+    ]
+   },
+   "flash": false,
+   "sons": [
+    {
+     "son": "whoosh",
+     "a": 0.42,
+     "volume": 0.35
+    },
+    {
+     "son": "whoosh",
+     "a": 0.6,
+     "volume": 0.35
+    }
+   ]
+  },
+  {
+   "texte": "Kevin rate une fois sur deux.",
+   "decor": "horloge",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      14,
+      7.4,
+      -47
+     ],
+     [
+      12.4,
+      7.2,
+      -49.5
+     ]
+    ],
+    "vers": [
+     [
+      3.5,
+      3.2,
+      -61
+     ],
+     [
+      4.6,
+      1.6,
+      -59.5
+     ]
+    ],
+    "fov": 56
+   },
+   "personnages": [
+    {
+     "id": "kevin-ecole",
+     "position": [
+      8.899999999999999,
+      -10.9,
+      -64.6
+     ],
+     "rotationY": 20,
+     "anim": "idle",
+     "expression": "peur",
+     "sur": "trotteuse",
+     "saut": {
+      "debut": 0.1,
+      "fin": 0.42,
+      "vers": [
+       6.2,
+       0,
+       -58.5
+      ],
+      "bond": 3.4,
+      "rot": 150,
+      "apres": "allonge"
+     },
+     "reaction": {
+      "a": 0.42,
+      "expression": "ko"
+     }
+    },
+    {
+     "id": "heros-ecole",
+     "position": [
+      0.6,
+      0,
+      -63
+     ],
+     "rotationY": 70,
+     "anim": "moque",
+     "expression": "rire"
+    },
+    {
+     "id": "sarah-ecole",
+     "position": [
+      -3.2,
+      0,
+      -60.5
+     ],
+     "rotationY": 70,
+     "anim": "moque",
+     "expression": "rire"
+    }
+   ],
+   "reglagesDecor": {
+    "repere": "grande",
+    "petite": 207,
+    "grande": 40,
+    "trotteuse": {
+     "croise": 33,
+     "u": 0.3,
+     "v": 6
+    },
+    "chaines": false,
+    "libre": [
+     -75,
+     -40
+    ]
+   },
+   "flash": false,
+   "sons": [
+    {
+     "son": "whoosh",
+     "a": 0.1,
+     "volume": 0.3
+    },
+    {
+     "son": "boing",
+     "a": 0.42,
+     "volume": 0.6
+    }
+   ],
+   "pauseApres": 0.4
+  },
+  {
+   "texte": "Moi, on m'appelle Tic. Parce que je compte tout le temps.",
+   "decor": "horloge",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      9.53,
+      4.6,
+      -54.86
+     ],
+     [
+      8.61,
+      4.6,
+      -55.63
+     ]
+    ],
+    "vers": [
+     3.4,
+     3.7,
+     -60
+    ],
+    "fov": 44
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      3.4,
+      0,
+      -60
+     ],
+     "rotationY": 40,
+     "anim": "reflechit",
+     "expression": "malicieux"
+    }
+   ],
+   "reglagesDecor": {
+    "repere": "trotteuse",
+    "petite": 207,
+    "grande": 310,
+    "trotteuse": [
+     60,
+     6
+    ],
+    "chaines": false,
+    "libre": [
+     -75,
+     -45
+    ]
+   },
+   "flash": true
+  },
+  {
+   "texte": "Les secondes, les pas, les tours.",
+   "decor": "horloge",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      5.2,
+      4.9,
+      -57.5
+     ],
+     [
+      5.2,
+      4.7,
+      -45.5
+     ]
+    ],
+    "vers": [
+     [
+      2.4,
+      3,
+      -69
+     ],
+     [
+      2.4,
+      3,
+      -57
+     ]
+    ],
+    "fov": 54
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      2.4,
+      0,
+      -69
+     ],
+     "rotationY": 0,
+     "anim": "marche",
+     "expression": "determine",
+     "deplacement": {
+      "vers": [
+       2.4,
+       0,
+       -57
+      ],
+      "debut": 0,
+      "fin": 1,
+      "anim": "marche"
+     }
+    }
+   ],
+   "reglagesDecor": {
+    "repere": "trotteuse",
+    "petite": 207,
+    "grande": 310,
+    "trotteuse": [
+     60,
+     6
+    ],
+    "chaines": false,
+    "libre": [
+     -76,
+     -38
+    ]
+   },
+   "flash": false,
+   "sons": [
+    {
+     "son": "tic",
+     "a": 0.1,
+     "volume": 0.5
+    },
+    {
+     "son": "tic",
+     "a": 0.37,
+     "volume": 0.5
+    },
+    {
+     "son": "tic",
+     "a": 0.64,
+     "volume": 0.5
+    },
+    {
+     "son": "tic",
+     "a": 0.9,
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "texte": "Le chiffre sept est caché sous une bâche.",
+   "decor": "horloge",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -76,
+      44,
+      152
+     ],
+     [
+      -68,
+      34,
+      138
+     ]
+    ],
+    "vers": [
+     [
+      -46,
+      9,
+      82
+     ],
+     [
+      -47,
+      8,
+      84
+     ]
+    ],
+    "fov": 58
+   },
+   "personnages": [],
+   "reglagesDecor": {
+    "repere": "cadran",
+    "petite": 205,
+    "grande": 330,
+    "trotteuse": [
+     100,
+     6
+    ],
+    "chaines": false
+   },
+   "flash": false
+  },
+  {
+   "texte": "« Travaux », dit le maire. Depuis cent ans.",
+   "decor": "horloge",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -42,
+      14,
+      139
+     ],
+     [
+      -43,
+      11.5,
+      134
+     ]
+    ],
+    "vers": [
+     [
+      -48.2,
+      4.8,
+      111
+     ],
+     [
+      -47.7,
+      4.8,
+      111
+     ]
+    ],
+    "fov": 60
+   },
+   "personnages": [
+    {
+     "id": "maire",
+     "position": [
+      -42.4,
+      0,
+      113.4
+     ],
+     "rotationY": 10,
+     "anim": "bras-croises",
+     "expression": "fier"
+    }
+   ],
+   "reglagesDecor": {
+    "repere": "cadran",
+    "petite": 205,
+    "grande": 330,
+    "trotteuse": [
+     100,
+     6
+    ],
+    "chaines": false
+   },
+   "flash": false,
+   "prononciation": "Travaux, dit le maire. Depuis cent ans."
+  },
+  {
+   "texte": "Et le maire porte toujours un casque sur les oreilles.",
+   "decor": "horloge",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      2.34,
+      4.6,
+      -32.01
+     ],
+     [
+      1.68,
+      4.6,
+      -33.47
+     ]
+    ],
+    "vers": [
+     -1,
+     3.7,
+     -39.5
+    ],
+    "fov": 44
+   },
+   "personnages": [
+    {
+     "id": "maire",
+     "position": [
+      -1,
+      0,
+      -39.5
+     ],
+     "rotationY": 38,
+     "anim": "idle",
+     "expression": "fier"
+    }
+   ],
+   "reglagesDecor": {
+    "repere": "petite",
+    "petite": 205,
+    "grande": 60,
+    "trotteuse": [
+     300,
+     6
+    ],
+    "chaines": false,
+    "libre": [
+     -60,
+     -26
+    ]
+   },
+   "flash": false
+  },
+  {
+   "texte": "Il dit que c'est la mode.",
+   "decor": "horloge",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      5.53,
+      4.6,
+      -32.74
+     ],
+     [
+      4.97,
+      4.6,
+      -33.31
+     ]
+    ],
+    "vers": [
+     -1,
+     3.1,
+     -39.5
+    ],
+    "fov": 50
+   },
+   "personnages": [
+    {
+     "id": "maire",
+     "position": [
+      -1,
+      0,
+      -39.5
+     ],
+     "rotationY": 38,
+     "anim": "danse",
+     "expression": "rire"
+    },
+    {
+     "id": "h3",
+     "position": [
+      -5.2,
+      0,
+      -42.2
+     ],
+     "rotationY": 50,
+     "anim": "haussement",
+     "expression": "confus"
+    },
+    {
+     "id": "boulangere",
+     "position": [
+      3.4,
+      0,
+      -44.6
+     ],
+     "rotationY": 10,
+     "anim": "idle",
+     "expression": "confus"
+    }
+   ],
+   "reglagesDecor": {
+    "repere": "petite",
+    "petite": 205,
+    "grande": 60,
+    "trotteuse": [
+     300,
+     6
+    ],
+    "chaines": false,
+    "libre": [
+     -60,
+     -26
+    ]
+   },
+   "flash": false
+  },
+  {
+   "texte": "Mamie dit : une horloge, ça sert toujours à quelque chose.",
+   "decor": "horloge",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      8,
+      5.8,
+      -51.5
+     ],
+     [
+      6.8,
+      5.2,
+      -52.8
+     ]
+    ],
+    "vers": [
+     [
+      -2.5,
+      2.9,
+      -60.8
+     ],
+     [
+      -2.6,
+      2.9,
+      -60.6
+     ]
+    ],
+    "fov": 57
+   },
+   "personnages": [
+    {
+     "id": "mamie",
+     "position": [
+      -4.35,
+      0,
+      -58.5
+     ],
+     "rotationY": 90,
+     "anim": "assis",
+     "expression": "malicieux"
+    },
+    {
+     "id": "heros",
+     "position": [
+      -1.4,
+      0,
+      -63.6
+     ],
+     "rotationY": 25,
+     "anim": "reflechit",
+     "expression": "confus"
+    }
+   ],
+   "reglagesDecor": {
+    "repere": "trotteuse",
+    "petite": 207,
+    "grande": 310,
+    "trotteuse": [
+     60,
+     6
+    ],
+    "chaines": false,
+    "libre": [
+     -75,
+     -45
+    ]
+   },
+   "flash": false,
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Lundi, notre tour a duré soixante et une secondes.",
+   "decor": "horloge",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      64,
+      78,
+      118
+     ],
+     [
+      54,
+      70,
+      108
+     ]
+    ],
+    "vers": [
+     [
+      16,
+      10,
+      8
+     ],
+     [
+      14,
+      10,
+      6
+     ]
+    ],
+    "fov": 64
+   },
+   "personnages": [],
+   "reglagesDecor": {
+    "repere": "cadran",
+    "petite": 206,
+    "grande": 250,
+    "trotteuse": [
+     112,
+     5.9
+    ],
+    "chaines": false
+   },
+   "flash": true,
+   "texteEcran": "61 s",
+   "sons": [
+    {
+     "son": "tic",
+     "a": 0.3,
+     "volume": 0.5
+    },
+    {
+     "son": "tic",
+     "a": 0.6,
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "texte": "Personne n'a remarqué. Sauf moi.",
+   "decor": "horloge",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      10.4,
+      5.6,
+      -47.2
+     ],
+     [
+      6.8,
+      4.9,
+      -52
+     ]
+    ],
+    "vers": [
+     [
+      2.6,
+      3.4,
+      -60
+     ],
+     [
+      3.4,
+      3.7,
+      -58
+     ]
+    ],
+    "fov": 50
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      3.4,
+      0,
+      -58
+     ],
+     "rotationY": 35,
+     "anim": "idle",
+     "expression": "neutre",
+     "reaction": {
+      "a": 0.55,
+      "expression": "surpris",
+      "anim": "reflechit"
+     }
+    },
+    {
+     "id": "h0",
+     "position": [
+      -0.6,
+      0,
+      -63
+     ],
+     "rotationY": 60,
+     "anim": "telephone",
+     "expression": "neutre"
+    },
+    {
+     "id": "h4",
+     "position": [
+      5.6,
+      0,
+      -65.5
+     ],
+     "rotationY": 10,
+     "anim": "idle",
+     "expression": "content"
+    },
+    {
+     "id": "h5",
+     "position": [
+      1.0,
+      0,
+      -68.5
+     ],
+     "rotationY": 60,
+     "anim": "salut",
+     "expression": "rire"
+    }
+   ],
+   "reglagesDecor": {
+    "repere": "trotteuse",
+    "petite": 207,
+    "grande": 310,
+    "trotteuse": [
+     60,
+     5.9
+    ],
+    "chaines": false,
+    "libre": [
+     -75,
+     -45
+    ]
+   },
+   "flash": false
+  },
+  {
+   "texte": "Mardi, soixante-dix.",
+   "decor": "horloge",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -70,
+      74,
+      112
+     ],
+     [
+      -60,
+      66,
+      102
+     ]
+    ],
+    "vers": [
+     [
+      -10,
+      10,
+      6
+     ],
+     [
+      -8,
+      10,
+      4
+     ]
+    ],
+    "fov": 64
+   },
+   "personnages": [],
+   "reglagesDecor": {
+    "repere": "cadran",
+    "petite": 206,
+    "grande": 20,
+    "trotteuse": [
+     226,
+     5.14
+    ],
+    "chaines": false
+   },
+   "flash": false,
+   "texteEcran": "70 s",
+   "sons": [
+    {
+     "son": "tic",
+     "a": 0.25,
+     "volume": 0.5
+    },
+    {
+     "son": "tic",
+     "a": 0.75,
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "texte": "Les gens étaient contents : la soupe restait dans les bols !",
+   "decor": "horloge",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      10.6,
+      6.8,
+      -46.6
+     ],
+     [
+      9.4,
+      6.2,
+      -48
+     ]
+    ],
+    "vers": [
+     [
+      2.4,
+      3.0,
+      -59
+     ],
+     [
+      2.5,
+      3,
+      -59
+     ]
+    ],
+    "fov": 56
+   },
+   "personnages": [
+    {
+     "id": "hugo",
+     "position": [
+      -0.8,
+      0,
+      -58.6
+     ],
+     "rotationY": 70,
+     "anim": "applaudit",
+     "expression": "rire"
+    },
+    {
+     "id": "sarah",
+     "position": [
+      2.0,
+      0,
+      -62
+     ],
+     "rotationY": 20,
+     "anim": "applaudit",
+     "expression": "content"
+    },
+    {
+     "id": "kevin",
+     "position": [
+      5.4,
+      0,
+      -61.6
+     ],
+     "rotationY": -20,
+     "anim": "victoire",
+     "expression": "rire"
+    }
+   ],
+   "reglagesDecor": {
+    "repere": "trotteuse",
+    "petite": 207,
+    "grande": 310,
+    "trotteuse": [
+     60,
+     5.14
+    ],
+    "chaines": false,
+    "libre": [
+     -75,
+     -45
+    ],
+    "humeur": "rire"
+   },
+   "flash": false,
+   "objets": [
+    {
+     "type": "table",
+     "position": [
+      2.6,
+      0,
+      -58
+     ],
+     "rotationY": 0,
+     "taille": 1.25
+    },
+    {
+     "type": "bol-soupe",
+     "position": [
+      1.9,
+      2.47,
+      -58.4
+     ],
+     "rotationY": 0
+    },
+    {
+     "type": "bol-soupe",
+     "position": [
+      3.5,
+      2.47,
+      -58.2
+     ],
+     "rotationY": 0
+    },
+    {
+     "type": "bol-soupe",
+     "position": [
+      2.7,
+      2.47,
+      -57.3
+     ],
+     "rotationY": 0
+    }
+   ],
+   "sons": [
+    {
+     "son": "applaudissements",
+     "a": 0.35,
+     "volume": 0.25
+    }
+   ]
+  },
+  {
+   "texte": "C'est le progrès !",
+   "decor": "horloge",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      5.19,
+      4.4,
+      -33.53
+     ],
+     [
+      4.47,
+      4.4,
+      -34.22
+     ]
+    ],
+    "vers": [
+     -1,
+     3.7,
+     -39.5
+    ],
+    "fov": 48
+   },
+   "personnages": [
+    {
+     "id": "maire",
+     "position": [
+      -1,
+      0,
+      -39.5
+     ],
+     "rotationY": 38,
+     "anim": "bras-leves",
+     "expression": "rire"
+    }
+   ],
+   "reglagesDecor": {
+    "repere": "petite",
+    "petite": 206,
+    "grande": 60,
+    "trotteuse": [
+     300,
+     6
+    ],
+    "chaines": false,
+    "libre": [
+     -60,
+     -26
+    ]
+   },
+   "flash": false,
+   "parlant": "maire",
+   "emotion": 0.5
+  },
+  {
+   "texte": "Jeudi, quatre-vingt-dix.",
+   "decor": "horloge",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      30,
+      60,
+      150
+     ],
+     [
+      26,
+      50,
+      136
+     ]
+    ],
+    "vers": [
+     [
+      18,
+      16,
+      10
+     ],
+     [
+      20,
+      16,
+      10
+     ]
+    ],
+    "fov": 62
+   },
+   "personnages": [],
+   "reglagesDecor": {
+    "repere": "cadran",
+    "petite": 207,
+    "grande": 330,
+    "trotteuse": [
+     140,
+     4
+    ],
+    "chaines": false,
+    "fissure": 0.5,
+    "pli": 3
+   },
+   "flash": false,
+   "texteEcran": "90 s",
+   "sons": [
+    {
+     "son": "tic",
+     "a": 0.2,
+     "volume": 0.5
+    },
+    {
+     "son": "tic",
+     "a": 0.8,
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "texte": "Et la trotteuse a plié.",
+   "decor": "horloge",
+   "cadrage": "large",
+   "mouvement": "secousse",
+   "camera": {
+    "de": [
+     [
+      30,
+      9,
+      -80
+     ],
+     [
+      34,
+      8,
+      -84
+     ]
+    ],
+    "vers": [
+     [
+      4,
+      0,
+      -113
+     ],
+     [
+      4,
+      -4,
+      -115
+     ]
+    ],
+    "fov": 66
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      4.6,
+      0,
+      -102.5
+     ],
+     "rotationY": 120,
+     "anim": "bras-leves",
+     "expression": "peur"
+    },
+    {
+     "id": "hugo",
+     "position": [
+      4.4,
+      0,
+      -98
+     ],
+     "rotationY": 130,
+     "anim": "accroupi",
+     "expression": "choque"
+    }
+   ],
+   "reglagesDecor": {
+    "repere": "trotteuse",
+    "petite": 207,
+    "grande": 300,
+    "trotteuse": [
+     60,
+     4
+    ],
+    "chaines": false,
+    "fissure": 0.6,
+    "penchees": {
+     "de": 1,
+     "a": 13,
+     "u": [
+      0.2,
+      0.6
+     ],
+     "mode": "choc"
+    },
+    "libre": [
+     -150,
+     -85
+    ],
+    "pli": {
+     "de": 2.5,
+     "a": 14,
+     "u": [
+      0.12,
+      0.5
+     ],
+     "mode": "choc"
+    },
+    "lampadaire": {
+     "de": [
+      8,
+      4,
+      -118
+     ],
+     "vitesse": [
+      2.6,
+      -8,
+      0
+     ],
+     "rot": [
+      10,
+      70
+     ]
+    }
+   },
+   "flash": false,
+   "sons": [
+    {
+     "son": "grince",
+     "a": 0.05,
+     "volume": 0.7
+    },
+    {
+     "son": "casse",
+     "a": 0.2,
+     "volume": 0.9
+    }
+   ],
+   "pauseApres": 0.8
+  },
+  {
+   "texte": "Vendredi, trois maisons ne tenaient plus que par un clou.",
+   "decor": "horloge",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      17,
+      5,
+      -110
+     ],
+     [
+      7.2,
+      0.4,
+      -112.6
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      -1.5,
+      -124
+     ],
+     [
+      0.4,
+      -2.4,
+      -118.6
+     ]
+    ],
+    "fov": 56
+   },
+   "personnages": [],
+   "reglagesDecor": {
+    "repere": "trotteuse",
+    "petite": 207,
+    "grande": 300,
+    "trotteuse": [
+     60,
+     3.5
+    ],
+    "chaines": false,
+    "fissure": 0.6,
+    "penchees": 13,
+    "libre": [
+     -150,
+     -85
+    ],
+    "pli": 14
+   },
+   "flash": true,
+   "sons": [
+    {
+     "son": "grince",
+     "a": 0.45,
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "texte": "Dont la nôtre.",
+   "decor": "horloge",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      15.5,
+      6.6,
+      -91
+     ],
+     [
+      13,
+      5.8,
+      -93
+     ]
+    ],
+    "vers": [
+     [
+      2.6,
+      1.8,
+      -106
+     ],
+     [
+      2.8,
+      2.4,
+      -103
+     ]
+    ],
+    "fov": 56
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      4.4,
+      0,
+      -101
+     ],
+     "rotationY": 55,
+     "anim": "idle",
+     "expression": "gene"
+    },
+    {
+     "id": "mamie",
+     "position": [
+      1.2,
+      0,
+      -102
+     ],
+     "rotationY": 60,
+     "anim": "bras-croises",
+     "expression": "neutre"
+    }
+   ],
+   "reglagesDecor": {
+    "repere": "trotteuse",
+    "petite": 207,
+    "grande": 300,
+    "trotteuse": [
+     60,
+     3.5
+    ],
+    "chaines": false,
+    "fissure": 0.6,
+    "penchees": 13,
+    "libre": [
+     -150,
+     -85
+    ],
+    "pli": 14
+   },
+   "flash": false
+  },
+  {
+   "texte": "Si une aiguille force, c'est que quelque chose la retient.",
+   "decor": "horloge",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      2.2,
+      4.9,
+      -81.5
+     ],
+     [
+      2.2,
+      4.9,
+      -48.5
+     ]
+    ],
+    "vers": [
+     [
+      2.9,
+      3,
+      -92
+     ],
+     [
+      2.9,
+      3,
+      -59
+     ]
+    ],
+    "fov": 56
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      3.2,
+      0,
+      -92
+     ],
+     "rotationY": 0,
+     "anim": "court",
+     "expression": "determine",
+     "deplacement": {
+      "vers": [
+       3.2,
+       0,
+       -59
+      ],
+      "debut": 0,
+      "fin": 1,
+      "anim": "court"
+     }
+    }
+   ],
+   "reglagesDecor": {
+    "repere": "trotteuse",
+    "petite": 207,
+    "grande": 300,
+    "trotteuse": [
+     60,
+     3.5
+    ],
+    "chaines": false,
+    "fissure": 0.6,
+    "penchees": 13,
+    "libre": [
+     -150,
+     -40
+    ],
+    "pli": 14
+   },
+   "flash": true
+  },
+  {
+   "texte": "Avec Hugo, on a sauté sur la grande aiguille.",
+   "decor": "horloge",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      15.5,
+      3.4,
+      -50
+     ],
+     [
+      14,
+      3.2,
+      -51.5
+     ]
+    ],
+    "vers": [
+     [
+      1.5,
+      5.4,
+      -63
+     ],
+     [
+      2,
+      3.6,
+      -62
+     ]
+    ],
+    "fov": 62
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      8.899999999999999,
+      -10.9,
+      -66.0
+     ],
+     "rotationY": 30,
+     "anim": "idle",
+     "expression": "determine",
+     "sur": "trotteuse",
+     "saut": {
+      "debut": 0.28,
+      "fin": 0.48,
+      "vers": [
+       -1.0,
+       0,
+       -61
+      ],
+      "bond": 2.6,
+      "rot": 35,
+      "apres": "court"
+     }
+    },
+    {
+     "id": "hugo",
+     "position": [
+      8.899999999999999,
+      -10.9,
+      -63.2
+     ],
+     "rotationY": 30,
+     "anim": "idle",
+     "expression": "peur",
+     "sur": "trotteuse",
+     "saut": {
+      "debut": 0.5,
+      "fin": 0.74,
+      "vers": [
+       3.6,
+       0,
+       -63
+      ],
+      "bond": 2.6,
+      "rot": 45,
+      "apres": "essouffle"
+     }
+    }
+   ],
+   "reglagesDecor": {
+    "repere": "grande",
+    "petite": 207,
+    "grande": 40,
+    "trotteuse": {
+     "croise": 33,
+     "u": 0.45,
+     "v": 3.5
+    },
+    "chaines": false,
+    "libre": [
+     -75,
+     -34
+    ]
+   },
+   "flash": false,
+   "sons": [
+    {
+     "son": "whoosh",
+     "a": 0.28,
+     "volume": 0.35
+    },
+    {
+     "son": "whoosh",
+     "a": 0.5,
+     "volume": 0.35
+    }
+   ]
+  },
+  {
+   "texte": "Puis sur la petite.",
+   "decor": "horloge",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -13,
+      7,
+      -41.8
+     ],
+     [
+      -12,
+      5.6,
+      -42.4
+     ]
+    ],
+    "vers": [
+     [
+      3.4,
+      5,
+      -54
+     ],
+     [
+      0.6,
+      3.4,
+      -52
+     ]
+    ],
+    "fov": 62
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      13.0,
+      -10.9,
+      -56.4
+     ],
+     "rotationY": 30,
+     "anim": "idle",
+     "expression": "determine",
+     "sur": "grande",
+     "saut": {
+      "debut": 0.12,
+      "fin": 0.42,
+      "vers": [
+       -2.4,
+       0,
+       -49.6
+      ],
+      "bond": 2.6,
+      "rot": -35,
+      "apres": "court"
+     }
+    },
+    {
+     "id": "hugo",
+     "position": [
+      13.0,
+      -10.9,
+      -53.6
+     ],
+     "rotationY": 30,
+     "anim": "idle",
+     "expression": "peur",
+     "sur": "grande",
+     "saut": {
+      "debut": 0.34,
+      "fin": 0.68,
+      "vers": [
+       1.2,
+       0,
+       -55.4
+      ],
+      "bond": 2.6,
+      "rot": -35,
+      "apres": "essouffle"
+     }
+    }
+   ],
+   "reglagesDecor": {
+    "repere": "petite",
+    "petite": 207,
+    "grande": {
+     "croise": 200,
+     "u": 0.4,
+     "v": 0.6
+    },
+    "trotteuse": [
+     320,
+     3.5
+    ],
+    "chaines": false,
+    "libre": [
+     -60,
+     -36
+    ],
+    "lampe": [
+     -9,
+     7,
+     -43,
+     90
+    ]
+   },
+   "flash": false,
+   "sons": [
+    {
+     "son": "whoosh",
+     "a": 0.12,
+     "volume": 0.35
+    },
+    {
+     "son": "whoosh",
+     "a": 0.34,
+     "volume": 0.35
+    }
+   ]
+  },
+  {
+   "texte": "Derrière la maison du maire, il y avait des chaînes.",
+   "decor": "horloge",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -45,
+      6.5,
+      2
+     ],
+     [
+      -42,
+      5.6,
+      -1
+     ]
+    ],
+    "vers": [
+     [
+      -19,
+      -0.5,
+      -27
+     ],
+     [
+      -19,
+      -0.5,
+      -27
+     ]
+    ],
+    "fov": 62
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -27,
+      -5,
+      -16
+     ],
+     "rotationY": 200,
+     "anim": "idle",
+     "expression": "choque"
+    },
+    {
+     "id": "hugo",
+     "position": [
+      -31.5,
+      -5,
+      -14.5
+     ],
+     "rotationY": 170,
+     "anim": "regarde-haut",
+     "expression": "surpris"
+    }
+   ],
+   "reglagesDecor": {
+    "repere": "petite",
+    "petite": 207,
+    "grande": 297,
+    "trotteuse": [
+     337,
+     3.5
+    ],
+    "chaines": true
+   },
+   "flash": false,
+   "sons": [
+    {
+     "son": "roulement",
+     "a": 0.1,
+     "volume": 0.35
+    }
+   ]
+  },
+  {
+   "texte": "Énormes. Accrochées au cadran.",
+   "decor": "horloge",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -47.5,
+      1.4,
+      -39.5
+     ],
+     [
+      -45,
+      2.6,
+      -37.5
+     ]
+    ],
+    "vers": [
+     [
+      -31,
+      -2.2,
+      -25
+     ],
+     [
+      -29.5,
+      -1.4,
+      -24.5
+     ]
+    ],
+    "fov": 60
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -30.6,
+      -5,
+      -20.6
+     ],
+     "rotationY": 215,
+     "anim": "regarde-haut",
+     "expression": "choque"
+    }
+   ],
+   "reglagesDecor": {
+    "repere": "petite",
+    "petite": 207,
+    "grande": 297,
+    "trotteuse": [
+     337,
+     3.5
+    ],
+    "chaines": true,
+    "lampe": [
+     -41,
+     2,
+     -32,
+     60
+    ]
+   },
+   "flash": false,
+   "sons": [
+    {
+     "son": "casse",
+     "a": 0.1,
+     "volume": 0.2
+    }
+   ]
+  },
+  {
+   "texte": "Le maire empêchait la petite aiguille d'arriver au sept.",
+   "decor": "horloge",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -42,
+      84,
+      2
+     ],
+     [
+      -36,
+      72,
+      -12
+     ]
+    ],
+    "vers": [
+     [
+      -17,
+      0,
+      -47
+     ],
+     [
+      -16,
+      0,
+      -50
+     ]
+    ],
+    "fov": 60
+   },
+   "personnages": [],
+   "reglagesDecor": {
+    "repere": "petite",
+    "petite": 207,
+    "grande": 297,
+    "trotteuse": [
+     292,
+     3.5
+    ],
+    "chaines": true
+   },
+   "flash": false,
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Lâchez tout ! Notre rue va tomber !",
+   "decor": "horloge",
+   "cadrage": "large",
+   "mouvement": "secousse",
+   "camera": {
+    "de": [
+     [
+      3.82,
+      4.7,
+      -45.71
+     ],
+     [
+      3.3,
+      4.7,
+      -47.01
+     ]
+    ],
+    "vers": [
+     1.2,
+     3.7,
+     -52.2
+    ],
+    "fov": 46
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      1.2,
+      0,
+      -52.2
+     ],
+     "rotationY": 0,
+     "anim": "tend",
+     "expression": "colere"
+    }
+   ],
+   "reglagesDecor": {
+    "repere": "petite",
+    "petite": 207,
+    "grande": 297,
+    "trotteuse": [
+     180,
+     3.5
+    ],
+    "chaines": true,
+    "libre": [
+     -60,
+     -34
+    ]
+   },
+   "flash": false,
+   "parlant": "heros",
+   "emotion": 0.8
+  },
+  {
+   "texte": "Vous ne comprenez pas ! Regardez d'abord sous la bâche !",
+   "decor": "horloge",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      3.2,
+      4.6,
+      -32.23
+     ],
+     [
+      2.4,
+      4.6,
+      -33.61
+     ]
+    ],
+    "vers": [
+     -1,
+     3.8,
+     -39.5
+    ],
+    "fov": 48
+   },
+   "personnages": [
+    {
+     "id": "maire-nu",
+     "position": [
+      -1,
+      0,
+      -39.5
+     ],
+     "rotationY": 38,
+     "anim": "bras-leves",
+     "expression": "terrifie"
+    }
+   ],
+   "reglagesDecor": {
+    "repere": "petite",
+    "petite": 207,
+    "grande": 297,
+    "trotteuse": [
+     337,
+     3.5
+    ],
+    "chaines": true,
+    "libre": [
+     -60,
+     -34
+    ]
+   },
+   "flash": false,
+   "parlant": "maire",
+   "emotion": 0.6
+  },
+  {
+   "texte": "Mais une maison a glissé.",
+   "decor": "horloge",
+   "cadrage": "large",
+   "mouvement": "secousse",
+   "camera": {
+    "de": [
+     [
+      22,
+      7,
+      -118
+     ],
+     [
+      20,
+      5,
+      -121
+     ]
+    ],
+    "vers": [
+     [
+      2,
+      -4,
+      -134
+     ],
+     [
+      4,
+      -6,
+      -135
+     ]
+    ],
+    "fov": 58
+   },
+   "personnages": [],
+   "reglagesDecor": {
+    "repere": "trotteuse",
+    "petite": 207,
+    "grande": 300,
+    "trotteuse": [
+     60,
+     3.5
+    ],
+    "chaines": false,
+    "fissure": 0.6,
+    "penchees": {
+     "de": 13,
+     "a": 18,
+     "u": [
+      0.15,
+      0.7
+     ]
+    },
+    "libre": [
+     -150,
+     -85
+    ],
+    "pli": {
+     "de": 14,
+     "a": 17,
+     "u": [
+      0.1,
+      0.5
+     ],
+     "mode": "choc"
+    },
+    "glisse": {
+     "de": 0,
+     "a": 2.6,
+     "u": [
+      0.15,
+      0.7
+     ],
+     "mode": "chute"
+    }
+   },
+   "flash": false,
+   "sons": [
+    {
+     "son": "grince",
+     "a": 0.1,
+     "volume": 0.8
+    },
+    {
+     "son": "casse",
+     "a": 0.55,
+     "volume": 0.7
+    }
+   ]
+  },
+  {
+   "texte": "On n'avait plus le temps.",
+   "decor": "horloge",
+   "cadrage": "large",
+   "mouvement": "secousse",
+   "camera": {
+    "de": [
+     [
+      16.5,
+      6.2,
+      -91
+     ],
+     [
+      14,
+      5.2,
+      -93.5
+     ]
+    ],
+    "vers": [
+     [
+      3,
+      2.2,
+      -103
+     ],
+     [
+      3,
+      2.4,
+      -102.4
+     ]
+    ],
+    "fov": 56
+   },
+   "personnages": [
+    {
+     "id": "kevin",
+     "position": [
+      4.8,
+      0,
+      -103
+     ],
+     "rotationY": 60,
+     "anim": "accroupi",
+     "expression": "terrifie"
+    },
+    {
+     "id": "sarah",
+     "position": [
+      2.2,
+      0,
+      -99.6
+     ],
+     "rotationY": 60,
+     "anim": "bras-leves",
+     "expression": "terrifie"
+    },
+    {
+     "id": "mamie",
+     "position": [
+      0.6,
+      0,
+      -103.4
+     ],
+     "rotationY": 70,
+     "anim": "bras-croises",
+     "expression": "neutre"
+    },
+    {
+     "id": "h0",
+     "position": [
+      -0.4,
+      0,
+      -96.6
+     ],
+     "rotationY": 50,
+     "anim": "bras-leves",
+     "expression": "terrifie"
+    }
+   ],
+   "reglagesDecor": {
+    "repere": "trotteuse",
+    "petite": 207,
+    "grande": 300,
+    "trotteuse": [
+     60,
+     3.5
+    ],
+    "chaines": false,
+    "fissure": 0.6,
+    "penchees": 18,
+    "libre": [
+     -150,
+     -85
+    ],
+    "pli": 17,
+    "glisse": 2.6,
+    "humeur": "terrifie"
+   },
+   "flash": false,
+   "sons": [
+    {
+     "son": "grince",
+     "a": 0.2,
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "texte": "J'ai tiré la goupille.",
+   "decor": "horloge",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -15.5,
+      11.5,
+      -25
+     ],
+     [
+      -14.6,
+      9.4,
+      -25.2
+     ]
+    ],
+    "vers": [
+     [
+      -8.6,
+      1.9,
+      -25.5
+     ],
+     [
+      -7,
+      2.3,
+      -25.5
+     ]
+    ],
+    "fov": 58
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -6.9,
+      0,
+      -25.5
+     ],
+     "rotationY": -90,
+     "anim": "tire",
+     "expression": "determine",
+     "rotationFixe": true,
+     "deplacement": {
+      "vers": [
+       -3.2,
+       0,
+       -25.5
+      ],
+      "debut": 0.5,
+      "fin": 0.72,
+      "anim": "tire"
+     }
+    }
+   ],
+   "reglagesDecor": {
+    "repere": "petite",
+    "petite": 207,
+    "grande": 297,
+    "trotteuse": [
+     337,
+     3.5
+    ],
+    "chaines": true,
+    "libre": [
+     -60,
+     -10
+    ],
+    "lampe": [
+     -13,
+     9,
+     -25.5,
+     60
+    ],
+    "goupille": {
+     "de": 0,
+     "a": 3.7,
+     "u": [
+      0.5,
+      0.72
+     ]
+    }
+   },
+   "flash": false,
+   "sons": [
+    {
+     "son": "grince",
+     "a": 0.1,
+     "volume": 0.4
+    },
+    {
+     "son": "casse",
+     "a": 0.55,
+     "volume": 1
+    }
+   ]
+  },
+  {
+   "texte": "Les chaînes ont sauté.",
+   "decor": "horloge",
+   "cadrage": "large",
+   "mouvement": "secousse",
+   "camera": {
+    "de": [
+     [
+      -46,
+      5,
+      0
+     ],
+     [
+      -44,
+      6,
+      0
+     ]
+    ],
+    "vers": [
+     [
+      -24,
+      -1.5,
+      -26
+     ],
+     [
+      -24,
+      -1.5,
+      -27
+     ]
+    ],
+    "fov": 62
+   },
+   "personnages": [],
+   "reglagesDecor": {
+    "repere": "petite",
+    "petite": 207,
+    "grande": 297,
+    "trotteuse": [
+     337,
+     3.5
+    ],
+    "chaines": {
+     "lache": 0.2
+    }
+   },
+   "flash": false,
+   "sons": [
+    {
+     "son": "casse",
+     "a": 0.2,
+     "volume": 1
+    },
+    {
+     "son": "roulement",
+     "a": 0.35,
+     "volume": 0.6
+    }
+   ]
+  },
+  {
+   "texte": "La trotteuse s'est redressée.",
+   "decor": "horloge",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      34,
+      8,
+      -82
+     ],
+     [
+      31,
+      9,
+      -80
+     ]
+    ],
+    "vers": [
+     [
+      4,
+      -4,
+      -115
+     ],
+     [
+      4,
+      0,
+      -113
+     ]
+    ],
+    "fov": 66
+   },
+   "personnages": [],
+   "reglagesDecor": {
+    "repere": "trotteuse",
+    "petite": 207,
+    "grande": 300,
+    "trotteuse": [
+     60,
+     6
+    ],
+    "chaines": false,
+    "fissure": 0.6,
+    "penchees": {
+     "de": 18,
+     "a": 0,
+     "u": [
+      0.15,
+      0.6
+     ],
+     "mode": "choc"
+    },
+    "libre": [
+     -150,
+     -85
+    ],
+    "pli": {
+     "de": 17,
+     "a": 0,
+     "u": [
+      0.1,
+      0.55
+     ],
+     "mode": "choc"
+    },
+    "glisse": {
+     "de": 2.6,
+     "a": 0,
+     "u": [
+      0.15,
+      0.6
+     ]
+    }
+   },
+   "flash": false,
+   "sons": [
+    {
+     "son": "whoosh",
+     "a": 0.1,
+     "volume": 0.6
+    },
+    {
+     "son": "boing",
+     "a": 0.4,
+     "volume": 0.4
+    }
+   ]
+  },
+  {
+   "texte": "Toute la rue a crié de joie.",
+   "decor": "horloge",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      13.6,
+      7.4,
+      -92.5
+     ],
+     [
+      12.6,
+      6.6,
+      -94
+     ]
+    ],
+    "vers": [
+     [
+      2,
+      2.8,
+      -101.5
+     ],
+     [
+      2.2,
+      3,
+      -101.5
+     ]
+    ],
+    "fov": 60
+   },
+   "personnages": [
+    {
+     "id": "kevin",
+     "position": [
+      4.6,
+      0,
+      -102.6
+     ],
+     "rotationY": 50,
+     "anim": "saute",
+     "expression": "rire"
+    },
+    {
+     "id": "sarah",
+     "position": [
+      1.8,
+      0,
+      -98.4
+     ],
+     "rotationY": 45,
+     "anim": "victoire",
+     "expression": "rire"
+    },
+    {
+     "id": "mamie",
+     "position": [
+      0.8,
+      0,
+      -103
+     ],
+     "rotationY": 50,
+     "anim": "applaudit",
+     "expression": "rire"
+    },
+    {
+     "id": "hugo",
+     "position": [
+      5.0,
+      0,
+      -98.6
+     ],
+     "rotationY": 45,
+     "anim": "danse",
+     "expression": "rire"
+    }
+   ],
+   "reglagesDecor": {
+    "repere": "trotteuse",
+    "petite": 207,
+    "grande": 300,
+    "trotteuse": [
+     60,
+     6
+    ],
+    "chaines": false,
+    "libre": [
+     -110,
+     -88
+    ],
+    "humeur": "rire"
+   },
+   "flash": false,
+   "sons": [
+    {
+     "son": "applaudissements",
+     "a": 0.1,
+     "volume": 0.6
+    }
+   ],
+   "pauseApres": 0.6
+  },
+  {
+   "texte": "Et la petite aiguille est arrivée sur le sept.",
+   "decor": "horloge",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -12,
+      86,
+      132
+     ],
+     [
+      -18,
+      74,
+      124
+     ]
+    ],
+    "vers": [
+     [
+      -32,
+      0,
+      58
+     ],
+     [
+      -34,
+      0,
+      62
+     ]
+    ],
+    "fov": 56
+   },
+   "personnages": [],
+   "reglagesDecor": {
+    "repere": "cadran",
+    "petite": {
+     "de": 207,
+     "a": 210,
+     "u": [
+      0.1,
+      0.85
+     ]
+    },
+    "grande": 0,
+    "trotteuse": [
+     60,
+     6
+    ],
+    "chaines": false
+   },
+   "flash": true,
+   "sons": [
+    {
+     "son": "tic",
+     "a": 0.85,
+     "volume": 1
+    }
+   ]
+  },
+  {
+   "texte": "La bâche est tombée.",
+   "decor": "horloge",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -12,
+      38,
+      124
+     ],
+     [
+      -14,
+      42,
+      122
+     ]
+    ],
+    "vers": [
+     [
+      -56,
+      2,
+      92
+     ],
+     [
+      -53,
+      2,
+      88
+     ]
+    ],
+    "fov": 60
+   },
+   "personnages": [],
+   "reglagesDecor": {
+    "repere": "cadran",
+    "petite": 210,
+    "grande": 0,
+    "trotteuse": [
+     75,
+     6
+    ],
+    "chaines": false,
+    "bache": {
+     "tombe": [
+      0.05,
+      1.45
+     ]
+    }
+   },
+   "flash": false,
+   "sons": [
+    {
+     "son": "whoosh",
+     "a": 0.15,
+     "volume": 0.8
+    }
+   ]
+  },
+  {
+   "texte": "Dessous, il y avait un dessin.",
+   "decor": "horloge",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -62,
+      66,
+      126
+     ],
+     [
+      -54,
+      52,
+      110
+     ]
+    ],
+    "vers": [
+     [
+      -42,
+      0,
+      78
+     ],
+     [
+      -40,
+      0,
+      72
+     ]
+    ],
+    "fov": 50
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -28,
+      0,
+      74
+     ],
+     "rotationY": 235,
+     "anim": "regarde-bas",
+     "expression": "choque"
+    },
+    {
+     "id": "hugo",
+     "position": [
+      -27,
+      0,
+      67.5
+     ],
+     "rotationY": 260,
+     "anim": "regarde-bas",
+     "expression": "surpris"
+    },
+    {
+     "id": "maire-nu",
+     "position": [
+      -30.5,
+      0,
+      80
+     ],
+     "rotationY": 215,
+     "anim": "regarde-bas",
+     "expression": "peur"
+    }
+   ],
+   "reglagesDecor": {
+    "repere": "cadran",
+    "petite": 210,
+    "grande": 0,
+    "trotteuse": [
+     90,
+     6
+    ],
+    "chaines": false,
+    "bache": false
+   },
+   "flash": false,
+   "pauseApres": 0.4
+  },
+  {
+   "texte": "Le maire a remis son casque.",
+   "decor": "horloge",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -25.19,
+      5.0,
+      79.75
+     ],
+     [
+      -25.55,
+      5.0,
+      79.03
+     ]
+    ],
+    "vers": [
+     -28,
+     4.3,
+     74
+    ],
+    "fov": 46
+   },
+   "personnages": [
+    {
+     "id": "maire-nu",
+     "position": [
+      -28,
+      0,
+      74
+     ],
+     "rotationY": 20,
+     "anim": "main-poche",
+     "expression": "gene"
+    }
+   ],
+   "reglagesDecor": {
+    "repere": "cadran",
+    "petite": 210,
+    "grande": 0,
+    "trotteuse": [
+     60,
+     6
+    ],
+    "chaines": false,
+    "bache": false
+   },
+   "flash": false,
+   "objets": [
+    {
+     "type": "casque-audio",
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "porteur": "maire-nu",
+     "pose": [
+      0.2,
+      0.6
+     ],
+     "haut": 3.2
+    }
+   ],
+   "sons": [
+    {
+     "son": "pop",
+     "a": 0.6,
+     "volume": 0.6
+    }
+   ]
+  },
+  {
+   "texte": "Mamie dit : une horloge, ça sert toujours à quelque chose.",
+   "decor": "horloge",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      4.2,
+      4.4,
+      -56.5
+     ],
+     [
+      2.4,
+      4.0,
+      -57.4
+     ]
+    ],
+    "vers": [
+     [
+      -4.2,
+      2.9,
+      -58.6
+     ],
+     [
+      -4.3,
+      3.1,
+      -58.6
+     ]
+    ],
+    "fov": 44
+   },
+   "personnages": [
+    {
+     "id": "mamie",
+     "position": [
+      -4.35,
+      0,
+      -58.5
+     ],
+     "rotationY": 90,
+     "anim": "assis",
+     "expression": "malicieux"
+    }
+   ],
+   "reglagesDecor": {
+    "repere": "trotteuse",
+    "petite": 210,
+    "grande": 310,
+    "trotteuse": [
+     60,
+     6
+    ],
+    "chaines": false,
+    "libre": [
+     -75,
+     -45
+    ],
+    "bache": false
+   },
+   "flash": false
+  },
+  {
+   "texte": "Ce n'était pas une horloge.",
+   "decor": "horloge",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0,
+      120,
+      176
+     ],
+     [
+      0,
+      138,
+      194
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      0,
+      18
+     ],
+     [
+      0,
+      0,
+      18
+     ]
+    ],
+    "fov": 66
+   },
+   "personnages": [],
+   "reglagesDecor": {
+    "repere": "cadran",
+    "petite": 210,
+    "grande": 0,
+    "trotteuse": [
+     350,
+     6
+    ],
+    "chaines": false,
+    "bache": false
+   },
+   "flash": false,
+   "pauseApres": 0.5
+  },
+  {
+   "texte": "C'était un réveil.",
+   "decor": "horloge",
+   "cadrage": "large",
+   "mouvement": "secousse",
+   "camera": {
+    "de": [
+     [
+      -50,
+      50,
+      112
+     ],
+     [
+      -46,
+      44,
+      104
+     ]
+    ],
+    "vers": [
+     [
+      -42,
+      0,
+      76
+     ],
+     [
+      -42,
+      0,
+      76
+     ]
+    ],
+    "fov": 54
+   },
+   "personnages": [],
+   "reglagesDecor": {
+    "repere": "cadran",
+    "petite": 210,
+    "grande": 0,
+    "trotteuse": [
+     15,
+     6
+    ],
+    "chaines": false,
+    "bache": false
+   },
+   "flash": false,
+   "sons": [
+    {
+     "son": "sonnerie",
+     "a": 0.4,
+     "volume": 0.75
+    }
+   ],
+   "pauseApres": 1.3
+  },
+  {
+   "texte": "Au-dessus des nuages, quelque chose a grogné.",
+   "decor": "horloge",
+   "cadrage": "large",
+   "mouvement": "secousse",
+   "camera": {
+    "de": [
+     [
+      10.5,
+      4.6,
+      -45
+     ],
+     [
+      9,
+      3.8,
+      -47
+     ]
+    ],
+    "vers": [
+     [
+      2.6,
+      3.8,
+      -57
+     ],
+     [
+      2.4,
+      4.6,
+      -57
+     ]
+    ],
+    "fov": 60
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      4.2,
+      0,
+      -53
+     ],
+     "rotationY": 45,
+     "anim": "bras-leves",
+     "expression": "gene",
+     "reaction": {
+      "a": 0.45,
+      "anim": "regarde-haut",
+      "expression": "choque"
+     }
+    },
+    {
+     "id": "kevin",
+     "position": [
+      1.0,
+      0,
+      -56.5
+     ],
+     "rotationY": 45,
+     "anim": "bras-leves",
+     "expression": "gene",
+     "reaction": {
+      "a": 0.52,
+      "anim": "regarde-haut",
+      "expression": "terrifie"
+     }
+    },
+    {
+     "id": "hugo",
+     "position": [
+      4.8,
+      0,
+      -58.5
+     ],
+     "rotationY": 45,
+     "anim": "accroupi",
+     "expression": "gene",
+     "reaction": {
+      "a": 0.58,
+      "anim": "regarde-haut",
+      "expression": "terrifie"
+     }
+    }
+   ],
+   "reglagesDecor": {
+    "repere": "trotteuse",
+    "petite": 210,
+    "grande": 0,
+    "trotteuse": [
+     324,
+     1.5
+    ],
+    "chaines": false,
+    "bache": false,
+    "libre": [
+     -150,
+     -38
+    ],
+    "ombre": {
+     "de": 0,
+     "a": 1,
+     "u": [
+      0.35,
+      0.75
+     ]
+    }
+   },
+   "flash": false,
+   "sons": [
+    {
+     "son": "sonnerie",
+     "a": 0,
+     "volume": 0.25
+    },
+    {
+     "son": "grogne",
+     "a": 0.35,
+     "volume": 1
+    }
+   ],
+   "pauseApres": 0.5
+  },
+  {
+   "texte": "Et une main est descendue. Grande comme le ciel.",
+   "decor": "horloge",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      3.0,
+      7.6,
+      -69.5
+     ],
+     [
+      3.0,
+      7.0,
+      -68
+     ]
+    ],
+    "vers": [
+     [
+      0.5,
+      24,
+      0
+     ],
+     [
+      0.5,
+      19,
+      0
+     ]
+    ],
+    "fov": 80
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      4.6,
+      0,
+      -56.5
+     ],
+     "rotationY": 0,
+     "anim": "regarde-haut",
+     "expression": "choque"
+    },
+    {
+     "id": "sarah",
+     "position": [
+      0.6,
+      0,
+      -53
+     ],
+     "rotationY": 10,
+     "anim": "bras-leves",
+     "expression": "peur"
+    },
+    {
+     "id": "kevin",
+     "position": [
+      1.4,
+      0,
+      -60
+     ],
+     "rotationY": 172,
+     "anim": "court",
+     "expression": "peur"
+    },
+    {
+     "id": "hugo",
+     "position": [
+      4.0,
+      0,
+      -49
+     ],
+     "rotationY": 0,
+     "anim": "tremble",
+     "expression": "peur"
+    }
+   ],
+   "reglagesDecor": {
+    "repere": "trotteuse",
+    "petite": 210,
+    "grande": 0,
+    "trotteuse": [
+     324,
+     1.5
+    ],
+    "chaines": false,
+    "bache": false,
+    "libre": [
+     -150,
+     -38
+    ],
+    "main": {
+     "de": 62,
+     "a": 9,
+     "u": [
+      0.05,
+      1
+     ]
+    },
+    "humeur": "choque",
+    "ombre": 0.45
+   },
+   "flash": false,
+   "sons": [
+    {
+     "son": "sonnerie",
+     "a": 0,
+     "volume": 0.3
+    },
+    {
+     "son": "vent",
+     "a": 0.1,
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "texte": "Elle a appuyé sur le bouton.",
+   "decor": "horloge",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      34,
+      48,
+      62
+     ],
+     [
+      28,
+      44,
+      52
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      36,
+      0
+     ],
+     [
+      0,
+      33,
+      0
+     ]
+    ],
+    "fov": 58
+   },
+   "personnages": [],
+   "reglagesDecor": {
+    "repere": "cadran",
+    "petite": 210,
+    "grande": 0,
+    "trotteuse": [
+     250,
+     1.5
+    ],
+    "chaines": false,
+    "bache": false,
+    "main": {
+     "de": 9,
+     "a": 0,
+     "u": [
+      0.1,
+      0.55
+     ],
+     "mode": "chute"
+    },
+    "ombre": 0.35
+   },
+   "flash": false,
+   "sons": [
+    {
+     "son": "sonnerie-courte",
+     "a": 0,
+     "volume": 0.3
+    },
+    {
+     "son": "bong",
+     "a": 0.55,
+     "volume": 1
+    }
+   ],
+   "pauseApres": 1.2
+  },
+  {
+   "texte": "Le maire a regardé sa montre. Il était tout blanc.",
+   "decor": "horloge",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      5.78,
+      4.4,
+      -35.26
+     ],
+     [
+      3.92,
+      4.4,
+      -36.43
+     ]
+    ],
+    "vers": [
+     -1,
+     3.5,
+     -39.5
+    ],
+    "fov": 46
+   },
+   "personnages": [
+    {
+     "id": "maire-blanc",
+     "position": [
+      -1,
+      0,
+      -39.5
+     ],
+     "rotationY": 38,
+     "anim": "regarde-poignet",
+     "expression": "choque"
+    }
+   ],
+   "reglagesDecor": {
+    "repere": "petite",
+    "petite": 210,
+    "grande": 60,
+    "trotteuse": [
+     300,
+     6
+    ],
+    "chaines": false,
+    "bache": false,
+    "libre": [
+     -60,
+     -28
+    ],
+    "main": {
+     "de": 24,
+     "a": 90,
+     "u": [
+      0,
+      1
+     ]
+    },
+    "ombre": 0.2
+   },
+   "flash": false,
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Il a dit… encore cinq minutes.",
+   "decor": "horloge",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      2.18,
+      4.6,
+      -34.41
+     ],
+     [
+      1.76,
+      4.6,
+      -35.09
+     ]
+    ],
+    "vers": [
+     -1,
+     3.9,
+     -39.5
+    ],
+    "fov": 44
+   },
+   "personnages": [
+    {
+     "id": "maire-blanc",
+     "position": [
+      -1,
+      0,
+      -39.5
+     ],
+     "rotationY": 38,
+     "anim": "idle",
+     "expression": "terrifie",
+     "parle": true
+    }
+   ],
+   "reglagesDecor": {
+    "repere": "petite",
+    "petite": 210,
+    "grande": 60,
+    "trotteuse": [
+     300,
+     6
+    ],
+    "chaines": false,
+    "bache": false,
+    "libre": [
+     -60,
+     -28
+    ],
+    "main": null,
+    "ombre": 0.2
+   },
+   "flash": false,
+   "parlant": "maire",
+   "pauseApres": 1.0
+  }
+ ],
+ "ambiances": [
+  {
+   "fichier": "sons/vent.wav",
+   "dePlan": 1,
+   "aPlan": 45,
+   "volume": 0.1,
+   "boucle": true
+  },
+  {
+   "fichier": "sons/tictac.wav",
+   "dePlan": 1,
+   "aPlan": 16,
+   "volume": 0.16,
+   "boucle": true
+  },
+  {
+   "fichier": "sons/tictac.wav",
+   "dePlan": 38,
+   "aPlan": 44,
+   "volume": 0.16,
+   "boucle": true
+  },
+  {
+   "fichier": "sons/tictac-lent.wav",
+   "dePlan": 22,
+   "aPlan": 37,
+   "volume": 0.2,
+   "boucle": true
+  }
+ ]
+}

@@ -46,3 +46,39 @@ for f, per, dec in ((4300, 0.62, 0), (4750, 0.81, 0.3), (3900, 1.07, 0.5)):
     c = ((T + dec) % per) < 0.2
     cri += np.sin(2 * np.pi * f * T) * c * (0.5 + 0.5 * np.sin(2 * np.pi * 38 * T)) * np.sin(np.pi * np.clip(((T + dec) % per) / 0.2, 0, 1))
 ecrire("nuit", boucle(0.25 * cri / 3 + 1.2 * filtre(g.normal(size=n), 100, 380), 2), 0.6)
+# ---- horloge géante (22/12) : tic, tic-tac (boucles), sonnerie de réveil, grognement du géant, BONG du bouton
+def tic(f, d=0.12):
+    u = np.arange(int(d * SR)) / SR
+    return np.sin(2 * np.pi * f * u) * np.exp(-u * 70) + 0.6 * filtre(g.normal(size=u.size), 1800, 6000) * np.exp(-u * 160)
+
+
+def battement(per):
+    x = np.zeros(int(2 * per * SR))
+    for k, f in enumerate((1250, 940)):
+        c = tic(f); a = int(k * per * SR); x[a:a + c.size] += c
+    return np.tile(x, 4)
+
+
+ecrire("tic", tic(1250), 0.7)
+ecrire("tictac", battement(0.5), 0.6)
+ecrire("tictac-lent", battement(0.85), 0.6)
+
+
+def sonnerie(duree):
+    u = np.arange(int(duree * SR)) / SR
+    x = np.zeros(u.size)
+    for k in range(int(duree * 18)):  # marteau entre deux timbres
+        a = int(k / 18 * SR); v = u[: u.size - a]
+        f = 2050 if k % 2 else 1720
+        x[a:] += sum(np.sin(2 * np.pi * f * m * v) * np.exp(-v * (14 + 6 * m)) / m for m in (1, 2.41, 3.9))
+    return x * np.minimum(1, (duree - u) / 0.15)
+
+
+ecrire("sonnerie", sonnerie(3.2), 0.8)
+ecrire("sonnerie-courte", sonnerie(1.0), 0.8)
+u = np.arange(int(2.6 * SR)) / SR
+ph = 2 * np.pi * np.cumsum(62 - 9 * u + 5 * np.sin(2 * np.pi * 2.3 * u)) / SR
+ecrire("grogne", np.tanh(3 * filtre(np.sign(np.sin(ph)) * (0.7 + 0.5 * np.sin(2 * np.pi * 23 * u)) + 0.5 * g.normal(size=u.size), 50, 420)) * np.sin(np.pi * u / 2.6) ** 0.7, 0.9)
+u = np.arange(int(3.0 * SR)) / SR
+ecrire("bong", sum(np.sin(2 * np.pi * f * u) * np.exp(-u * a) * v for f, a, v in ((58, 2.2, 1), (87, 2.6, 0.7), (139, 3.5, 0.5), (233, 5, 0.3)))
+       + filtre(g.normal(size=u.size), 60, 900) * np.exp(-u * 28), 0.95)

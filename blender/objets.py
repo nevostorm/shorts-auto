@@ -191,6 +191,13 @@ def construire(lot, type_, couleur=None, base=None):
             maille(geo.sphere(1, 16, 10), T(-0.45 - i * 0.36, 0.12 + 0.16 * math.sin(i * 1.1), 0.14 * math.sin(i * 1.9)) @ S(t * 1.5, t * 0.8, t), s)
         for i in range(7):
             maille(geo.sphere(0.1 + 0.03 * (i % 3), 10, 8), T(-1.2 - i * 0.5, 0.5 * math.sin(i * 2.7), 0.45 * math.cos(i * 1.7)), s)
+    elif type_ == "bol-soupe":  # soupe bien à plat (l'aiguille ralentit)
+        maille(geo.cylindre(0.6, 0.32, 0.45, 28), T(0, 0.23, 0), matiere("#ffffff", 0.3))
+        maille(geo.cylindre(0.53, 0.53, 0.03, 28), T(0, 0.45, 0), matiere("#f08a24", 0.15))
+    elif type_ == "casque-audio":  # casque du maire quand il le remet (même forme que l'accessoire « casque »)
+        for t, q, c in (((1.62, 0.16, 0.34), (0, 0.86, 0), "#23262e"), *(((0.16, 0.95, 0.3), (x * 0.78, 0.42, 0), "#23262e") for x in (-1, 1)),
+                        *(((0.34, 0.78, 0.78), (x * 0.82, 0, 0), "#e2382c") for x in (-1, 1)), *(((0.12, 0.5, 0.5), (x, 0, 0), "#23262e") for x in (-1, 1))):
+            B(t, q, c=c, r=0.05)
     elif type_ in ("table", "arbre"):
         # mêmes meubles que les décors (Table de mobilier.tsx, Arbre de commun.tsx)
         import briques

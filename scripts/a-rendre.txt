@@ -2,7 +2,7 @@
 # (utile depuis une session Claude sans accès à `gh workflow run`).
 # etape=voix    : voix seule → branche voix/<histoire> (MP3 + rapport de contrôle)
 # etape=complet : voix + vidéo → branches voix/<histoire> et rendu/<histoire>
-histoire=fil-rouge
+histoire=horloge
 moteur=blender
 etape=complet
-# relance : réplique « deux mains » plus claire
+# horloge géante : 1re production (22/12)

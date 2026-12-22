@@ -66,7 +66,31 @@ def position_objet(o, f, duree):
     return (p[0] + (v[0] - p[0]) * k, p[1] + (v[1] - p[1]) * k + bond, p[2] + (v[2] - p[2]) * k)
 
 
+DECOR = None  # décor du plan en cours (personnages portés par une aiguille : champ « sur »)
+
+
+def etat_porte(p, f, duree):
+    """Personnage porté par une aiguille de l'horloge : "sur" = son nom, position et rotationY dans SON repère.
+    "saut" = {debut, fin, vers (repère de la scène), bond (hauteur), rot (à l'arrivée), anim, apres} : il saute sur l'aiguille du repère."""
+    n, s = p["sur"], p.get("saut")
+    f0 = s["debut"] * duree if s else math.inf
+    f1 = s["fin"] * duree if s else math.inf
+    pos, lacet = DECOR.monde(n, min(f, f0), p["position"])
+    rot, anim = math.radians(p.get("rotationY", 0)) + lacet, p.get("anim", "idle")
+    if f >= f0:
+        k = borne((f - f0) / max(1, f1 - f0))
+        v = s["vers"]
+        b = s.get("bond", 2.5) * 4 * k * (1 - k)
+        pos = tuple(pos[i] + (v[i] - pos[i]) * k + (b if i == 1 else 0) for i in range(3))
+        r1 = math.radians(s.get("rot", p.get("rotationY", 0)))
+        rot += math.atan2(math.sin(r1 - rot), math.cos(r1 - rot)) * k
+        anim = s.get("anim", "bras-leves") if k < 1 else s.get("apres", "idle")
+    return {"pos": pos, "rotY": rot, "anim": anim, "en_mvt": f0 <= f < f1}
+
+
 def etat_a(p, f, duree, tous, profondeur=0):
+    if p.get("sur"):
+        return etat_porte(p, f, duree)
     depart = tuple(p.get("position", (0, 0, 0)))
     pos = depart
     en_mvt, rot_mvt, anim_mvt = False, None, None
@@ -252,6 +276,9 @@ class RenduPlan:
                                        foule_animee=not reglages.get("foule_figee"),
                                        n_visage_foule=reglages.get("visage_foule", 256),
                                        **(self.plan.get("reglagesDecor") or {}))
+        self.decor.duree = self.plan["duree"]
+        global DECOR
+        DECOR = self.decor
         # objets posés dans le décor (plan.objets) : un seul lot statique
         # objets qui se déplacent (deplacement) : un objet Blender chacun, replacé à chaque image
         self.mobiles = []
@@ -259,7 +286,7 @@ class RenduPlan:
             lot = geo.Lot("objets")
             for i, o in enumerate(self.plan["objets"]):
                 rs = R(0, math.radians(o.get("rotationY", 0)), 0) @ S(o.get("taille", 1))
-                if o.get("deplacement"):
+                if o.get("deplacement") or o.get("porteur"):
                     l2 = geo.Lot(f"objet-{i}")
                     objets.construire(l2, o["type"], o.get("couleur"), rs)
                     self.mobiles.append((o, l2.objet(col)))
@@ -323,6 +350,8 @@ class RenduPlan:
         placer_camera(self.cam, *camera_a(plan, f, etats, tailles))
         self.decor.poser(f)
         for o, ob in self.mobiles:
+            if o.get("porteur"):
+                continue
             ob.location = (geo.CONV @ Vector((*position_objet(o, f, duree), 1))).to_3d()
         parole = self.parole(f)
         for p in tous:
@@ -358,6 +387,13 @@ class RenduPlan:
                                        graine_pose=g_pose, tient=p.get("tient"),
                                        geste_parole=self.parle_lisse(f) if parle else 0,
                                        couleur_objet=p.get("couleurObjet"), opacite=opacite)
+        for o, ob in self.mobiles:
+            if o.get("porteur"):  # objet qui descend se poser sur la tête d'un personnage, puis la suit ("pose": [u0, u1], "haut")
+                q = self.persos[o["porteur"]]
+                a0, a1 = o["pose"]
+                k = lisse(borne((f / duree - a0) / (a1 - a0)))
+                m = geo.CONV_INV @ q.arm.matrix_world @ q.pose_mat["Head"] @ q.os_rest["Head"].inverted() @ geo.CONV
+                ob.matrix_world = geo.vers_blender(m @ q.rest["tete"] @ T(0, o.get("haut", 3) * (1 - k), 0))
         for fil in self.fils:
             fil.poser(f, duree)
 

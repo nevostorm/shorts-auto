@@ -81,6 +81,10 @@ Toujours manuel : clic final de publication, couverture, son tendance. Vidéo d'
 - **Horloge, réglé le 22/12** (Pierre laisse Claude trancher la cohérence) : petite aiguille = « un tour en cent ans », Mamie muette.
   Suite : écrire tous les plans (`blender/ecrire_horloge.py` → `scripts/horloge.json`, sur le modèle de `ecrire_fil_rouge.py`),
   contrôler des images fixes ET le mouvement des aiguilles (pas encore vu en vidéo), puis production.
+- **Horloge : production lancée le 22/12** depuis `mixamo` (51 plans, `python blender/ecrire_horloge.py` ; NE PAS modifier le JSON à la main)
+  → `rendu/horloge`. Images fixes de tous les plans et mouvement contrôlés (planche : `blender/controle/horloge/planche-plans.jpg`).
+  Champs ajoutés : perso `sur` (porté par une aiguille) + `saut` (il saute sur une autre) ; objet `porteur` (se pose sur une tête) ; réglages
+  animés {de, a, u, mode}, `croise`, `chaines: {lache}`, `goupille`, `bache: {tombe}`, `ombre`, `lampe`. Sons : tic-tac, sonnerie, grogne, bong.
 - **Ne rien faire pour rien (Pierre, 22/12)** : viser la cohérence et la qualité, et éviter tout travail inutile (ex. : pas de casting
   de voix pour un personnage que le narrateur peut citer). Trancher seul ces détails et le dire en une ligne.
 
