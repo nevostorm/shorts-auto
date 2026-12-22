@@ -409,6 +409,11 @@ def _horloge():
     return decors_horloge.horloge
 
 
+def _hotte():
+    import decors_hotte
+    return decors_hotte
+
+
 def _falaises():
     import decors_falaises
     return decors_falaises.falaises
@@ -439,10 +444,12 @@ DECORS = {
     "falaises-soir": lambda s, c, **k: _falaises()(s, c, False, soir=True, **k),
     "falaises-nuit": lambda s, c, **k: _falaises()(s, c, True, **k),
     "horloge": lambda s, c, **k: _horloge()(s, c, **k),
+    "hotte": lambda s, c, **k: _hotte().hotte(s, c, **k),
+    "salon-noel": lambda s, c, **k: _hotte().salon_noel(s, c, **k),
     "cinema": lambda s, c, **k: _salles().cinema(s, c, **k),
     "cinema-ecran": lambda s, c, **k: _salles().cinema_ecran(s, c, **k),
 }
-NUIT = {"falaises-nuit", "rue-nuit", "mairie-nuit", "place-nuit", "chambre-nuit", "salon-nuit", "cinema", "cinema-ecran"}
+NUIT = {"hotte", "salon-noel", "falaises-nuit", "rue-nuit", "mairie-nuit", "place-nuit", "chambre-nuit", "salon-nuit", "cinema", "cinema-ecran"}
 
 
 def construire(nom, scene, collection, texte=None, n_visage_foule=256, foule_animee=True, **k):

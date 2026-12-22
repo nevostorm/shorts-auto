@@ -1,0 +1,632 @@
+{
+ "titre": "controle",
+ "personnages": {
+  "heros": {
+   "peau": "#eab892",
+   "haut": "#348ed7",
+   "typeHaut": "sweat",
+   "bas": "#23283c",
+   "cheveux": "#5a3a22",
+   "coiffure": "boucles"
+  },
+  "sarah": {
+   "peau": "#f0c9a8",
+   "haut": "#9b59b6",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#a0442b",
+   "coiffure": "longue"
+  },
+  "hugo": {
+   "peau": "#f6d2b8",
+   "haut": "#e74c3c",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#e2c27a",
+   "coiffure": "boucles"
+  },
+  "kevin": {
+   "peau": "#f0c9a8",
+   "haut": "#2ecc71",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#3b2a1a",
+   "coiffure": "courte",
+   "accessoires": [
+    "casquette"
+   ]
+  },
+  "boulangere": {
+   "peau": "#d9a27c",
+   "haut": "#fafafa",
+   "typeHaut": "chemise",
+   "bas": "#8a2d45",
+   "cheveux": "#7a4a26",
+   "coiffure": "chignon"
+  },
+  "maire": {
+   "peau": "#e8b996",
+   "haut": "#2c3e50",
+   "typeHaut": "costume",
+   "bas": "#2c3e50",
+   "cheveux": "#9a9a9a",
+   "coiffure": "courte",
+   "accessoires": [
+    "echarpe-maire",
+    "moustache"
+   ]
+  },
+  "lea": {
+   "peau": "#f0c9a8",
+   "haut": "#ff9ec4",
+   "typeHaut": "sweat",
+   "bas": "#ffd1e3",
+   "cheveux": "#8a5a30",
+   "coiffure": "longue",
+   "taille": 0.8
+  },
+  "r0": {
+   "peau": "#eab892",
+   "haut": "#1abc9c",
+   "typeHaut": "chemise",
+   "bas": "#3b3b3b",
+   "cheveux": "#c9a15a",
+   "coiffure": "chignon",
+   "accessoires": [
+    "bonnet-#d8343c"
+   ]
+  },
+  "r1": {
+   "peau": "#d9a27c",
+   "haut": "#3498db",
+   "typeHaut": "costume",
+   "bas": "#3b3b3b",
+   "cheveux": "#1a1a1a",
+   "coiffure": "chignon",
+   "accessoires": [
+    "bonnet-#e9a62b"
+   ]
+  },
+  "r2": {
+   "peau": "#d9a27c",
+   "haut": "#f1c40f",
+   "typeHaut": "chemise",
+   "bas": "#23283c",
+   "cheveux": "#c9a15a",
+   "coiffure": "courte",
+   "accessoires": [
+    "bonnet-#2f66c4"
+   ]
+  },
+  "r3": {
+   "peau": "#b97a56",
+   "haut": "#e67e22",
+   "typeHaut": "costume",
+   "bas": "#3b3b3b",
+   "cheveux": "#e2c27a",
+   "coiffure": "courte",
+   "accessoires": [
+    "bonnet-#d8343c"
+   ]
+  },
+  "r4": {
+   "peau": "#8d5a3b",
+   "haut": "#e74c3c",
+   "typeHaut": "chemise",
+   "bas": "#5d6d7e",
+   "cheveux": "#4a2f1d",
+   "coiffure": "longue",
+   "accessoires": [
+    "bonnet-#e9a62b"
+   ]
+  },
+  "r5": {
+   "peau": "#6b4430",
+   "haut": "#ecf0f1",
+   "typeHaut": "costume",
+   "bas": "#3b3b3b",
+   "cheveux": "#1a1a1a",
+   "coiffure": "courte",
+   "accessoires": [
+    "bonnet-#2f66c4"
+   ]
+  },
+  "r6": {
+   "peau": "#d9a27c",
+   "haut": "#e67e22",
+   "typeHaut": "chemise",
+   "bas": "#2c3e50",
+   "cheveux": "#7a4a26",
+   "coiffure": "courte",
+   "accessoires": [
+    "bonnet-#d8343c"
+   ]
+  },
+  "r7": {
+   "peau": "#6b4430",
+   "haut": "#2ecc71",
+   "typeHaut": "costume",
+   "bas": "#3b3b3b",
+   "cheveux": "#1a1a1a",
+   "coiffure": "courte",
+   "accessoires": [
+    "bonnet-#e9a62b"
+   ]
+  }
+ },
+ "plans": [
+  {
+   "nom": "01-monde",
+   "texte": "Dans cette ville, on vit au fond de la hotte du Père Noël.",
+   "decor": "hotte",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0,
+      30,
+      60
+     ],
+     [
+      0,
+      28,
+      57
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      60,
+      -30
+     ],
+     [
+      0,
+      60,
+      -30
+     ]
+    ],
+    "fov": 100
+   },
+   "personnages": [],
+   "objets": [],
+   "reglagesDecor": {}
+  },
+  {
+   "nom": "03-main",
+   "texte": "À chaque arrêt, elle attrape une maison. Avec les gens dedans.",
+   "decor": "hotte",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      8,
+      46,
+      30
+     ],
+     [
+      8,
+      46,
+      28
+     ]
+    ],
+    "vers": [
+     [
+      -2,
+      66,
+      -40
+     ],
+     [
+      -2,
+      68,
+      -40
+     ]
+    ],
+    "fov": 72
+   },
+   "personnages": [],
+   "objets": [],
+   "reglagesDecor": {
+    "main": {
+     "pos": [
+      2,
+      [
+       64,
+       5
+      ],
+      -40
+     ],
+     "tient": "3",
+     "lacet": -32
+    },
+    "humeur": "peur"
+   }
+  },
+  {
+   "nom": "05-fond",
+   "texte": "Nous, tout au fond, dans le noir.",
+   "decor": "hotte",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -1,
+      6.5,
+      13
+     ],
+     [
+      -1,
+      6.2,
+      12
+     ]
+    ],
+    "vers": [
+     [
+      -7.5,
+      4.0,
+      -8
+     ],
+     [
+      -7.5,
+      4.0,
+      -8
+     ]
+    ],
+    "fov": 60
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -4.4,
+      0,
+      0.5
+     ],
+     "rotationY": 15,
+     "anim": "idle",
+     "expression": "gene"
+    }
+   ],
+   "objets": [],
+   "reglagesDecor": {}
+  },
+  {
+   "nom": "08-sans-nom",
+   "texte": "La nôtre n'en a pas. Alors à l'école, on m'appelle Sans-Nom.",
+   "decor": "hotte",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0.5,
+      7.5,
+      25
+     ],
+     [
+      0.5,
+      7,
+      23.5
+     ]
+    ],
+    "vers": [
+     [
+      0.6,
+      7,
+      -8
+     ],
+     [
+      0.6,
+      7,
+      -8
+     ]
+    ],
+    "fov": 70
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -4.2,
+      0,
+      2
+     ],
+     "rotationY": 10,
+     "anim": "haussement",
+     "expression": "gene"
+    },
+    {
+     "id": "hugo",
+     "position": [
+      3.4,
+      0,
+      1.5
+     ],
+     "rotationY": -15,
+     "anim": "idle",
+     "expression": "content"
+    }
+   ],
+   "objets": [],
+   "reglagesDecor": {}
+  },
+  {
+   "nom": "16-accroche",
+   "texte": "J'ai sauté. Et je me suis accroché au gant.",
+   "decor": "hotte",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      16,
+      30,
+      26
+     ],
+     [
+      16,
+      32,
+      25
+     ]
+    ],
+    "vers": [
+     [
+      4,
+      37,
+      -9
+     ],
+     [
+      4,
+      39,
+      -9
+     ]
+    ],
+    "fov": 62
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "sur": "main",
+     "position": [
+      8.4,
+      -2.6,
+      7.4
+     ],
+     "rotationY": 10,
+     "anim": "suspendu",
+     "expression": "peur"
+    }
+   ],
+   "objets": [],
+   "reglagesDecor": {
+    "main": {
+     "pos": [
+      2,
+      [
+       27,
+       6
+      ],
+      -9
+     ],
+     "tient": "hugo",
+     "lacet": 12
+    },
+    "prises": 9,
+    "humeur": "choque"
+   }
+  },
+  {
+   "nom": "18-salon",
+   "texte": "Un salon. Un sapin. Et une petite fille qui dormait sur le canapé.",
+   "decor": "salon-noel",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      3.4,
+      4.4,
+      13
+     ],
+     [
+      3.2,
+      4.3,
+      12.5
+     ]
+    ],
+    "vers": [
+     [
+      -2.0,
+      3.3,
+      -3
+     ],
+     [
+      -2.0,
+      3.3,
+      -3
+     ]
+    ],
+    "fov": 54
+   },
+   "personnages": [
+    {
+     "id": "lea",
+     "position": [
+      1.6,
+      0.15,
+      -4.7
+     ],
+     "rotationY": 0,
+     "anim": "assis",
+     "expression": "endormi"
+    }
+   ],
+   "objets": [],
+   "reglagesDecor": {
+    "maison": {
+     "nom": "hugo",
+     "etiquette": "LÉA",
+     "pos": [
+      -2.6,
+      0,
+      0.6
+     ],
+     "taille": 0.24,
+     "rot": 12
+    },
+    "main": {
+     "pos": [
+      -2.6,
+      [
+       1.3,
+       0.8
+      ],
+      0.6
+     ],
+     "taille": 0.24,
+     "ouverte": 16,
+     "lacet": 12,
+     "bras": [
+      10,
+      30
+     ]
+    }
+   }
+  },
+  {
+   "nom": "23-vide",
+   "texte": "Il ne restait plus rien. Juste ma maison. Et celle du maire.",
+   "decor": "hotte",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      5,
+      9,
+      40
+     ],
+     [
+      4.5,
+      9,
+      38.5
+     ]
+    ],
+    "vers": [
+     [
+      -13,
+      10,
+      -5
+     ],
+     [
+      -13,
+      10,
+      -5
+     ]
+    ],
+    "fov": 62
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -4,
+      0,
+      2
+     ],
+     "rotationY": 260,
+     "anim": "idle",
+     "expression": "triste"
+    },
+    {
+     "id": "maire",
+     "position": [
+      -17.5,
+      0,
+      9
+     ],
+     "rotationY": 100,
+     "anim": "idle",
+     "expression": "triste"
+    }
+   ],
+   "objets": [],
+   "reglagesDecor": {
+    "vide": true
+   }
+  },
+  {
+   "nom": "28-pas-etiquette",
+   "texte": "Elle a touché mon toit. Et elle s'est arrêtée.",
+   "decor": "hotte",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      8,
+      3.2,
+      16
+     ],
+     [
+      7.6,
+      3.2,
+      15
+     ]
+    ],
+    "vers": [
+     [
+      -7,
+      13,
+      -7
+     ],
+     [
+      -7,
+      13,
+      -7
+     ]
+    ],
+    "fov": 72
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -2.6,
+      0,
+      1.5
+     ],
+     "rotationY": 215,
+     "anim": "regarde-haut",
+     "expression": "surpris"
+    },
+    {
+     "id": "maire",
+     "position": [
+      -17,
+      0,
+      6
+     ],
+     "rotationY": 130,
+     "anim": "regarde-haut",
+     "expression": "surpris"
+    }
+   ],
+   "objets": [],
+   "reglagesDecor": {
+    "vide": true,
+    "main": {
+     "pos": [
+      -9.5,
+      0.6,
+      -7.5
+     ],
+     "ouverte": 16,
+     "lacet": 24
+    }
+   }
+  }
+ ]
+}

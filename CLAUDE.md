@@ -118,6 +118,15 @@ Toujours manuel : clic final de publication, couverture, son tendance. Vidéo d'
     PROGRAMMÉE le 23/12 à 18 h 30, étiquette « Contenu généré par IA » activée (choix de Pierre). Vérification TikTok plantée au bout de ~15 min, comme le fil rouge :
     ne plus l'attendre ; tant qu'elle tourne, « Programmer » ouvre une fenêtre « Publier maintenant » (non testée : la désactiver plutôt).
     SUITE : comparer les stats des deux vidéos « monde visible » (fil rouge, horloge), puis script suivant.
+- **VIDÉO DE NOËL « la hotte » (EN COURS, sortie le jeudi 24/12 vers midi, repli le 25 vers 11 h)** : script VALIDÉ par Pierre le 22/12 → `scripts/brouillons/hotte.md`
+  (le sapin a été abandonné : déjà fait par 7 comptes ; TOUJOURS chercher le monde sur TikTok AVANT de proposer un script).
+  Décors faits le 22/12, images envoyées à Pierre, À VALIDER : `blender/decors_hotte.py` (réglages dans l'en-tête) = `hotte` (sac, maisons-cadeaux, main gantée) et
+  `salon-noel` (dehors). Essais : `blender/controle/hotte/faire_controle.py` puis `plan.py` ; planche : `blender/controle/hotte/planche.jpg`.
+  Accroché au gant : `"sur": "main"` + anim `suspendu`. Nouvel accessoire : `bonnet-#couleur`. Personnage à créer : `lea` (dort, `assis` + `endormi`), voir faire_controle.py.
+  Temps : 60-120 s/image à 8 éch. (2 cœurs) → produire à 4 éch.
+  SUITE : `blender/ecrire_hotte.py` (modèle : `ecrire_horloge.py`) → `scripts/hotte.json`, plan 30 (gros plan étiquette + stylo) à fabriquer, `verifier_plans.py`,
+  mouvement de la main à contrôler, production depuis `mixamo` le 23/12 au matin AU PLUS TARD, puis `finaliser.py --etalonner --garder-sombre` + musique magic-forest 473582.
+  Pierre doit valider la vidéo et sélectionner le fichier dans TikTok Studio le 23/12 au soir. Étiquette IA activée comme l'horloge.
 - **Image et son soignés (consigne permanente de Pierre, 22/12)** : luminosité, contraste et équilibre musique/paroles à contrôler sur CHAQUE vidéo avant livraison.
   Commande : `finaliser.py <dossier> <h> <sortie> --etalonner --musique m.mp3 [--ecart 18] [--garder-sombre secondes] [--couper …] [--bruitages … --sons …]`.
   `--etalonner` (`etalonner.py`) éclaircit les plans sombres et renforce les plans pâles, plan par plan (~5 min) ; `--garder-sombre` protège une nuit voulue.

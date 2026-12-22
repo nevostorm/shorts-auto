@@ -250,6 +250,11 @@ class Personnage:
         elif a == "casquette":
             bloc((1.38, 0.42, 1.38), (0, 0.6, 0), "#d8342c", H, rh, r=0.18)
             bloc((1.05, 0.08, 0.55), (0, 0.44, 0.88), "#b52a23", H, rh, r=0.03)
+        elif a.startswith("bonnet-"):  # bonnet d'hiver à pompon : "bonnet-#couleur"
+            c = a.split("-")[-1]
+            bloc((1.42, 0.62, 1.42), (0, 0.72, 0), c, H, rh, r=0.26)
+            bloc((1.5, 0.3, 1.5), (0, 0.46, 0), "#fafafa", H, rh, r=0.12)
+            self.lot.ajouter(geo.sphere(0.27, 16, 12), rh @ T(0, 1.18, 0), matiere("#fafafa", 1.0), H)
         elif a == "casque":  # casque audio du maire (horloge)
             bloc((1.62, 0.16, 0.34), (0, 0.86, 0), "#23262e", H, rh, r=0.07)
             for x in (-1, 1):
