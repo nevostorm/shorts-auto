@@ -86,7 +86,8 @@ Toujours manuel : clic final de publication, couverture, son tendance. Vidéo d'
   Champs ajoutés : perso `sur` (porté par une aiguille) + `saut` (il saute sur une autre) ; objet `porteur` (se pose sur une tête) ; réglages
   animés {de, a, u, mode}, `croise`, `chaines: {lache}`, `goupille`, `bache: {tombe}`, `ombre`, `lampe`. Sons : tic-tac, sonnerie, grogne, bong.
 - **Horloge rendue le 22/12** (2 min 09, `rendu/horloge`), retouche des plans 21, 33 et 51, puis `finaliser.py --couper` (fins de plans 21 et 33).
-  Musique à ajouter (Chrome de Pierre). Forcer la retouche d'un plan inchangé : ajouter `"refaire": 1` au plan.
+  Livrée à Pierre le 22/12 au matin (2 min 05, -14 LUFS), À VALIDER. Refaire la version finale : `finaliser.py <dossier de rendu/horloge> horloge <sortie>
+  --couper 52.2:54.3,84.5:86.5 [--musique m.mp3]`. Musique à ajouter (Chrome de Pierre). Forcer la retouche d'un plan inchangé : ajouter `"refaire": 1` au plan.
 - **Bouche ouverte (corrigé le 22/12)** : avec `terrifie`, `choque`, `rire`, `surpris`, la bouche restait grande ouverte sans suivre les mots
   (`visage.py`, `plan.py`). Silences et mots inventés de Chatterbox en fin de réplique : coupés dans `voix_qwen.py` (à confirmer au prochain rendu).
 - **Outils ajoutés le 22/12** : `python blender/verifier_plans.py scripts/<h>.json` AVANT toute production (hors cadre, bouche, sons, voix) ;
