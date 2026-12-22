@@ -2844,7 +2844,8 @@
      ],
      "rotationY": 38,
      "anim": "bras-leves",
-     "expression": "terrifie"
+     "expression": "terrifie",
+     "parle": true
     }
    ],
    "reglagesDecor": {

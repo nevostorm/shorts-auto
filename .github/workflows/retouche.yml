@@ -3,6 +3,7 @@
 # l'image change (positions, gestes, cadrage, objets…). Les plans à refaire sont trouvés tout seuls en comparant
 # scripts/<histoire>.json au script du rendu d'origine.
 # Lancement : gh workflow run retouche.yml -f histoire=mots-payants -f run=<id du run de production d'origine>
+# Sans `gh` : écrire scripts/a-retoucher.txt (histoire=…, run=…, morceaux=… facultatif) sur main ou mixamo et pousser.
 #   (le run doit dater de moins de 2 jours : son artefact « preparation » contient la voix et l'horodatage).
 # Résultat : branche rendu/<histoire> remplacée (vidéo + planches) ; l'ancienne version reste dans l'historique
 #   du run d'origine (artefact video-<histoire>, 14 jours).
@@ -14,30 +15,46 @@ on:
       histoire: { description: "Nom du script (scripts/<nom>.json)", required: true, type: string }
       run: { description: "Id du run de production d'origine (moins de 2 jours)", required: true, type: string }
       morceaux: { description: "Machines en parallèle (1 à 20)", required: false, default: "6", type: string }
+  push:
+    branches: [main, mixamo]
+    paths: [scripts/a-retoucher.txt]
 
 permissions:
   contents: write
   actions: read
 
 concurrency:
-  group: rendu-${{ inputs.histoire }}
+  group: retouche-${{ inputs.histoire || github.ref }}
   cancel-in-progress: false
 
 jobs:
+  lire:
+    runs-on: ubuntu-latest
+    outputs:
+      histoire: ${{ inputs.histoire || steps.l.outputs.histoire }}
+      run: ${{ inputs.run || steps.l.outputs.run }}
+      morceaux: ${{ inputs.morceaux || steps.l.outputs.morceaux || '6' }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: l
+        if: github.event_name == 'push'
+        run: grep -E '^(histoire|run|morceaux)=[A-Za-z0-9-]+$' scripts/a-retoucher.txt >> "$GITHUB_OUTPUT"
+
   preparer:
+    needs: lire
     runs-on: ubuntu-latest
     timeout-minutes: 20
     outputs:
       morceaux: ${{ steps.p.outputs.morceaux }}
       plage: ${{ steps.p.outputs.plage }}
     env:
-      HISTOIRE: ${{ inputs.histoire }}
+      HISTOIRE: ${{ needs.lire.outputs.histoire }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           name: preparation
-          run-id: ${{ inputs.run }}
+          run-id: ${{ needs.lire.outputs.run }}
           github-token: ${{ github.token }}
           path: origine
       - uses: actions/setup-python@v5
@@ -45,7 +62,7 @@ jobs:
       - name: Comparer les scripts et découper les plans à refaire
         id: p
         env:
-          MORCEAUX: ${{ inputs.morceaux }}
+          MORCEAUX: ${{ needs.lire.outputs.morceaux }}
         run: |
           python3 - <<'PY'
           import json, os, sys
@@ -126,21 +143,23 @@ jobs:
           path: out/r${{ matrix.morceau.i }}.mp4
 
   recoller:
-    needs: [preparer, rendu]
+    needs: [lire, preparer, rendu]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      HISTOIRE: ${{ inputs.histoire }}
+      HISTOIRE: ${{ needs.lire.outputs.histoire }}
       MORCEAUX: ${{ needs.preparer.outputs.morceaux }}
     steps:
       - uses: actions/checkout@v4
-        with: { ref: "rendu/${{ inputs.histoire }}", path: origine }
+        with: { ref: "rendu/${{ needs.lire.outputs.histoire }}", path: origine }
       - uses: actions/download-artifact@v4
         with: { pattern: retouche-*, merge-multiple: true, path: neuf }
       - name: Installer ffmpeg
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
       - name: Remplacer les images des plans refaits
         run: |
+          # vidéo de plus de 100 Mo : publiée en morceaux (.part00, .part01…), recollée ici
+          [ -f "origine/$HISTOIRE.mp4" ] || cat origine/"$HISTOIRE".mp4.part* > "origine/$HISTOIRE.mp4"
           # Chaque morceau neuf remplace exactement ses images dans la vidéo d'origine (même nombre d'images,
           # son d'origine gardé tel quel). Vidéo réencodée une fois en très haute qualité (CRF 16).
           python3 - <<'PY'
@@ -177,18 +196,19 @@ jobs:
           ffmpeg -loglevel error -y -i "out/$HISTOIRE.mp4" -vf "fps=1/2,scale=216:-1,tile=6x4" -frames:v 99 "out/$HISTOIRE-planche-%02d.png"
       - uses: actions/upload-artifact@v4
         with:
-          name: video-${{ inputs.histoire }}-retouche
+          name: video-${{ needs.lire.outputs.histoire }}-retouche
           retention-days: 14
           path: |
-            out/${{ inputs.histoire }}.mp4
-            out/${{ inputs.histoire }}-planche-*.png
+            out/${{ needs.lire.outputs.histoire }}.mp4
+            out/${{ needs.lire.outputs.histoire }}-planche-*.png
       - name: Publier sur la branche « rendu/<histoire> »
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir publi && cd publi && git init -q -b "rendu/$HISTOIRE"
           cp "../out/$HISTOIRE.mp4" ../out/"$HISTOIRE"-planche-*.png .
+          if [ "$(stat -c %s "$HISTOIRE.mp4")" -gt 95000000 ]; then split -b 90000000 -d "$HISTOIRE.mp4" "$HISTOIRE.mp4.part" && rm "$HISTOIRE.mp4"; fi
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add . && git commit -q -m "Retouche $HISTOIRE ($GITHUB_RUN_ID, d'après le run ${{ inputs.run }})"
+          git add . && git commit -q -m "Retouche $HISTOIRE ($GITHUB_RUN_ID, d'après le run ${{ needs.lire.outputs.run }})"
           git push -f -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "rendu/$HISTOIRE"

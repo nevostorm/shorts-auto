@@ -159,7 +159,7 @@ plan("Le maire empêchait la petite aiguille d'arriver au sept.", cam([-42, 84, 
 h = p("heros", 1.2, -52.2, 0, "tend", "colere")
 RD = {**CH, "libre": [-60, -34]}
 plan("Lâchez tout ! Notre rue va tomber !", face(h, 22, (7, 5.6), 4.7, 3.7, 46), [h], PETITE, mouvement="secousse", reglages={**RD, "trotteuse": [180, 3.5]}, parlant="heros", emotion=0.8)
-m = p("maire-nu", -1, -39.5, 38, "bras-leves", "terrifie")
+m = p("maire-nu", -1, -39.5, 38, "bras-leves", "terrifie", parle=True)
 plan("Vous ne comprenez pas ! Regardez d'abord sous la bâche !", face(m, -8, (8.4, 6.8), 4.6, 3.8, 48), [m], PETITE, reglages=RD, parlant="maire", emotion=0.6)
 plan("Mais une maison a glissé.", cam([22, 7, -118], [20, 5, -121], [2, -4, -134], [4, -6, -135], 58), repere=TROT, mouvement="secousse",
      reglages={**P, "pli": {"de": 14, "a": 17, "u": [0.1, 0.5], "mode": "choc"}, "glisse": {"de": 0, "a": 2.6, "u": [0.15, 0.7], "mode": "chute"}, "penchees": {"de": 13, "a": 18, "u": [0.15, 0.7]}},

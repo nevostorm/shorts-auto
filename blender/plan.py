@@ -308,6 +308,10 @@ class RenduPlan:
         self.fils = [fils.Fil(s, col, self.decor, self.persos) for s in self.plan.get("fils") or []]
         self.cam = rendu.camera(self.scene, (0, 5, 20), (0, 4, 0), fov=50)
         self.cam.data.clip_end = getattr(self.decor, "portee", 300)
+        # flou d'arrière-plan (champ "flou" du plan : ouverture, 0.1 léger, 0.25 marqué ; mise au point sur le point visé)
+        self.flou = self.plan.get("flou", 0)
+        if self.flou:
+            self.cam.data.dof.use_dof = True
         ech = reglages.get("res", 1.0)
         rendu.reglages(self.scene, round(L * ech / 2) * 2, round(H * ech / 2) * 2, reglages.get("ech", 24))
         c = self.scene.cycles
@@ -347,7 +351,12 @@ class RenduPlan:
         tous = plan["personnages"]
         etats = {p["id"]: etat_a(p, f, duree, tous) for p in tous}
         tailles = {p["id"]: p.get("taille") or self.script["personnages"].get(p["id"], {}).get("taille", 1) or 1 for p in tous}
-        placer_camera(self.cam, *camera_a(plan, f, etats, tailles))
+        vue = camera_a(plan, f, etats, tailles)
+        placer_camera(self.cam, *vue)
+        if self.flou:
+            d = self.cam.data
+            d.dof.focus_distance = max(1.0, math.dist(vue[0], vue[1]) - 0.7)  # le visage, un peu devant l'axe du corps
+            d.dof.aperture_fstop = (d.lens / 1000) / (2 * self.flou)  # flou = rayon de l'ouverture, en unités de la scène
         self.decor.poser(f)
         for o, ob in self.mobiles:
             if o.get("porteur"):
