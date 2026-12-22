@@ -47,10 +47,10 @@ def score(attendu: str, entendu: str) -> float:
 
 
 def couper_silence(a, sr):
-    """Retire le quasi-silence laissé par Chatterbox après la réplique (jusqu'à 2 s constatées), garde 0,12 s."""
+    """Retire le quasi-silence laissé par Chatterbox après la réplique (jusqu'à 2 s constatées), garde 0,18 s."""
     n = int(0.02 * sr)
-    forts = [i for i in range(len(a) // n) if float((a[i * n:(i + 1) * n] ** 2).mean()) ** 0.5 > 0.006]
-    return a[: min(len(a), (forts[-1] + 1) * n + int(0.12 * sr))] if forts else a
+    forts = [i for i in range(len(a) // n) if float((a[i * n:(i + 1) * n] ** 2).mean()) ** 0.5 > 0.014]
+    return a[: min(len(a), (forts[-1] + 1) * n + int(0.18 * sr))] if forts else a
 
 
 def couper_ajout(a, sr, mots, attendu):
