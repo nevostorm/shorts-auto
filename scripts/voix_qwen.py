@@ -46,6 +46,17 @@ def score(attendu: str, entendu: str) -> float:
     return difflib.SequenceMatcher(None, normaliser(attendu), normaliser(entendu)).ratio()
 
 
+def couper_ajout(a, sr, mots, attendu):
+    """Chatterbox ajoute parfois du charabia après la réplique : si Whisper entend toute la réplique puis d'autres mots,
+    on coupe avant le premier mot en trop. mots = [(mot, début, fin)]. Renvoie (audio, texte entendu, coupé ?)."""
+    n, vus = len(normaliser(attendu)), 0
+    for k, (m, debut, _) in enumerate(mots):
+        if vus >= n and k and debut - mots[k - 1][2] > 0.15 and score(attendu, " ".join(x[0] for x in mots[:k])) >= 0.9:
+            return a[: int((mots[k - 1][2] + min(0.15, (debut - mots[k - 1][2]) / 2)) * sr)], " ".join(x[0].strip() for x in mots[:k]), True
+        vus += len(normaliser(m))
+    return a, " ".join(x[0].strip() for x in mots), False
+
+
 def plans_a_lire(script: dict, moteur: str, tranche: str | None):
     plans = list(enumerate(script["plans"]))
     plans = [(i, p) for i, p in plans if ("emotion" in p) == (moteur == "chatterbox")]
@@ -104,7 +115,10 @@ def lignes(script_path: str, moteur: str, dossier: str, tranche: str | None = No
         for prise in range(1, PRISES_MAX + 1):
             a, sr = lire(qui, texte, plan)
             sf.write("/tmp/prise.wav", a, sr)
-            entendu = " ".join(s.text.strip() for s in whisper.transcribe("/tmp/prise.wav", language="fr")[0])
+            ouis = [(w.word, w.start, w.end) for s in whisper.transcribe("/tmp/prise.wav", language="fr", word_timestamps=True)[0] for w in s.words]
+            a, entendu, coupe = couper_ajout(a, sr, ouis, plan["texte"])
+            if coupe:
+                print(f"plan {i} : mots ajoutés par la voix, coupés", flush=True)
             s = score(plan["texte"], entendu)
             print(f"plan {i} ({qui}) prise {prise} : {s:.2f} « {entendu} »", flush=True)
             if meilleure is None or s > meilleure[0]:

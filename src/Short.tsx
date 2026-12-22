@@ -64,7 +64,7 @@ export const Short: React.FC<{ script: Script; fond?: string }> = ({ script, fon
           </Sequence>
         );
       })}
-      {script.sousTitres === "groupes" ? <SousTitresGroupes mots={mots} /> : <SousTitres mots={mots} />}
+      {script.sousTitres === "groupes" ? <SousTitresGroupes mots={mots} motActif={script.motActif} /> : <SousTitres mots={mots} />}
       {script.accroche && (
         <Sequence from={0} durationInFrames={76} name="Accroche">
           <Accroche texte={script.accroche} />

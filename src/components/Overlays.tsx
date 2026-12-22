@@ -35,13 +35,13 @@ export const SousTitres: React.FC<{ mots: MotCalcule[] }> = ({ mots }) => {
  * Sous-titres groupés (format « monde visible », script.sousTitres = "groupes") : 2 à 4 mots en capitales, au tiers bas,
  * comme les vidéos concurrentes qui marchent. Un groupe s'arrête à la ponctuation ou vers 17 lettres.
  */
-export const SousTitresGroupes: React.FC<{ mots: MotCalcule[] }> = ({ mots }) => {
+export const SousTitresGroupes: React.FC<{ mots: MotCalcule[]; motActif?: boolean }> = ({ mots, motActif }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const groupes: { texte: string; debut: number; fin: number }[] = [];
+  const groupes: { texte: string; debut: number; fin: number; mots: MotCalcule[] }[] = [];
   let g: MotCalcule[] = [];
   const clore = () => {
-    if (g.length) groupes.push({ texte: g.map((m) => m.mot).join(" "), debut: g[0].debut, fin: g[g.length - 1].debut + g[g.length - 1].duree });
+    if (g.length) groupes.push({ texte: g.map((m) => m.mot).join(" "), debut: g[0].debut, fin: g[g.length - 1].debut + g[g.length - 1].duree, mots: g });
     g = [];
   };
   mots.forEach((m) => {
@@ -59,7 +59,13 @@ export const SousTitresGroupes: React.FC<{ mots: MotCalcule[] }> = ({ mots }) =>
     <AbsoluteFill style={{ justifyContent: "flex-start", alignItems: "center", paddingTop: 1290 }}>
       <div style={{ fontFamily: POLICE, fontWeight: 900, fontSize: 88, lineHeight: 1.08, color: "white", textAlign: "center", maxWidth: 900,
         textTransform: "uppercase", WebkitTextStroke: "18px black", paintOrder: "stroke fill", transform: `scale(${0.88 + pop * 0.12})` }}>
-        {a.texte}
+        {motActif
+          ? a.mots.map((m, i) => {
+              const suivant = a.mots[i + 1];
+              const dit = frame >= m.debut && (!suivant || frame < suivant.debut);
+              return <React.Fragment key={i}>{i > 0 && " "}<span style={{ color: dit ? "#ffd21f" : "white" }}>{m.mot}</span></React.Fragment>;
+            })
+          : a.texte}
       </div>
     </AbsoluteFill>
   );

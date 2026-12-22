@@ -2864,7 +2864,8 @@
    },
    "flash": false,
    "parlant": "maire",
-   "emotion": 0.6
+   "emotion": 0.6,
+   "finVoix": 3.05
   },
   {
    "texte": "Mais une maison a glissé.",

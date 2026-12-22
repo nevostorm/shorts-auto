@@ -103,6 +103,7 @@ export type Script = {
   audio?: string; // chemin dans public/ (voix off), optionnel
   musiques?: { fichier: string; dePlan: number; aPlan?: number; volume?: number; depuis?: number; boucle?: boolean }[];
   ambiances?: { fichier: string; dePlan: number; aPlan?: number; volume?: number; depuis?: number; boucle?: boolean }[]; // fonds sonores du dépôt (vent, nuit)
+  motActif?: boolean; // sous-titres « groupes » : le mot en train d'être dit passe en jaune
   sousTitres?: "groupes"; // 2-4 mots au tiers bas ; défaut : mot par mot au centre
   echantillons?: number; // qualité Blender (défaut 8) // plans numérotés à partir de 1
   voix?: Record<string, { modele: string; locuteur?: number; vitesse?: number }>; // voix Piper par personnage (+ "narrateur")

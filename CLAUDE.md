@@ -61,7 +61,7 @@ Toujours manuel : clic final de publication, couverture, son tendance. Vidéo d'
   Vidéo SANS musique (aucune musique utilisable dans le dépôt).
 - **Vidéos de plus de 100 Mo** (fil rouge = 131 Mo) : GitHub refuse le fichier, la branche `rendu/<histoire>` contient alors
   `<histoire>.mp4.part00`, `.part01`… → `cat <histoire>.mp4.part* > <histoire>.mp4`. Run fini sans branche : `scripts/a-recuperer.txt`
-  (histoire, run) + push → `recuperer.yml`, sans recalcul. `retouche.yml` n'est PAS encore adapté aux vidéos découpées.
+  (histoire, run) + push → `recuperer.yml`, sans recalcul.
 - **Visages figés (corrigé le 21/12)** : avec les données persistantes, Cycles gardait le visage de la 1re image de chaque plan
   (ni clignement, ni bouche, ni `reaction`). Correction : `image_visage.update_tag()` dans `personnage.py`. Le même code servait aux
   vidéos Blender précédentes, sans doute touchées aussi. À CONTRÔLER sur chaque rendu : bouche ouverte quand on parle, réactions visibles.
@@ -85,6 +85,14 @@ Toujours manuel : clic final de publication, couverture, son tendance. Vidéo d'
   → `rendu/horloge`. Images fixes de tous les plans et mouvement contrôlés (planche : `blender/controle/horloge/planche-plans.jpg`).
   Champs ajoutés : perso `sur` (porté par une aiguille) + `saut` (il saute sur une autre) ; objet `porteur` (se pose sur une tête) ; réglages
   animés {de, a, u, mode}, `croise`, `chaines: {lache}`, `goupille`, `bache: {tombe}`, `ombre`, `lampe`. Sons : tic-tac, sonnerie, grogne, bong.
+- **À FAIRE sur l'horloge quand le run 50946486530 est fini** : (1) `scripts/a-retoucher.txt` = `histoire=horloge` + `run=50946486530` → push :
+  refait le plan 33 (bouche du maire immobile + charabia ajouté par la voix après 3,05 s ; `parle` et `finVoix` déjà dans le script) ;
+  (2) `scripts/finaliser.py … --couper` de la fin du plan 33 (début du plan + 3,2 s → fin du plan) + musique ; (3) envoyer à Pierre.
+- **Outils ajoutés le 22/12** : `python blender/verifier_plans.py scripts/<h>.json` AVANT toute production (hors cadre, bouche, sons, voix) ;
+  `scripts/finaliser.py` APRÈS tout rendu (son : nos vidéos sortaient à -21 LUFS, trop bas ; visé -14 ; musique, couverture, coupe) ;
+  `retouche.yml` marche sans `gh` (`scripts/a-retoucher.txt`) et avec les vidéos de plus de 100 Mo (jamais encore exécuté) ; la voix coupe
+  seule les mots inventés. Options À VALIDER par Pierre, inactives : `flou` d'un plan (0.12, arrière-plan flou, sans coût) et `motActif` du
+  script (mot dit en jaune). Aperçus : `blender/controle/ameliorations/`.
 - **Ne rien faire pour rien (Pierre, 22/12)** : viser la cohérence et la qualité, et éviter tout travail inutile (ex. : pas de casting
   de voix pour un personnage que le narrateur peut citer). Trancher seul ces détails et le dire en une ligne.
 

@@ -84,6 +84,15 @@ jobs:
                   a_refaire.append(i)
           if not a_refaire:
               raise SystemExit("::error::Aucun plan modifié par rapport au rendu d'origine")
+          # « finVoix » (s) : fin réelle de la réplique, quand la voix a ajouté du bruit après (sous-titres et bouche recalés)
+          mots, k = props["script"]["mots"], 0
+          for q in nouveau:
+              t = mots[k:k + len(q["texte"].split())]
+              k += len(t)
+              if q.get("finVoix"):
+                  d0, f0 = t[0]["debut"], t[-1]["fin"]
+                  for m in t:
+                      m["debut"], m["fin"] = (round(d0 + (m[c] - d0) * q["finVoix"] / (f0 - d0), 3) for c in ("debut", "fin"))
           props["script"]["plans"] = nouveau
           json.dump(props, open("origine/out/props.json", "w"), ensure_ascii=False)
           plans, _ = timeline(props["script"])
