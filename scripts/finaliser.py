@@ -17,7 +17,7 @@ def ff(*a):
     return subprocess.run(["ffmpeg", "-hide_banner", "-y", *map(str, a)], check=True, capture_output=True, text=True).stderr
 
 
-def couverture(image, titre, sortie):
+def couverture(image, titre, sortie, y=560):
     import skia
     im = skia.Image.open(str(image))
     s = skia.Surface(1080, 1920)
@@ -26,7 +26,6 @@ def couverture(image, titre, sortie):
     police = skia.Typeface.MakeFromFile(str(RACINE / "public" / "polices" / "Poppins-Black.ttf"))
     # la grille du profil TikTok coupe le haut et le bas : le titre reste entre 420 et 1300
     lignes = titre.split("\n")
-    y = 560
     for k, l in enumerate(lignes):
         t = 210
         while skia.Font(police, t).measureText(l) > 940:
@@ -47,7 +46,9 @@ ap.add_argument("sortie", type=Path)
 ap.add_argument("--musique")
 ap.add_argument("--volume", type=float, default=0.32)
 ap.add_argument("--titre")
-ap.add_argument("--image", type=float, default=0.5)
+ap.add_argument("--image", type=float, default=0.5, help="instant de la vidéo, en secondes (sous-titres compris)")
+ap.add_argument("--fond", help="image Blender sans texte (blender/plan.py), préférable à --image")
+ap.add_argument("--y", type=float, default=560, help="hauteur de la 1re ligne du titre")
 a = ap.parse_args()
 a.sortie.mkdir(parents=True, exist_ok=True)
 src = a.dossier / f"{a.histoire}.mp4"
@@ -71,7 +72,9 @@ ff(*entrees, "-filter_complex", f"{mel},loudnorm={NIVEAU}:{reg}:offset={mesure['
    "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", final)
 print(final)
 if a.titre:
-    tmp = a.sortie / "couverture.png"
-    ff("-ss", a.image, "-i", src, "-frames:v", "1", tmp)
-    couverture(tmp, a.titre.replace("\\n", "\n"), a.sortie / f"{a.histoire}-couverture.jpg")
-    tmp.unlink()
+    tmp = Path(a.fond) if a.fond else a.sortie / "couverture.png"
+    if not a.fond:
+        ff("-ss", a.image, "-i", src, "-frames:v", "1", tmp)
+    couverture(tmp, a.titre.replace("\\n", "\n"), a.sortie / f"{a.histoire}-couverture.jpg", a.y)
+    if not a.fond:
+        tmp.unlink()
