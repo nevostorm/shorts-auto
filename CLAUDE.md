@@ -85,12 +85,13 @@ Toujours manuel : clic final de publication, couverture, son tendance. Vidéo d'
   → `rendu/horloge`. Images fixes de tous les plans et mouvement contrôlés (planche : `blender/controle/horloge/planche-plans.jpg`).
   Champs ajoutés : perso `sur` (porté par une aiguille) + `saut` (il saute sur une autre) ; objet `porteur` (se pose sur une tête) ; réglages
   animés {de, a, u, mode}, `croise`, `chaines: {lache}`, `goupille`, `bache: {tombe}`, `ombre`, `lampe`. Sons : tic-tac, sonnerie, grogne, bong.
-- **À FAIRE sur l'horloge quand le run 50946486530 est fini** : (1) `scripts/a-retoucher.txt` = `histoire=horloge` + `run=50946486530` → push :
-  refait le plan 33 (bouche du maire immobile + charabia ajouté par la voix après 3,05 s ; `parle` et `finVoix` déjà dans le script) ;
-  (2) `scripts/finaliser.py … --couper` de la fin du plan 33 (début du plan + 3,2 s → fin du plan) + musique ; (3) envoyer à Pierre.
+- **Horloge rendue le 22/12** (2 min 09, `rendu/horloge`), retouche des plans 21, 33 et 51, puis `finaliser.py --couper` (fins de plans 21 et 33).
+  Musique à ajouter (Chrome de Pierre). Forcer la retouche d'un plan inchangé : ajouter `"refaire": 1` au plan.
+- **Bouche ouverte (corrigé le 22/12)** : avec `terrifie`, `choque`, `rire`, `surpris`, la bouche restait grande ouverte sans suivre les mots
+  (`visage.py`, `plan.py`). Silences et mots inventés de Chatterbox en fin de réplique : coupés dans `voix_qwen.py` (à confirmer au prochain rendu).
 - **Outils ajoutés le 22/12** : `python blender/verifier_plans.py scripts/<h>.json` AVANT toute production (hors cadre, bouche, sons, voix) ;
   `scripts/finaliser.py` APRÈS tout rendu (son : nos vidéos sortaient à -21 LUFS, trop bas ; visé -14 ; musique, couverture, coupe) ;
-  `retouche.yml` marche sans `gh` (`scripts/a-retoucher.txt`) et avec les vidéos de plus de 100 Mo (jamais encore exécuté) ; la voix coupe
+  `retouche.yml` marche sans `gh` (`scripts/a-retoucher.txt`) et avec les vidéos de plus de 100 Mo (testé, ~50 min pour 3 plans) ; la voix coupe
   seule les mots inventés. Options À VALIDER par Pierre, inactives : `flou` d'un plan (0.12, arrière-plan flou, sans coût) et `motActif` du
   script (mot dit en jaune). Aperçus : `blender/controle/ameliorations/`.
 - **Ne rien faire pour rien (Pierre, 22/12)** : viser la cohérence et la qualité, et éviter tout travail inutile (ex. : pas de casting

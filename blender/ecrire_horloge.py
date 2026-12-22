@@ -158,7 +158,7 @@ plan("Énormes. Accrochées au cadran.", cam([-47.5, 1.4, -39.5], [-45, 2.6, -37
 plan("Le maire empêchait la petite aiguille d'arriver au sept.", cam([-42, 84, 2], [-36, 72, -12], [-17, 0, -47], [-16, 0, -50], 60), repere=PETITE, reglages={**CH, "trotteuse": [292, 3.5]}, pauseApres=0.3)
 h = p("heros", 1.2, -52.2, 0, "tend", "colere")
 RD = {**CH, "libre": [-60, -34]}
-plan("Lâchez tout ! Notre rue va tomber !", face(h, 22, (7, 5.6), 4.7, 3.7, 46), [h], PETITE, mouvement="secousse", reglages={**RD, "trotteuse": [180, 3.5]}, parlant="heros", emotion=0.8, finVoix=2.5)
+plan("Lâchez tout ! Notre rue va tomber !", face(h, 22, (7, 5.6), 4.7, 3.7, 46), [h], PETITE, mouvement="secousse", reglages={**RD, "trotteuse": [180, 3.5]}, parlant="heros", emotion=0.8)
 m = p("maire-nu", -1, -39.5, 38, "bras-leves", "terrifie", parle=True)
 plan("Vous ne comprenez pas ! Regardez d'abord sous la bâche !", face(m, -8, (8.4, 6.8), 4.6, 3.8, 48), [m], PETITE, reglages=RD, parlant="maire", emotion=0.6, finVoix=3.05)
 plan("Mais une maison a glissé.", cam([22, 7, -118], [20, 5, -121], [2, -4, -134], [4, -6, -135], 58), repere=TROT, mouvement="secousse",
@@ -209,7 +209,7 @@ m = p("maire-blanc", -1, -39.5, 38, "regarde-poignet", "choque")
 RF = {"petite": 210, "grande": 60, "trotteuse": [300, 6], "bache": False, "libre": [-60, -28], "main": {"de": 24, "a": 90, "u": [0, 1]}, "ombre": 0.2}
 plan("Le maire a regardé sa montre. Il était tout blanc.", face(m, 20, (8, 5.8), 4.4, 3.5, 46), [m], PETITE, reglages=RF, pauseApres=0.3)
 m = p("maire-blanc", -1, -39.5, 38, "idle", "terrifie")
-plan("Il a dit… encore cinq minutes.", face(m, -6, (6.0, 5.2), 4.6, 3.9, 44), [m], PETITE, reglages={**RF, "main": None}, parlant="maire", pauseApres=1.0)
+plan("Il a dit… encore cinq minutes.", face(m, -6, (6.0, 5.2), 4.6, 3.9, 44), [m], PETITE, reglages={**RF, "main": None}, parlant="maire", pauseApres=1.0, refaire=1)
 plans[-1]["personnages"][0]["parle"] = True
 
 n = lambda t: next(i for i, q in enumerate(plans, 1) if q["texte"].startswith(t))

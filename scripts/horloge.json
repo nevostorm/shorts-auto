@@ -2808,8 +2808,7 @@
    },
    "flash": false,
    "parlant": "heros",
-   "emotion": 0.8,
-   "finVoix": 2.5
+   "emotion": 0.8
   },
   {
    "texte": "Vous ne comprenez pas ! Regardez d'abord sous la bâche !",
@@ -4275,7 +4274,8 @@
    },
    "flash": false,
    "parlant": "maire",
-   "pauseApres": 1.0
+   "pauseApres": 1.0,
+   "refaire": 1
   }
  ],
  "ambiances": [

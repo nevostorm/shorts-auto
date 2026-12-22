@@ -286,13 +286,14 @@ def _bouche(t, r, parole, frame):
         t.tube([(-tb * 0.8, -0.01), (0, -0.02), (tb * 0.6, 0.0), (tb, 0.06)], 0.026, NOIR, x=0.02, y=-0.2)
     elif b == "grand-sourire":
         with t.groupe(0, -0.12):
-            _bouche_ouverte(t, tb, tb * (0.95 + parole * 0.25))
+            _bouche_ouverte(t, tb, tb * (0.45 + parole * 0.65 if parole > 0 else 0.95))
     elif b == "cri":
         with t.groupe(0, -0.27):
-            _ovale(t, tb * 0.85, tb * (1.15 + math.sin(frame * 0.9) * 0.06), dents=True)
+            # celui qui parle (parole > 0) ouvre et ferme la bouche au rythme des mots, même en criant
+            _ovale(t, tb * 0.85, tb * (0.35 + parole * 0.95 if parole > 0 else 1.15 + math.sin(frame * 0.9) * 0.06), dents=parole == 0 or parole > 0.45)
     elif b == "o":
         with t.groupe(0, -0.25):
-            _ovale(t, tb, tb * 1.2)
+            _ovale(t, tb, tb * (0.4 + parole * 0.9 if parole > 0 else 1.2))
     elif b == "langue":
         with t.groupe(0, -0.22):
             t.tube([(-tb, 0.01), (-tb * 0.3, -0.01), (tb * 0.4, -0.005), (tb, 0.02)], 0.026, NOIR)

@@ -392,7 +392,8 @@ class RenduPlan:
             graine = sum(ord(ch) for ch in p["id"])
             parle = p.get("parle") or plan.get("parlant") == p["id"]
             self.persos[p["id"]].poser(f, e["pos"], rot, e["anim"], expr, graine=graine, regard=p.get("regard", 0),
-                                       parole=parole if parle else 0, pop=pop, debut=debut, fondu=fondu,
+                                       parole=max(parole, 0.01) if parle else 0,  # > 0 même entre deux mots : il parle
+                                       pop=pop, debut=debut, fondu=fondu,
                                        graine_pose=g_pose, tient=p.get("tient"),
                                        geste_parole=self.parle_lisse(f) if parle else 0,
                                        couleur_objet=p.get("couleurObjet"), opacite=opacite)
