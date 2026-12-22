@@ -122,8 +122,9 @@ Toujours manuel : clic final de publication, couverture, son tendance. Vidéo d'
   (le sapin a été abandonné : déjà fait par 7 comptes ; TOUJOURS chercher le monde sur TikTok AVANT de proposer un script).
   Décors faits le 22/12, images envoyées à Pierre, À VALIDER : `blender/decors_hotte.py` (réglages dans l'en-tête) = `hotte` (sac, maisons-cadeaux, main gantée) et
   `salon-noel` (dehors). Essais : `blender/controle/hotte/faire_controle.py` puis `plan.py` ; planche : `blender/controle/hotte/planche.jpg`.
-  Main REFAITE le 22/12 (Pierre : « la main n'est pas belle ») : gant lisse d'un seul tenant qui PINCE le nœud (`_forme_gant` ; `ouverte` 0 à 1, `haut`, `tourne`, `bras`), À VALIDER.
-  Leçon : jamais de main en gros blocs « boudins » ; doigts reconnaissables. Position du héros accroché au doigt : [8.3, 5.3, 3.4] (voir faire_controle.py).
+  Main REFAITE DEUX FOIS le 22/12 (Pierre : « pas belle », puis « main de monstre ») : vraie main humaine MakeHuman (CC0, `blender/modeles/main.npz`, extraite par
+  `extraire_main.py`, poses par `poser_main.py`), gantée et lissée par `_forme_gant`, À VALIDER. Réglages : `ouverte` 0 (pince) à 1, `haut`, `tourne` (-50 en pince, -62 à -80 ouverte), `bras` (laisser droit).
+  Leçon : ne jamais sculpter une main ou un corps réaliste à la formule → partir d'un modèle CC0. Héros accroché au doigt : [7.4, 4.3, 0.4] (voir faire_controle.py).
   Accroché au gant : `"sur": "main"` + anim `suspendu`. Nouvel accessoire : `bonnet-#couleur`. Personnage à créer : `lea` (dort, `assis` + `endormi`), voir faire_controle.py.
   Temps : 60-120 s/image à 8 éch. (2 cœurs) → produire à 4 éch.
   SUITE : `blender/ecrire_hotte.py` (modèle : `ecrire_horloge.py`) → `scripts/hotte.json`, plan 30 (gros plan étiquette + stylo) à fabriquer, `verifier_plans.py`,

@@ -36,19 +36,19 @@ plan("08-sans-nom", "La nôtre n'en a pas. Alors à l'école, on m'appelle Sans-
      [p("heros", -4.2, 2, 10, "haussement", "gene"), p("hugo", 3.4, 1.5, -15, "idle", "content")])
 plan("16-accroche", "J'ai sauté. Et je me suis accroché au gant.",
      {"de": [[16, 30, 26], [16, 32, 25]], "vers": [[4, 37, -9], [4, 39, -9]], "fov": 62},
-     [{"id": "heros", "sur": "main", "position": [8.3, 5.3, 3.4], "rotationY": 5, "anim": "suspendu", "expression": "peur"}],
+     [{"id": "heros", "sur": "main", "position": [7.4, 4.3, 0.4], "rotationY": 5, "anim": "suspendu", "expression": "peur"}],
      main={"pos": [0.5, [24, 6], -9], "tient": "hugo", "lacet": 12}, prises=9, humeur="choque")
 plan("18-salon", "Un salon. Un sapin. Et une petite fille qui dormait sur le canapé.",
-     {"de": [[3.4, 4.4, 13], [3.2, 4.3, 12.5]], "vers": [[-2.0, 3.3, -3], [-2.0, 3.3, -3]], "fov": 54},
-     [p("lea", 1.6, -4.7, 0, "assis", "endormi", y=0.15)], decor="salon-noel",
-     maison={"nom": "hugo", "etiquette": "LÉA", "pos": [-2.6, 0, 0.6], "taille": 0.2, "rot": 12},
-     main={"pos": [-2.6, [1.0, 0.8], 0.6], "taille": 0.2, "ouverte": 0.6, "haut": 7.6, "lacet": 12, "bras": [28, 42]})
+     {"de": [[2.6, 3.4, 11.5], [2.4, 3.4, 11]], "vers": [[-2.3, 2.9, -3], [-2.3, 2.9, -3]], "fov": 48},
+     [p("lea", 0.55, -4.7, 0, "assis", "endormi", y=0.15)], decor="salon-noel",
+     maison={"nom": "hugo", "etiquette": "LÉA", "pos": [-1.9, 0, 1.4], "taille": 0.17, "rot": 12},
+     main={"pos": [-1.9, [0.5, 0.6], 1.4], "taille": 0.17, "ouverte": 0.7, "haut": 7.6, "lacet": 12, "tourne": -62})
 plan("23-vide", "Il ne restait plus rien. Juste ma maison. Et celle du maire.",
      {"de": [[5, 9, 40], [4.5, 9, 38.5]], "vers": [[-13, 10, -5], [-13, 10, -5]], "fov": 62},
      [p("heros", -4, 2, 260, "idle", "triste"), p("maire", -17.5, 9, 100, "idle", "triste")], vide=True)
 plan("28-pas-etiquette", "Elle a touché mon toit. Et elle s'est arrêtée.",
      {"de": [[8, 3.2, 16], [7.6, 3.2, 15]], "vers": [[-7, 13, -7], [-7, 13, -7]], "fov": 72},
      [p("heros", -2.6, 1.5, 215, "regarde-haut", "surpris"), p("maire", -17, 6, 130, "regarde-haut", "surpris")], vide=True,
-     main={"pos": [-9.5, 0.6, -7.5], "ouverte": 1, "haut": 9, "lacet": 24})
+     main={"pos": [-9.5, 0.6, -7.5], "ouverte": 1, "haut": 10, "lacet": 24, "tourne": -80})
 (ICI / "controle-hotte.json").write_text(json.dumps({"titre": "controle", "personnages": persos, "plans": plans}, ensure_ascii=False, indent=1))
 print(len(plans), "plans")
