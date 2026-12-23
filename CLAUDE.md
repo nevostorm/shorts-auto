@@ -25,6 +25,29 @@ Pierre garde la double validation (script + vidéo finie) tant que les vues ne d
    (envoi en brouillon / « inbox »). Refus possible de TikTok. Pierre ajoute couverture + son tendance et publie.
 Toujours manuel : clic final de publication, couverture, son tendance. Vidéo d'essai : la plus récente déjà validée.
 
+## Leçons des stats TikTok (23/12) — À APPLIQUER À CHAQUE NOUVEAU SCRIPT
+Relevé TikTok Studio du 23/12 vers 19 h (Chrome « Browser 2 », toujours lui). % = spectateurs encore présents.
+
+| Vidéo | Vues | Durée moy. | 1 s | 3 s | 10 s | 30 s | Entier | Pour toi |
+|---|---|---|---|---|---|---|---|---|
+| Fil rouge (2:18) | 244 | 38,6 s | 80 | 56 | 40 | 28 | 13,7 | 98,8 |
+| Mots payants (1:31) | 1 430 | 24,2 s | 79 | 57 | 40 | 26 | 18,6 | 98,8 |
+| Super-pouvoir (1:51) | 694 | 18,2 s | 78 | 59 | 32 | 20 | 10,7 | 97,1 |
+| Abonnés qui suivent (1:01) * | 219 | 15,9 s | 74 | 48 | 23 | 18 | 15,6 | 93,5 |
+| Pigeon (1:24, version à 246 vues) * | 246 | 12,7 s | 65 | 40 | 20 | 14 | 2,9 | 96,7 |
+| Taille selon la note (1:14) * | 206 | 8,2 s | 71 | 39 | 19 | 9 | 2,6 | 97,9 |
+
+\* accroche « moment le plus fou » + bandeau : les trois moins bonnes à 3 s → ABANDONNÉE.
+Fil rouge : meilleure durée moyenne, mais diffusion presque arrêtée après 1 h ; 0 commentaire, 0 partage, 0 abonné. Public : 68 % femmes, 78 % 18-34 ans.
+Règles :
+1. Ouvrir sur « Dans cette ville… » (plan large du monde), sans moment fou ni bandeau d'accroche.
+2. La règle ET le danger dans la 1re phrase, 2,5 s maximum (~40 caractères ; celle du fil rouge en faisait 71).
+3. Le problème du héros avant 8 s (fil rouge : vers 24 s, estimation) ; montrer le reste du monde pendant l'action.
+4. Durée ~2 min, confirmée par Pierre le 23/12 (comme les concurrents) ; un nouvel événement toutes les 15-20 s.
+5. PARI à tester : sujet d'amour ou de relation, avec un dilemme qui divise posé vers le milieu (à la fin, il reste ~14 % du public).
+Objectif : 65 % à 3 s. Prudence : ~200 vues par vidéo et des sujets différents → tendances, pas des preuves.
+SUITE : le 25/12 au soir, relever l'horloge et la hotte (danger dès leur 2e phrase), compléter ce tableau, PUIS proposer 3 sujets.
+
 ## Format « monde visible » (validé par Pierre le 21/12) — FORMAT EN COURS
 - Un décor UNIQUE et spectaculaire par vidéo, qui montre le monde absurde (au lieu de multiplier les décors).
 - Sujet n° 1 : « le fil rouge », script VALIDÉ par Pierre le 21/12 → `scripts/brouillons/fil-rouge.md` (branche `mixamo`).
@@ -150,15 +173,15 @@ Toujours manuel : clic final de publication, couverture, son tendance. Vidéo d'
 - **Rythme** : 3 vidéos par semaine.
 - **Validation** : Pierre valide le **script avant rendu** ET la **vidéo finie avant publication**. Ne jamais publier sans son accord.
 - **Voix** : ElevenLabs par défaut, la voix de Pierre pour certaines vidéos (champ `audio` + horodatage via Whisper dans ce cas).
-- **Durée cible : ~75 s** (Pierre, 03/12) : au-dessus de 1 min pour la monétisation TikTok (programme Créateurs),
+- **Durée** : REMPLACÉE le 23/12 par ~2 min (voir « Leçons des stats TikTok »). Ancienne cible : ~75 s (Pierre, 03/12) : au-dessus de 1 min pour la monétisation TikTok (programme Créateurs),
   sans traîner. Jusqu'à 90 s seulement si l'histoire le justifie (Pierre, 03/12).
-- **Ouverture (leçon du 03/12, « Mots payants » démarre mal)** : sur le profil, les 6 vidéos commençaient presque toutes
+- **Ouverture (03/12) — PÉRIMÉE sur « Dans… » (voir « Leçons des stats TikTok ») ; reste valable : une image propre à chaque vidéo** : sur le profil, les 6 vidéos commençaient presque toutes
   par la MÊME image (place, héros au milieu de la foule, mot « Dans »). Chaque vidéo doit s'ouvrir sur une image qui
   lui est propre et intrigue (gros plan, texte fort, moment clé), sans « Dans mon monde… » en ouverture : entrer
   directement dans l'action, poser la règle en une phrase juste après. Conseiller à Pierre une couverture avec un
   gros titre à la publication.
-- **Accroche obligatoire (stats du 05/12 : ~50 % des spectateurs partent à 0:01 ; 98 % des vues viennent de
-  « Pour toi », chaque vidéo repart de zéro)** : plan 1 = 1,5-2 s tirées du MOMENT LE PLUS FOU de l'histoire (gros
+- **Accroche « moment le plus fou » — ABANDONNÉE le 23/12, NE PLUS APPLIQUER (voir « Leçons des stats TikTok »)** (stats du 05/12 : ~50 % des spectateurs partent à 0:01 ; 98 % des vues viennent de
+  « Pour toi », chaque vidéo repart de zéro) : plan 1 = 1,5-2 s tirées du MOMENT LE PLUS FOU de l'histoire (gros
   plan, mouvement « choc », phrase choc), puis plan 2 « Comment j'en suis arrivé là ? » et l'histoire depuis le début.
   Champ `accroche` du script (« ligne 1\nLIGNE 2 ») = bandeau lisible dès l'image 0 pendant 2,5 s ; le texteEcran du
   plan 1 est affiché dès l'image 0 (pas de ressort) ; whoosh à l'image 0.
