@@ -55,6 +55,11 @@ PLAN VALIDÉ par Pierre le 23/12 (dans cet ordre) :
 3. Si ça plafonne encore : refaire SEULEMENT les 10 premières secondes d'une histoire en style « pâte à modeler » (Blender, mêmes personnages et gestes, autres matières,
    animation saccadée ~15 images/s) ; Pierre juge avant toute vidéo entière. Autre style possible : papier découpé 2D (Remotion).
 
+STRATÉGIE (Pierre, 24/12) : viser UN gros succès par des tentatives ORIGINALES. Il a REFUSÉ de passer aux seuls décors existants pour produire plus :
+garder les mondes spectaculaires sur mesure. Repères : mer qui monte 3,8 M, crocodile 2,1 M.
+Filtre PROPOSÉ par Claude avant tout script (à confirmer) : règle jamais vue sur TikTok, comprise en une image, situation que tout le monde connaît, envie d'en parler.
+À VÉRIFIER : règles de monétisation TikTok sur l'originalité et les contenus faits avec l'IA.
+
 ## Format « monde visible » (validé par Pierre le 21/12) — FORMAT EN COURS
 - Un décor UNIQUE et spectaculaire par vidéo, qui montre le monde absurde (au lieu de multiplier les décors).
 - Sujet n° 1 : « le fil rouge », script VALIDÉ par Pierre le 21/12 → `scripts/brouillons/fil-rouge.md` (branche `mixamo`).
