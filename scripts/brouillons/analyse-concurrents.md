@@ -64,5 +64,13 @@ Mensonge/maison, sol payant, roi du réveil, mariage au lycée, choc = mariage, 
 prénom du crush, dessin sur la peau, dispute = maison coupée en deux, dispute = mur, parler de son ex coûte 1 €, politesse interdite, payer en insultes, scroll/jambes.
 
 ## Pistes proposées à Pierre le 23/12 (à choisir, pas de script avant les stats du 25/12)
-- « Laisser un message en vu te gèle » : rien de semblable trouvé dans une recherche TikTok.
+- « Laisser un message en vu te gèle » : ÉCARTÉE le 24/12, déjà faite au moins 4 fois en anglais (617 à 2 752 vues) ; en français, « vu = vieillir » (260) et « vu = transparent » (118).
 - « Tes ex vivent avec toi » : thème des ex déjà présent (« Le quartier des ex », série anglaise « Your ex… »), règle exacte non trouvée.
+
+# Recherches du 24/12/2026 (TikTok via Chrome, français + anglais)
+- Déjà pris : objets perdus (une dizaine de versions), vivre dans un téléphone, batterie = vie, lundi depuis 3 ans (126 K), lundi interdit, messages qui se réalisent (699 K).
+- Proche mais pas identique : « la ville qui fuit le lundi » (lundi = mur gris qui avance) ; voisins : escargot du lundi, lundi en monstre.
+- LIBRE dans 4 recherches (2 en français, 2 en anglais) : « si tu n'appelles pas ta mère, sa maison s'éloigne ». Voisins : maisons qui bougent la nuit, maisons qui vont vers ceux qu'on aime.
+- Petits comptes du même genre : 14 abonnés → 268 vues, 33 → 119, 66 → 675, 195 → 1 219. Nos ~240 vues avec 16 abonnés n'ont donc rien d'anormal.
+- PISTE PROPOSÉE, à valider par Pierre : ville sur l'océan, une maison-île par mère, un mètre de plus par jour sans appel. Le héros n'a pas appelé depuis trois ans : 1 095 m.
+  Il part en barque la chercher et la trouve à 40 m : elle ramait vers lui chaque nuit. Preuve visuelle : ses mains abîmées et les rames usées.
