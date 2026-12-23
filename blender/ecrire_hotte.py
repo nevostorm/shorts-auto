@@ -96,16 +96,16 @@ plan("20 heures. Premier arrêt.", cam([1, 11, 30], [0.6, 10.4, 28], [0, 17, -20
      mouvement="secousse", r={"trembler": SECOUSSE, "ombre": va(0, 0.4, (0.4, 1)), "humeur": "peur"}, texteEcran="20 h", flash=True, prononciation="Vingt heures. Premier arrêt.", sons=ARRET)
 plan("La maison du boulanger.", cam([9, 57, -18], [8, 62, -20], [0, 60, -44], [0, 66, -44], 60), [tenu("boulanger", -2.35, 0.25, 4.1, 0, "bras-leves", "terrifie")],
      r={"guirlandes": False, "main": {"pos": [0, [56, 5], -44], "tient": "3", "lacet": va(10, -8)}, "humeur": "terrifie"}, sons=[son("whoosh", 0.05, 0.5)])
-plan("21 heures. Trois arrêts d'un coup.", cam([-16, 60, -8], [-14, 62, -10], [-22, 60, -44], [-20, 68, -40], 66), [tenu("r6", -2.35, 0.25, 4.1, 0, "bras-leves", "terrifie")],
-     r={"guirlandes": False, "main": {"pos": [-22, [54, 7], -38], "tient": "2", "lacet": va(18, 34)}, "absentes": ["3", "0", "1"], "trembler": va(0.4, 0, (0, 0.6)), "humeur": "terrifie"},
+plan("21 heures. Trois arrêts d'un coup.", cam([-16, 60, -8], [-14, 62, -10], [-22, 60, -44], [-21, 64.5, -40], 66), [tenu("r6", -2.35, 0.25, 4.1, 0, "bras-leves", "terrifie")],
+     r={"guirlandes": False, "main": {"pos": [-22, [52.5, 3.5], -38], "tient": "2", "lacet": va(18, 34)}, "absentes": ["3", "0", "1"], "trembler": va(0.4, 0, (0, 0.6)), "humeur": "terrifie"},
      texteEcran="21 h", prononciation="Vingt et une heures. Trois arrêts d'un coup.", sons=[*ARRET, son("whoosh", 0.4, 0.5)])
 plan("22 heures, toute la rue des riches.", cam([5, 63, -6], [4, 62, -8], [3, 58, -50], [3, 60, -50], 78),
-     [p("r1", -1.6, -53.6, 10, "bras-leves", "terrifie", 49)], r={"guirlandes": False, "main": {"pos": [8, [57, 4], -42], "tient": "5", "lacet": -14}, "absentes": ["0", "1", "2", "3", "4", "6"], "humeur": "terrifie"},
+     [p("r1", -1.6, -53.6, 10, "bras-leves", "terrifie", 49)], r={"guirlandes": False, "main": {"pos": [8, [54.5, 2.2], -42], "tient": "5", "lacet": -14}, "absentes": ["0", "1", "2", "3", "4", "6"], "humeur": "terrifie"},
      texteEcran="22 h", prononciation="Vingt-deux heures, toute la rue des riches.", sons=[son("grelots", 0, 0.35), son("whoosh", 0.15, 0.5)])
 LIT = {"type": "kit:furniture/bedDouble", "taille": 4.2}
 plan("Kevin s'est caché sous son lit.", cam([3.4, 2.4, 17], [2.8, 2.2, 14.6], [0.8, 2.9, 2], None, 50), [p("kevin", 0.8, 3.4, 8, "agenouille", "peur")],
      [{**LIT, "position": [0.8, 4.2, 3.2], "rotationY": 90}, *({"type": "cadeau", "taille": 4.4, "position": [x, 0, 2.6], "rotationY": x * 5} for x in (-3.2, 4.8))], r={"prises": 7, "humeur": "peur"})
-plan("Elle a pris le lit.", cam([9, 12, 16], [8, 19, 15], [0.6, 13, 0], [0.6, 24, 0], 62), [tenu("kevin", 0.4, -6.3, 1.9, 10, "suspendu", "terrifie")],
+plan("Elle a pris le lit.", cam([9, 12, 16], [8, 19, 15], [0.6, 9.5, 0], [0.6, 20.5, 0], 62), [tenu("kevin", 0.4, -6.3, 1.9, 10, "suspendu", "terrifie")],
      [{**LIT, "sur": "main", "position": [0, 0, 0]}], r={"prises": 7, "lampe_bas": LOIN, "main": {"pos": [0.6, va(9, 24, (0, 1)), -3], "haut": 1.2, "lacet": 8}, "humeur": "choque"}, sons=[son("whoosh", 0.05, 0.5), son("boing", 0.2, 0.4)])
 plan("Et la maison.", cam([7, 41, -8], [6, 44, -10], [0, 46, -36], [0, 52, -36], 60), r={"prises": 10, "main": {"pos": [0, [39, 9], -34], "tient": "10", "lacet": va(-8, 6)}, "humeur": "choque"}, sons=[son("whoosh", 0.05, 0.5)], pauseApres=0.3)
 plan("À 23 heures, elle s'est arrêtée au-dessus de chez Hugo.", cam([-3.4, 2.8, 14.5], [-2.8, 2.6, 13], [6, 14, -8], [6.4, 11, -8], 78),
@@ -133,12 +133,12 @@ T17 = {"taille": 0.17}
 plan("La main a posé la maison d'Hugo tout doucement.", cam([2.6, 3.4, 11.5], [2.2, 3.0, 9.8], [-1.6, 3.0, -2], [-1.6, 2.2, -1], 50),
      [LEA, tenu("hugo", -2.35, 0.25, 4.1, 10, "tremble", "peur", **T17), PEND("surpris", **T17)], decor="salon-noel",
      r={"main": {"pos": [-1.9, va(2.6, 0.02, (0, 0.8)), 1.4], "taille": 0.17, "tient": "hugo", "maison": MS, "lacet": 12}}, sons=[son("choc-bois", 0.8, 0.35)])
-plan("Sur l'étiquette, il y avait écrit : Léa.", cam([1.75, 1.0, 4.6], [1.9, 1.0, 4.3], [1.95, 0.9, 1.6], [3.7, 5.4, -6.5], 56), decor="salon-noel",
+plan("Sur l'étiquette, il y avait écrit : Léa.", cam([1.75, 1.0, 4.6], [1.9, 1.0, 4.3], [1.95, 0.45, 1.6], [2.85, 2.2, -2.9], 60), decor="salon-noel",
      r={"maison": {**MS, "pos": [1.5, 0, 1.6], "rot": 4}}, sons=[son("cloche", 0.7, 0.4)], pauseApres=0.4)
 plan("On n'était pas des prisonniers.", cam([0.6, 2.4, 4.0], [0.35, 2.4, 3.5], [-0.6, 1.95, 1.2], None, 46), [PEND("surpris", **T17)], decor="salon-noel",
      r={"main": {"pos": [-1.9, 0.9, 1.4], "taille": 0.17, "ouverte": 0, "haut": 7.6, "lacet": 12}})
 plan("On était des cadeaux.", cam([-1.6, 1.2, 6.8], [-2.0, 1.4, 6.0], [-5.0, 2.4, -2], [-5.0, 1.8, -2], 58), decor="salon-noel", r={"maison": {**MS, "pos": [-3.4, 0, 1.0], "rot": 18}}, sons=[son("cloche", 0.3, 0.4)], pauseApres=0.4)
-plan("Regarde… elle nous attendait.", cam([0.5, 1.0, 4.1], [0.45, 1.0, 3.8], [0.15, 1.35, 0], None, 50), [LEA, p("hugo", 0.12, 1.75, 30, "idle", "content", **T17)], decor="salon-noel",
+plan("Regarde… elle nous attendait.", cam([0.5, 1.0, 4.1], [0.45, 1.0, 3.8], [0.2, 0.85, 0], None, 54), [LEA, p("hugo", 0.12, 1.75, 30, "idle", "content", **T17)], decor="salon-noel",
      r={"maison": {**MS, "pos": [-1.5, 0, 0.9], "rot": 14}}, parlant="hugo", pauseApres=0.4)
 # ---------------------------------------------------------------- 5. le vrai danger
 V = {"vide": True}

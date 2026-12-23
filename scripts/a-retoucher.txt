@@ -1,4 +1,4 @@
-histoire=horloge
-run=50946486530
+histoire=hotte
+run=51176180252
 morceaux=9
-# plans 21, 33, 51 : bouche qui suit les mots
+# plans 18, 19, 21, 32, 35 : texte qui recouvrait un visage ou l'étiquette
