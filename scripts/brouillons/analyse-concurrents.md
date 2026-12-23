@@ -37,3 +37,32 @@ Point faible : aucun danger avant 1:07, alors que la perte de spectateurs se jou
 - Plan 9 : « Sauf qu'en bas, tout le monde le sait, il n'y a personne. Le maire a même interdit de regarder. »
 - Le plan 37 (« En bas, l'eau montait ») devient alors l'explication d'un indice vu dès la première seconde : l'eau poussait la brume.
 Aucune règle du fil n'est modifiée. Coût : trois phrases, environ 6 s.
+
+# Complément du 23/12/2026 : règles du quotidien et de l'amour (TikTok via Chrome)
+
+| Règle | Vues | Durée | Compte |
+|---|---|---|---|
+| Le premier réveillé devient roi pour la journée | 3,2 M | 1:48 | tikcast_fr |
+| Toucher le sol coûte 10 € | 3,1 M | 1:41 | tikcast_fr |
+| À 16 ans, le lycée te marie avec un camarade | 2,9 M | 2:00 | noob_clip8 |
+| Tout le monde fait la fête sauf moi | 2,7 M | 1:49 | tikcast_fr |
+| À chaque mensonge, ta maison monte d'un mètre | 2 M | 1:48 | silowblox |
+| Péter est interdit | 1,9 M | 1:00 | leonnuage1 |
+| Si tu bouscules quelqu'un, tu l'épouses | 1,3 M | 1:58 | t.saisquoi |
+| Plus tu scrolles, plus tes jambes s'allongent | 930 K | 1:26 | tikcast_fr |
+| Si quelqu'un te plaît, tu deviens vert | 453 K | 2:16 | narvovaska5 |
+
+## Points communs
+- La règle est comprise en 2 à 4 s, part d'une situation que tout le monde connaît et se VOIT (compteur, hauteur, couleur, couronne).
+- Puis une rafale de conséquences drôles, une par personnage (boulanger, papi, bébé, facteur, maire).
+- Images relevées sur « roi » et « mariage » : lieu ou cadrage nouveau à presque chaque image relevée (toutes les 2-3 s), gros plans, chiffre ou pancarte.
+- Le héros a UN trait qui le met en difficulté avec la règle (gros dormeur, maladroit, bègue).
+- La dernière image reprend un détail du début (le chat, les 30 mensonges, le laitier vert).
+
+## Déjà pris (en plus de la liste plus haut)
+Mensonge/maison, sol payant, roi du réveil, mariage au lycée, choc = mariage, vert/crush, cœur en verre, flotter d'amour, statue, chrono d'amour, lettre 24 h avant,
+prénom du crush, dessin sur la peau, dispute = maison coupée en deux, dispute = mur, parler de son ex coûte 1 €, politesse interdite, payer en insultes, scroll/jambes.
+
+## Pistes proposées à Pierre le 23/12 (à choisir, pas de script avant les stats du 25/12)
+- « Laisser un message en vu te gèle » : rien de semblable trouvé dans une recherche TikTok.
+- « Tes ex vivent avec toi » : thème des ex déjà présent (« Le quartier des ex », série anglaise « Your ex… »), règle exacte non trouvée.

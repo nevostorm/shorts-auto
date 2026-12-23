@@ -41,8 +41,9 @@ Relevé TikTok Studio du 23/12 vers 19 h (Chrome « Browser 2 », toujours lui).
 Fil rouge : meilleure durée moyenne, mais diffusion presque arrêtée après 1 h ; 0 commentaire, 0 partage, 0 abonné. Public : 68 % femmes, 78 % 18-34 ans.
 Règles :
 1. Ouvrir sur « Dans cette ville… » (plan large du monde), sans moment fou ni bandeau d'accroche.
-2. La règle ET le danger dans la 1re phrase, 2,5 s maximum (~40 caractères ; celle du fil rouge en faisait 71).
-3. Le problème du héros avant 8 s (fil rouge : vers 24 s, estimation) ; montrer le reste du monde pendant l'action.
+2. La règle seule dans la 1re phrase, dite en 2 à 4 s (~40 caractères ; celle du fil rouge en faisait 71). Un danger n'est PAS obligatoire (corrigé le 23/12 au soir).
+3. Ensuite, une conséquence concrète et drôle toutes les 2-3 s, chacune avec SON image et SON lieu ; le héros peut n'arriver que vers 16-30 s (corrigé le 23/12 au soir :
+   « avant 8 s » était faux, 6 succès français sur 8 le présentent plus tard).
 4. Durée ~2 min, confirmée par Pierre le 23/12 (comme les concurrents) ; un nouvel événement toutes les 15-20 s.
 5. PARI à tester : sujet d'amour ou de relation, avec un dilemme qui divise posé vers le milieu (à la fin, il reste ~14 % du public).
 Objectif : 65 % à 3 s. Prudence : ~200 vues par vidéo et des sujets différents → tendances, pas des preuves.
