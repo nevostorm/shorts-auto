@@ -48,6 +48,12 @@ Règles :
 5. PARI à tester : sujet d'amour ou de relation, avec un dilemme qui divise posé vers le milieu (à la fin, il reste ~14 % du public).
 Objectif : 65 % à 3 s. Prudence : ~200 vues par vidéo et des sujets différents → tendances, pas des preuves.
 SUITE : le 25/12 au soir, relever l'horloge et la hotte (danger dès leur 2e phrase), compléter ce tableau, PUIS proposer 3 sujets.
+PLAN VALIDÉ par Pierre le 23/12 (dans cet ordre) :
+1. Le 25/12 au soir : stats de l'horloge et de la hotte. Nettement plus de 300 vues = compte non bloqué ; ~250 malgré une bonne rétention = tester un compte neuf ;
+   ~250 avec une mauvaise rétention = améliorer les vidéos. (Groupe test estimé à 200-300 vues, chiffre non officiel.)
+2. 2 ou 3 vidéos avec les règles ci-dessus, SANS changer de style. Pistes : fin de `analyse-concurrents.md` (« en vu te gèle », « tes ex vivent avec toi »).
+3. Si ça plafonne encore : refaire SEULEMENT les 10 premières secondes d'une histoire en style « pâte à modeler » (Blender, mêmes personnages et gestes, autres matières,
+   animation saccadée ~15 images/s) ; Pierre juge avant toute vidéo entière. Autre style possible : papier découpé 2D (Remotion).
 
 ## Format « monde visible » (validé par Pierre le 21/12) — FORMAT EN COURS
 - Un décor UNIQUE et spectaculaire par vidéo, qui montre le monde absurde (au lieu de multiplier les décors).
