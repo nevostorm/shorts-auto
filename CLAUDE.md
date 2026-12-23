@@ -135,7 +135,8 @@ Toujours manuel : clic final de publication, couverture, son tendance. Vidéo d'
   Refaire : `finaliser.py <dossier de rendu/hotte> hotte <sortie> --etalonner --musique <magic-forest> --bruitages scripts/bruitages-reels/hotte.json --sons <dossier>
   --titre "LA HOTTE DU\\nPÈRE NOËL" --fond <image 40 du plan 26> --y 470`. Temps : 4 h (un morceau du salon-noel a pris 4 h : passer salon-noel de 0,9 à 1,6 dans `couts.json`, fait).
   Leçon : pas de visage ni d'étiquette entre 64 et 74 % de la hauteur (sous-titres) ni entre 17 et 28 % (texteEcran).
-  Pierre doit valider la vidéo et sélectionner le fichier dans TikTok Studio le 23/12 au soir. Étiquette IA activée comme l'horloge.
+  **VALIDÉE par Pierre le 23/12 (« vraiment très très bien »), PROGRAMMÉE le 24/12 à 12 h**, étiquette IA activée. Vérification de contenu en erreur au bout d'une minute : sans effet.
+  Vues relevées le 23/12 à 14 h : fil rouge 243 en 19 h ; les vidéos précédentes visibles plafonnent aussi à 206-246 → comparer la rétention (fil rouge, horloge, hotte) AVANT d'écrire le script suivant.
 - **Image et son soignés (consigne permanente de Pierre, 22/12)** : luminosité, contraste et équilibre musique/paroles à contrôler sur CHAQUE vidéo avant livraison.
   Commande : `finaliser.py <dossier> <h> <sortie> --etalonner --musique m.mp3 [--ecart 18] [--garder-sombre secondes] [--couper …] [--bruitages … --sons …]`.
   `--etalonner` (`etalonner.py`) éclaircit les plans sombres et renforce les plans pâles, plan par plan (~5 min) ; `--garder-sombre` protège une nuit voulue.
