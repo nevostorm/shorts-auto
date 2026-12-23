@@ -131,7 +131,10 @@ Toujours manuel : clic final de publication, couverture, son tendance. Vidéo d'
   le JSON à la main) → `rendu/hotte`. Images de tous les plans et mouvement de la main contrôlés (planche : `blender/controle/hotte/planche-plans.jpg`).
   Texte corrigé pour la règle « une maison par arrêt » : « Trois arrêts d'un coup » (au lieu de « Trois d'un coup »). Étiquette finale : « TOI », écrite au feutre.
   Réglages ajoutés : `etiquette`, `ecrit`, `stylo`, `perron`, `autres`, `guirlandes`, `lampe_bas` ; salon-noel : `bouge` ; objet `"sur": "main"`. Sons : grelots, stylo.
-  SUITE : contrôler le rapport de voix et la vidéo, `finaliser.py --etalonner --garder-sombre` + musique magic-forest 473582 (Téléchargements de Pierre).
+  **Rendue et finie le 23/12 à 4 h** (2 min 09, -14 LUFS, retouche des plans 18, 19, 21, 32, 35) : `hotte-TIKTOK.mp4` + `hotte-couverture.jpg`, envoyés à Pierre, À VALIDER.
+  Refaire : `finaliser.py <dossier de rendu/hotte> hotte <sortie> --etalonner --musique <magic-forest> --bruitages scripts/bruitages-reels/hotte.json --sons <dossier>
+  --titre "LA HOTTE DU\\nPÈRE NOËL" --fond <image 40 du plan 26> --y 470`. Temps : 4 h (un morceau du salon-noel a pris 4 h : passer salon-noel de 0,9 à 1,6 dans `couts.json`, fait).
+  Leçon : pas de visage ni d'étiquette entre 64 et 74 % de la hauteur (sous-titres) ni entre 17 et 28 % (texteEcran).
   Pierre doit valider la vidéo et sélectionner le fichier dans TikTok Studio le 23/12 au soir. Étiquette IA activée comme l'horloge.
 - **Image et son soignés (consigne permanente de Pierre, 22/12)** : luminosité, contraste et équilibre musique/paroles à contrôler sur CHAQUE vidéo avant livraison.
   Commande : `finaliser.py <dossier> <h> <sortie> --etalonner --musique m.mp3 [--ecart 18] [--garder-sombre secondes] [--couper …] [--bruitages … --sons …]`.
