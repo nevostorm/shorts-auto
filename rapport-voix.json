@@ -1,0 +1,380 @@
+[
+ {
+  "plan": 0,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Dans cette ville, la maison de ta mère s'éloigne.",
+  "entendu": "Dans cette ville, la maison de ta mère s 'éloigne.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 1,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Un mètre par jour sans l'appeler.",
+  "entendu": "Un mètre par jour sans l 'appeler",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 2,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "La boulangère appelle chaque matin. Sa mère habite encore contre sa porte.",
+  "entendu": "La boulangère appelle chaque matin. Sa mère habite encore contre sa porte.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 3,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Kevin appelle le dimanche. Il lui faut déjà une barque.",
+  "entendu": "Kevin appelle le dimanche. Il lui faut déjà une barque.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 4,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Le maire, lui, a besoin d'une longue-vue.",
+  "entendu": "Le maire lui a besoin d 'une longue vue.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 5,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Et les mères n'appellent jamais les premières. Elles disent qu'elles ne veulent pas déranger.",
+  "entendu": "Et les mères n 'appellent jamais les premières. Elles disent qu 'elles ne veulent pas déranger.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 6,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Moi, je suis parti à dix-huit ans, en claquant la porte.",
+  "entendu": "Moi, je suis parti à 18 ans en claquant la porte.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 7,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Au début, je n'appelais pas parce que j'étais en colère.",
+  "entendu": "Au début, je n 'appelais pas parce que j 'étais en colère.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 8,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Après, je n'appelais plus parce que j'avais honte.",
+  "entendu": "Après, je n 'appelais plus parce que j 'avais honte.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 9,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Ça fait trois ans. Mille quatre-vingt-quinze mètres.",
+  "entendu": "Ça fait 3 ans, 1095 mètres.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 10,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Alors j'ai fermé mes volets, côté mer. Pour ne pas voir.",
+  "entendu": "Alors j 'ai fermé mes volets, côté mer, pour ne pas voir.",
+  "score": 1.0,
+  "prise": 2
+ },
+ {
+  "plan": 11,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Depuis quarante jours, la boulangère me répète la même chose.",
+  "entendu": "Depuis 40 jours, la boulanger me répète la même chose.",
+  "score": 0.9,
+  "prise": 1
+ },
+ {
+  "plan": 12,
+  "parlant": "boulangere",
+  "moteur": "qwen",
+  "attendu": "Ouvre tes volets, petit.",
+  "entendu": "Ouvre tes volets, petit.",
+  "score": 1.0,
+  "prise": 2
+ },
+ {
+  "plan": 13,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Je croyais qu'elle parlait du soleil.",
+  "entendu": "Je croyais qu 'elle parlait du soleil.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 14,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Et ce soir, elle a frappé à ma porte.",
+  "entendu": "Et ce soir, elle a frappé à ma porte.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 15,
+  "parlant": "boulangere",
+  "moteur": "qwen",
+  "attendu": "Sa lampe est éteinte.",
+  "entendu": "Sa lampe est éteinte.",
+  "score": 1.0,
+  "prise": 2
+ },
+ {
+  "plan": 16,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "J'ai appelé. Pour la première fois en trois ans.",
+  "entendu": "J 'ai appelé pour la première fois en trois ans.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 17,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Ça a sonné. Longtemps. Personne n'a répondu.",
+  "entendu": "Ça a sonné, longtemps, personne n 'a répondu.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 18,
+  "parlant": "maire",
+  "moteur": "chatterbox",
+  "attendu": "N'y va pas ! Une maison partie ne revient jamais !",
+  "entendu": "Il n 'y va pas, une maison partie ne revient jamais,",
+  "score": 0.95,
+  "prise": 2
+ },
+ {
+  "plan": 19,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "J'ai pris une barque. Et je suis entré dans le brouillard.",
+  "entendu": "J 'ai pris une barque, et je suis entré dans le brouillard.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 20,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Mille quatre-vingt-quinze mètres. Je comptais chaque coup de rame.",
+  "entendu": "1095 mètres. Je comptais chaque coup de rame.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 21,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Dix. Vingt. Trente.",
+  "entendu": "10. 20. 30.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 22,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "À quarante, ma barque a cogné quelque chose.",
+  "entendu": "À quarante, ma barque a connu quelque chose.",
+  "score": 0.88,
+  "prise": 1
+ },
+ {
+  "plan": 23,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Un perron. Son perron.",
+  "entendu": "Un péron. Son péron.",
+  "score": 0.5,
+  "prise": 3
+ },
+ {
+  "plan": 24,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Impossible. Elle aurait dû être à plus d'un kilomètre.",
+  "entendu": "Impossible. Elle aurait dû être à plus d 'un kilomètre.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 25,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Et puis j'ai vu les rames. Usées jusqu'au bois.",
+  "entendu": "Et puis j 'ai vu les rames, usées jusqu 'au bois.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 26,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Et sur le mur, des traits. Mille cinquante-cinq.",
+  "entendu": "Et sur le mur des traits 1055",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 27,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Un par nuit.",
+  "entendu": "Un par nuit.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 28,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Chaque jour, je la faisais reculer d'un mètre. Et chaque nuit, elle ramait pour revenir.",
+  "entendu": "Chaque jour, je la faisais reculer d 'un mètre, et chaque nuit, elle ramet pour revenir.",
+  "score": 0.94,
+  "prise": 1
+ },
+ {
+  "plan": 29,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Les traits s'arrêtaient il y a quarante jours.",
+  "entendu": "Les traits s 'arrêtaient il y a 40 jours.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 30,
+  "parlant": "heros",
+  "moteur": "chatterbox",
+  "attendu": "Maman ?",
+  "entendu": "Maman ?",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 31,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Elle était dans son fauteuil. Les mains bandées.",
+  "entendu": "Elle était dans son fauteuil. Les mains bandées.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 32,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Elle a ouvert les yeux. Trois ans que j'avais peur de ce qu'elle allait me dire.",
+  "entendu": "Elle a ouvert les yeux, trois ans que j 'avais peur de ce qu 'elle allait me dire.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 33,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Elle a dit : tu as mangé ?",
+  "entendu": "Elle a dit, tu as mangé ?",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 34,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Cette nuit-là, c'est moi qui ai ramé.",
+  "entendu": "Cette nuit là, c 'est moi qui ai ramé.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 35,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Au matin, sa maison touchait la mienne.",
+  "entendu": "Au matin, sa maison touchait la mienne.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 36,
+  "parlant": "boulangere",
+  "moteur": "qwen",
+  "attendu": "Elle m'avait fait promettre de ne rien te dire.",
+  "entendu": "Elle m 'avait fait promettre de ne rien te dire.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 37,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Alors j'ai ouvert mes volets.",
+  "entendu": "Alors, j 'ai ouvert mes volets.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 38,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Dans le brouillard, il y avait des centaines de lampes.",
+  "entendu": "Dans le brouillard, il y avait des centaines de lampes.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 39,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Et elles avançaient.",
+  "entendu": "et elles avançaient.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 40,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Elles ramaient toutes.",
+  "entendu": "Elle ramme tout.",
+  "score": 0.0,
+  "prise": 1
+ },
+ {
+  "plan": 41,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Ce soir, si tu peux encore… appelle-la.",
+  "entendu": "Ce soir, si tu peux encore, appelle -la.",
+  "score": 1.0,
+  "prise": 1
+ }
+]
