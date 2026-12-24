@@ -184,7 +184,13 @@ Filtre PROPOSÉ par Claude avant tout script (à confirmer) : règle jamais vue 
   amarre, écume (`sillage`), maisons en file. Réglages exacts dans faire_controle.py : les reprendre TELS QUELS. Sous-titres sur l'eau (~67 % de la hauteur), aucun visage dessous.
   Mère du héros : garder son petit sourire (`neutre`) au plan 34 : Pierre veut montrer qu'elles ne nous en veulent pas → jamais d'air de reproche chez les mères.
   Penser au `sillage` pour toute maison qui s'éloigne ou revient (derrière elle quand elle recule). Plan 38 : éclaircir la chambre (« la lumière entre »), encore sombre.
-  SUITE : `blender/ecrire_maison_mere.py` → `scripts/maison-de-ta-mere.json` (42 plans, modèle : `ecrire_hotte.py`), `verifier_plans.py`, images de tous les plans, production.
+  **Décor et plan 1 VALIDÉS par Pierre le 24/12. Production lancée le 24/12 après-midi** depuis `mixamo` (42 plans, `python blender/ecrire_maison_mere.py` ; NE PAS modifier
+  le JSON à la main) → `rendu/maison-de-ta-mere`. Images de tous les plans contrôlées (planches : `blender/controle/ocean/planche-plans-*.jpg`), envoyées à Pierre avec le lancement.
+  Ajouts : geste `au-telephone` (combiné à l'oreille), objets `combine` et `telephone-decroche` ; sons `vagues`, `rame`, `tonalite`, `craie`. Mères qui rament : `neutre`/`content`, plus `determine` (air fâché).
+  Leçon : `arbres: False` dès que la caméra est sur le quai à z > 6 hors de la maison du héros.
+  SUITE : contrôler `rapport-voix.json` (répliques < 0,85) et les planches du rendu, puis `finaliser.py --etalonner --musique <sad-piano 575883>`
+  (`--garder-sombre` pour la fin du plan 11), couverture « 1 095 MÈTRES », validation de Pierre, publication.
+  À surveiller : silences des plans 18, 32, 34 (1,5 s), choc du plan 23 (son calé à 59 % du plan).
 - **Image et son soignés (consigne permanente de Pierre, 22/12)** : luminosité, contraste et équilibre musique/paroles à contrôler sur CHAQUE vidéo avant livraison.
   Commande : `finaliser.py <dossier> <h> <sortie> --etalonner --musique m.mp3 [--ecart 18] [--garder-sombre secondes] [--couper …] [--bruitages … --sons …]`.
   `--etalonner` (`etalonner.py`) éclaircit les plans sombres et renforce les plans pâles, plan par plan (~5 min) ; `--garder-sombre` protège une nuit voulue.

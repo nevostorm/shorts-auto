@@ -134,6 +134,9 @@ def _pose_brute(anim, f, g):
         return p(brasD=(2.35, 0, 0.75), brasG=(1.3, 0, 0.95), tete=(-0.1, 0, 0.12), buste=(0.04, 0))
     if anim == "telephone":
         return p(brasD=(2.25, 0, 0.55), brasG=(0.1, 0.08), tete=(0, 0, -0.12))
+    if anim == "au-telephone":
+        # combiné du téléphone fixe à l'oreille (bras D, x > 0), tête penchée dessus
+        return p(brasD=(1.5, 0.05, 0.42), coudeD=1.5, brasG=(0.1, 0.1), tete=(0.12 + s(0.05, 0.02), 0, -0.1), buste=(0.06, 0))
     if anim == "moque":
         return p(brasD=(1.5, 0.05), brasG=(1.0, 0, 0.9), buste=(0.15 + s(0.6, 0.08), 0), tete=(-0.1 + s(0.6, 0.06), 0, 0), y=abs(s(0.6, 0.05)))
     if anim == "agenouille":

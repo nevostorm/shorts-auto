@@ -195,12 +195,18 @@ def construire(lot, type_, couleur=None, base=None):
             maille(geo.cylindre(r1, r2, l, 24), T(0, 4.62, z) @ R(-math.pi / 2, 0, 0), matiere("#7a2e2a", 0.4) if z < 0 else lai)
         for z, r in ((-1.85, 0.38), (-0.36, 0.33), (1.24, 0.25)):
             maille(geo.cylindre(r, r, 0.14, 24), T(0, 4.62, z) @ R(-math.pi / 2, 0, 0), lai)
-    elif type_ == "telephone-fixe":  # vieux téléphone à cadran, origine posée
+    elif type_ == "combine":  # combiné du téléphone fixe, tenu à l'oreille
+        b3 = base @ T(0.1, -0.5, 0.6) @ R(0, 0, -0.22)   # devant la paume, contre la joue
+        B((0.28, 1.5, 0.22), c=couleur or "#c8433a", r=0.09, rug=0.3, b=b3)
+        for y in (-0.62, 0.62):
+            B((0.42, 0.36, 0.36), (-0.08, y, 0), c=couleur or "#c8433a", r=0.1, rug=0.3, b=b3)
+    elif type_ in ("telephone-fixe", "telephone-decroche"):  # vieux téléphone à cadran, origine posée
         B((1.0, 0.42, 0.85), (0, 0.21, 0), c=couleur or "#c8433a", r=0.14, rug=0.3)
         maille(geo.cylindre(0.27, 0.3, 0.1, 24), T(0, 0.42, 0.12) @ R(0.35, 0, 0), matiere("#fbf6e9", 0.4))
         maille(geo.cylindre(0.1, 0.1, 0.13, 16), T(0, 0.44, 0.13) @ R(0.35, 0, 0), matiere(couleur or "#c8433a", 0.3))
-        B((1.25, 0.2, 0.26), (0, 0.72, -0.2), c=couleur or "#c8433a", r=0.09, rug=0.3)
-        for x in (-0.5, 0.5):
+        if type_ == "telephone-fixe":
+            B((1.25, 0.2, 0.26), (0, 0.72, -0.2), c=couleur or "#c8433a", r=0.09, rug=0.3)
+        for x in (-0.5, 0.5) if type_ == "telephone-fixe" else ():
             B((0.32, 0.3, 0.34), (x, 0.6, -0.2), c=couleur or "#c8433a", r=0.1, rug=0.3)
     elif type_ == "soupe":  # bol renversé par le vent, la soupe part à l'horizontale vers -x
         s = matiere("#f08a24", 0.15)

@@ -95,3 +95,13 @@ def grelots(duree, coups):
 ecrire("grelots", grelots(2.2, [0, 0.18, 0.36, 0.54, 0.72, 0.9, 1.08, 1.35]), 0.7)
 u = np.arange(int(2.0 * SR)) / SR
 ecrire("stylo", filtre(g.normal(size=u.size), 1200, 5200) * np.abs(np.sin(2 * np.pi * 1.9 * u)) ** 0.7 * (0.6 + 0.4 * np.sin(2 * np.pi * 31 * u)) * np.minimum(1, (2.0 - u) / 0.1), 0.5)
+# ---- la maison de ta mère (24/12) : vagues (boucle 16 s), coup de rame, tonalité d'appel, trait de craie
+n = 18 * SR; T = np.arange(n) / SR
+ecrire("vagues", boucle(filtre(g.normal(size=n), 90, 700) * (0.45 + 0.35 * np.sin(2 * np.pi * T / 5.33) + 0.2 * np.sin(2 * np.pi * T / 8 + 1))
+                        + 0.25 * filtre(g.normal(size=n), 900, 3200) * np.clip(np.sin(2 * np.pi * T / 5.33 - 0.6), 0, 1) ** 2, 2), 0.6)
+u = np.arange(int(1.5 * SR)) / SR
+ecrire("rame", filtre(g.normal(size=u.size), 250, 1800) * np.exp(-((u - 0.45) / 0.22) ** 2) + 0.35 * filtre(g.normal(size=u.size), 1500, 5000) * np.exp(-((u - 0.75) / 0.3) ** 2), 0.7)
+u = np.arange(int(1.5 * SR)) / SR
+ecrire("tonalite", np.sin(2 * np.pi * 440 * u) * np.minimum(1, np.minimum(u, 1.5 - u) / 0.02), 0.5)
+u = np.arange(int(0.45 * SR)) / SR
+ecrire("craie", filtre(g.normal(size=u.size), 1800, 6500) * np.sin(np.pi * u / 0.45) ** 0.5 * (0.6 + 0.4 * np.sin(2 * np.pi * 47 * u)), 0.6)

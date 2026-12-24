@@ -1012,7 +1012,7 @@ def ocean(scene, collection, heure="soir", iles=46, ecart=24, vide=None, avance=
             g = m["graine"] * 17
             if rament:
                 pos, lac = monde(m["nom"], frame, RAMEUSE)
-                p.poser(frame + g, pos, lac, "rame", "determine" if i % 3 else "content", graine=i, graine_pose=0)
+                p.poser(frame + g, pos, lac, "rame", "neutre" if i % 3 else "content", graine=i, graine_pose=0)
             else:
                 pos, lac = monde(m["nom"], frame, (1.6, 0.03, 7.2))
                 p.poser(frame, pos, lac, "salut" if i % 3 == 1 else "idle", "triste" if i % 2 else "neutre", graine=i)

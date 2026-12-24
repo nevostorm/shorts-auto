@@ -2,7 +2,7 @@
 # (utile depuis une session Claude sans accès à `gh workflow run`).
 # etape=voix    : voix seule → branche voix/<histoire> (MP3 + rapport de contrôle)
 # etape=complet : voix + vidéo → branches voix/<histoire> et rendu/<histoire>
-histoire=hotte
+histoire=maison-de-ta-mere
 moteur=blender
 etape=complet
-# la hotte du Père Noël : 1re production (22/12)
+# la maison de ta mère : 1re production (24/12)
