@@ -69,6 +69,38 @@
    "accessoires": [
     "lunettes"
    ]
+  },
+  "enfant": {
+   "peau": "#eab892",
+   "haut": "#e2574c",
+   "typeHaut": "sweat",
+   "bas": "#3b4a6b",
+   "cheveux": "#5a3a22",
+   "coiffure": "courte"
+  },
+  "mere0": {
+   "peau": "#f0c9a8",
+   "haut": "#e9b44c",
+   "typeHaut": "chemise",
+   "bas": "#6b4a35",
+   "cheveux": "#b9b4ae",
+   "coiffure": "chignon"
+  },
+  "mere1": {
+   "peau": "#c68a5e",
+   "haut": "#5fa58a",
+   "typeHaut": "chemise",
+   "bas": "#3b4a6b",
+   "cheveux": "#d9d4cc",
+   "coiffure": "longue"
+  },
+  "mere2": {
+   "peau": "#8d5a3c",
+   "haut": "#d9774c",
+   "typeHaut": "chemise",
+   "bas": "#44506b",
+   "cheveux": "#8f8a86",
+   "coiffure": "boucles"
   }
  },
  "plans": [
@@ -80,28 +112,231 @@
    "mouvement": "avant",
    "camera": {
     "de": [
-     -7.8,
-     19,
-     14
+     [
+      -8.7,
+      17.5,
+      15
+     ],
+     [
+      -8.7,
+      18.8,
+      15.6
+     ]
     ],
     "vers": [
-     -6.5,
-     3,
-     -30
+     [
+      -6.9,
+      1.6,
+      -22
+     ],
+     [
+      -6.7,
+      1.4,
+      -25
+     ]
     ],
-    "fov": 64
+    "fov": 62
    },
-   "personnages": [],
+   "personnages": [
+    {
+     "id": "enfant",
+     "position": [
+      -9.6,
+      0,
+      2.0
+     ],
+     "rotationY": 172,
+     "anim": "tend",
+     "expression": "triste"
+    },
+    {
+     "id": "mere",
+     "sur": "a",
+     "position": [
+      1.4,
+      0,
+      8.0
+     ],
+     "rotationY": 0,
+     "anim": "salut",
+     "expression": "triste"
+    },
+    {
+     "id": "mere0",
+     "sur": "b",
+     "position": [
+      1.2,
+      0,
+      7.8
+     ],
+     "rotationY": 0,
+     "anim": "idle",
+     "expression": "triste"
+    },
+    {
+     "id": "mere1",
+     "sur": "c",
+     "position": [
+      1.2,
+      0,
+      7.8
+     ],
+     "rotationY": 0,
+     "anim": "salut",
+     "expression": "triste"
+    },
+    {
+     "id": "mere2",
+     "sur": "d",
+     "position": [
+      1.2,
+      0,
+      7.8
+     ],
+     "rotationY": 0,
+     "anim": "idle",
+     "expression": "triste"
+    }
+   ],
    "objets": [],
    "reglagesDecor": {
+    "maisons": [
+     {
+      "nom": "a",
+      "modele": 0,
+      "pos": [
+       -3.5,
+       [
+        -35,
+        -3.0
+       ]
+      ],
+      "lacet": 6,
+      "lumiere": true,
+      "amarre": [
+       -7,
+       1.0
+      ]
+     },
+     {
+      "nom": "b",
+      "modele": 4,
+      "pos": [
+       -24,
+       [
+        -60,
+        -3.0
+       ]
+      ],
+      "lacet": 16,
+      "lumiere": false
+     },
+     {
+      "nom": "c",
+      "modele": 3,
+      "pos": [
+       11,
+       [
+        -73,
+        -3.0
+       ]
+      ],
+      "lacet": -8,
+      "lumiere": false
+     },
+     {
+      "nom": "d",
+      "modele": 1,
+      "pos": [
+       -13,
+       [
+        -99,
+        -3.0
+       ]
+      ],
+      "lacet": 8,
+      "lumiere": false
+     },
+     {
+      "nom": "e",
+      "modele": 2,
+      "pos": [
+       24,
+       [
+        -116,
+        -3.0
+       ]
+      ],
+      "lacet": -12,
+      "lumiere": false
+     },
+     {
+      "nom": "f",
+      "modele": 5,
+      "pos": [
+       -46,
+       [
+        -112,
+        -3.0
+       ]
+      ],
+      "lacet": 18,
+      "lumiere": false
+     },
+     {
+      "nom": "g",
+      "modele": 0,
+      "pos": [
+       2,
+       [
+        -142,
+        -3.0
+       ]
+      ],
+      "lacet": 0,
+      "lumiere": false
+     },
+     {
+      "nom": "h",
+      "modele": 4,
+      "pos": [
+       -32,
+       [
+        -158,
+        -3.0
+       ]
+      ],
+      "lacet": 0,
+      "lumiere": false
+     },
+     {
+      "nom": "i",
+      "modele": 1,
+      "pos": [
+       40,
+       [
+        -168,
+        -3.0
+       ]
+      ],
+      "lacet": 0,
+      "lumiere": false
+     }
+    ],
+    "iles": 15,
+    "ecart": 48,
+    "vide": [
+     -400,
+     400,
+     -185,
+     0
+    ],
     "avance": [
      0,
-     -0.5
+     -3.0
     ],
-    "meres": 10,
-    "habitants": 12,
-    "iles": 75,
-    "ecart": 22
+    "sillage": 1,
+    "arbres": false
    }
   },
   {

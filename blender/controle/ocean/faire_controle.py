@@ -28,7 +28,19 @@ def plan(nom, texte, decor, de, vers, fov, personnages=(), objets=(), **reglages
                   "camera": {"de": de, "vers": vers, "fov": fov}, "personnages": list(personnages), "objets": list(objets), "reglagesDecor": reglages})
 
 
-plan("01-monde", "Dans cette ville, la maison de ta mère s'éloigne.", "soir", [-7.8, 19, 14], [-6.5, 3, -30], 64, avance=[0, -0.5], meres=10, habitants=12, iles=75, ecart=22)
+# plan 1 (retravaillé avec Pierre le 24/12) : un enfant de dos tend les bras, sa mère s'éloigne ; les autres maisons rapetissent en file
+persos["enfant"] = {"peau": "#eab892", "haut": "#e2574c", "typeHaut": "sweat", "bas": "#3b4a6b", "cheveux": "#5a3a22", "coiffure": "courte"}
+for i, (peau, haut, bas, cheveux, coiffure) in enumerate((("#f0c9a8", "#e9b44c", "#6b4a35", "#b9b4ae", "chignon"), ("#c68a5e", "#5fa58a", "#3b4a6b", "#d9d4cc", "longue"),
+                                                          ("#8d5a3c", "#d9774c", "#44506b", "#8f8a86", "boucles"))):
+    persos[f"mere{i}"] = {"peau": peau, "haut": haut, "typeHaut": "chemise", "bas": bas, "cheveux": cheveux, "coiffure": coiffure}
+V = -3.0   # recul des maisons, unités par seconde (bien visible en 3 s)
+FILE = [{"nom": n, "modele": m, "pos": [x, [z, V]], "lacet": l, "lumiere": z > -60, **({"amarre": [-7, 1.0]} if n == "a" else {})} for n, m, x, z, l in (
+    ("a", 0, -3.5, -35, 6), ("b", 4, -24, -60, 16), ("c", 3, 11, -73, -8), ("d", 1, -13, -99, 8), ("e", 2, 24, -116, -12), ("f", 5, -46, -112, 18),
+    ("g", 0, 2, -142, 0), ("h", 4, -32, -158, 0), ("i", 1, 40, -168, 0))]
+plan("01-monde", "Dans cette ville, la maison de ta mère s'éloigne.", "soir", [[-8.7, 17.5, 15], [-8.7, 18.8, 15.6]], [[-6.9, 1.6, -22], [-6.7, 1.4, -25]], 62,
+     [p("enfant", -9.6, 2.0, 172, "tend", "triste"), sur("mere", "a", (1.4, 0, 8.0), 0, "salut", "triste"), sur("mere0", "b", (1.2, 0, 7.8), 0, "idle", "triste"),
+      sur("mere1", "c", (1.2, 0, 7.8), 0, "salut", "triste"), sur("mere2", "d", (1.2, 0, 7.8), 0, "idle", "triste")],
+     maisons=FILE, iles=15, ecart=48, vide=[-400, 400, -185, 0], avance=[0, V], sillage=1, arbres=False)
 plan("02-un-metre", "Un mètre par jour sans l'appeler.", "soir", [10.2, 6.4, 6.4], [3.6, 2.2, -9], 60,
      [sur("mere", "m", (1.8, 0, 7.8), 0, "salut", "triste")],
      maisons=[{"nom": "m", "modele": 0, "pos": [2, -21], "lacet": 8, "amarre": [7, 1.0]}], vide=[-14, 20, -60, 0])

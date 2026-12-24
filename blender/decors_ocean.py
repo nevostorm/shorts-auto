@@ -20,6 +20,8 @@ Réglages (`reglagesDecor`) ; * = valeur fixe, [départ, vitesse/s] ou {"de", "a
   volets    : 0 (fermés) à 1* (ouverts), maison du héros       chambre : * lumière dans la chambre du héros (0.6)
   brume     : force de la nappe (1) ; brume_haut : hauteur du dessus de la nappe ; vue : distance où tout disparaît (selon l'heure)
   lueurs    : lampes perdues dans la brume, très loin (140 le soir, 0 sinon)
+  sillage   : 0 à 1, traînées d'écume derrière les maisons qui s'éloignent (à moins de 130) ; arbres : False = quai dégagé
+              (maison nommée : `lumiere`: False = pas de vraie lampe, moins de calcul)
   habitants : figurants sur le quai (0) ; lampe : [x, y, z, intensité, couleur] ou liste : lampes d'appoint
 """
 import math
@@ -179,6 +181,71 @@ class Mer:
         self.ob.data.update()
         self.ob.data.update_tag()
         self.mat.node_tree.nodes["rides"].inputs["W"].default_value = t * 0.45
+
+
+class Sillage:
+    """Traînée d'écume derrière une maison qui s'éloigne (du perron vers la ville) : on voit qu'elle bouge, même sur une image fixe."""
+    NU, NV = 60, 28
+
+    def __init__(self, collection, longueur, force):
+        nu, nv = self.NU, self.NV
+        u, v = np.meshgrid(np.linspace(0, 1, nu), np.linspace(-1, 1, nv), indexing="ij")
+        self.lx = v * (5.6 + 7.5 * u)                       # s'ouvre en V
+        self.lz = PERRON - 1.2 + u * longueur
+        i = (np.arange(nu - 1)[:, None] * nv + np.arange(nv - 1)[None, :]).ravel()
+        F = np.stack([i, i + nv, i + nv + 1, i + 1], 1)
+        me = bpy.data.meshes.new("sillage")
+        me.from_pydata(np.zeros((nu * nv, 3)).tolist(), [], F.tolist())
+        me.polygons.foreach_set("use_smooth", np.ones(len(F), bool))
+        bord = np.exp(-((np.abs(v) - 0.88) / 0.075) ** 2)
+        milieu = 0.5 * np.exp(-(v / 0.5) ** 4) * (1 - u) ** 2.5
+        a = force * (1 - u) ** 1.1 * np.minimum(1, u * 12) * np.maximum(bord, milieu)
+        at = me.attributes.new("ecume", "FLOAT", "POINT")
+        at.data.foreach_set("value", a.ravel().astype(np.float32))
+        uv = me.attributes.new("trame", "FLOAT_VECTOR", "POINT")
+        uv.data.foreach_set("vector", np.stack([self.lx, self.lz, 0 * u], -1).ravel().astype(np.float32))
+        me.materials.append(self._matiere())
+        self.ob = bpy.data.objects.new("sillage", me)
+        self.ob.visible_shadow = False
+        collection.objects.link(self.ob)
+
+    @staticmethod
+    def _matiere():
+        m = bpy.data.materials.get("ecume")
+        if m:
+            return m
+        m = bpy.data.materials.new("ecume")
+        m.use_nodes = True
+        n, l = m.node_tree.nodes, m.node_tree.links
+        b = n["Principled BSDF"]
+        b.inputs["Base Color"].default_value = (*geo.lineaire("#eef4ff"), 1)
+        b.inputs["Roughness"].default_value = 0.9
+        a, t = n.new("ShaderNodeAttribute"), n.new("ShaderNodeAttribute")
+        a.attribute_name, t.attribute_name = "ecume", "trame"
+        br = n.new("ShaderNodeTexNoise")
+        br.noise_dimensions, br.name = "4D", "bulles"
+        br.inputs["Scale"].default_value, br.inputs["Detail"].default_value = 0.75, 3
+        seuil = n.new("ShaderNodeMapRange")
+        seuil.inputs["From Min"].default_value, seuil.inputs["From Max"].default_value = 0.40, 0.58
+        mu = n.new("ShaderNodeMath")
+        mu.operation, mu.use_clamp = "MULTIPLY", True
+        l.new(t.outputs["Vector"], br.inputs["Vector"])
+        l.new(br.outputs[0], seuil.inputs["Value"])
+        l.new(seuil.outputs[0], mu.inputs[0])
+        l.new(a.outputs["Fac"], mu.inputs[1])
+        l.new(mu.outputs[0], b.inputs["Alpha"])
+        geo.transparence(m)
+        return m
+
+    def poser(self, x, z, lacet, t):
+        c, s = math.cos(lacet), math.sin(lacet)
+        X, Z = x + c * self.lx + s * self.lz, z - s * self.lx + c * self.lz
+        co = np.stack([X, -Z, MER + houle(X, Z, t) + 0.1], -1)
+        me = self.ob.data
+        me.vertices.foreach_set("co", co.ravel().astype(np.float32))
+        me.update()
+        me.update_tag()
+        me.materials[0].node_tree.nodes["bulles"].inputs["W"].default_value = t * 0.25
 
 
 # =====================================================================================
@@ -618,7 +685,7 @@ def _coup_de_rame(f, s, place, tolet):
 # =====================================================================================
 # le décor
 # =====================================================================================
-def _quai(d, heure, nuit):
+def _quai(d, heure, nuit, arbres=True):
     b, col = d.b, d.col
     allume = heure != "matin"
     paves = B.texture_paves({"nuit": "#7f86a0", "soir": "#b9a9b4"}.get(heure, "#d3c8b4"))
@@ -639,7 +706,7 @@ def _quai(d, heure, nuit):
     for i in range(-6, 7):
         if i:
             _instance(col, mods[(i * 5 + 1) % 6], T(i * 15.2, 0, 13.2) @ R(0, math.pi, 0))
-            if abs(i) < 5:
+            if arbres and abs(i) < 5:
                 B.arbre(b, (i * 15.2 - math.copysign(7.6, i), 0, 8.2), 30 + i)
     # colline : deux autres rangs
     for k, (z, y) in enumerate(((31, 7), (47, 15))):
@@ -725,7 +792,7 @@ def _tenue_mere(i):
 
 
 def ocean(scene, collection, heure="soir", iles=46, ecart=24, vide=None, avance=0, rament=False, meres=0, maisons=(), barque=None, volets=0,
-          chambre=0.6, brume=1.0, brume_haut=None, vue=None, habitants=0, lampe=None, lueurs=None, traits=NB_TRAITS, humeur=None, porte=0, **_):
+          chambre=0.6, brume=1.0, brume_haut=None, vue=None, habitants=0, lampe=None, lueurs=None, sillage=0, arbres=True, traits=NB_TRAITS, humeur=None, porte=0, **_):
     nuit = heure == "nuit"
     h = HEURES[heure]
     d = decors.Decor(scene, collection, nuit)
@@ -743,7 +810,7 @@ def ocean(scene, collection, heure="soir", iles=46, ecart=24, vide=None, avance=
         B.point(collection, tuple(q[:3]), q[3], q[4] if len(q) > 4 else "#ffd9a8", rayon=0.8)
     b = d.b
     mer = Mer(collection, h["eau"])
-    _quai(d, heure, nuit)
+    _quai(d, heure, nuit, arbres)
     vs = _maison_heros(d, volets)
     lampe_ch = B.point(collection, (1.6, 5.6, 11.5), 1, "#ffd9a8", rayon=0.4)
 
@@ -826,7 +893,7 @@ def ocean(scene, collection, heure="soir", iles=46, ecart=24, vide=None, avance=
             loin_ = max(0.0, -p.z)
             return p, _val(m["lampe"], frame / 30, d.duree) * h["halo"] * (0.8 if loin_ < 60 else 0.95), 2.9 + min(5.0, loin_ * 0.03)
         halo(place)
-        if m["modele"] != "maman" and not m.get("fond") and heure != "matin":   # lumière réelle sur les perrons nommés
+        if m["modele"] != "maman" and not m.get("fond") and heure != "matin" and m.get("lumiere", True):   # lumière réelle sur les perrons nommés
             lp = B.point(collection, (0, 0, 0), 9, "#ffc98a", rayon=0.3)
             lampes_murales.append((lp, m))
 
@@ -837,6 +904,11 @@ def ocean(scene, collection, heure="soir", iles=46, ecart=24, vide=None, avance=
         y = 3.0 + random(f"ly{i}") * 3
         halo(lambda frame, x=x, y=y, z=z, i=i: (Vector((x, y + 0.3 * math.sin(frame * 0.03 + i), z + _val(avance, frame / 30, d.duree))),
                                                0.85 + 0.15 * math.sin(frame * 0.11 + i * 2), 1.6 - z * 0.0065))
+
+    if sillage:
+        for m in nommees + fond:
+            if _val(m["pos"][1], 0) > -130:
+                m["sillage"] = Sillage(collection, 24, sillage)
 
     # --- mères visibles
     gens = []
@@ -917,6 +989,8 @@ def ocean(scene, collection, heure="soir", iles=46, ecart=24, vide=None, avance=
         for m in nommees + fond:
             r = repere(m, frame)
             m["ob"].matrix_world = geo.vers_blender(r)
+            if "sillage" in m:
+                m["sillage"].poser(v(m["pos"][0]), v(m["pos"][1]) + (v(avance) if m.get("fond") else 0), math.radians(v(m["lacet"])), t)
             for s, o in m["rames_ob"]:
                 if m["rames"] == "rame":
                     q = _coup_de_rame(frame + (m["graine"] * 17 if m.get("fond") else 0), s, RAMEUSE, TOLETS)
