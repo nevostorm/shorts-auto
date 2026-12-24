@@ -1,4 +1,4 @@
-# « Dans cette ville, la maison de ta mère s'éloigne » (proposé le 24/12, À VALIDER par Pierre)
+# « Dans cette ville, la maison de ta mère s'éloigne » (proposé le 24/12, VALIDÉ par Pierre le 24/12)
 
 **Ton** : émouvant, sans gags (choix de Pierre, 24/12). **Règle** (jamais modifiée) : chaque jour sans appeler sa mère, sa maison recule d'un mètre sur l'eau.
 **Phrase répétée** : « Ouvre tes volets, petit. » **Décor unique** : ville au bord d'un océan de brume, une maison-île par mère, une lampe à chaque fenêtre.

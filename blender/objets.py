@@ -186,6 +186,22 @@ def construire(lot, type_, couleur=None, base=None):
             maille(geo.cylindre(0.26, 0.17, 0.32, 24), T(x, 2.12, z), por)
             maille(geo.cylindre(0.22, 0.22, 0.02, 24), T(x, 2.275, z), matiere("#a4581c", 0.1))
             maille(geo.tore(0.11, 0.03, 6, 14), T(x + 0.28, 2.12, z), ore)
+    elif type_ == "longue-vue":  # sur trépied, vise vers -z, œilleton à y = 4,7 ; origine au sol
+        bois, lai = "#7a4a2a", matiere("#d8a634", 0.28, 0.75)
+        for a in (0, 2.1, 4.2):
+            B((0.16, 4.4, 0.16), (0.62 * math.sin(a), 2.1, 0.62 * math.cos(a)), c=bois, r=0.05, rot=(-0.28 * math.cos(a), 0, 0.28 * math.sin(a)))
+        maille(geo.sphere(0.24, 16, 12), T(0, 4.25, 0), lai)
+        for z, r1, r2, l in ((-1.1, 0.34, 0.3, 1.5), (0.05, 0.25, 0.25, 1.0), (0.85, 0.2, 0.2, 0.8)):
+            maille(geo.cylindre(r1, r2, l, 24), T(0, 4.62, z) @ R(-math.pi / 2, 0, 0), matiere("#7a2e2a", 0.4) if z < 0 else lai)
+        for z, r in ((-1.85, 0.38), (-0.36, 0.33), (1.24, 0.25)):
+            maille(geo.cylindre(r, r, 0.14, 24), T(0, 4.62, z) @ R(-math.pi / 2, 0, 0), lai)
+    elif type_ == "telephone-fixe":  # vieux téléphone à cadran, origine posée
+        B((1.0, 0.42, 0.85), (0, 0.21, 0), c=couleur or "#c8433a", r=0.14, rug=0.3)
+        maille(geo.cylindre(0.27, 0.3, 0.1, 24), T(0, 0.42, 0.12) @ R(0.35, 0, 0), matiere("#fbf6e9", 0.4))
+        maille(geo.cylindre(0.1, 0.1, 0.13, 16), T(0, 0.44, 0.13) @ R(0.35, 0, 0), matiere(couleur or "#c8433a", 0.3))
+        B((1.25, 0.2, 0.26), (0, 0.72, -0.2), c=couleur or "#c8433a", r=0.09, rug=0.3)
+        for x in (-0.5, 0.5):
+            B((0.32, 0.3, 0.34), (x, 0.6, -0.2), c=couleur or "#c8433a", r=0.1, rug=0.3)
     elif type_ == "soupe":  # bol renversé par le vent, la soupe part à l'horizontale vers -x
         s = matiere("#f08a24", 0.15)
         maille(geo.cylindre(0.55, 0.28, 0.45, 28), T(0, 0, 0) @ R(0, 0, 1.15), matiere("#ffffff", 0.3))

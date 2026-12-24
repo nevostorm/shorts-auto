@@ -34,7 +34,7 @@ def reglages(scene, largeur, hauteur, echantillons=32, transparent=False):
     c.max_bounces = 6
     c.diffuse_bounces = 3
     c.glossy_bounces = 2
-    c.transparent_max_bounces = 8
+    c.transparent_max_bounces = 32  # halos des lampes superposés (océan)
     c.caustics_reflective = False
     c.caustics_refractive = False
     # couleurs fidèles au style actuel (blancs blancs, teintes saturées) ; AgX grisait les visages

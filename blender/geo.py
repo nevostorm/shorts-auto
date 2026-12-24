@@ -78,14 +78,16 @@ def matiere(c, rugosite=0.75, metal=0.0, emission=None, force_emission=0.0, basi
     return m
 
 
-_BROUILLARD = {"couleur": "#ffffff", "pres": 1e8, "loin": 2e8, "haut": -1e8, "bas": -2e8}
+_BROUILLARD = {"couleur": "#ffffff", "pres": 1e8, "loin": 2e8, "haut": -1e8, "bas": -2e8, "nappe": None}
 
 
-def regler_brouillard(couleur, pres, loin, haut=-1e8, bas=-2e8):
+def regler_brouillard(couleur, pres, loin, haut=-1e8, bas=-2e8, nappe=None):
     """Brouillard linéaire de three.js (THREE.Fog) : smoothstep(pres, loin, profondeur vue), vu par la caméra
     seulement. Réglé par le décor ; vaut pour toutes les matières (groupe de nœuds partagé).
-    `haut` / `bas` : brume d'altitude (décor des falaises) ; nulle au-dessus de y = haut, totale sous y = bas."""
-    _BROUILLARD.update(couleur=couleur, pres=pres, loin=loin, haut=haut, bas=bas)
+    `haut` / `bas` : brume d'altitude (décor des falaises) ; nulle au-dessus de y = haut, totale sous y = bas.
+    `nappe` : brume de mer (décor océan), à demander AVANT la première matière : {pres, loin, haut, bas, force, relief, derive: [x, z]} ;
+    couche basse aux bords irréguliers, qui s'épaissit avec la distance et laisse dépasser les toits."""
+    _BROUILLARD.update(couleur=couleur, pres=pres, loin=loin, haut=haut, bas=bas, nappe=nappe)
     g = bpy.data.node_groups.get("brouillard")
     if g:
         _regler_groupe(g)
@@ -97,6 +99,17 @@ def _regler_groupe(g):
     g.nodes["profondeur"].inputs["From Max"].default_value = _BROUILLARD["loin"]
     g.nodes["altitude"].inputs["From Min"].default_value = -_BROUILLARD["haut"]
     g.nodes["altitude"].inputs["From Max"].default_value = -_BROUILLARD["bas"]
+    n = _BROUILLARD["nappe"]
+    if "n-force" in g.nodes:
+        n = n or {"force": 0}
+        g.nodes["n-force"].inputs[1].default_value = n.get("force", 1)
+        g.nodes["n-prof"].inputs["From Min"].default_value = n.get("pres", 20)
+        g.nodes["n-prof"].inputs["From Max"].default_value = n.get("loin", 120)
+        g.nodes["n-alt"].inputs["From Min"].default_value = -n.get("haut", 6)
+        g.nodes["n-alt"].inputs["From Max"].default_value = -n.get("bas", -2)
+        g.nodes["n-relief"].inputs[1].default_value = n.get("relief", 8)
+        dx, dz = n.get("derive", (0, 0))
+        g.nodes["n-place"].inputs["Location"].default_value = (dx, -dz, 0)
 
 
 def _groupe_brouillard():
@@ -136,7 +149,48 @@ def _groupe_brouillard():
     g.links.new(neg.outputs[0], alt.inputs["Value"])
     g.links.new(mr.outputs["Result"], maxi.inputs[0])
     g.links.new(alt.outputs["Result"], maxi.inputs[1])
-    g.links.new(maxi.outputs[0], mul.inputs[0])
+    total = maxi.outputs[0]
+    if _BROUILLARD["nappe"]:
+        def noeud(type_, nom, op=None):
+            q = n.new(type_)
+            q.name = nom
+            if op:
+                q.operation = op
+            return q
+        place = noeud("ShaderNodeMapping", "n-place")
+        place.inputs["Scale"].default_value = (0.028, 0.028, 0.05)
+        bruit = noeud("ShaderNodeTexNoise", "n-bruit")
+        bruit.inputs["Scale"].default_value = 1.0
+        bruit.inputs["Detail"].default_value = 2.0
+        centre = noeud("ShaderNodeMath", "n-centre", "SUBTRACT")
+        centre.inputs[1].default_value = 0.5
+        relief = noeud("ShaderNodeMath", "n-relief", "MULTIPLY")
+        hauteur = noeud("ShaderNodeMath", "n-hauteur", "SUBTRACT")
+        alt2, prof2 = noeud("ShaderNodeMapRange", "n-alt"), noeud("ShaderNodeMapRange", "n-prof")
+        alt2.interpolation_type = prof2.interpolation_type = "SMOOTHSTEP"
+        prod, force = noeud("ShaderNodeMath", "n-prod", "MULTIPLY"), noeud("ShaderNodeMath", "n-force", "MULTIPLY")
+        i1, i2 = noeud("ShaderNodeMath", "n-i1", "SUBTRACT"), noeud("ShaderNodeMath", "n-i2", "SUBTRACT")
+        reste, fin = noeud("ShaderNodeMath", "n-reste", "MULTIPLY"), noeud("ShaderNodeMath", "n-fin", "SUBTRACT")
+        for q in (i1, i2, fin):
+            q.inputs[0].default_value = 1.0
+        g.links.new(pos.outputs["Position"], place.inputs["Vector"])
+        g.links.new(place.outputs[0], bruit.inputs["Vector"])
+        g.links.new(bruit.outputs[0], centre.inputs[0])
+        g.links.new(centre.outputs[0], relief.inputs[0])
+        g.links.new(neg.outputs[0], hauteur.inputs[0])       # -y ...
+        g.links.new(relief.outputs[0], hauteur.inputs[1])    # ... moins le relief : le dessus de la nappe ondule
+        g.links.new(hauteur.outputs[0], alt2.inputs["Value"])
+        g.links.new(cam.outputs["View Z Depth"], prof2.inputs["Value"])
+        g.links.new(alt2.outputs["Result"], prod.inputs[0])
+        g.links.new(prof2.outputs["Result"], prod.inputs[1])
+        g.links.new(prod.outputs[0], force.inputs[0])
+        g.links.new(maxi.outputs[0], i1.inputs[1])
+        g.links.new(force.outputs[0], i2.inputs[1])
+        g.links.new(i1.outputs[0], reste.inputs[0])
+        g.links.new(i2.outputs[0], reste.inputs[1])
+        g.links.new(reste.outputs[0], fin.inputs[1])
+        total = fin.outputs[0]
+    g.links.new(total, mul.inputs[0])
     g.links.new(lp.outputs["Is Camera Ray"], mul.inputs[1])
     g.links.new(coul.outputs[0], em.inputs["Color"])
     g.links.new(mul.outputs[0], mix.inputs["Fac"])

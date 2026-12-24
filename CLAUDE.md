@@ -172,6 +172,15 @@ Filtre PROPOSÉ par Claude avant tout script (à confirmer) : règle jamais vue 
   Leçon : pas de visage ni d'étiquette entre 64 et 74 % de la hauteur (sous-titres) ni entre 17 et 28 % (texteEcran).
   **VALIDÉE par Pierre le 23/12 (« vraiment très très bien »), PROGRAMMÉE le 24/12 à 12 h**, étiquette IA activée. Vérification de contenu en erreur au bout d'une minute : sans effet.
   Vues relevées le 23/12 à 14 h : fil rouge 243 en 19 h ; les vidéos précédentes visibles plafonnent aussi à 206-246 → comparer la rétention (fil rouge, horloge, hotte) AVANT d'écrire le script suivant.
+- **VIDÉO SUIVANTE « la maison de ta mère » (EN COURS)** : script VALIDÉ par Pierre le 24/12 → `scripts/brouillons/maison-de-ta-mere.md` (émouvant, sans gags).
+  Décor fait le 24/12, images fixes envoyées à Pierre, À VALIDER AVANT TOUT RENDU : `blender/decors_ocean.py` (réglages dans l'en-tête) = `ocean-matin`, `ocean-soir`, `ocean-nuit`.
+  Mer animée, nappe de brume (`nappe` dans `geo.regler_brouillard`), quai, maisons-îles qui flottent, maison du héros et maison de la mère CREUSES (on filme dedans).
+  Mur : 1 055 traits exacts (211 paquets de 5), le dernier à hauteur de main. Barque et rames calculées sur les mains (geste `rame`, `"sur": "barque"`).
+  Ajouts : gestes `rame`, `touche-mur`, `assis-blesse` ; accessoire `bandages` ; objets `longue-vue`, `telephone-fixe`. Personnage `mere` / `mere-blessee` : voir faire_controle.py.
+  Essais : `blender/controle/ocean/faire_controle.py` puis `plan.py` ; planche : `blender/controle/ocean/planche.jpg` (14 plans).
+  Leçons : la nuit, ne pas utiliser `peur` de face près d'une lampe (pupilles trop petites, yeux blancs) → `gene` ; aucune caméra dans les maisons du quai (z de 8,7 à 17,7).
+  Temps mesurés : 67-208 s/image à 8 éch. (2 cœurs), moyenne ~110 (intérieurs les plus lents) → produire à 4 éch. ; coûts provisoires dans `couts.json`.
+  SUITE après validation : `blender/ecrire_maison_mere.py` → `scripts/maison-de-ta-mere.json` (42 plans, modèle : `ecrire_hotte.py`), `verifier_plans.py`, images de tous les plans, production.
 - **Image et son soignés (consigne permanente de Pierre, 22/12)** : luminosité, contraste et équilibre musique/paroles à contrôler sur CHAQUE vidéo avant livraison.
   Commande : `finaliser.py <dossier> <h> <sortie> --etalonner --musique m.mp3 [--ecart 18] [--garder-sombre secondes] [--couper …] [--bruitages … --sons …]`.
   `--etalonner` (`etalonner.py`) éclaircit les plans sombres et renforce les plans pâles, plan par plan (~5 min) ; `--garder-sombre` protège une nuit voulue.

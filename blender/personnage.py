@@ -148,6 +148,11 @@ class Personnage:
                     bloc((e, 0.12, e), (0, dy, 0), "#e3202c", f"{n}ForeArm", rb, r=0.055, rug=0.55)
                 bloc((0.26, 0.24, 0.16), (0, -1.42, 0.55), "#e3202c", f"{n}ForeArm", rb, r=0.075, rug=0.55)
 
+            if "bandages" in (t.get("accessoires") or []):  # mains et poignets bandés (la mère, « maison de ta mère »)
+                bloc((0.94, 0.46, 0.94), (0, -1.76, 0), "#f7f1e6", f"{n}Hand", rb, r=0.15, rug=0.95)
+                for dy, a, cb in ((-1.86, 0.10, "#e6dcc8"), (-1.7, -0.12, "#fffaf0"), (-1.5, 0.08, "#efe6d6"), (-1.34, -0.08, "#fffaf0")):
+                    bloc((1.0, 0.13, 1.0), (0, dy, 0), cb, f"{n}Hand" if dy < -1.6 else f"{n}ForeArm", rb, r=0.05, rot=(0, 0, a), rug=0.95)
+
         # tête : faces avant texturées par le visage
         rh = rest["tete"]
         self.mat_visage = self._matiere_visage()

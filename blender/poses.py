@@ -54,7 +54,7 @@ GESTES = [
 
 # gestes figés : on leur ajoute un peu de vie (respiration des bras, report du poids, regard)
 CYCLIQUES = {"idle", "marche", "court", "victoire", "salut", "applaudit", "moque", "lance", "danse", "tremble", "saute",
-             "tombe", "allonge", "essouffle", "tire", "grimpe", "grimpe-coucou", "agrippe"}
+             "tombe", "allonge", "essouffle", "tire", "grimpe", "grimpe-coucou", "agrippe", "rame"}
 
 
 def pose_de(anim, f, g=0):
@@ -185,6 +185,20 @@ def _pose_brute(anim, f, g):
         # accrochée au rebord : avant-bras posés à plat sur le bord, le corps pend dans le vide
         return p(brasG=(1.95 + s(0.12, 0.04), 0.06, 0), brasD=(1.95 + s(0.12, 0.04, 1), 0.06, 0), coudeG=-0.38, coudeD=-0.38,
                  jambeG=s(0.1, 0.12), jambeD=-s(0.1, 0.12), genouG=0.3, genouD=0.3, tete=(-0.12, 0, s(0.06, 0.05)))
+    if anim == "rame":
+        # assis, deux rames : penché en avant bras tendus, puis tire vers soi (les rames du décor océan suivent les mains)
+        c = math.sin(f * 0.105)  # pas de décalage par personnage : le décor calcule les rames avec la même phase
+        a, k = 0.72 + 0.4 * c - 0.09 * math.cos(f * 0.105), 0.42 - 0.32 * c  # mains à peu près à la même hauteur tout du long
+        return p(jambeG=1.38, jambeD=1.38, genouG=0.35, genouD=0.35, y=-0.95, buste=(0.12 + 0.2 * c, 0),
+                 brasG=(a, 0, 0.12), brasD=(a, 0, 0.12), coudeG=k, coudeD=k,
+                 tete=(-0.1 - 0.1 * c, 0, 0))
+    if anim == "touche-mur":
+        # main G (x < 0) posée à plat sur un mur, tête baissée
+        return p(brasG=(1.62, 0.0, 0.05), brasD=(0.02, 0.07), tete=(0.12, 0.0, 0.0), buste=(0.06, 0))
+    if anim == "assis-blesse":
+        # dans un fauteuil, avant-bras sur les genoux, mains en avant bien visibles
+        return p(jambeG=1.5, jambeD=1.5, genouG=1.35, genouD=1.35, y=-0.6, brasG=(0.55, 0.0, 0.3), brasD=(0.55, 0.0, 0.3), coudeG=0.75, coudeD=0.75,
+                 tete=(0.06 + s(0.05, 0.02), 0, 0.05), buste=(-0.04, 0))
     if anim == "main-poche":
         # main G (x < 0) enfoncée dans la poche
         return p(brasG=(-0.22, 0.34, 0), coudeG=0.3, rentreG=1.0, brasD=(0.05 + s(0.07, 0.03), 0.06), roulis=0.03, tete=(0.03, 0.05, 0))

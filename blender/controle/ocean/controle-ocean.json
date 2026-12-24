@@ -1,0 +1,798 @@
+{
+ "titre": "controle",
+ "personnages": {
+  "heros": {
+   "peau": "#eab892",
+   "haut": "#348ed7",
+   "typeHaut": "sweat",
+   "bas": "#23283c",
+   "cheveux": "#5a3a22",
+   "coiffure": "boucles"
+  },
+  "kevin": {
+   "peau": "#f0c9a8",
+   "haut": "#2ecc71",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#3b2a1a",
+   "coiffure": "courte",
+   "accessoires": [
+    "casquette"
+   ]
+  },
+  "boulangere": {
+   "peau": "#d9a27c",
+   "haut": "#fafafa",
+   "typeHaut": "chemise",
+   "bas": "#8a2d45",
+   "cheveux": "#7a4a26",
+   "coiffure": "chignon"
+  },
+  "maire": {
+   "peau": "#e8b996",
+   "haut": "#2c3e50",
+   "typeHaut": "costume",
+   "bas": "#2c3e50",
+   "cheveux": "#9a9a9a",
+   "coiffure": "courte",
+   "accessoires": [
+    "echarpe-maire",
+    "moustache"
+   ]
+  },
+  "mere": {
+   "peau": "#eab892",
+   "haut": "#c4687a",
+   "typeHaut": "chemise",
+   "bas": "#4a4560",
+   "cheveux": "#8d7565",
+   "coiffure": "chignon"
+  },
+  "mere-blessee": {
+   "peau": "#eab892",
+   "haut": "#c4687a",
+   "typeHaut": "chemise",
+   "bas": "#4a4560",
+   "cheveux": "#8d7565",
+   "coiffure": "chignon",
+   "accessoires": [
+    "bandages"
+   ]
+  },
+  "mere-boulangere": {
+   "peau": "#f0c9a8",
+   "haut": "#e9b44c",
+   "typeHaut": "chemise",
+   "bas": "#6b4a35",
+   "cheveux": "#d9d4cc",
+   "coiffure": "chignon",
+   "accessoires": [
+    "lunettes"
+   ]
+  }
+ },
+ "plans": [
+  {
+   "nom": "01-monde",
+   "texte": "Dans cette ville, la maison de ta mère s'éloigne.",
+   "decor": "ocean-soir",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     -7.8,
+     19,
+     14
+    ],
+    "vers": [
+     -6.5,
+     3,
+     -30
+    ],
+    "fov": 64
+   },
+   "personnages": [],
+   "objets": [],
+   "reglagesDecor": {
+    "avance": [
+     0,
+     -0.5
+    ],
+    "meres": 10,
+    "habitants": 12,
+    "iles": 75,
+    "ecart": 22
+   }
+  },
+  {
+   "nom": "02-un-metre",
+   "texte": "Un mètre par jour sans l'appeler.",
+   "decor": "ocean-soir",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     10.2,
+     6.4,
+     6.4
+    ],
+    "vers": [
+     3.6,
+     2.2,
+     -9
+    ],
+    "fov": 60
+   },
+   "personnages": [
+    {
+     "id": "mere",
+     "sur": "m",
+     "position": [
+      1.8,
+      0,
+      7.8
+     ],
+     "rotationY": 0,
+     "anim": "salut",
+     "expression": "triste"
+    }
+   ],
+   "objets": [],
+   "reglagesDecor": {
+    "maisons": [
+     {
+      "nom": "m",
+      "modele": 0,
+      "pos": [
+       2,
+       -21
+      ],
+      "lacet": 8,
+      "amarre": [
+       7,
+       1.0
+      ]
+     }
+    ],
+    "vide": [
+     -14,
+     20,
+     -60,
+     0
+    ]
+   }
+  },
+  {
+   "nom": "03-boulangere",
+   "texte": "La boulangère appelle chaque matin. Sa mère habite encore contre sa porte.",
+   "decor": "ocean-matin",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     -19,
+     7.5,
+     -1.5
+    ],
+    "vers": [
+     2,
+     3.4,
+     -0.5
+    ],
+    "fov": 54
+   },
+   "personnages": [
+    {
+     "id": "boulangere",
+     "position": [
+      0.6,
+      0,
+      2.2
+     ],
+     "rotationY": 180,
+     "anim": "idle",
+     "expression": "content"
+    },
+    {
+     "id": "mere-boulangere",
+     "sur": "m",
+     "position": [
+      1.0,
+      0,
+      8.0
+     ],
+     "rotationY": 0,
+     "anim": "salut",
+     "expression": "content"
+    }
+   ],
+   "objets": [],
+   "reglagesDecor": {
+    "maisons": [
+     {
+      "nom": "m",
+      "modele": 3,
+      "pos": [
+       0,
+       -9.75
+      ]
+     }
+    ],
+    "volets": 1
+   }
+  },
+  {
+   "nom": "05-maire",
+   "texte": "Le maire, lui, a besoin d'une longue-vue.",
+   "decor": "ocean-soir",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     -15.8,
+     6.6,
+     8.2
+    ],
+    "vers": [
+     -21.4,
+     4.5,
+     -2
+    ],
+    "fov": 58
+   },
+   "personnages": [
+    {
+     "id": "maire",
+     "position": [
+      -20.7,
+      0,
+      3.7
+     ],
+     "rotationY": 199,
+     "anim": "regarde-bas",
+     "expression": "neutre"
+    }
+   ],
+   "objets": [
+    {
+     "type": "longue-vue",
+     "position": [
+      -19.2,
+      0,
+      1.6
+     ],
+     "rotationY": 19
+    }
+   ],
+   "reglagesDecor": {
+    "iles": 0,
+    "maisons": [
+     {
+      "nom": "loin",
+      "modele": 1,
+      "pos": [
+       -71,
+       -146
+      ],
+      "lacet": 22
+     }
+    ]
+   }
+  },
+  {
+   "nom": "13-volets",
+   "texte": "Ouvre tes volets, petit.",
+   "decor": "ocean-matin",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     8.4,
+     4.8,
+     -4.2
+    ],
+    "vers": [
+     -1.4,
+     3.9,
+     4.6
+    ],
+    "fov": 54
+   },
+   "personnages": [
+    {
+     "id": "boulangere",
+     "position": [
+      1.8,
+      0,
+      2.6
+     ],
+     "rotationY": 58,
+     "anim": "idle",
+     "expression": "triste"
+    }
+   ],
+   "objets": [],
+   "reglagesDecor": {
+    "volets": 0
+   }
+  },
+  {
+   "nom": "21-barque",
+   "texte": "Je comptais chaque coup de rame.",
+   "decor": "ocean-nuit",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     3.6,
+     1.6,
+     -29
+    ],
+    "vers": [
+     0,
+     0.6,
+     -40
+    ],
+    "fov": 52
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "sur": "barque",
+     "position": [
+      0,
+      0.1,
+      0.5
+     ],
+     "rotationY": 0,
+     "anim": "rame",
+     "expression": "gene"
+    }
+   ],
+   "objets": [],
+   "reglagesDecor": {
+    "barque": {
+     "pos": [
+      0,
+      -40
+     ]
+    },
+    "iles": 0,
+    "vue": 75
+   }
+  },
+  {
+   "nom": "24-perron",
+   "texte": "Un perron. Son perron.",
+   "decor": "ocean-nuit",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     4.5,
+     3.0,
+     -33
+    ],
+    "vers": [
+     -0.6,
+     2.4,
+     -56
+    ],
+    "fov": 58
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "sur": "barque",
+     "position": [
+      0,
+      0.1,
+      0.5
+     ],
+     "rotationY": 200,
+     "anim": "idle",
+     "expression": "surpris"
+    }
+   ],
+   "objets": [],
+   "reglagesDecor": {
+    "barque": {
+     "pos": [
+      1.2,
+      -47.5
+     ],
+     "lacet": 12,
+     "rame": false
+    },
+    "iles": 0,
+    "maisons": [
+     {
+      "nom": "maman",
+      "modele": "maman",
+      "pos": [
+       0,
+       -62
+      ],
+      "lampe": 0,
+      "rames": "posees"
+     }
+    ],
+    "vue": 70
+   }
+  },
+  {
+   "nom": "26-rames",
+   "texte": "Et puis j'ai vu les rames. Usées jusqu'au bois.",
+   "decor": "ocean-nuit",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     -1.5,
+     3.6,
+     -53.3
+    ],
+    "vers": [
+     1.5,
+     0.7,
+     -55.7
+    ],
+    "fov": 54
+   },
+   "personnages": [],
+   "objets": [],
+   "reglagesDecor": {
+    "iles": 0,
+    "maisons": [
+     {
+      "nom": "maman",
+      "modele": "maman",
+      "pos": [
+       0,
+       -62
+      ],
+      "lampe": 0,
+      "rames": "posees"
+     }
+    ],
+    "lampe": [
+     2.5,
+     5.5,
+     -50,
+     26,
+     "#ffcf96"
+    ]
+   }
+  },
+  {
+   "nom": "27-traits",
+   "texte": "Et sur le mur, des traits. Mille cinquante-cinq.",
+   "decor": "ocean-nuit",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     20.5,
+     5.2,
+     -65.5
+    ],
+    "vers": [
+     5.5,
+     4.4,
+     -62.2
+    ],
+    "fov": 58
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "sur": "maman",
+     "position": [
+      7.65,
+      0.05,
+      -1.95
+     ],
+     "rotationY": 270,
+     "anim": "touche-mur",
+     "expression": "triste"
+    }
+   ],
+   "objets": [],
+   "reglagesDecor": {
+    "iles": 0,
+    "maisons": [
+     {
+      "nom": "maman",
+      "modele": "maman",
+      "pos": [
+       0,
+       -62
+      ],
+      "lampe": 0,
+      "rames": "posees"
+     }
+    ],
+    "lampe": [
+     13,
+     5.5,
+     -57,
+     40,
+     "#ffc27a"
+    ]
+   }
+  },
+  {
+   "nom": "30-dernier",
+   "texte": "Les traits s'arrêtaient il y a quarante jours.",
+   "decor": "ocean-nuit",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     10.8,
+     4.9,
+     -70.6
+    ],
+    "vers": [
+     5.9,
+     3.7,
+     -65.2
+    ],
+    "fov": 46
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "sur": "maman",
+     "position": [
+      7.65,
+      0.05,
+      -1.95
+     ],
+     "rotationY": 270,
+     "anim": "touche-mur",
+     "expression": "triste"
+    }
+   ],
+   "objets": [],
+   "reglagesDecor": {
+    "iles": 0,
+    "maisons": [
+     {
+      "nom": "maman",
+      "modele": "maman",
+      "pos": [
+       0,
+       -62
+      ],
+      "lampe": 0,
+      "rames": "posees"
+     }
+    ],
+    "lampe": [
+     12,
+     6,
+     -61,
+     30,
+     "#ffc27a"
+    ]
+   }
+  },
+  {
+   "nom": "34-manger",
+   "texte": "Elle a dit : tu as mangé ?",
+   "decor": "ocean-nuit",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     -3.7,
+     5.8,
+     -58.4
+    ],
+    "vers": [
+     1.2,
+     3.1,
+     -62.8
+    ],
+    "fov": 60
+   },
+   "personnages": [
+    {
+     "id": "mere-blessee",
+     "sur": "maman",
+     "position": [
+      1.7,
+      0.75,
+      -1.9
+     ],
+     "rotationY": 0,
+     "anim": "assis-blesse",
+     "expression": "neutre"
+    },
+    {
+     "id": "heros",
+     "sur": "maman",
+     "position": [
+      0.5,
+      0.2,
+      0.8
+     ],
+     "rotationY": 157,
+     "anim": "agenouille",
+     "expression": "triste"
+    }
+   ],
+   "objets": [],
+   "reglagesDecor": {
+    "iles": 0,
+    "maisons": [
+     {
+      "nom": "maman",
+      "modele": "maman",
+      "pos": [
+       0,
+       -62
+      ],
+      "lampe": 0.8,
+      "rames": "posees"
+     }
+    ],
+    "lampe": [
+     -2.5,
+     6.2,
+     -59,
+     7,
+     "#ffd9b0"
+    ]
+   }
+  },
+  {
+   "nom": "36-matin",
+   "texte": "Au matin, sa maison touchait la mienne.",
+   "decor": "ocean-matin",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     -23,
+     9,
+     -3
+    ],
+    "vers": [
+     0,
+     4.0,
+     0.2
+    ],
+    "fov": 56
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      1.2,
+      0.2,
+      2.0
+     ],
+     "rotationY": 200,
+     "anim": "idle",
+     "expression": "content"
+    },
+    {
+     "id": "mere-blessee",
+     "sur": "maman",
+     "position": [
+      1.3,
+      0,
+      8.7
+     ],
+     "rotationY": 0,
+     "anim": "idle",
+     "expression": "content"
+    }
+   ],
+   "objets": [],
+   "reglagesDecor": {
+    "maisons": [
+     {
+      "nom": "maman",
+      "modele": "maman",
+      "pos": [
+       0,
+       -9.75
+      ],
+      "lampe": 1,
+      "rames": "posees"
+     }
+    ],
+    "volets": 1,
+    "vide": [
+     -60,
+     40,
+     -45,
+     0
+    ]
+   }
+  },
+  {
+   "nom": "38-volets",
+   "texte": "Alors j'ai ouvert mes volets.",
+   "decor": "ocean-soir",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     -2.8,
+     5.5,
+     14.2
+    ],
+    "vers": [
+     -1.9,
+     4.2,
+     0
+    ],
+    "fov": 70
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -0.9,
+      0.2,
+      8.6
+     ],
+     "rotationY": 172,
+     "anim": "idle",
+     "expression": "surpris"
+    }
+   ],
+   "objets": [],
+   "reglagesDecor": {
+    "volets": 1,
+    "rament": true,
+    "meres": 5,
+    "chambre": 2.2,
+    "iles": 80,
+    "ecart": 21,
+    "vide": [
+     -60,
+     60,
+     -42,
+     0
+    ]
+   }
+  },
+  {
+   "nom": "40-elles-rament",
+   "texte": "Et elles avançaient. Elles ramaient toutes.",
+   "decor": "ocean-soir",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     0,
+     27,
+     5
+    ],
+    "vers": [
+     0,
+     3,
+     -50
+    ],
+    "fov": 64
+   },
+   "personnages": [],
+   "objets": [],
+   "reglagesDecor": {
+    "rament": true,
+    "meres": 16,
+    "iles": 95,
+    "ecart": 22,
+    "avance": [
+     0,
+     1.2
+    ]
+   }
+  }
+ ]
+}
