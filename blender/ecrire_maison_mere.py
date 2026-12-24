@@ -98,7 +98,7 @@ DEVANT = [-3.5, 6.5, 0.5, 16, "#ffcf96"]
 plan("Et ce soir, elle a frappé à ma porte.", "nuit", cam([-4.6, 4.8, 1.6], [-3.6, 4.7, 2.2], [2.4, 3.7, 5.0], None, 54), [p("boulangere", 2.3, 3.9, 338, "touche-mur", "gene")],
      r={"volets": 0, "iles": 0, "lampe": DEVANT}, flash=True, sons=[son("choc-bois", 0.25, 0.7), son("choc-bois", 0.36, 0.7), son("choc-bois", 0.47, 0.8)])
 plan("Sa lampe est éteinte.", "nuit", cam([3.6, 5.0, 5.4], [3.0, 4.9, 4.7], [-1.4, 4.0, -5], None, 52), [p("boulangere", 0.4, 0.4, 32, "idle", "triste")],
-     r={"volets": 0, "iles": 0, "lampe": [4.6, 6.5, 5.0, 14, "#ffcf96"]}, parlant="boulangere", emotion=0.4, pauseApres=0.5)
+     r={"volets": 0, "iles": 0, "lampe": [4.6, 6.5, 5.0, 14, "#ffcf96"]}, parlant="boulangere", pauseApres=0.5)
 plan("J'ai appelé. Pour la première fois en trois ans.", "nuit", cam([2.8, 5.4, 13.4], [2.2, 5.2, 12.8], [-1.7, 3.7, 7.4], None, 58), [p("heros", -1.0, 8.2, 28, "au-telephone", "gene", y=0.2, tient="combine", couleurObjet="#e9b44c")], DECROCHE,
      r={"volets": 0, "chambre": 2.6, "iles": 0}, sons=[son("tonalite", 0.6, 0.25)])
 plan("Ça a sonné. Longtemps. Personne n'a répondu.", "nuit", cam(chez_elle(-3.5, 4.4, 0.8), chez_elle(-2.9, 4.0, -0.2), chez_elle(-1.4, 2.7, -2.7), None, 48),
