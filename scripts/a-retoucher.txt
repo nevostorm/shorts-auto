@@ -1,4 +1,4 @@
-histoire=hotte
-run=51176180252
-morceaux=9
-# plans 18, 19, 21, 32, 35 : texte qui recouvrait un visage ou l'étiquette
+histoire=maison-de-ta-mere
+run=51590633631
+morceaux=6
+# plan 19 : le héros souriait en coin (→ inquiet) ; plan 38 : mères visibles trop tôt à la fenêtre (→ lampes au loin)

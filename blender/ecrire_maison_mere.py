@@ -104,7 +104,7 @@ plan("J'ai appelé. Pour la première fois en trois ans.", "nuit", cam([2.8, 5.4
 plan("Ça a sonné. Longtemps. Personne n'a répondu.", "nuit", cam(chez_elle(-3.5, 4.4, 0.8), chez_elle(-2.9, 4.0, -0.2), chez_elle(-1.4, 2.7, -2.7), None, 48),
      r={**SEULE, "maisons": [maman()], "lampe": [-3.4, 6.2, -60.0, 34, "#b4c8ff"]}, sons=[son("sonnerie-courte", 0.03, 0.4), son("sonnerie-courte", 0.36, 0.4), son("sonnerie-courte", 0.7, 0.35)], pauseApres=1.0)
 plan("N'y va pas ! Une maison partie ne revient jamais !", "nuit", cam([13.4, 5.2, -8.6], [13.0, 5.1, -7.8], [10.6, 3.7, 2.4], None, 54),
-     [p("maire", 12.3, 2.0, 190, "haussement", "gene"), p("heros", 8.9, 2.4, 150, "idle", "determine")], r={"iles": 0, "lampe": [9.6, 6.6, -5, 40, "#ffcf96"], "arbres": False}, parlant="maire", emotion=0.6)
+     [p("maire", 12.3, 2.0, 190, "haussement", "gene"), p("heros", 8.9, 2.4, 150, "idle", "gene")], r={"iles": 0, "lampe": [9.6, 6.6, -5, 40, "#ffcf96"], "arbres": False}, parlant="maire", emotion=0.6)
 plan("J'ai pris une barque. Et je suis entré dans le brouillard.", "nuit", cam([3.4, 7.6, 5.2], [2.8, 6.8, 3.6], [0, 0.6, -13], [0, 0.6, -24], 56), [sur("heros", "barque", ASSIS, 0, "rame", "determine")],
      r={"barque": {"pos": [0, [-9, -2.6]]}, "iles": 0, "vue": 88}, sons=[son("rame", 0.1, 0.5), son("rame", 0.45, 0.45), son("rame", 0.8, 0.35)])
 # ---------------------------------------------------------------- 4. quarante mètres
@@ -150,7 +150,7 @@ plan("Elle m'avait fait promettre de ne rien te dire.", "matin", cam([4.0, 5.0, 
      [p("boulangere", -0.4, 2.6, 140, "idle", "gene"), p("heros", -4.1, 2.2, 78, "idle", "surpris")], r={"volets": 0, "maisons": [maman(QUAI, 1)], "vide": [-60, 40, -45, 0]}, parlant="boulangere")
 MERES = {"rament": True, "avance": [0, 1.6], "sillage": 1}
 plan("Alors j'ai ouvert mes volets.", "soir", cam([-2.8, 5.5, 14.2], [-2.6, 5.4, 13.4], [-1.9, 4.2, 0], None, 70), [p("heros", -0.2, 7.9, 176, "idle", "surpris", y=0.2)], TABLE,
-     r={**MERES, "volets": va(0, 1, (0.1, 0.7)), "chambre": va(0.8, 5.5, (0.1, 0.65)), "meres": 5, "iles": 80, "ecart": 21, "vide": [-60, 60, -42, 0]}, flash=True, sons=[son("bois-grince", 0.1, 0.5)], pauseApres=0.4)
+     r={"volets": va(0, 1, (0.1, 0.7)), "chambre": va(0.8, 5.5, (0.1, 0.65)), "iles": 0, "lueurs": 460, "avance": [0, 1.6]}, flash=True, sons=[son("bois-grince", 0.1, 0.5)], pauseApres=0.4)
 plan("Dans le brouillard, il y avait des centaines de lampes.", "soir", cam([0, 22, 5], [0, 28, 3], [0, 4, -78], None, 60), r={"iles": 0, "lueurs": 460, "avance": [0, 1.6]}, sons=[son("cloche", 0.3, 0.2)])
 q40 = essai("40-elles-rament")
 plan("Et elles avançaient.", "soir", cam([0, 27, 5], [0, 24, 3], [0, 3, -50], None, 64), r={**q40["reglagesDecor"], **MERES, "avance": [0, 2.6]}, sons=[son("rame", 0.1, 0.5), son("rame", 0.6, 0.5)], pauseApres=0.5)

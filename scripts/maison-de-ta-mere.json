@@ -1692,7 +1692,7 @@
      ],
      "rotationY": 150,
      "anim": "idle",
-     "expression": "determine"
+     "expression": "gene"
     }
    ],
    "reglagesDecor": {
@@ -3155,12 +3155,6 @@
     }
    ],
    "reglagesDecor": {
-    "rament": true,
-    "avance": [
-     0,
-     1.6
-    ],
-    "sillage": 1,
     "volets": {
      "de": 0,
      "a": 1,
@@ -3177,14 +3171,11 @@
       0.65
      ]
     },
-    "meres": 5,
-    "iles": 80,
-    "ecart": 21,
-    "vide": [
-     -60,
-     60,
-     -42,
-     0
+    "iles": 0,
+    "lueurs": 460,
+    "avance": [
+     0,
+     1.6
     ]
    },
    "objets": [

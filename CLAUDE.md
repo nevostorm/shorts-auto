@@ -190,7 +190,10 @@ Filtre PROPOSÉ par Claude avant tout script (à confirmer) : règle jamais vue 
   Leçon : `arbres: False` dès que la caméra est sur le quai à z > 6 hors de la maison du héros.
   SUITE : contrôler `rapport-voix.json` (répliques < 0,85) et les planches du rendu, puis `finaliser.py --etalonner --musique <sad-piano 575883>`
   (`--garder-sombre` pour la fin du plan 11), couverture « 1 095 MÈTRES », validation de Pierre, publication.
-  À surveiller : silences des plans 18, 32, 34 (1,5 s), choc du plan 23 (son calé à 59 % du plan).
+  **Rendue le 24/12 (run 51590633631), contrôlée le 25/12** : voix toutes compréhensibles (« Elles ramaient toutes », score 0, était correcte). Pierre : « le reste est très bien » ;
+  retouche des plans 19 (héros en `gene`, il souriait en coin) et 38 (seulement les lampes au loin, les mères gâchaient la révélation du plan 40) lancée le 25/12 à 1 h.
+  Finition : `finaliser.py <dossier de rendu/maison-de-ta-mere> maison-de-ta-mere <sortie> --etalonner --garder-sombre 33.8 --musique <sad-piano 575883>`. Couverture envoyée à Pierre.
+  Leçon : `determine` = petit sourire en coin, à éviter dans une scène grave. Suite : contrôler la retouche, finir, validation de Pierre, publication.
 - **Image et son soignés (consigne permanente de Pierre, 22/12)** : luminosité, contraste et équilibre musique/paroles à contrôler sur CHAQUE vidéo avant livraison.
   Commande : `finaliser.py <dossier> <h> <sortie> --etalonner --musique m.mp3 [--ecart 18] [--garder-sombre secondes] [--couper …] [--bruitages … --sons …]`.
   `--etalonner` (`etalonner.py`) éclaircit les plans sombres et renforce les plans pâles, plan par plan (~5 min) ; `--garder-sombre` protège une nuit voulue.
