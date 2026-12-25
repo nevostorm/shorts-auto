@@ -47,8 +47,29 @@ Règles :
 4. Durée ~2 min, confirmée par Pierre le 23/12 (comme les concurrents) ; un nouvel événement toutes les 15-20 s.
 5. PARI à tester : sujet d'amour ou de relation, avec un dilemme qui divise posé vers le milieu (à la fin, il reste ~14 % du public).
 Objectif : 65 % à 3 s. Prudence : ~200 vues par vidéo et des sujets différents → tendances, pas des preuves.
-SUITE : le 25/12 au soir, relever l'horloge et la hotte (danger dès leur 2e phrase), compléter ce tableau, PUIS proposer 3 sujets.
-PLAN VALIDÉ par Pierre le 23/12 (dans cet ordre) :
+**Relevé complet du 25/12 vers 18 h 45 (les 13 vidéos ; REMPLACE les conclusions tirées du tableau ci-dessus)** — % encore présents :
+
+| Vidéo | Date | Vues | Durée moy. | 1 s | 3 s | 10 s | 30 s | Entier | Abonnés |
+|---|---|---|---|---|---|---|---|---|---|
+| Mariage (2:20) | 29/11 | 3 293 | 38,3 s | 81 | 66 | 43 | 31 | 19,2 | 5 |
+| Menteurs (1:45) | 30/11 | 1 514 | 27,8 s | 80 | 61 | 43 | 28 | 13,4 | 1 |
+| Diplôme sport (1:28) | 30/11 | 555 | 13,5 s | 74 | 50 | 25 | 12 | 6,4 | 1 |
+| 100 mots (1:36) | 30/11 | 3 410 | 27,4 s | 77 | 57 | 38 | 30 | 17,3 | 12 |
+| Fil rouge (2:18) | 22/12 | 246 | 39,2 s | 80 | 57 | 40 | 29 | 13,9 | 0 |
+| Horloge (2:04) | 23/12 | 238 | 34,8 s | 74 | 50 | 39 | 28 | 20 | 0 |
+| Hotte (2:08) | 24/12 | 237 | 22,1 s | 57 | 38 | 29 | 17 | 8,7 | 1 |
+
+- **Rupture au 4/12** : 6 vidéos avant = 555 à 3 410 vues ; 7 vidéos depuis = 206 à 248, quelle que soit la rétention (2,6 à 20 % vues en entier). Fil rouge a la même courbe que
+  « 100 mots » et 14 fois moins de vues → la rétention n'explique pas le plafond. Hypothèses NON prouvées : fin du coup de pouce aux nouveaux comptes, compte restreint, niche saturée.
+  L'étiquette IA n'est pas en cause (fil rouge sans : 246 ; horloge et hotte avec : 238 et 237).
+- Les meilleurs départs (3 s) : mariage 66, menteurs 61, super-pouvoir 59, puis 100 mots, mots payants et fil rouge 57 = surtout amour et parole. Les moins bons : hotte 38, taille 39, pigeon 40.
+  La hotte perd 43 % en 1 s : image 1 rouge et chargée, monde illisible → image 1 = UNE chose claire.
+- **Monétisation** : page officielle Creator Academy (mise à jour 11/09/2026) : original, plus de 1 min, 1 000 vues « Pour toi » par vidéo, 10 000 abonnés, 100 000 vues / 30 j. Aucune mention de l'IA ;
+  des blogs affirment le contraire sans source. Contenu jugé « non original » = exclu.
+- **Recherche TikTok du 25/12** (6 sujets) : DÉJÀ PRIS = nombre de fois où l'on se reverra, promesses non tenues, non-dits qui s'entassent, ombre chez celui qui manque, pluie et pardon. Des tutoriels vendent ces vidéos
+  « en 30 secondes ». Presque libre en français : « une porte ne s'ouvre que si quelqu'un t'attend » (petites versions anglaises, 252 et 23 j'aime).
+  Modèle à copier (353 000 j'aime) : règle + exception du héros dans la même phrase (« Tout le monde naît avec une porte. La mienne n'a pas de poignée »).
+PLAN VALIDÉ par Pierre le 23/12 (étape 1 FAITE le 25/12, voir relevé) :
 1. Le 25/12 au soir : stats de l'horloge et de la hotte. Nettement plus de 300 vues = compte non bloqué ; ~250 malgré une bonne rétention = tester un compte neuf ;
    ~250 avec une mauvaise rétention = améliorer les vidéos. (Groupe test estimé à 200-300 vues, chiffre non officiel.)
 2. 2 ou 3 vidéos avec les règles ci-dessus, SANS changer de style. Pistes : fin de `analyse-concurrents.md` (« en vu te gèle », « tes ex vivent avec toi »).
@@ -193,7 +214,7 @@ Filtre PROPOSÉ par Claude avant tout script (à confirmer) : règle jamais vue 
   **Rendue le 24/12 (run 51590633631), contrôlée le 25/12** : voix toutes compréhensibles (« Elles ramaient toutes », score 0, était correcte). Pierre : « le reste est très bien » ;
   retouche des plans 19 (héros en `gene`, il souriait en coin) et 38 (seulement les lampes au loin, les mères gâchaient la révélation du plan 40) lancée le 25/12 à 1 h.
   Finition : `finaliser.py <dossier de rendu/maison-de-ta-mere> maison-de-ta-mere <sortie> --etalonner --garder-sombre 33.8 --musique <sad-piano 575883>`. Couverture envoyée à Pierre.
-  Leçon : `determine` = petit sourire en coin, à éviter dans une scène grave. Suite : contrôler la retouche, finir, validation de Pierre, publication.
+  Leçon : `determine` = petit sourire en coin, à éviter dans une scène grave. Retouche finie, vidéo VALIDÉE par Pierre le 25/12 (« elle est très bien ») ; `maison-de-ta-mere-TIKTOK.mp4` + couverture dans ses Téléchargements, publication en préparation.
 - **Image et son soignés (consigne permanente de Pierre, 22/12)** : luminosité, contraste et équilibre musique/paroles à contrôler sur CHAQUE vidéo avant livraison.
   Commande : `finaliser.py <dossier> <h> <sortie> --etalonner --musique m.mp3 [--ecart 18] [--garder-sombre secondes] [--couper …] [--bruitages … --sons …]`.
   `--etalonner` (`etalonner.py`) éclaircit les plans sombres et renforce les plans pâles, plan par plan (~5 min) ; `--garder-sombre` protège une nuit voulue.
