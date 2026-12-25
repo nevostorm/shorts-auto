@@ -214,7 +214,10 @@ Filtre PROPOSÉ par Claude avant tout script (à confirmer) : règle jamais vue 
   **Rendue le 24/12 (run 51590633631), contrôlée le 25/12** : voix toutes compréhensibles (« Elles ramaient toutes », score 0, était correcte). Pierre : « le reste est très bien » ;
   retouche des plans 19 (héros en `gene`, il souriait en coin) et 38 (seulement les lampes au loin, les mères gâchaient la révélation du plan 40) lancée le 25/12 à 1 h.
   Finition : `finaliser.py <dossier de rendu/maison-de-ta-mere> maison-de-ta-mere <sortie> --etalonner --garder-sombre 33.8 --musique <sad-piano 575883>`. Couverture envoyée à Pierre.
-  Leçon : `determine` = petit sourire en coin, à éviter dans une scène grave. Retouche finie, vidéo VALIDÉE par Pierre le 25/12 (« elle est très bien ») ; `maison-de-ta-mere-TIKTOK.mp4` + couverture dans ses Téléchargements, publication en préparation.
+  Leçon : `determine` = petit sourire en coin, à éviter dans une scène grave. Retouche finie, vidéo VALIDÉE par Pierre le 25/12 (« elle est très bien ») ; `maison-de-ta-mere-TIKTOK.mp4` + couverture dans ses Téléchargements.
+  **PROGRAMMÉE le 25/12 à 21 h** (étiquette IA activée, vérification de contenu réussie). Compte contrôlé le 25/12 : aucune infraction dans les notifications système ; l'outil « Vérification du compte » n'a pas été trouvé sur le site.
+  SUITE : relever ses stats le 26/12 après 21 h (repère : plus ou moins de 300 vues), puis choisir le sujet suivant. Piste n° 1, PAS encore validée par Pierre : « une porte ne s'ouvre que si quelqu'un t'attend derrière ;
+  la mienne est fermée depuis un an ». Compte neuf = dernier recours, seulement avec des vidéos inédites ; Pierre tape lui-même mot de passe et code.
 - **Image et son soignés (consigne permanente de Pierre, 22/12)** : luminosité, contraste et équilibre musique/paroles à contrôler sur CHAQUE vidéo avant livraison.
   Commande : `finaliser.py <dossier> <h> <sortie> --etalonner --musique m.mp3 [--ecart 18] [--garder-sombre secondes] [--couper …] [--bruitages … --sons …]`.
   `--etalonner` (`etalonner.py`) éclaircit les plans sombres et renforce les plans pâles, plan par plan (~5 min) ; `--garder-sombre` protège une nuit voulue.
