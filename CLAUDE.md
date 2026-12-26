@@ -67,7 +67,7 @@ Objectif : 65 % à 3 s. Prudence : ~200 vues par vidéo et des sujets différent
 - **Monétisation** : page officielle Creator Academy (mise à jour 11/09/2026) : original, plus de 1 min, 1 000 vues « Pour toi » par vidéo, 10 000 abonnés, 100 000 vues / 30 j. Aucune mention de l'IA ;
   des blogs affirment le contraire sans source. Contenu jugé « non original » = exclu.
 - **Recherche TikTok du 25/12** (6 sujets) : DÉJÀ PRIS = nombre de fois où l'on se reverra, promesses non tenues, non-dits qui s'entassent, ombre chez celui qui manque, pluie et pardon. Des tutoriels vendent ces vidéos
-  « en 30 secondes ». Presque libre en français : « une porte ne s'ouvre que si quelqu'un t'attend » (petites versions anglaises, 252 et 23 j'aime).
+  « en 30 secondes ». « Une porte ne s'ouvre que si quelqu'un t'attend » : ÉCARTÉE le 26/12, déjà prise en anglais (30 200 j'aime).
   Modèle à copier (353 000 j'aime) : règle + exception du héros dans la même phrase (« Tout le monde naît avec une porte. La mienne n'a pas de poignée »).
 PLAN VALIDÉ par Pierre le 23/12 (étape 1 FAITE le 25/12, voir relevé) :
 1. Le 25/12 au soir : stats de l'horloge et de la hotte. Nettement plus de 300 vues = compte non bloqué ; ~250 malgré une bonne rétention = tester un compte neuf ;
@@ -193,7 +193,7 @@ Filtre PROPOSÉ par Claude avant tout script (à confirmer) : règle jamais vue 
   Leçon : pas de visage ni d'étiquette entre 64 et 74 % de la hauteur (sous-titres) ni entre 17 et 28 % (texteEcran).
   **VALIDÉE par Pierre le 23/12 (« vraiment très très bien »), PROGRAMMÉE le 24/12 à 12 h**, étiquette IA activée. Vérification de contenu en erreur au bout d'une minute : sans effet.
   Vues relevées le 23/12 à 14 h : fil rouge 243 en 19 h ; les vidéos précédentes visibles plafonnent aussi à 206-246 → comparer la rétention (fil rouge, horloge, hotte) AVANT d'écrire le script suivant.
-- **VIDÉO SUIVANTE « la maison de ta mère » (EN COURS)** : script VALIDÉ par Pierre le 24/12 → `scripts/brouillons/maison-de-ta-mere.md` (émouvant, sans gags).
+- **« La maison de ta mère » (PUBLIÉE le 25/12 sur @histoires__absurdes)** : script VALIDÉ par Pierre le 24/12 → `scripts/brouillons/maison-de-ta-mere.md` (émouvant, sans gags).
   Décor VALIDÉ par Pierre le 24/12 : `blender/decors_ocean.py` (réglages dans l'en-tête) = `ocean-matin`, `ocean-soir`, `ocean-nuit`.
   Mer animée, nappe de brume (`nappe` dans `geo.regler_brouillard`), quai, maisons-îles qui flottent, maison du héros et maison de la mère CREUSES (on filme dedans).
   Mur : 1 055 traits exacts (211 paquets de 5), le dernier à hauteur de main. Barque et rames calculées sur les mains (geste `rame`, `"sur": "barque"`).
@@ -216,8 +216,15 @@ Filtre PROPOSÉ par Claude avant tout script (à confirmer) : règle jamais vue 
   Finition : `finaliser.py <dossier de rendu/maison-de-ta-mere> maison-de-ta-mere <sortie> --etalonner --garder-sombre 33.8 --musique <sad-piano 575883>`. Couverture envoyée à Pierre.
   Leçon : `determine` = petit sourire en coin, à éviter dans une scène grave. Retouche finie, vidéo VALIDÉE par Pierre le 25/12 (« elle est très bien ») ; `maison-de-ta-mere-TIKTOK.mp4` + couverture dans ses Téléchargements.
   **PROGRAMMÉE le 25/12 à 21 h** (étiquette IA activée, vérification de contenu réussie). Compte contrôlé le 25/12 : aucune infraction dans les notifications système ; l'outil « Vérification du compte » n'a pas été trouvé sur le site.
-  SUITE : relever ses stats le 26/12 après 21 h (repère : plus ou moins de 300 vues), puis choisir le sujet suivant. Piste n° 1, PAS encore validée par Pierre : « une porte ne s'ouvre que si quelqu'un t'attend derrière ;
-  la mienne est fermée depuis un an ». Compte neuf = dernier recours, seulement avec des vidéos inédites ; Pierre tape lui-même mot de passe et code.
+  **Stats relevées le 26/12, après 22 h en ligne** : 233 vues ; 35,9 s en moyenne ; encore présents : 78 % à 1 s, 59 % à 3 s, 41 % à 10 s, 32 % à 30 s, 2,6 % en entier ; 0 commentaire.
+  → Meilleur score à 30 s de tous nos relevés, mais même plafond (~240 vues) sur @histoires__absurdes, et presque personne n'arrive à la fin.
+- **NOUVEAU COMPTE TikTok @ville.impossible.fr (créé par Pierre le 26/12)** : Chrome « Browser 2 » (ed596c50…). Réservé aux vidéos INÉDITES : ne jamais y republier
+  une vidéo de @histoires__absurdes. Bilan après 5-6 vidéos, pas avant. Browser 2 a aussi servi à l'ancien compte : vérifier le compte actif avant chaque publication.
+  AVANT la 1re publication : vérifier le nom et la bio du compte, ajouter une photo de profil.
+- **VIDÉO SUIVANTE « une dispute bloque le soleil » (EN COURS, 1re vidéo du nouveau compte)** : sujet VALIDÉ par Pierre le 26/12 : jour depuis onze jours, le maire réconcilie tout le monde
+  de force, les derniers fâchés sont le héros et Sarah, dilemme du pardon au milieu. Script écrit le 26/12, À VALIDER par Pierre → `scripts/brouillons/soleil-bloque.md`.
+  NE RIEN CONSTRUIRE avant sa validation. Ensuite : décor, images fixes à montrer, puis plans et production.
+  Piste « une porte ne s'ouvre que si quelqu'un t'attend » ÉCARTÉE le 26/12 : déjà prise en anglais (30 200 j'aime).
 - **Image et son soignés (consigne permanente de Pierre, 22/12)** : luminosité, contraste et équilibre musique/paroles à contrôler sur CHAQUE vidéo avant livraison.
   Commande : `finaliser.py <dossier> <h> <sortie> --etalonner --musique m.mp3 [--ecart 18] [--garder-sombre secondes] [--couper …] [--bruitages … --sons …]`.
   `--etalonner` (`etalonner.py`) éclaircit les plans sombres et renforce les plans pâles, plan par plan (~5 min) ; `--garder-sombre` protège une nuit voulue.
