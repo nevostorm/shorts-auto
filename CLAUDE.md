@@ -222,8 +222,8 @@ Filtre PROPOSÉ par Claude avant tout script (à confirmer) : règle jamais vue 
   une vidéo de @histoires__absurdes. Bilan après 5-6 vidéos, pas avant. Browser 2 a aussi servi à l'ancien compte : vérifier le compte actif avant chaque publication.
   AVANT la 1re publication : vérifier le nom et la bio du compte, ajouter une photo de profil.
 - **VIDÉO SUIVANTE « une dispute bloque le soleil » (EN COURS, 1re vidéo du nouveau compte)** : sujet VALIDÉ par Pierre le 26/12 : jour depuis onze jours, le maire réconcilie tout le monde
-  de force, les derniers fâchés sont le héros et Sarah, dilemme du pardon au milieu. Script écrit le 26/12, À VALIDER par Pierre → `scripts/brouillons/soleil-bloque.md`.
-  NE RIEN CONSTRUIRE avant sa validation. Ensuite : décor, images fixes à montrer, puis plans et production.
+  de force, les derniers fâchés sont le héros et Sarah, dilemme du pardon au milieu. Script VALIDÉ par Pierre le 26/12, tel quel (47 phrases, ~2 min 15, sans coupe) → `scripts/brouillons/soleil-bloque.md`.
+  SUITE : décor, images fixes à montrer à Pierre AVANT tout rendu, puis plans et production.
   Piste « une porte ne s'ouvre que si quelqu'un t'attend » ÉCARTÉE le 26/12 : déjà prise en anglais (30 200 j'aime).
 - **Image et son soignés (consigne permanente de Pierre, 22/12)** : luminosité, contraste et équilibre musique/paroles à contrôler sur CHAQUE vidéo avant livraison.
   Commande : `finaliser.py <dossier> <h> <sortie> --etalonner --musique m.mp3 [--ecart 18] [--garder-sombre secondes] [--couper …] [--bruitages … --sons …]`.

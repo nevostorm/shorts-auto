@@ -1,4 +1,4 @@
-# « Dans cette ville, une dispute bloque le soleil » (sujet validé par Pierre le 26/12, SCRIPT À VALIDER)
+# « Dans cette ville, une dispute bloque le soleil » (sujet validé par Pierre le 26/12, script VALIDÉ par Pierre le 26/12)
 
 **Règle** (jamais modifiée) : tant que deux personnes de la ville sont fâchées, le soleil ne se couche pas.
 **Ton** : drôle au début, puis émouvant. **Dilemme** (plan 25) : pardonner à quelqu'un qui ne s'est pas excusé, parce que toute la ville attend ?
