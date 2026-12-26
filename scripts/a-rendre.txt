@@ -1,8 +1,10 @@
 # Demande de production : modifier ce fichier sur main lance le workflow « Production d'une vidéo »
 # (utile depuis une session Claude sans accès à `gh workflow run`).
 # etape=voix    : voix seule → branche voix/<histoire> (MP3 + rapport de contrôle)
+# relire=12,23   : (facultatif) ne relit que ces plans, reprend les autres voix de la branche voix/<histoire>
 # etape=complet : voix + vidéo → branches voix/<histoire> et rendu/<histoire>
 histoire=soleil-bloque
 moteur=blender
 etape=complet
+relire=12,23
 # une dispute bloque le soleil : lancement du 26/12, planche des 47 plans validée par Pierre

@@ -85,7 +85,7 @@ plan("Les voisins. Les jumeaux. Même un monsieur et son chat.", cam([0.2, 4.8, 
       p("jumeau-a", 2.5, 3.2, 215, "bras-croises", "colere"), p("jumeau-b", -2.5, 3.2, 145, "bras-croises", "colere"),
       p("monsieur", 2.9, -2.4, 215, "bras-croises", "colere"), p("maire", 0, 13.5, 180, "applaudit", "content")],
      [{"type": "chat", "position": [-2.7, 0, -2.4], "rotationY": 150, "taille": 1.4}])
-plan("Deux cents disputes réglées. L'ombre n'a pas bougé.", cam([4.2, 6.6, 17.6], [3.6, 5.6, 16.2], [-0.1, 1.5, 5.4], None, 52),
+plan("Deux cents réconciliations. L'ombre n'a pas bougé.", cam([4.2, 6.6, 17.6], [3.6, 5.6, 16.2], [-0.1, 1.5, 5.4], None, 52),
      [p("maire", -2.5, 4.6, 62, "regarde-bas", "triste")], sons=[son("faux", 0.75, 0.35)], pauseApres=0.3)
 c, q, o, r = essai("13")
 q[1].update(position=[5.6, 0, 13.5], deplacement={"vers": [-6.6, 0, 13.5], "debut": 0, "fin": 1, "anim": "marche"})

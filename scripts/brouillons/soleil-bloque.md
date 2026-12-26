@@ -19,7 +19,7 @@
 9. Maire : Si l'ombre bouge, on est sauvés !
 10. Et il a réconcilié tout le monde. De force. *(il pousse deux personnes l'une vers l'autre)*
 11. Les voisins. Les jumeaux. Même un monsieur et son chat.
-12. Deux cents disputes réglées. L'ombre n'a pas bougé.
+12. Deux cents réconciliations. L'ombre n'a pas bougé.
 13. Le maire grignotait des biscottes. Il disait que c'était un régime. *(la boulangère passe derrière, sans le regarder)*
 14. Sur sa liste, il restait deux noms. Sarah. Et moi.
 ## 3. Le secret

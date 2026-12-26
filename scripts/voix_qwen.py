@@ -13,7 +13,7 @@ Voix off avec les voix FIXÉES des personnages (voix/personnages/<perso>.wav), �
 - « assembler » : même mise en place que voix.py (pauses, durée minimale, `pauseApres`, horodatage des mots)
   → public/audio/<histoire>.wav et props pour Remotion.
 """
-import difflib, json, re, sys, unicodedata
+import difflib, json, os, re, sys, unicodedata
 from pathlib import Path
 import numpy as np
 
@@ -57,8 +57,9 @@ def couper_ajout(a, sr, mots, attendu):
     """Chatterbox ajoute parfois du charabia après la réplique : si Whisper entend toute la réplique puis d'autres mots,
     on coupe avant le premier mot en trop. mots = [(mot, début, fin)]. Renvoie (audio, texte entendu, coupé ?)."""
     n, vus = len(normaliser(attendu)), 0
+    tout = score(attendu, " ".join(x[0] for x in mots))
     for k, (m, debut, _) in enumerate(mots):
-        if vus >= n and k and debut - mots[k - 1][2] > 0.15 and score(attendu, " ".join(x[0] for x in mots[:k])) >= 0.9:
+        if k and (vus >= n or score(attendu, " ".join(x[0] for x in mots[:k])) > tout) and debut - mots[k - 1][2] > 0.15 and score(attendu, " ".join(x[0] for x in mots[:k])) >= 0.9:
             return a[: int((mots[k - 1][2] + min(0.15, (debut - mots[k - 1][2]) / 2)) * sr)], " ".join(x[0].strip() for x in mots[:k]), True
         vus += len(normaliser(m))
     return a, " ".join(x[0].strip() for x in mots), False
@@ -67,6 +68,9 @@ def couper_ajout(a, sr, mots, attendu):
 def plans_a_lire(script: dict, moteur: str, tranche: str | None):
     plans = list(enumerate(script["plans"]))
     plans = [(i, p) for i, p in plans if ("emotion" in p) == (moteur == "chatterbox")]
+    relire = {int(x) - 1 for x in os.environ.get("RELIRE", "").replace(",", " ").split()}  # numéros de plans : ne relit que ceux-là
+    if relire:
+        plans = [(i, p) for i, p in plans if i in relire]
     if tranche:
         k, n = map(int, tranche.split("/"))
         plans = plans[k::n]

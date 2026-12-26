@@ -33,6 +33,7 @@ jobs:
       morceaux: ${{ steps.p.outputs.morceaux }}
       moteur: ${{ steps.p.outputs.moteur }}
       emotion: ${{ steps.p.outputs.emotion }}
+      relire: ${{ steps.p.outputs.relire }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -46,8 +47,8 @@ jobs:
           MO: ${{ inputs.moteur }}
         run: |
           if [ -z "$H" ]; then  # lancement par scripts/a-rendre.txt
-            eval "$(grep -E '^(histoire|etape|morceaux|moteur)=' scripts/a-rendre.txt | sed 's/ *#.*//')"
-            H=$histoire; E=${etape:-complet}; M=$morceaux; MO=$moteur
+            eval "$(grep -E '^(histoire|etape|morceaux|moteur|relire)=' scripts/a-rendre.txt | sed 's/ *#.*//')"
+            H=$histoire; E=${etape:-complet}; M=$morceaux; MO=$moteur; R=$relire
           fi
           MO=${MO:-blender}
           case "$MO" in remotion|blender) ;; *) echo "::error::moteur inconnu : $MO"; exit 1;; esac
@@ -56,6 +57,7 @@ jobs:
           manque=$(python3 scripts/voix_qwen.py verifier "scripts/$H.json") || {
             echo "::error::Personnages sans voix fixée : $manque — faire leur casting (scripts/casting_voix.py) avant la production"; exit 1; }
           emo=$(python3 -c "import json;print('oui' if any('emotion' in p for p in json.load(open('scripts/$H.json'))['plans']) else 'non')")
+          echo "relire=$R" >> $GITHUB_OUTPUT  # relire=12,23 : seules ces répliques sont relues, les autres viennent de voix/<histoire>
           echo "histoire=$H" >> $GITHUB_OUTPUT; echo "etape=$E" >> $GITHUB_OUTPUT
           echo "morceaux=$M" >> $GITHUB_OUTPUT; echo "emotion=$emo" >> $GITHUB_OUTPUT; echo "moteur=$MO" >> $GITHUB_OUTPUT
           echo "**$H** — étape : $E, moteur : $MO ($M machines), répliques émotives : $emo" >> $GITHUB_STEP_SUMMARY
@@ -70,6 +72,7 @@ jobs:
         tranche: ["0/4", "1/4", "2/4", "3/4"]
     env:
       HISTOIRE: ${{ needs.verifier.outputs.histoire }}
+      RELIRE: ${{ needs.verifier.outputs.relire }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -91,6 +94,7 @@ jobs:
     timeout-minutes: 90
     env:
       HISTOIRE: ${{ needs.verifier.outputs.histoire }}
+      RELIRE: ${{ needs.verifier.outputs.relire }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -108,10 +112,16 @@ jobs:
     runs-on: ubuntu-latest
     env:
       HISTOIRE: ${{ needs.verifier.outputs.histoire }}
+      RELIRE: ${{ needs.verifier.outputs.relire }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
+      - name: Reprendre les répliques déjà bonnes (relire=…)
+        if: ${{ needs.verifier.outputs.relire != '' }}
+        run: |
+          git fetch -q --depth 1 origin "voix/$HISTOIRE"
+          git archive FETCH_HEAD lignes | tar x
       - uses: actions/download-artifact@v4
         with: { path: lignes, pattern: "lignes-*", merge-multiple: true }
       - run: pip install -q numpy scipy soundfile

@@ -240,6 +240,9 @@ Filtre PROPOSÉ par Claude avant tout script (à confirmer) : règle jamais vue 
   Leçon : deux personnages côte à côte face à la mairie = caméra à 15-17 m (fov 48-52), sinon les épaules sont coupées.
   SUITE : validation de la planche, puis production = mettre `histoire=soleil-bloque` dans `scripts/a-rendre.txt` + push sur `mixamo` (4 éch.).
   **Planche VALIDÉE par Pierre le 26/12, production lancée le 26/12 vers 22 h** → `voix/soleil-bloque` puis `rendu/soleil-bloque`.
+  Voix contrôlées AVANT l'image : « Deux cents disputes » s'entendait « deux cent dix putes » → « Deux cents réconciliations » (choix de Pierre) ; plan 23, mot inventé en fin de réplique.
+  1er rendu arrêté, relancé le 26/12 vers minuit avec `relire=12,23` dans `a-rendre.txt` (NOUVEAU : relit seulement ces plans, reprend les autres voix de `voix/<histoire>`).
+  Leçon : lancer d'abord `etape=voix`, lire `rapport-voix.json`, puis `etape=complet` + `relire=…`.
   Piste « une porte ne s'ouvre que si quelqu'un t'attend » ÉCARTÉE le 26/12 : déjà prise en anglais (30 200 j'aime).
 - **Image et son soignés (consigne permanente de Pierre, 22/12)** : luminosité, contraste et équilibre musique/paroles à contrôler sur CHAQUE vidéo avant livraison.
   Commande : `finaliser.py <dossier> <h> <sortie> --etalonner --musique m.mp3 [--ecart 18] [--garder-sombre secondes] [--couper …] [--bruitages … --sons …]`.
