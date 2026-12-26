@@ -69,6 +69,12 @@ Objectif : 65 % à 3 s. Prudence : ~200 vues par vidéo et des sujets différent
 - **Recherche TikTok du 25/12** (6 sujets) : DÉJÀ PRIS = nombre de fois où l'on se reverra, promesses non tenues, non-dits qui s'entassent, ombre chez celui qui manque, pluie et pardon. Des tutoriels vendent ces vidéos
   « en 30 secondes ». « Une porte ne s'ouvre que si quelqu'un t'attend » : ÉCARTÉE le 26/12, déjà prise en anglais (30 200 j'aime).
   Modèle à copier (353 000 j'aime) : règle + exception du héros dans la même phrase (« Tout le monde naît avec une porte. La mienne n'a pas de poignée »).
+**SÉRIES (question de Pierre, relevé TikTok du 26/12 au soir)** — idée PROPOSÉE, à valider par Pierre :
+- @zphyr259 : 7 vidéos visibles en 3 jours, toutes la même série (« Tout le monde est né avec un gardien… sauf moi », parties 1 à 7, 71-134 s) : 55 800, 28 600, 45 300, 26 600, 12 600, 9 300, 2 900 vues ; 2 895 abonnés.
+- @zarbi.ville (37 500 abonnés) : 8 vidéos précédentes = 1 700 à 10 700 vues ; série « Tous des héros sauf moi » = 377 900, 150 400, 54 900 (partie 3 à 8 h de vie). Contre-exemple : « Ne monte jamais dedans, partie 1 » = 1 700, pas de suite vue.
+- @narvovaska5 (93 200 abonnés) : surtout des histoires seules, 13 000 à 1,2 M → la série n'est pas obligatoire.
+- Points communs des séries qui marchent : tout le monde a quelque chose SAUF le héros, moqué ; coupure sur la révélation ; suites 9 à 24 h après. « Gardien » et « héros » sont PRIS.
+- Conseil donné : après « soleil », série test en 3 parties (3 scripts écrits d'avance, même décor), parties 1 et 2 produites avant publication, partie 3 seulement si la 1 dépasse nettement 240 vues.
 PLAN VALIDÉ par Pierre le 23/12 (étape 1 FAITE le 25/12, voir relevé) :
 1. Le 25/12 au soir : stats de l'horloge et de la hotte. Nettement plus de 300 vues = compte non bloqué ; ~250 malgré une bonne rétention = tester un compte neuf ;
    ~250 avec une mauvaise rétention = améliorer les vidéos. (Groupe test estimé à 200-300 vues, chiffre non officiel.)
