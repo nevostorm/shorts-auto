@@ -75,6 +75,7 @@ Objectif : 65 % à 3 s. Prudence : ~200 vues par vidéo et des sujets différent
 - @narvovaska5 (93 200 abonnés) : surtout des histoires seules, 13 000 à 1,2 M → la série n'est pas obligatoire.
 - Points communs des séries qui marchent : tout le monde a quelque chose SAUF le héros, moqué ; coupure sur la révélation ; suites 9 à 24 h après. « Gardien » et « héros » sont PRIS.
 - Conseil donné : après « soleil », série test en 3 parties (3 scripts écrits d'avance, même décor), parties 1 et 2 produites avant publication, partie 3 seulement si la 1 dépasse nettement 240 vues.
+- DÉCISION de Pierre (27/12) : on COMMENCE le nouveau compte par une série d'une dizaine de vidéos de 2 min ; « soleil » est finie mais mise en RÉSERVE. Proposition : `scripts/brouillons/serie-train-de-20h.md`, À VALIDER.
 PLAN VALIDÉ par Pierre le 23/12 (étape 1 FAITE le 25/12, voir relevé) :
 1. Le 25/12 au soir : stats de l'horloge et de la hotte. Nettement plus de 300 vues = compte non bloqué ; ~250 malgré une bonne rétention = tester un compte neuf ;
    ~250 avec une mauvaise rétention = améliorer les vidéos. (Groupe test estimé à 200-300 vues, chiffre non officiel.)
