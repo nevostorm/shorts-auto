@@ -1,0 +1,425 @@
+[
+ {
+  "plan": 0,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Dans cette ville, une dispute bloque le soleil.",
+  "entendu": "Dans cette ville, une dispute bloque le soleil.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 1,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Tant que deux personnes sont fâchées, il ne se couche pas.",
+  "entendu": "Tant que deux personnes sont fâchées, il ne se couche pas.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 2,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "D'habitude, on fait la paix avant le dîner.",
+  "entendu": "D 'habitude, on fait la paix avant le dîner.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 3,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Mais là, il fait jour depuis onze jours.",
+  "entendu": "Mais là, il fait jour depuis 11 jours !",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 4,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Kevin a bronzé en dormant. D'un seul côté.",
+  "entendu": "Kévin a bronzé en dormant. D 'un seul côté.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 5,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Hugo est en retenue jusqu'à ce soir. Depuis onze jours.",
+  "entendu": "Hugo étant retenu jusqu 'à ce soir depuis 11 jours.",
+  "score": 0.76,
+  "prise": 1
+ },
+ {
+  "plan": 6,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Et plus on est fatigués, plus on se dispute.",
+  "entendu": "Et plus on est fatigué, plus on se dispute.",
+  "score": 0.89,
+  "prise": 1
+ },
+ {
+  "plan": 7,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Alors le maire a tracé une ligne au bord d'une ombre.",
+  "entendu": "Alors le maire a tracé une ligne au bord du nombre.",
+  "score": 0.78,
+  "prise": 1
+ },
+ {
+  "plan": 8,
+  "parlant": "maire",
+  "moteur": "chatterbox",
+  "attendu": "Si l'ombre bouge, on est sauvés !",
+  "entendu": "Si l 'ombre bouge, on est sauvés !",
+  "score": 1.0,
+  "prise": 2
+ },
+ {
+  "plan": 9,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Et il a réconcilié tout le monde. De force.",
+  "entendu": "Et il a réconcilié tout le monde de force.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 10,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Les voisins. Les jumeaux. Même un monsieur et son chat.",
+  "entendu": "Les voisins, les jumeaux, même un monsieur et son chat.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 11,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Deux cents réconciliations. L'ombre n'a pas bougé.",
+  "entendu": "200 réconciliation. L 'ombre n 'a pas bougé.",
+  "score": 0.89,
+  "prise": 1
+ },
+ {
+  "plan": 12,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Le maire grignotait des biscottes. Il disait que c'était un régime.",
+  "entendu": "Le maire grignotait des biscottes. Il disait que c 'était un régime.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 13,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Sur sa liste, il restait deux noms. Sarah. Et moi.",
+  "entendu": "Sur sa liste, il restait deux noms. Sarah et moi.",
+  "score": 1.0,
+  "prise": 2
+ },
+ {
+  "plan": 14,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Sarah, c'était ma meilleure amie.",
+  "entendu": "Sarah, c 'était ma meilleure amie.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 15,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Il y a onze jours, à la boulangerie, je lui ai confié un secret.",
+  "entendu": "Il y a 11 jours à la boulangerie, je lui ai confié un secret.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 16,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "J'ai peur du noir.",
+  "entendu": "J 'ai peur du noir.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 17,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Une heure après, toute la ville le savait.",
+  "entendu": "Une heure après, toute la ville le savait.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 18,
+  "parlant": "sarah",
+  "moteur": "chatterbox",
+  "attendu": "Ce n'est pas moi !",
+  "entendu": "Ce n 'est pas moi.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 19,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Je ne l'ai pas crue. Elle était la seule à savoir.",
+  "entendu": "Je ne l 'ai pas cru. Elle était la seule à savoir.",
+  "score": 0.92,
+  "prise": 1
+ },
+ {
+  "plan": 20,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Ce matin, toute la ville est venue sous ma fenêtre. En pyjama.",
+  "entendu": "Ce matin, toute la ville est venue sous ma fenêtre, en pyjama.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 21,
+  "parlant": "kevin",
+  "moteur": "chatterbox",
+  "attendu": "Il le fait exprès ! Il a peur de la nuit !",
+  "entendu": "Il le fait exprès ! Il a peur de la nuit !",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 22,
+  "parlant": "maire",
+  "moteur": "chatterbox",
+  "attendu": "Pardonne-lui, qu'on dorme !",
+  "entendu": "Pardonne -lui qu 'on dorme !",
+  "score": 1.0,
+  "prise": 2
+ },
+ {
+  "plan": 23,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Mais elle ne s'était même pas excusée.",
+  "entendu": "Mais elle ne s 'était même pas excusée.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 24,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Tu pardonnerais, toi ?",
+  "entendu": "Tu pardonnerais toi ?",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 25,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Moi, j'ai triché.",
+  "entendu": "Moi, j 'ai triché.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 26,
+  "parlant": "heros",
+  "moteur": "qwen",
+  "attendu": "C'est bon, je te pardonne.",
+  "entendu": "C 'est bon, je te pardonne.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 27,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Tout le monde a regardé l'ombre.",
+  "entendu": "Tout le monde a regardé l 'ombre.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 28,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Rien. On ne ment pas au soleil.",
+  "entendu": "Rien. On ne ment pas au soleil.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 29,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Alors le maire nous a enfermés dans sa cave. Le seul endroit noir de la ville.",
+  "entendu": "Alors, le maire nous a enfermés dans sa cave. Le seul endroit noir de la ville...",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 30,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Je tremblais. Et une main a pris la mienne.",
+  "entendu": "Je tremblais et une main a pris la mienne.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 31,
+  "parlant": "sarah",
+  "moteur": "chatterbox",
+  "attendu": "Moi aussi, j'ai peur du noir.",
+  "entendu": "Moi aussi, j 'ai peur du noir.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 32,
+  "parlant": "sarah",
+  "moteur": "qwen",
+  "attendu": "Tu crois vraiment que je l'aurais répété ?",
+  "entendu": "Tu crois vraiment que je l 'aurais répété ?",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 33,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Quand on est sortis, on n'était plus fâchés.",
+  "entendu": "Quand on est sorti, on était plus fâchés.",
+  "score": 0.82,
+  "prise": 1
+ },
+ {
+  "plan": 34,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Et l'ombre n'avait pas bougé.",
+  "entendu": "et l 'ombre n 'avait pas bougé.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 35,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Donc quelqu'un d'autre était fâché.",
+  "entendu": "Donc quelqu 'un d 'autre était fâché.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 36,
+  "parlant": "sarah",
+  "moteur": "qwen",
+  "attendu": "Pourquoi vous n'achetez plus de pain ?",
+  "entendu": "Pourquoi vous n 'achetez plus de pain ?",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 37,
+  "parlant": "boulangere",
+  "moteur": "qwen",
+  "attendu": "J'ai entendu ton secret, petit. Je ne l'ai dit qu'à lui.",
+  "entendu": "J 'ai entendu ton secret, petit. Je ne l 'ai dit qu 'à lui.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 38,
+  "parlant": "boulangere",
+  "moteur": "qwen",
+  "attendu": "Il avait juré de se taire.",
+  "entendu": "Il avait juré de se taire.",
+  "score": 1.0,
+  "prise": 3
+ },
+ {
+  "plan": 39,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Le maire avait fait dire pardon à deux cents personnes. Lui, il ne l'avait jamais dit.",
+  "entendu": "Le maire avait fait dire pardon à 200 personnes. Lui, il ne l 'avait jamais dit.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 40,
+  "parlant": "maire",
+  "moteur": "qwen",
+  "attendu": "Pardon.",
+  "entendu": "Pardon.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 41,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "J'aurais pu leur en vouloir. Mais j'avais trop sommeil.",
+  "entendu": "J 'aurais pu leur en vouloir, mais j 'avais trop sommeil.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 42,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Et l'ombre a dépassé la ligne.",
+  "entendu": "Et l 'ombre a dépassé la ligne.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 43,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Le soleil s'est couché. Toute la ville s'est endormie sur place.",
+  "entendu": "Le soleil s 'est couché, toute la ville s 'est endormie sur place.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 44,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Sauf nous deux. Il faisait noir. Elle n'a pas lâché ma main.",
+  "entendu": "Sauf nous deux. Il faisait noir. Elle n 'a pas lâché ma main.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 45,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Et de l'autre côté de la Terre, le soleil s'est levé.",
+  "entendu": "Et de l 'autre côté de la Terre, le soleil s 'est levé.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 46,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Ça faisait onze jours qu'ils attendaient qu'on se parle.",
+  "entendu": "Ça faisait 11 jours qu 'ils attendaient qu 'on se parle.",
+  "score": 1.0,
+  "prise": 1
+ }
+]
