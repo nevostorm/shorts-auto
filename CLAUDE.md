@@ -238,7 +238,8 @@ Filtre PROPOSÉ par Claude avant tout script (à confirmer) : règle jamais vue 
   Ajouts : gestes `marche-main-D/G` (marcher main dans la main), `frissonne` (trembler debout ; `tremble` Mixamo se plie et sort du cadre) ; décor `classe` : `eleves: False`, `batons: 11` ;
   décor `soleil` : `sans_arbre` ; `verifier_plans.py` reconnaît les gestes écrits `anim in (…)`.
   Leçon : deux personnages côte à côte face à la mairie = caméra à 15-17 m (fov 48-52), sinon les épaules sont coupées.
-  SUITE : validation de la planche, puis production = mettre `histoire=soleil-bloque` dans `scripts/a-rendre.txt` + push sur `mixamo` (4 éch.). PAS ENCORE LANCÉE.
+  SUITE : validation de la planche, puis production = mettre `histoire=soleil-bloque` dans `scripts/a-rendre.txt` + push sur `mixamo` (4 éch.).
+  **Planche VALIDÉE par Pierre le 26/12, production lancée le 26/12 vers 22 h** → `voix/soleil-bloque` puis `rendu/soleil-bloque`.
   Piste « une porte ne s'ouvre que si quelqu'un t'attend » ÉCARTÉE le 26/12 : déjà prise en anglais (30 200 j'aime).
 - **Image et son soignés (consigne permanente de Pierre, 22/12)** : luminosité, contraste et équilibre musique/paroles à contrôler sur CHAQUE vidéo avant livraison.
   Commande : `finaliser.py <dossier> <h> <sortie> --etalonner --musique m.mp3 [--ecart 18] [--garder-sombre secondes] [--couper …] [--bruitages … --sons …]`.

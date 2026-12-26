@@ -2,7 +2,7 @@
 # (utile depuis une session Claude sans accès à `gh workflow run`).
 # etape=voix    : voix seule → branche voix/<histoire> (MP3 + rapport de contrôle)
 # etape=complet : voix + vidéo → branches voix/<histoire> et rendu/<histoire>
-histoire=maison-de-ta-mere
+histoire=soleil-bloque
 moteur=blender
 etape=complet
-# la maison de ta mère : 2e lancement (24/12), réplique 16 relue par Qwen
+# une dispute bloque le soleil : lancement du 26/12, planche des 47 plans validée par Pierre
