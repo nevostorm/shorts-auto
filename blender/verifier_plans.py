@@ -18,7 +18,9 @@ script = json.loads(Path(sys.argv[1]).read_text())
 script = script.get("script", script)
 plans, _ = timeline(script)
 erreurs, avis = [], []
-gestes = set(re.findall(r'anim == "([\w-]+)"', (ICI / "poses.py").read_text())) | set(re.findall(r'^    "([\w-]+)": \{', (ICI / "mixamo.py").read_text(), re.M))
+_poses = (ICI / "poses.py").read_text()
+gestes = {g for l in re.findall(r'anim in \(([^)]*)\)', _poses) for g in re.findall(r'"([\w-]+)"', l)}
+gestes |= set(re.findall(r'anim == "([\w-]+)"', _poses)) | set(re.findall(r'^    "([\w-]+)": \{', (ICI / "mixamo.py").read_text(), re.M))
 expressions = set(re.findall(r'^    "(\w+)": dict\(', (ICI / "visage.py").read_text(), re.M))
 sons = {p.stem for p in (RACINE / "public" / "sons").glob("*.wav")}
 lisse = lambda k: k * k * (3 - 2 * k)

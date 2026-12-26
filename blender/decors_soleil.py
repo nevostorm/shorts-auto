@@ -12,6 +12,7 @@ Réglages (`reglagesDecor`) ; * = valeur fixe, [départ, vitesse/s] ou {"de", "a
   craie   : True = ligne de craie + 11 bâtons (un par jour) ; False avant le plan 8
   foules  : [{"centre": [x, z], "n", "rayon", "vers": [x, z] (ce qu'ils regardent), "pyjama": bool, "anim", "expr" (ou liste), "lampe": bool}]
   draps   : True = couvertures accrochées aux fenêtres pour dormir (défaut)         lampe : [x, y, z, intensité, couleur] ou liste
+  sans_arbre : n° d'un arbre de la place à retirer (1 = devant le balcon du héros, gêne le plan 21)
 Cave : `porte` : * 0 (fermée, un trait de lumière) à 1 (ouverte)
 """
 import math
@@ -380,7 +381,7 @@ def _pyjama(i):
     return t
 
 
-def soleil(scene, collection, enface=False, haut=1, craie=True, foules=(), draps=True, lampe=None, texte=None, **_):
+def soleil(scene, collection, enface=False, haut=1, craie=True, foules=(), draps=True, lampe=None, sans_arbre=None, texte=None, **_):
     d = decors.Decor(scene, collection, False)
     d.duree, d.portee = 90, 9000
     geo.regler_brouillard(JOUR["brume"], 60, 900)
@@ -427,6 +428,8 @@ def soleil(scene, collection, enface=False, haut=1, craie=True, foules=(), draps
                     _drap(b, (s * f, 9.3, z - s * 2.7), c2, c, -s * math.pi / 2)
     _balcon(b, BALCON[0], BALCON[2])
     for i, (x, z) in enumerate(((-14.2, -6.3), (14.2, 6.6), (-14.2, 19), (14.4, -17.2))):
+        if i == sans_arbre:
+            continue
         if enface:
             _palmier(b, (x, 0, z), i)
         else:

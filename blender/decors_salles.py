@@ -25,7 +25,8 @@ def pupitre(d, p, seed, eleve):
             d.figurant(figurant(seed), (0, -0.9, 1.2), math.pi, "neutre" if random(f"ex{seed}") > 0.5 else "content")
 
 
-def classe(scene, collection, texte=None, **_):
+def classe(scene, collection, texte=None, eleves=True, batons=0, **_):
+    """`eleves` : False = classe vide ; `batons` : n bâtons à la craie au tableau, par paquets de cinq (retenue de Hugo)."""
     texte = texte or "Leçon du jour"
     d = Decor(scene, collection)
     b = d.b
@@ -35,6 +36,14 @@ def classe(scene, collection, texte=None, **_):
         b.bloc((9.4, 3.9, 0.2), c="#8a5a33", r=0.06)
         B.panneau(d, texte, (9, 3.5), b.m @ T(0, 0, 0.12), fond="#2f5b46", couleur="#f4f4ea", craie=True, epaisseur=0.04)
         b.bloc((9, 0.18, 0.4), (0, -2.0, 0.25), "#8a5a33", r=0.04)
+        blanc = geo.matiere("#ffffff", 1.0, 0.0, "#ffffff", 0.35)
+        for i in range(batons):
+            g, k = divmod(i, 5)
+            x = -4.0 + g * 2.55
+            if k == 4:
+                b.maille(geo.boite((2.3, 0.13, 0.03)), (x + 0.75, 0, 0.2), (0, 0, 0.42), mat=blanc, ombre=False)
+            else:
+                b.maille(geo.boite((0.13, 1.7, 0.03)), (x + k * 0.5, 0, 0.2), (0, 0, 0.08 * (random(f"bt{i}") - 0.5)), mat=blanc, ombre=False)
     B.horloge(b, (7.2, 6.6, -6.85))
     B.affiche(b, (-7.2, 5.6, -6.9), 1)
     B.affiche(b, (-9.9, 5.4, -2), 2, rot=(0, math.pi / 2, 0))
@@ -46,7 +55,7 @@ def classe(scene, collection, texte=None, **_):
     B.plante(b, (8.6, 0, -6))
     for i, x in enumerate((-6.5, -3.6, 3.6, 6.5)):
         for j, z in enumerate((-1.2, 2.6, 6.4)):
-            pupitre(d, (x, 0, z), i * 3 + j, random(f"el{i}{j}") > 0.35)
+            pupitre(d, (x, 0, z), i * 3 + j, eleves and random(f"el{i}{j}") > 0.35)
     for x in (-4, 0, 4):
         for z in (0, 7):
             B.plafonnier(b, (x, 8.4, z))

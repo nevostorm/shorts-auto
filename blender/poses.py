@@ -224,6 +224,17 @@ def _pose_brute(anim, f, g):
         # tient la main du voisin (D = côté x > 0) ; deux personnages à 3,9 l'un de l'autre
         a, r = (0.12, 0.215, 0.0), (0.05 + s(0.07, 0.03), 0.06)
         return p(brasD=a if anim[-1] == "D" else r, brasG=a if anim[-1] == "G" else r, tete=(0, 0.12 if anim[-1] == "D" else -0.12, 0))
+    if anim in ("marche-main-D", "marche-main-G"):
+        # marche en tenant la main du voisin : jambes de « marche », bras tenu fixe (les deux avancent du même pas)
+        ph = f * 0.2
+        c, d = math.sin(ph) * 0.42, anim[-1] == "D"
+        tenu, libre = (0.12, 0.215, 0.0), ((c if d else -c) * -0.6, 0.08, 0.05)
+        return p(brasD=tenu if d else libre, brasG=libre if d else tenu, jambeG=c, jambeD=-c, y=0.08 * math.cos(ph) ** 2,
+                 tete=(0.05, 0.1 if d else -0.1, 0))
+    if anim == "frissonne":
+        # debout, bras serrés contre soi, tremble de froid ou de peur (sans le corps plié de « tremble » Mixamo)
+        return p(brasG=(1.05 + s(1.5, 0.05), 0, 0.75), brasD=(1.05 + s(1.5, 0.05, 1), 0, 0.75), coudeG=0.5, coudeD=0.5, buste=(0.08, s(1.6, 0.015)),
+                 tete=(0.12, 0, s(1.4, 0.03)))
     if anim == "grignote":
         # main D devant la bouche, petits coups de dents
         return p(brasD=(0.62 + s(0.35, 0.05), 0.0, 0.98), coudeD=1.2, brasG=(0.1, 0.1), tete=(0.1 + s(0.35, 0.03), 0, 0))

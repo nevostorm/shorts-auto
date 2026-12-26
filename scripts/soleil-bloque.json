@@ -1,0 +1,3539 @@
+{
+ "titre": "Dans cette ville, le soleil ne se couche pas tant que deux personnes sont fâchées. Tu pardonnerais sans excuses, toi ? ☀️",
+ "sousTitres": "groupes",
+ "echantillons": 4,
+ "personnages": {
+  "heros": {
+   "peau": "#eab892",
+   "haut": "#348ed7",
+   "typeHaut": "sweat",
+   "bas": "#23283c",
+   "cheveux": "#5a3a22",
+   "coiffure": "boucles"
+  },
+  "sarah": {
+   "peau": "#f0c9a8",
+   "haut": "#9b59b6",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#a0442b",
+   "coiffure": "longue"
+  },
+  "hugo": {
+   "peau": "#f6d2b8",
+   "haut": "#e74c3c",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#e2c27a",
+   "coiffure": "boucles"
+  },
+  "boulangere": {
+   "peau": "#d9a27c",
+   "haut": "#fafafa",
+   "typeHaut": "chemise",
+   "bas": "#8a2d45",
+   "cheveux": "#7a4a26",
+   "coiffure": "chignon"
+  },
+  "maire": {
+   "peau": "#e8b996",
+   "haut": "#2c3e50",
+   "typeHaut": "costume",
+   "bas": "#2c3e50",
+   "cheveux": "#9a9a9a",
+   "coiffure": "courte",
+   "accessoires": [
+    "echarpe-maire",
+    "moustache"
+   ]
+  },
+  "kevin-bronze": {
+   "peau": "#f3d3b8",
+   "bronzage": "#c4512f",
+   "haut": "#2ecc71",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#3b2a1a",
+   "coiffure": "courte"
+  },
+  "kevin-nuit": {
+   "peau": "#f3d3b8",
+   "bronzage": "#c4512f",
+   "haut": "#58c98a",
+   "typeHaut": "pyjama",
+   "bas": "#58c98a",
+   "cheveux": "#3b2a1a",
+   "coiffure": "courte",
+   "accessoires": [
+    "bonnet-nuit-#2f8f5c"
+   ]
+  },
+  "voisin": {
+   "peau": "#e0aa84",
+   "haut": "#e08a3c",
+   "typeHaut": "chemise",
+   "bas": "#5a4a3c",
+   "cheveux": "#c9c4bc",
+   "coiffure": "courte",
+   "accessoires": [
+    "moustache"
+   ]
+  },
+  "voisine": {
+   "peau": "#c68a5e",
+   "haut": "#3f9a94",
+   "typeHaut": "chemise",
+   "bas": "#44506b",
+   "cheveux": "#2a1c14",
+   "coiffure": "chignon",
+   "accessoires": [
+    "lunettes"
+   ]
+  },
+  "monsieur": {
+   "peau": "#f0c9a8",
+   "haut": "#c8574a",
+   "typeHaut": "sweat",
+   "bas": "#3b4a6b",
+   "cheveux": "#d9d4cc",
+   "coiffure": "courte",
+   "accessoires": [
+    "lunettes"
+   ]
+  },
+  "loin0": {
+   "peau": "#8d5a3c",
+   "haut": "#e8a530",
+   "typeHaut": "sweat",
+   "bas": "#3b4a6b",
+   "cheveux": "#1a1a1a",
+   "coiffure": "boucles"
+  },
+  "loin1": {
+   "peau": "#f0c9a8",
+   "haut": "#3f9a94",
+   "typeHaut": "sweat",
+   "bas": "#5a4a3c",
+   "cheveux": "#c9a15a",
+   "coiffure": "longue"
+  },
+  "loin2": {
+   "peau": "#c68a5e",
+   "haut": "#d9574c",
+   "typeHaut": "sweat",
+   "bas": "#2c3e50",
+   "cheveux": "#2a1c14",
+   "coiffure": "courte"
+  },
+  "loin3": {
+   "peau": "#eab892",
+   "haut": "#7f6bc4",
+   "typeHaut": "sweat",
+   "bas": "#44506b",
+   "cheveux": "#d9d4cc",
+   "coiffure": "chignon"
+  },
+  "loin4": {
+   "peau": "#e0aa84",
+   "haut": "#4f9a5a",
+   "typeHaut": "sweat",
+   "bas": "#3b2f2a",
+   "cheveux": "#4a2f1d",
+   "coiffure": "courte"
+  },
+  "jumeau-a": {
+   "peau": "#f0c9a8",
+   "typeHaut": "pyjama",
+   "cheveux": "#d98a3a",
+   "coiffure": "boucles",
+   "taille": 0.86,
+   "haut": "#7fa8e0",
+   "bas": "#7fa8e0"
+  },
+  "jumeau-b": {
+   "peau": "#f0c9a8",
+   "typeHaut": "pyjama",
+   "cheveux": "#d98a3a",
+   "coiffure": "boucles",
+   "taille": 0.86,
+   "haut": "#f0cf78",
+   "bas": "#f0cf78"
+  },
+  "dame": {
+   "peau": "#8d5a3c",
+   "haut": "#e7b23c",
+   "typeHaut": "chemise",
+   "bas": "#3b4a6b",
+   "cheveux": "#1a1a1a",
+   "coiffure": "longue"
+  },
+  "facteur": {
+   "peau": "#eab892",
+   "haut": "#4f8fc4",
+   "typeHaut": "chemise",
+   "bas": "#2c3e50",
+   "cheveux": "#5a3a22",
+   "coiffure": "courte",
+   "accessoires": [
+    "moustache"
+   ]
+  }
+ },
+ "plans": [
+  {
+   "texte": "Dans cette ville, une dispute bloque le soleil.",
+   "decor": "soleil",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      4.0,
+      14.5,
+      11.5
+     ],
+     [
+      3.8,
+      14.41,
+      10.68
+     ]
+    ],
+    "vers": [
+     [
+      -2.8,
+      11.4,
+      -16
+     ],
+     [
+      -2.8,
+      11.4,
+      -16
+     ]
+    ],
+    "fov": 64
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -3.6,
+      0,
+      -6.5
+     ],
+     "rotationY": 292,
+     "anim": "bras-croises",
+     "expression": "furieux"
+    },
+    {
+     "id": "sarah",
+     "position": [
+      1.6,
+      0,
+      -7.8
+     ],
+     "rotationY": 58,
+     "anim": "bras-croises",
+     "expression": "furieux"
+    }
+   ],
+   "reglagesDecor": {
+    "craie": false
+   },
+   "flash": false
+  },
+  {
+   "texte": "Tant que deux personnes sont fâchées, il ne se couche pas.",
+   "decor": "soleil",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      2.7,
+      3.0,
+      8.4
+     ],
+     [
+      2.4,
+      3.0,
+      7.0
+     ]
+    ],
+    "vers": [
+     [
+      -0.95,
+      5.0,
+      -7.2
+     ],
+     [
+      -0.95,
+      5.0,
+      -7.2
+     ]
+    ],
+    "fov": 56
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -3.5,
+      0,
+      -6.4
+     ],
+     "rotationY": 292,
+     "anim": "bras-croises",
+     "expression": "furieux"
+    },
+    {
+     "id": "sarah",
+     "position": [
+      1.6,
+      0,
+      -7.8
+     ],
+     "rotationY": 58,
+     "anim": "bras-croises",
+     "expression": "furieux"
+    }
+   ],
+   "reglagesDecor": {
+    "craie": false
+   },
+   "flash": false
+  },
+  {
+   "texte": "D'habitude, on fait la paix avant le dîner.",
+   "decor": "soleil",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -10.5,
+      6.2,
+      -16.5
+     ],
+     [
+      -10.46,
+      6.04,
+      -15.68
+     ]
+    ],
+    "vers": [
+     [
+      -9.6,
+      3.0,
+      0
+     ],
+     [
+      -9.6,
+      3.0,
+      0
+     ]
+    ],
+    "fov": 52
+   },
+   "personnages": [
+    {
+     "id": "voisin",
+     "position": [
+      -12.4,
+      0,
+      -3.4
+     ],
+     "rotationY": 80,
+     "anim": "tend",
+     "expression": "gene"
+    },
+    {
+     "id": "voisine",
+     "position": [
+      -6.8,
+      0,
+      -3.4
+     ],
+     "rotationY": 280,
+     "anim": "tend",
+     "expression": "degout"
+    }
+   ],
+   "reglagesDecor": {
+    "craie": false,
+    "draps": false
+   },
+   "flash": false,
+   "objets": [
+    {
+     "type": "haie",
+     "position": [
+      -9.6,
+      0,
+      -2.6
+     ]
+    }
+   ]
+  },
+  {
+   "texte": "Mais là, il fait jour depuis onze jours.",
+   "decor": "soleil",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -1.7,
+      2.3,
+      -3.7
+     ],
+     [
+      -2.2,
+      2.65,
+      -5.7
+     ]
+    ],
+    "vers": [
+     [
+      -5.0,
+      5.35,
+      -17
+     ],
+     [
+      -5.0,
+      5.35,
+      -17
+     ]
+    ],
+    "fov": 46
+   },
+   "personnages": [],
+   "reglagesDecor": {
+    "craie": false
+   },
+   "flash": false,
+   "texteEcran": "JOUR 11",
+   "sons": [
+    {
+     "son": "tictac-lent",
+     "a": 0,
+     "volume": 0.5
+    }
+   ],
+   "pauseApres": 0.2
+  },
+  {
+   "texte": "Kevin a bronzé en dormant. D'un seul côté.",
+   "decor": "soleil",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      1.2,
+      5.4,
+      -14.6
+     ],
+     [
+      1.2,
+      5.2,
+      -13.6
+     ]
+    ],
+    "vers": [
+     [
+      1.0,
+      3.0,
+      2
+     ],
+     [
+      1.0,
+      3.0,
+      2
+     ]
+    ],
+    "fov": 50
+   },
+   "personnages": [
+    {
+     "id": "kevin-bronze",
+     "position": [
+      -0.2,
+      0,
+      0.2
+     ],
+     "rotationY": 176,
+     "anim": "idle",
+     "expression": "neutre",
+     "reaction": {
+      "a": 0.55,
+      "expression": "gene",
+      "anim": "haussement"
+     }
+    }
+   ],
+   "reglagesDecor": {
+    "craie": false
+   },
+   "flash": false,
+   "objets": [
+    {
+     "type": "transat",
+     "position": [
+      3.7,
+      0,
+      5.6
+     ],
+     "rotationY": 200
+    }
+   ]
+  },
+  {
+   "texte": "Hugo est en retenue jusqu'à ce soir. Depuis onze jours.",
+   "decor": "classe",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0.2,
+      6.4,
+      12.6
+     ],
+     [
+      0.2,
+      6.1,
+      11.2
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      3.9,
+      -6
+     ],
+     [
+      0,
+      3.9,
+      -6
+     ]
+    ],
+    "fov": 52
+   },
+   "personnages": [
+    {
+     "id": "hugo",
+     "position": [
+      2.9,
+      0,
+      -4.6
+     ],
+     "rotationY": 350,
+     "anim": "idle",
+     "expression": "triste",
+     "tient": "baton-craie",
+     "reaction": {
+      "a": 0.6,
+      "expression": "endormi"
+     }
+    }
+   ],
+   "reglagesDecor": {
+    "eleves": false,
+    "batons": 11
+   },
+   "flash": false,
+   "texteDecor": " ",
+   "sons": [
+    {
+     "son": "craie",
+     "a": 0.1,
+     "volume": 0.4
+    }
+   ]
+  },
+  {
+   "texte": "Et plus on est fatigués, plus on se dispute.",
+   "decor": "soleil",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0.4,
+      6.0,
+      -17.0
+     ],
+     [
+      0.3,
+      5.7,
+      -15.6
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      3.2,
+      1
+     ],
+     [
+      0,
+      3.2,
+      1
+     ]
+    ],
+    "fov": 50
+   },
+   "personnages": [
+    {
+     "id": "dame",
+     "position": [
+      2.7,
+      0,
+      -0.4
+     ],
+     "rotationY": 262,
+     "anim": "pointe",
+     "expression": "furieux"
+    },
+    {
+     "id": "facteur",
+     "position": [
+      -2.7,
+      0,
+      -0.4
+     ],
+     "rotationY": 98,
+     "anim": "pointe",
+     "expression": "furieux"
+    }
+   ],
+   "reglagesDecor": {
+    "craie": false,
+    "foules": [
+     {
+      "centre": [
+       5,
+       9
+      ],
+      "n": 4,
+      "rayon": 3.0,
+      "vers": [
+       -6,
+       9
+      ],
+      "expr": "colere",
+      "anim": "bras-croises"
+     },
+     {
+      "centre": [
+       -5,
+       9
+      ],
+      "n": 4,
+      "rayon": 3.0,
+      "vers": [
+       6,
+       9
+      ],
+      "expr": "colere",
+      "anim": "bras-croises"
+     }
+    ]
+   },
+   "flash": false,
+   "sons": [
+    {
+     "son": "grogne",
+     "a": 0.2,
+     "volume": 0.4
+    }
+   ]
+  },
+  {
+   "texte": "Alors le maire a tracé une ligne au bord d'une ombre.",
+   "decor": "soleil",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      6.0,
+      9.0,
+      18.0
+     ],
+     [
+      5.64,
+      8.61,
+      17.18
+     ]
+    ],
+    "vers": [
+     [
+      -1.2,
+      1.2,
+      1.5
+     ],
+     [
+      -1.2,
+      1.2,
+      1.5
+     ]
+    ],
+    "fov": 56
+   },
+   "personnages": [
+    {
+     "id": "maire",
+     "position": [
+      4.6,
+      0,
+      7.4
+     ],
+     "rotationY": 262,
+     "anim": "craie",
+     "expression": "determine",
+     "tient": "baton-craie"
+    }
+   ],
+   "reglagesDecor": {},
+   "flash": false,
+   "sons": [
+    {
+     "son": "craie",
+     "a": 0.1,
+     "volume": 0.6
+    },
+    {
+     "son": "craie",
+     "a": 0.5,
+     "volume": 0.6
+    }
+   ]
+  },
+  {
+   "texte": "Si l'ombre bouge, on est sauvés !",
+   "decor": "soleil",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      2.6,
+      5.4,
+      -3.6
+     ],
+     [
+      2.5,
+      5.0,
+      -2.6
+     ]
+    ],
+    "vers": [
+     [
+      2.4,
+      3.0,
+      7
+     ],
+     [
+      2.4,
+      3.0,
+      7
+     ]
+    ],
+    "fov": 52
+   },
+   "personnages": [
+    {
+     "id": "maire",
+     "position": [
+      3.4,
+      0,
+      7.2
+     ],
+     "rotationY": 196,
+     "anim": "bras-leves",
+     "expression": "content"
+    }
+   ],
+   "reglagesDecor": {
+    "foules": [
+     {
+      "centre": [
+       -4.6,
+       13
+      ],
+      "n": 5,
+      "rayon": 3.0,
+      "vers": [
+       1,
+       7
+      ]
+     },
+     {
+      "centre": [
+       6.6,
+       14.5
+      ],
+      "n": 4,
+      "rayon": 2.6,
+      "vers": [
+       1,
+       7
+      ]
+     }
+    ]
+   },
+   "flash": false,
+   "parlant": "maire",
+   "emotion": 0.6
+  },
+  {
+   "texte": "Et il a réconcilié tout le monde. De force.",
+   "decor": "soleil",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0.9,
+      5.8,
+      -17.6
+     ],
+     [
+      0.8,
+      5.5,
+      -16.6
+     ]
+    ],
+    "vers": [
+     [
+      0.8,
+      3.0,
+      0
+     ],
+     [
+      0.8,
+      3.0,
+      0
+     ]
+    ],
+    "fov": 52
+   },
+   "personnages": [
+    {
+     "id": "maire",
+     "position": [
+      5.8,
+      0,
+      0
+     ],
+     "rotationY": 270,
+     "anim": "pousse",
+     "expression": "determine",
+     "rotationFixe": true,
+     "deplacement": {
+      "vers": [
+       3.5,
+       0,
+       0
+      ],
+      "debut": 0,
+      "fin": 0.75,
+      "anim": "pousse"
+     }
+    },
+    {
+     "id": "dame",
+     "position": [
+      3.1,
+      0,
+      0
+     ],
+     "rotationY": 270,
+     "anim": "bras-croises",
+     "expression": "colere",
+     "rotationFixe": true,
+     "deplacement": {
+      "vers": [
+       0.8,
+       0,
+       0
+      ],
+      "debut": 0,
+      "fin": 0.75,
+      "anim": "bras-croises"
+     }
+    },
+    {
+     "id": "facteur",
+     "position": [
+      -2.4,
+      0,
+      0
+     ],
+     "rotationY": 90,
+     "anim": "bras-croises",
+     "expression": "colere",
+     "reaction": {
+      "a": 0.7,
+      "expression": "gene"
+     }
+    }
+   ],
+   "reglagesDecor": {},
+   "flash": false,
+   "sons": [
+    {
+     "son": "pierre",
+     "a": 0.05,
+     "volume": 0.4
+    }
+   ]
+  },
+  {
+   "texte": "Les voisins. Les jumeaux. Même un monsieur et son chat.",
+   "decor": "soleil",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0.2,
+      4.8,
+      0.8
+     ],
+     [
+      0.2,
+      6.8,
+      -17.2
+     ]
+    ],
+    "vers": [
+     [
+      0.1,
+      3.4,
+      10
+     ],
+     [
+      0.1,
+      2.9,
+      0
+     ]
+    ],
+    "fov": 52
+   },
+   "personnages": [
+    {
+     "id": "voisin",
+     "position": [
+      1.75,
+      0,
+      9.5
+     ],
+     "rotationY": 262,
+     "anim": "tend",
+     "expression": "gene"
+    },
+    {
+     "id": "voisine",
+     "position": [
+      -1.75,
+      0,
+      9.5
+     ],
+     "rotationY": 98,
+     "anim": "tend",
+     "expression": "gene"
+    },
+    {
+     "id": "jumeau-a",
+     "position": [
+      2.5,
+      0,
+      3.2
+     ],
+     "rotationY": 215,
+     "anim": "bras-croises",
+     "expression": "colere"
+    },
+    {
+     "id": "jumeau-b",
+     "position": [
+      -2.5,
+      0,
+      3.2
+     ],
+     "rotationY": 145,
+     "anim": "bras-croises",
+     "expression": "colere"
+    },
+    {
+     "id": "monsieur",
+     "position": [
+      2.9,
+      0,
+      -2.4
+     ],
+     "rotationY": 215,
+     "anim": "bras-croises",
+     "expression": "colere"
+    },
+    {
+     "id": "maire",
+     "position": [
+      0,
+      0,
+      13.5
+     ],
+     "rotationY": 180,
+     "anim": "applaudit",
+     "expression": "content"
+    }
+   ],
+   "reglagesDecor": {},
+   "flash": false,
+   "objets": [
+    {
+     "type": "chat",
+     "position": [
+      -2.7,
+      0,
+      -2.4
+     ],
+     "rotationY": 150,
+     "taille": 1.4
+    }
+   ]
+  },
+  {
+   "texte": "Deux cents disputes réglées. L'ombre n'a pas bougé.",
+   "decor": "soleil",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      4.2,
+      6.6,
+      17.6
+     ],
+     [
+      3.6,
+      5.6,
+      16.2
+     ]
+    ],
+    "vers": [
+     [
+      -0.1,
+      1.5,
+      5.4
+     ],
+     [
+      -0.1,
+      1.5,
+      5.4
+     ]
+    ],
+    "fov": 52
+   },
+   "personnages": [
+    {
+     "id": "maire",
+     "position": [
+      -2.5,
+      0,
+      4.6
+     ],
+     "rotationY": 62,
+     "anim": "regarde-bas",
+     "expression": "triste"
+    }
+   ],
+   "reglagesDecor": {},
+   "flash": false,
+   "sons": [
+    {
+     "son": "faux",
+     "a": 0.75,
+     "volume": 0.35
+    }
+   ],
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Le maire grignotait des biscottes. Il disait que c'était un régime.",
+   "decor": "soleil",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -4.2,
+      5.0,
+      -1.4
+     ],
+     [
+      -4.02,
+      4.93,
+      -0.9
+     ]
+    ],
+    "vers": [
+     [
+      -0.6,
+      3.7,
+      8.5
+     ],
+     [
+      -0.6,
+      3.7,
+      8.5
+     ]
+    ],
+    "fov": 50
+   },
+   "personnages": [
+    {
+     "id": "maire",
+     "position": [
+      -1.6,
+      0,
+      7.6
+     ],
+     "rotationY": 196,
+     "anim": "grignote",
+     "expression": "gene",
+     "tient": "biscotte"
+    },
+    {
+     "id": "boulangere",
+     "position": [
+      5.6,
+      0,
+      13.5
+     ],
+     "rotationY": 100,
+     "anim": "marche",
+     "expression": "colere",
+     "tient": "baguette",
+     "deplacement": {
+      "vers": [
+       -6.6,
+       0,
+       13.5
+      ],
+      "debut": 0,
+      "fin": 1,
+      "anim": "marche"
+     }
+    }
+   ],
+   "reglagesDecor": {},
+   "flash": false
+  },
+  {
+   "texte": "Sur sa liste, il restait deux noms. Sarah. Et moi.",
+   "decor": "soleil",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0.2,
+      5.6,
+      -9.6
+     ],
+     [
+      0.1,
+      5.4,
+      -8.4
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      3.8,
+      3
+     ],
+     [
+      0,
+      3.8,
+      3
+     ]
+    ],
+    "fov": 50
+   },
+   "personnages": [
+    {
+     "id": "maire",
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotationY": 182,
+     "anim": "lit",
+     "expression": "confus",
+     "tient": "liste"
+    },
+    {
+     "id": "sarah",
+     "position": [
+      3.4,
+      0,
+      11.0
+     ],
+     "rotationY": 120,
+     "anim": "bras-croises",
+     "expression": "furieux"
+    },
+    {
+     "id": "heros",
+     "position": [
+      -3.4,
+      0,
+      11.0
+     ],
+     "rotationY": 240,
+     "anim": "bras-croises",
+     "expression": "furieux"
+    }
+   ],
+   "reglagesDecor": {},
+   "flash": false,
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Sarah, c'était ma meilleure amie.",
+   "decor": "soleil",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0.3,
+      5.4,
+      -15.6
+     ],
+     [
+      0.2,
+      5.1,
+      -14.4
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      3.4,
+      0
+     ],
+     [
+      0,
+      3.4,
+      0
+     ]
+    ],
+    "fov": 48
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      1.9,
+      0,
+      0
+     ],
+     "rotationY": 205,
+     "anim": "idle",
+     "expression": "rire"
+    },
+    {
+     "id": "sarah",
+     "position": [
+      -1.9,
+      0,
+      0
+     ],
+     "rotationY": 155,
+     "anim": "idle",
+     "expression": "content"
+    }
+   ],
+   "reglagesDecor": {
+    "craie": false,
+    "draps": false
+   },
+   "flash": true
+  },
+  {
+   "texte": "Il y a onze jours, à la boulangerie, je lui ai confié un secret.",
+   "decor": "boulangerie",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0.2,
+      5.9,
+      18.4
+     ],
+     [
+      0.1,
+      5.6,
+      17.0
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      3.6,
+      0
+     ],
+     [
+      0,
+      3.6,
+      0
+     ]
+    ],
+    "fov": 50
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -2.6,
+      0,
+      2.4
+     ],
+     "rotationY": 66,
+     "anim": "idle",
+     "expression": "gene"
+    },
+    {
+     "id": "sarah",
+     "position": [
+      2.6,
+      0,
+      2.4
+     ],
+     "rotationY": 294,
+     "anim": "idle",
+     "expression": "neutre"
+    },
+    {
+     "id": "boulangere",
+     "position": [
+      -0.5,
+      0,
+      -5.0
+     ],
+     "rotationY": 180,
+     "anim": "idle",
+     "expression": "neutre"
+    }
+   ],
+   "reglagesDecor": {},
+   "flash": false
+  },
+  {
+   "texte": "J'ai peur du noir.",
+   "decor": "boulangerie",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0.8,
+      5.1,
+      10.6
+     ],
+     [
+      0.6,
+      5.0,
+      9.8
+     ]
+    ],
+    "vers": [
+     [
+      -1.45,
+      4.1,
+      2
+     ],
+     [
+      -1.45,
+      4.1,
+      2
+     ]
+    ],
+    "fov": 46
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -2.6,
+      0,
+      2.4
+     ],
+     "rotationY": 40,
+     "anim": "idle",
+     "expression": "gene"
+    },
+    {
+     "id": "boulangere",
+     "position": [
+      -0.5,
+      0,
+      -5.0
+     ],
+     "rotationY": 180,
+     "anim": "idle",
+     "expression": "neutre"
+    }
+   ],
+   "reglagesDecor": {},
+   "flash": false,
+   "pauseApres": 0.4
+  },
+  {
+   "texte": "Une heure après, toute la ville le savait.",
+   "decor": "soleil",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0.4,
+      8.6,
+      -14.4
+     ],
+     [
+      0.3,
+      7.6,
+      -12.8
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      3.0,
+      1
+     ],
+     [
+      0,
+      3.0,
+      1
+     ]
+    ],
+    "fov": 54
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      -2.4
+     ],
+     "rotationY": 180,
+     "anim": "idle",
+     "expression": "triste"
+    }
+   ],
+   "reglagesDecor": {
+    "craie": false,
+    "draps": false,
+    "foules": [
+     {
+      "centre": [
+       0,
+       5.4
+      ],
+      "n": 11,
+      "rayon": 6.0,
+      "vers": [
+       0,
+       -2.4
+      ],
+      "expr": [
+       "rire",
+       "rire",
+       "content"
+      ],
+      "pyjama": false,
+      "anim": "moque",
+      "aplat": 0.6
+     }
+    ]
+   },
+   "flash": true
+  },
+  {
+   "texte": "Ce n'est pas moi !",
+   "decor": "soleil",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      3.2,
+      5.4,
+      -8.8
+     ],
+     [
+      2.7,
+      5.2,
+      -8.0
+     ]
+    ],
+    "vers": [
+     [
+      -0.9,
+      3.9,
+      0
+     ],
+     [
+      -0.9,
+      3.9,
+      0
+     ]
+    ],
+    "fov": 44
+   },
+   "personnages": [
+    {
+     "id": "sarah",
+     "position": [
+      -1.3,
+      0,
+      0
+     ],
+     "rotationY": 150,
+     "anim": "idle",
+     "expression": "triste"
+    },
+    {
+     "id": "heros",
+     "position": [
+      3.0,
+      0,
+      -3.2
+     ],
+     "rotationY": 318,
+     "anim": "idle",
+     "expression": "colere"
+    }
+   ],
+   "reglagesDecor": {
+    "craie": false,
+    "draps": false
+   },
+   "flash": false,
+   "parlant": "sarah",
+   "emotion": 0.6
+  },
+  {
+   "texte": "Je ne l'ai pas crue. Elle était la seule à savoir.",
+   "decor": "soleil",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0,
+      5.5,
+      -15.0
+     ],
+     [
+      0,
+      5.3,
+      -13.8
+     ]
+    ],
+    "vers": [
+     [
+      -0.2,
+      3.5,
+      0
+     ],
+     [
+      -0.2,
+      3.5,
+      0
+     ]
+    ],
+    "fov": 48
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      1.6,
+      0,
+      -3.2
+     ],
+     "rotationY": 192,
+     "anim": "bras-croises",
+     "expression": "colere"
+    },
+    {
+     "id": "sarah",
+     "position": [
+      -2.4,
+      0,
+      4.4
+     ],
+     "rotationY": 165,
+     "anim": "idle",
+     "expression": "triste"
+    }
+   ],
+   "reglagesDecor": {
+    "craie": false,
+    "draps": false
+   },
+   "flash": false
+  },
+  {
+   "texte": "Ce matin, toute la ville est venue sous ma fenêtre. En pyjama.",
+   "decor": "soleil",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      17.0,
+      14.4,
+      11.4
+     ],
+     [
+      16.6,
+      14.0,
+      10.6
+     ]
+    ],
+    "vers": [
+     [
+      10.6,
+      5.6,
+      -3
+     ],
+     [
+      10.6,
+      5.6,
+      -3
+     ]
+    ],
+    "fov": 62
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      14.7,
+      6.4,
+      0.4
+     ],
+     "rotationY": 250,
+     "anim": "idle",
+     "expression": "gene"
+    },
+    {
+     "id": "maire",
+     "position": [
+      9.2,
+      0,
+      -2.2
+     ],
+     "rotationY": 72,
+     "anim": "tend",
+     "expression": "triste"
+    }
+   ],
+   "reglagesDecor": {
+    "foules": [
+     {
+      "centre": [
+       4.2,
+       -5.6
+      ],
+      "n": 13,
+      "rayon": 5.2,
+      "vers": [
+       15.0,
+       0.0
+      ],
+      "expr": [
+       "endormi",
+       "triste",
+       "colere",
+       "gene"
+      ]
+     }
+    ],
+    "sans_arbre": 1
+   },
+   "flash": true
+  },
+  {
+   "texte": "Il le fait exprès ! Il a peur de la nuit !",
+   "decor": "soleil",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      13.6,
+      6.0,
+      -6.2
+     ],
+     [
+      13.0,
+      5.8,
+      -5.4
+     ]
+    ],
+    "vers": [
+     [
+      7.4,
+      3.9,
+      1.0
+     ],
+     [
+      7.4,
+      3.9,
+      1.0
+     ]
+    ],
+    "fov": 46
+   },
+   "personnages": [
+    {
+     "id": "kevin-nuit",
+     "position": [
+      8.0,
+      0,
+      0.4
+     ],
+     "rotationY": 128,
+     "anim": "pointe",
+     "expression": "colere",
+     "parle": true
+    }
+   ],
+   "reglagesDecor": {
+    "foules": [
+     {
+      "centre": [
+       2.6,
+       6.0
+      ],
+      "n": 7,
+      "rayon": 4.0,
+      "vers": [
+       15.0,
+       0.0
+      ],
+      "expr": [
+       "colere",
+       "endormi",
+       "triste"
+      ]
+     }
+    ]
+   },
+   "flash": false,
+   "parlant": "kevin",
+   "emotion": 0.6
+  },
+  {
+   "texte": "Pardonne-lui, qu'on dorme !",
+   "decor": "soleil",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      14.0,
+      6.6,
+      -5.0
+     ],
+     [
+      13.4,
+      6.3,
+      -4.4
+     ]
+    ],
+    "vers": [
+     [
+      8.6,
+      3.7,
+      0.6
+     ],
+     [
+      8.6,
+      3.7,
+      0.6
+     ]
+    ],
+    "fov": 46
+   },
+   "personnages": [
+    {
+     "id": "maire",
+     "position": [
+      9.0,
+      0,
+      0.2
+     ],
+     "rotationY": 132,
+     "anim": "tend",
+     "expression": "triste"
+    }
+   ],
+   "reglagesDecor": {
+    "foules": [
+     {
+      "centre": [
+       3.0,
+       6.0
+      ],
+      "n": 7,
+      "rayon": 4.2,
+      "vers": [
+       15.0,
+       0.0
+      ],
+      "expr": [
+       "endormi",
+       "triste",
+       "gene"
+      ]
+     }
+    ]
+   },
+   "flash": false,
+   "parlant": "maire",
+   "emotion": 0.6
+  },
+  {
+   "texte": "Mais elle ne s'était même pas excusée.",
+   "decor": "soleil",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      7.4,
+      8.6,
+      -6.6
+     ],
+     [
+      8.2,
+      8.8,
+      -5.8
+     ]
+    ],
+    "vers": [
+     [
+      15.0,
+      10.0,
+      0
+     ],
+     [
+      15.0,
+      10.0,
+      0
+     ]
+    ],
+    "fov": 44
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      14.7,
+      6.4,
+      0
+     ],
+     "rotationY": 232,
+     "anim": "bras-croises",
+     "expression": "colere"
+    }
+   ],
+   "reglagesDecor": {},
+   "flash": false
+  },
+  {
+   "texte": "Tu pardonnerais, toi ?",
+   "decor": "soleil",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      4.0,
+      4.9,
+      -13.4
+     ],
+     [
+      4.0,
+      4.8,
+      -12.2
+     ]
+    ],
+    "vers": [
+     [
+      4.0,
+      4.1,
+      -6
+     ],
+     [
+      4.0,
+      4.1,
+      -6
+     ]
+    ],
+    "fov": 40
+   },
+   "personnages": [
+    {
+     "id": "sarah",
+     "position": [
+      4.0,
+      0,
+      -6.0
+     ],
+     "rotationY": 180,
+     "anim": "idle",
+     "expression": "triste"
+    }
+   ],
+   "reglagesDecor": {
+    "foules": [
+     {
+      "centre": [
+       4,
+       7
+      ],
+      "n": 7,
+      "rayon": 4.6,
+      "vers": [
+       4,
+       -6
+      ],
+      "expr": [
+       "triste",
+       "gene",
+       "endormi"
+      ]
+     }
+    ]
+   },
+   "flash": false,
+   "pauseApres": 1.0
+  },
+  {
+   "texte": "Moi, j'ai triché.",
+   "decor": "soleil",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -0.6,
+      5.0,
+      -7.4
+     ],
+     [
+      -0.3,
+      4.9,
+      -6.6
+     ]
+    ],
+    "vers": [
+     [
+      2.2,
+      4.1,
+      0
+     ],
+     [
+      2.2,
+      4.1,
+      0
+     ]
+    ],
+    "fov": 40
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      2.4,
+      0,
+      0
+     ],
+     "rotationY": 205,
+     "anim": "idle",
+     "expression": "malicieux"
+    }
+   ],
+   "reglagesDecor": {
+    "foules": [
+     {
+      "centre": [
+       6.4,
+       9.6
+      ],
+      "n": 5,
+      "rayon": 3.2,
+      "vers": [
+       0.6,
+       0
+      ],
+      "expr": [
+       "triste",
+       "gene",
+       "endormi"
+      ]
+     },
+     {
+      "centre": [
+       -6.0,
+       9.6
+      ],
+      "n": 5,
+      "rayon": 3.2,
+      "vers": [
+       0.6,
+       0
+      ],
+      "expr": [
+       "triste",
+       "gene",
+       "endormi"
+      ]
+     }
+    ]
+   },
+   "flash": false
+  },
+  {
+   "texte": "C'est bon, je te pardonne.",
+   "decor": "soleil",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0.2,
+      5.6,
+      -16.4
+     ],
+     [
+      0.1,
+      5.4,
+      -15.2
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      3.4,
+      0
+     ],
+     [
+      0,
+      3.4,
+      0
+     ]
+    ],
+    "fov": 50
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      2.4,
+      0,
+      0
+     ],
+     "rotationY": 240,
+     "anim": "tend",
+     "expression": "content"
+    },
+    {
+     "id": "sarah",
+     "position": [
+      -2.4,
+      0,
+      0
+     ],
+     "rotationY": 120,
+     "anim": "bras-croises",
+     "expression": "confus"
+    }
+   ],
+   "reglagesDecor": {
+    "foules": [
+     {
+      "centre": [
+       6.4,
+       9.6
+      ],
+      "n": 5,
+      "rayon": 3.2,
+      "vers": [
+       0.6,
+       0
+      ],
+      "expr": [
+       "triste",
+       "gene",
+       "endormi"
+      ]
+     },
+     {
+      "centre": [
+       -6.0,
+       9.6
+      ],
+      "n": 5,
+      "rayon": 3.2,
+      "vers": [
+       0.6,
+       0
+      ],
+      "expr": [
+       "triste",
+       "gene",
+       "endormi"
+      ]
+     }
+    ]
+   },
+   "flash": false,
+   "parlant": "heros"
+  },
+  {
+   "texte": "Tout le monde a regardé l'ombre.",
+   "decor": "soleil",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      1.6,
+      19.5,
+      18.5
+     ],
+     [
+      1.54,
+      18.52,
+      17.7
+     ]
+    ],
+    "vers": [
+     [
+      0.4,
+      0.0,
+      2.6
+     ],
+     [
+      0.4,
+      0.0,
+      2.6
+     ]
+    ],
+    "fov": 60
+   },
+   "personnages": [
+    {
+     "id": "maire",
+     "position": [
+      -3.4,
+      0,
+      8.2
+     ],
+     "rotationY": 85,
+     "anim": "regarde-bas",
+     "expression": "peur"
+    }
+   ],
+   "reglagesDecor": {
+    "foules": [
+     {
+      "centre": [
+       7.6,
+       4.0
+      ],
+      "n": 7,
+      "rayon": 3.4,
+      "vers": [
+       1,
+       6
+      ]
+     },
+     {
+      "centre": [
+       -6.6,
+       1.6
+      ],
+      "n": 6,
+      "rayon": 3.2,
+      "vers": [
+       1,
+       6
+      ]
+     }
+    ]
+   },
+   "flash": false,
+   "pauseApres": 0.9
+  },
+  {
+   "texte": "Rien. On ne ment pas au soleil.",
+   "decor": "soleil",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      1.4,
+      3.6,
+      2.6
+     ],
+     [
+      1.0,
+      3.6,
+      1.2
+     ]
+    ],
+    "vers": [
+     [
+      -2.2,
+      5.6,
+      -13
+     ],
+     [
+      -2.2,
+      5.6,
+      -13
+     ]
+    ],
+    "fov": 56
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -0.9,
+      0,
+      -8.0
+     ],
+     "rotationY": 192,
+     "anim": "idle",
+     "expression": "gene"
+    }
+   ],
+   "reglagesDecor": {},
+   "flash": false,
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Alors le maire nous a enfermés dans sa cave. Le seul endroit noir de la ville.",
+   "decor": "cave",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -0.4,
+      5.6,
+      13.4
+     ],
+     [
+      -0.3,
+      5.4,
+      12.2
+     ]
+    ],
+    "vers": [
+     [
+      0.5,
+      3.8,
+      -3
+     ],
+     [
+      0.5,
+      3.8,
+      -3
+     ]
+    ],
+    "fov": 56
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -2.6,
+      0,
+      -0.6
+     ],
+     "rotationY": 128,
+     "anim": "idle",
+     "expression": "peur"
+    },
+    {
+     "id": "sarah",
+     "position": [
+      2.0,
+      0,
+      0.2
+     ],
+     "rotationY": 165,
+     "anim": "idle",
+     "expression": "gene"
+    }
+   ],
+   "reglagesDecor": {
+    "porte": {
+     "de": 1,
+     "a": 0,
+     "u": [
+      0.15,
+      0.5
+     ],
+     "mode": "chute"
+    }
+   },
+   "flash": false,
+   "sons": [
+    {
+     "son": "grince",
+     "a": 0.12,
+     "volume": 0.4
+    },
+    {
+     "son": "porte-ferme",
+     "a": 0.48,
+     "volume": 0.9
+    },
+    {
+     "son": "loquet",
+     "a": 0.56,
+     "volume": 0.6
+    }
+   ]
+  },
+  {
+   "texte": "Je tremblais. Et une main a pris la mienne.",
+   "decor": "cave",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0.2,
+      5.0,
+      9.6
+     ],
+     [
+      0.19,
+      4.92,
+      8.99
+     ]
+    ],
+    "vers": [
+     [
+      0.0,
+      3.5,
+      -2.5
+     ],
+     [
+      0.0,
+      3.5,
+      -2.5
+     ]
+    ],
+    "fov": 58
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -2.2,
+      0,
+      -1.2
+     ],
+     "rotationY": 5,
+     "anim": "frissonne",
+     "expression": "gene",
+     "reaction": {
+      "a": 0.55,
+      "anim": "donne-main-D",
+      "expression": "surpris"
+     }
+    },
+    {
+     "id": "sarah",
+     "position": [
+      2.0,
+      0,
+      -1.2
+     ],
+     "rotationY": -5,
+     "anim": "idle",
+     "expression": "neutre",
+     "reaction": {
+      "a": 0.5,
+      "anim": "donne-main-G"
+     }
+    }
+   ],
+   "reglagesDecor": {},
+   "flash": false,
+   "pauseApres": 0.4
+  },
+  {
+   "texte": "Moi aussi, j'ai peur du noir.",
+   "decor": "cave",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0.0,
+      5.0,
+      7.0
+     ],
+     [
+      0.3,
+      4.9,
+      6.2
+     ]
+    ],
+    "vers": [
+     [
+      1.6,
+      3.9,
+      -1.2
+     ],
+     [
+      1.6,
+      3.9,
+      -1.2
+     ]
+    ],
+    "fov": 48
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -2.2,
+      0,
+      -1.2
+     ],
+     "rotationY": 40,
+     "anim": "donne-main-D",
+     "expression": "surpris"
+    },
+    {
+     "id": "sarah",
+     "position": [
+      2.0,
+      0,
+      -1.2
+     ],
+     "rotationY": -12,
+     "anim": "donne-main-G",
+     "expression": "gene"
+    }
+   ],
+   "reglagesDecor": {},
+   "flash": false,
+   "parlant": "sarah",
+   "emotion": 0.4,
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Tu crois vraiment que je l'aurais répété ?",
+   "decor": "cave",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -4.6,
+      5.3,
+      6.0
+     ],
+     [
+      -4.1,
+      5.2,
+      5.4
+     ]
+    ],
+    "vers": [
+     [
+      1.4,
+      3.9,
+      -1.2
+     ],
+     [
+      1.4,
+      3.9,
+      -1.2
+     ]
+    ],
+    "fov": 48
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -2.2,
+      0,
+      -1.2
+     ],
+     "rotationY": 62,
+     "anim": "idle",
+     "expression": "gene"
+    },
+    {
+     "id": "sarah",
+     "position": [
+      2.0,
+      0,
+      -1.2
+     ],
+     "rotationY": 318,
+     "anim": "idle",
+     "expression": "triste"
+    }
+   ],
+   "reglagesDecor": {},
+   "flash": false,
+   "parlant": "sarah",
+   "pauseApres": 0.4
+  },
+  {
+   "texte": "Quand on est sortis, on n'était plus fâchés.",
+   "decor": "soleil",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -6.2,
+      5.6,
+      2.6
+     ],
+     [
+      -6.4,
+      5.4,
+      1.8
+     ]
+    ],
+    "vers": [
+     [
+      -7.6,
+      3.5,
+      20
+     ],
+     [
+      -7.6,
+      3.5,
+      20
+     ]
+    ],
+    "fov": 52
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -9.1,
+      0,
+      21.6
+     ],
+     "rotationY": 180,
+     "anim": "marche-main-G",
+     "expression": "content",
+     "deplacement": {
+      "vers": [
+       -9.1,
+       0,
+       14.6
+      ],
+      "debut": 0,
+      "fin": 1,
+      "anim": "marche-main-G"
+     }
+    },
+    {
+     "id": "sarah",
+     "position": [
+      -4.9,
+      0,
+      21.6
+     ],
+     "rotationY": 180,
+     "anim": "marche-main-D",
+     "expression": "content",
+     "deplacement": {
+      "vers": [
+       -4.9,
+       0,
+       14.6
+      ],
+      "debut": 0,
+      "fin": 1,
+      "anim": "marche-main-D"
+     }
+    }
+   ],
+   "reglagesDecor": {},
+   "flash": false
+  },
+  {
+   "texte": "Et l'ombre n'avait pas bougé.",
+   "decor": "soleil",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0.6,
+      13.0,
+      26.0
+     ],
+     [
+      0.6,
+      12.2,
+      24.4
+     ]
+    ],
+    "vers": [
+     [
+      0.6,
+      1.6,
+      5
+     ],
+     [
+      0.6,
+      1.6,
+      5
+     ]
+    ],
+    "fov": 54
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -1.5,
+      0,
+      13.5
+     ],
+     "rotationY": 180,
+     "anim": "donne-main-G",
+     "expression": "surpris"
+    },
+    {
+     "id": "sarah",
+     "position": [
+      2.7,
+      0,
+      13.5
+     ],
+     "rotationY": 180,
+     "anim": "donne-main-D",
+     "expression": "surpris"
+    },
+    {
+     "id": "maire",
+     "position": [
+      5.4,
+      0,
+      5.6
+     ],
+     "rotationY": 340,
+     "anim": "idle",
+     "expression": "triste"
+    }
+   ],
+   "reglagesDecor": {
+    "foules": [
+     {
+      "centre": [
+       -6.2,
+       2.0
+      ],
+      "n": 6,
+      "rayon": 3.4,
+      "vers": [
+       0.6,
+       14
+      ]
+     },
+     {
+      "centre": [
+       7.6,
+       -0.6
+      ],
+      "n": 6,
+      "rayon": 3.4,
+      "vers": [
+       0.6,
+       14
+      ]
+     }
+    ]
+   },
+   "flash": false,
+   "pauseApres": 0.8
+  },
+  {
+   "texte": "Donc quelqu'un d'autre était fâché.",
+   "decor": "soleil",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0.4,
+      5.4,
+      -13.6
+     ],
+     [
+      0.3,
+      5.2,
+      -12.4
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      3.6,
+      3
+     ],
+     [
+      0,
+      3.6,
+      3
+     ]
+    ],
+    "fov": 46
+   },
+   "personnages": [
+    {
+     "id": "sarah",
+     "position": [
+      1.9,
+      0,
+      -1.0
+     ],
+     "rotationY": 205,
+     "anim": "reflechit",
+     "expression": "confus"
+    },
+    {
+     "id": "maire",
+     "position": [
+      -2.4,
+      0,
+      6.6
+     ],
+     "rotationY": 172,
+     "anim": "grignote",
+     "expression": "gene",
+     "tient": "biscotte"
+    }
+   ],
+   "reglagesDecor": {},
+   "flash": false,
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Pourquoi vous n'achetez plus de pain ?",
+   "decor": "soleil",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0.2,
+      5.7,
+      -16.0
+     ],
+     [
+      0.1,
+      5.5,
+      -14.8
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      3.4,
+      0.6
+     ],
+     [
+      0,
+      3.4,
+      0.6
+     ]
+    ],
+    "fov": 50
+   },
+   "personnages": [
+    {
+     "id": "sarah",
+     "position": [
+      2.5,
+      0,
+      0
+     ],
+     "rotationY": 240,
+     "anim": "pointe",
+     "expression": "colere"
+    },
+    {
+     "id": "maire",
+     "position": [
+      -2.4,
+      0,
+      0.8
+     ],
+     "rotationY": 140,
+     "anim": "grignote",
+     "expression": "gene",
+     "tient": "biscotte",
+     "reaction": {
+      "a": 0.6,
+      "expression": "peur"
+     }
+    }
+   ],
+   "reglagesDecor": {},
+   "flash": false,
+   "parlant": "sarah"
+  },
+  {
+   "texte": "J'ai entendu ton secret, petit. Je ne l'ai dit qu'à lui.",
+   "decor": "soleil",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      4.4,
+      5.5,
+      -8.6
+     ],
+     [
+      3.8,
+      5.3,
+      -7.8
+     ]
+    ],
+    "vers": [
+     [
+      -0.9,
+      3.8,
+      1
+     ],
+     [
+      -0.9,
+      3.8,
+      1
+     ]
+    ],
+    "fov": 44
+   },
+   "personnages": [
+    {
+     "id": "boulangere",
+     "position": [
+      -1.3,
+      0,
+      1.0
+     ],
+     "rotationY": 152,
+     "anim": "idle",
+     "expression": "gene",
+     "tient": "baguette",
+     "reaction": {
+      "a": 0.5,
+      "expression": "triste"
+     }
+    },
+    {
+     "id": "heros",
+     "position": [
+      3.4,
+      0,
+      -2.4
+     ],
+     "rotationY": 318,
+     "anim": "idle",
+     "expression": "surpris"
+    }
+   ],
+   "reglagesDecor": {},
+   "flash": false,
+   "parlant": "boulangere"
+  },
+  {
+   "texte": "Il avait juré de se taire.",
+   "decor": "soleil",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -0.2,
+      5.4,
+      -13.6
+     ],
+     [
+      -0.2,
+      5.2,
+      -12.4
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      3.6,
+      2
+     ],
+     [
+      0,
+      3.6,
+      2
+     ]
+    ],
+    "fov": 48
+   },
+   "personnages": [
+    {
+     "id": "boulangere",
+     "position": [
+      1.9,
+      0,
+      0
+     ],
+     "rotationY": 215,
+     "anim": "idle",
+     "expression": "colere",
+     "tient": "baguette"
+    },
+    {
+     "id": "maire",
+     "position": [
+      -2.5,
+      0,
+      5.4
+     ],
+     "rotationY": 195,
+     "anim": "idle",
+     "expression": "gene"
+    }
+   ],
+   "reglagesDecor": {},
+   "flash": false,
+   "parlant": "boulangere"
+  },
+  {
+   "texte": "Le maire avait fait dire pardon à deux cents personnes. Lui, il ne l'avait jamais dit.",
+   "decor": "soleil",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0.4,
+      13.5,
+      -15.5
+     ],
+     [
+      0.3,
+      8.0,
+      -9.5
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      2.6,
+      2
+     ],
+     [
+      0,
+      3.6,
+      2
+     ]
+    ],
+    "fov": 52
+   },
+   "personnages": [
+    {
+     "id": "maire",
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotationY": 180,
+     "anim": "idle",
+     "expression": "triste"
+    }
+   ],
+   "reglagesDecor": {
+    "foules": [
+     {
+      "centre": [
+       0,
+       7.6
+      ],
+      "n": 13,
+      "rayon": 7.0,
+      "vers": [
+       0,
+       0
+      ],
+      "expr": [
+       "neutre",
+       "triste",
+       "colere"
+      ],
+      "aplat": 0.6
+     }
+    ]
+   },
+   "flash": false
+  },
+  {
+   "texte": "Pardon.",
+   "decor": "soleil",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0.8,
+      5.7,
+      -9.4
+     ],
+     [
+      0.7,
+      5.4,
+      -8.0
+     ]
+    ],
+    "vers": [
+     [
+      0.4,
+      3.3,
+      6.6
+     ],
+     [
+      0.4,
+      3.3,
+      6.6
+     ]
+    ],
+    "fov": 50
+   },
+   "personnages": [
+    {
+     "id": "maire",
+     "position": [
+      -2.0,
+      0,
+      6.0
+     ],
+     "rotationY": 135,
+     "anim": "idle",
+     "expression": "triste"
+    },
+    {
+     "id": "boulangere",
+     "position": [
+      2.8,
+      0,
+      6.0
+     ],
+     "rotationY": 245,
+     "anim": "idle",
+     "expression": "triste",
+     "tient": "baguette",
+     "reaction": {
+      "a": 0.55,
+      "anim": "tend",
+      "expression": "content"
+     }
+    }
+   ],
+   "reglagesDecor": {},
+   "flash": false,
+   "parlant": "maire",
+   "pauseApres": 1.4
+  },
+  {
+   "texte": "J'aurais pu leur en vouloir. Mais j'avais trop sommeil.",
+   "decor": "soleil",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0.2,
+      5.4,
+      -14.4
+     ],
+     [
+      0.1,
+      5.2,
+      -13.2
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      3.6,
+      0
+     ],
+     [
+      0,
+      3.6,
+      0
+     ]
+    ],
+    "fov": 48
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      1.9,
+      0,
+      0
+     ],
+     "rotationY": 190,
+     "anim": "idle",
+     "expression": "neutre",
+     "reaction": {
+      "a": 0.55,
+      "expression": "endormi"
+     }
+    },
+    {
+     "id": "sarah",
+     "position": [
+      -1.9,
+      0,
+      0
+     ],
+     "rotationY": 165,
+     "anim": "idle",
+     "expression": "content"
+    }
+   ],
+   "reglagesDecor": {},
+   "flash": false
+  },
+  {
+   "texte": "Et l'ombre a dépassé la ligne.",
+   "decor": "soleil",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      3.4,
+      4.6,
+      15.6
+     ],
+     [
+      3.27,
+      4.37,
+      15.14
+     ]
+    ],
+    "vers": [
+     [
+      0.8,
+      0.0,
+      6.4
+     ],
+     [
+      0.8,
+      0.0,
+      6.4
+     ]
+    ],
+    "fov": 46
+   },
+   "personnages": [],
+   "reglagesDecor": {
+    "haut": {
+     "de": 1,
+     "a": 0.9,
+     "u": [
+      0.1,
+      0.9
+     ]
+    }
+   },
+   "flash": false,
+   "sons": [
+    {
+     "son": "vrai",
+     "a": 0.8,
+     "volume": 0.3
+    }
+   ],
+   "pauseApres": 0.8
+  },
+  {
+   "texte": "Le soleil s'est couché. Toute la ville s'est endormie sur place.",
+   "decor": "soleil",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      4.4,
+      15.5,
+      13.5
+     ],
+     [
+      4.04,
+      15.26,
+      12.03
+     ]
+    ],
+    "vers": [
+     [
+      -2.8,
+      10.6,
+      -16
+     ],
+     [
+      -2.8,
+      10.6,
+      -16
+     ]
+    ],
+    "fov": 62
+   },
+   "personnages": [
+    {
+     "id": "maire",
+     "position": [
+      -4.6,
+      0,
+      -5.0
+     ],
+     "rotationY": 20,
+     "anim": "allonge",
+     "expression": "endormi"
+    },
+    {
+     "id": "kevin-nuit",
+     "position": [
+      2.2,
+      0,
+      -3.0
+     ],
+     "rotationY": 110,
+     "anim": "allonge",
+     "expression": "endormi"
+    }
+   ],
+   "reglagesDecor": {
+    "haut": {
+     "de": 0.62,
+     "a": 0.02,
+     "u": [
+      0,
+      0.9
+     ]
+    },
+    "foules": [
+     {
+      "centre": [
+       0,
+       -4
+      ],
+      "n": 9,
+      "rayon": 9.5,
+      "anim": "allonge",
+      "expr": "endormi"
+     }
+    ]
+   },
+   "flash": false,
+   "pauseApres": 0.4
+  },
+  {
+   "texte": "Sauf nous deux. Il faisait noir. Elle n'a pas lâché ma main.",
+   "decor": "soleil",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      2.6,
+      11.5,
+      8.0
+     ],
+     [
+      2.35,
+      11.46,
+      6.8
+     ]
+    ],
+    "vers": [
+     [
+      -2.4,
+      10.6,
+      -16
+     ],
+     [
+      -2.4,
+      10.6,
+      -16
+     ]
+    ],
+    "fov": 62
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -2.9,
+      0,
+      -8.6
+     ],
+     "rotationY": 196,
+     "anim": "donne-main-G",
+     "expression": "neutre"
+    },
+    {
+     "id": "sarah",
+     "position": [
+      1.2,
+      0,
+      -9.65
+     ],
+     "rotationY": 192,
+     "anim": "donne-main-D",
+     "expression": "neutre"
+    }
+   ],
+   "reglagesDecor": {
+    "haut": 0
+   },
+   "flash": false,
+   "pauseApres": 0.6
+  },
+  {
+   "texte": "Et de l'autre côté de la Terre, le soleil s'est levé.",
+   "decor": "soleil-enface",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      4.4,
+      14.5,
+      13.5
+     ],
+     [
+      4.04,
+      14.32,
+      12.03
+     ]
+    ],
+    "vers": [
+     [
+      -2.8,
+      11.0,
+      -16
+     ],
+     [
+      -2.8,
+      11.0,
+      -16
+     ]
+    ],
+    "fov": 62
+   },
+   "personnages": [],
+   "reglagesDecor": {
+    "craie": false,
+    "haut": {
+     "de": 0.22,
+     "a": 0.68,
+     "u": [
+      0,
+      1
+     ]
+    },
+    "foules": [
+     {
+      "centre": [
+       -1.5,
+       -9
+      ],
+      "n": 8,
+      "rayon": 6.5,
+      "vers": [
+       -6,
+       -40
+      ],
+      "pyjama": false,
+      "anim": "ebloui",
+      "lampe": true
+     }
+    ]
+   },
+   "flash": true,
+   "pauseApres": 0.2
+  },
+  {
+   "texte": "Ça faisait onze jours qu'ils attendaient qu'on se parle.",
+   "decor": "soleil-enface",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0.4,
+      7.6,
+      -19.0
+     ],
+     [
+      0.3,
+      7.0,
+      -17.4
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      3.0,
+      0
+     ],
+     [
+      0,
+      3.0,
+      0
+     ]
+    ],
+    "fov": 50
+   },
+   "personnages": [
+    {
+     "id": "loin1",
+     "position": [
+      0,
+      0,
+      -4.6
+     ],
+     "rotationY": 182,
+     "anim": "ebloui",
+     "expression": "content"
+    },
+    {
+     "id": "loin0",
+     "position": [
+      3.3,
+      0,
+      0.2
+     ],
+     "rotationY": 192,
+     "anim": "idle",
+     "expression": "surpris",
+     "tient": "lanterne"
+    },
+    {
+     "id": "loin2",
+     "position": [
+      -3.3,
+      0,
+      0.2
+     ],
+     "rotationY": 168,
+     "anim": "idle",
+     "expression": "content",
+     "tient": "lanterne"
+    },
+    {
+     "id": "loin3",
+     "position": [
+      1.9,
+      0,
+      4.8
+     ],
+     "rotationY": 186,
+     "anim": "idle",
+     "expression": "surpris"
+    },
+    {
+     "id": "loin4",
+     "position": [
+      -1.9,
+      0,
+      4.8
+     ],
+     "rotationY": 174,
+     "anim": "ebloui",
+     "expression": "content"
+    }
+   ],
+   "reglagesDecor": {
+    "craie": false,
+    "haut": {
+     "de": 0.68,
+     "a": 0.76,
+     "u": [
+      0,
+      1
+     ]
+    }
+   },
+   "flash": false,
+   "pauseApres": 1.8
+  }
+ ],
+ "ambiances": [
+  {
+   "fichier": "sons/vagues.wav",
+   "dePlan": 1,
+   "aPlan": 4,
+   "volume": 0.06,
+   "boucle": true
+  },
+  {
+   "fichier": "sons/vent.wav",
+   "dePlan": 8,
+   "aPlan": 29,
+   "volume": 0.04,
+   "boucle": true
+  },
+  {
+   "fichier": "sons/nuit.wav",
+   "dePlan": 44,
+   "aPlan": 45,
+   "volume": 0.12,
+   "boucle": true
+  }
+ ]
+}
