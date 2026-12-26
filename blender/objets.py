@@ -223,6 +223,59 @@ def construire(lot, type_, couleur=None, base=None):
         for t, q, c in (((1.62, 0.16, 0.34), (0, 0.86, 0), "#23262e"), *(((0.16, 0.95, 0.3), (x * 0.78, 0.42, 0), "#23262e") for x in (-1, 1)),
                         *(((0.34, 0.78, 0.78), (x * 0.82, 0, 0), "#e2382c") for x in (-1, 1)), *(((0.12, 0.5, 0.5), (x, 0, 0), "#23262e") for x in (-1, 1))):
             B(t, q, c=c, r=0.05)
+    elif type_ == "biscotte":  # tenue à la main, déjà croquée
+        B((0.62, 0.78, 0.13), (0, 0.2, 0.12), c="#d9964a", r=0.06)
+        B((0.5, 0.64, 0.15), (0, 0.2, 0.12), c="#efc07c", r=0.05)
+        for x, y in ((0.3, 0.56), (0.16, 0.63)):
+            maille(geo.sphere(0.13, 12, 8), T(x, y, 0.12), matiere("#d9964a", 0.9))
+    elif type_ == "paquet-biscottes":
+        B((1.5, 1.0, 0.8), (0, 0.5, 0), c=couleur or "#e2574c", r=0.05)
+        B((1.52, 0.4, 0.82), (0, 0.5, 0), c="#fbf6ec", r=0.03)
+        for i in range(4):
+            B((0.16, 0.5, 0.62), (-0.45 + i * 0.3, 1.05, 0), c="#e0a45c", r=0.04)
+    elif type_ == "liste":  # longue liste de noms rayés, tenue en haut
+        B((1.0, 0.09, 0.12), (0, 0.12, 0.2), c="#8b5a33", r=0.03)
+        B((0.95, 2.5, 0.03), (0, -1.1, 0.2), c="#fffaf0", r=0.01)
+        for i in range(11):
+            B((0.62 - 0.12 * (i % 3), 0.06, 0.02), (-0.05, -0.12 - i * 0.2, 0.225), c="#4a5160", r=0.005)
+            if i < 9:
+                B((0.78, 0.035, 0.02), (-0.03, -0.12 - i * 0.2, 0.24), c="#d8342c", r=0.005, rot=(0, 0, 0.04))
+    elif type_ == "baton-craie":
+        B((0.13, 0.5, 0.13), (0, -0.05, 0.1), c="#ffffff", r=0.05)
+    elif type_ == "haie":  # haie taillée, 5,4 de long selon z
+        for i in range(4):
+            B((1.5, 2.5 + 0.08 * (i % 2), 1.45), (0, 1.25, -2.0 + i * 1.35), c="#4c9a4a" if i % 2 else "#56a552", r=0.35, rug=0.95)
+        for y, z in ((1.9, -1.6), (0.9, -0.4), (1.7, 0.8), (1.0, 1.9)):
+            maille(geo.sphere(0.13, 10, 8), T(-0.76, y, z), matiere("#f4c95d", 0.9))
+    elif type_ == "transat":  # tête vers -z, pieds vers +z
+        bois = matiere("#b38252", 0.8)
+        for x in (-1.75, 1.75):
+            B((0.18, 0.2, 5.6), (x, 0.95, 0.4), m=bois, r=0.05, rot=(0.0, 0, 0))
+            for z in (-1.6, 2.6):
+                B((0.18, 1.0, 0.18), (x, 0.45, z), m=bois, r=0.05)
+        for i in range(9):
+            B((3.5, 0.14, 0.62), (0, 1.02, -0.3 + i * 0.4), c="#f4ead6" if i % 2 else "#2f8f9e", r=0.04, rug=0.95)
+        for i in range(7):
+            B((3.5, 0.14, 0.62), (0, 1.2 + i * 0.34, -0.75 - i * 0.42), c="#f4ead6" if i % 2 else "#2f8f9e", r=0.04, rug=0.95, rot=(0.68, 0, 0))
+    elif type_ == "chat":  # assis, regarde vers +z ; origine au sol
+        c, cl = couleur or "#e08a3c", "#fbf0dc"
+        B((0.95, 1.15, 0.9), (0, 0.62, -0.1), c=c, r=0.3)
+        B((0.55, 0.75, 0.2), (0, 0.6, 0.3), c=cl, r=0.1)
+        B((1.05, 0.88, 0.85), (0, 1.55, 0.05), c=c, r=0.24)
+        for s_ in (-1, 1):
+            B((0.3, 0.38, 0.16), (s_ * 0.34, 2.05, 0.05), c=c, r=0.05, rot=(0, 0, s_ * -0.25))
+            B((0.3, 0.3, 0.42), (s_ * 0.26, 0.15, 0.32), c=cl, r=0.1)
+            maille(geo.sphere(0.11, 14, 10), T(s_ * 0.25, 1.62, 0.45), matiere("#fbfff0", 0.3))
+            B((0.05, 0.17, 0.04), (s_ * 0.25, 1.62, 0.55), c="#1a1a1a", r=0.015)
+            B((0.34, 0.07, 0.05), (s_ * 0.25, 1.8, 0.5), c=c, r=0.02, rot=(0, 0, s_ * 0.45))      # sourcils froncés : il boude
+        B((0.13, 0.09, 0.08), (0, 1.45, 0.49), c="#e0788a", r=0.03)
+        for i in range(5):
+            B((0.22, 0.22, 0.32), (0.5 + 0.1 * i, 0.16, -0.35 + 0.17 * i), c=c, r=0.08, rot=(0, 0.5, 0))
+    elif type_ == "lanterne":
+        B((0.5, 0.1, 0.5), (0, -0.25, 0.1), c="#2f3947", r=0.03)
+        B((0.38, 0.55, 0.38), (0, -0.6, 0.1), r=0.08, m=matiere("#ffe2a0", 0.5, 0, "#ffc46b", 2.0))
+        B((0.5, 0.1, 0.5), (0, -0.92, 0.1), c="#2f3947", r=0.03)
+        B((0.06, 0.3, 0.06), (0, -0.08, 0.1), c="#2f3947", r=0.02)
     elif type_ in ("table", "arbre"):
         # mêmes meubles que les décors (Table de mobilier.tsx, Arbre de commun.tsx)
         import briques

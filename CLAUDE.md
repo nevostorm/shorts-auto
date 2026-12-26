@@ -223,7 +223,15 @@ Filtre PROPOSÉ par Claude avant tout script (à confirmer) : règle jamais vue 
   AVANT la 1re publication : vérifier le nom et la bio du compte, ajouter une photo de profil.
 - **VIDÉO SUIVANTE « une dispute bloque le soleil » (EN COURS, 1re vidéo du nouveau compte)** : sujet VALIDÉ par Pierre le 26/12 : jour depuis onze jours, le maire réconcilie tout le monde
   de force, les derniers fâchés sont le héros et Sarah, dilemme du pardon au milieu. Script VALIDÉ par Pierre le 26/12, tel quel (47 phrases, ~2 min 15, sans coupe) → `scripts/brouillons/soleil-bloque.md`.
-  SUITE : décor, images fixes à montrer à Pierre AVANT tout rendu, puis plans et production.
+  Décor fait le 26/12, 16 images envoyées à Pierre, À VALIDER : `blender/decors_soleil.py` (réglages dans l'en-tête) = `soleil` (place, ville en pente, mer, soleil géant),
+  `soleil-enface` (la ville de l'autre côté de la Terre, plans 46-47) et `cave`. Essais : `blender/controle/soleil/faire_controle.py` puis `plan.py` ; planche : `blender/controle/soleil/planche.jpg`.
+  `haut` règle tout d'un coup : 1 = soleil bloqué, 0 = nuit étoilée (disque, ciel, ombres, lampes suivent) ; plan 43 : 1 → 0,9 (l'ombre de l'horloge dépasse la craie, calculé, pas truqué).
+  `foules` : figurants en pyjama ou non, debout ou endormis. Ajouts : tenue `typeHaut: "pyjama"`, `bronzage: "#couleur"` (moitié du corps), accessoire `bonnet-nuit-#couleur` ;
+  gestes `donne-main-D` / `donne-main-G` (deux personnages à ~4,2 l'un de l'autre), `ebloui`, `craie`, `grignote`, `transat` (pas encore vu en image) ;
+  objets `biscotte`, `paquet-biscottes`, `liste`, `baton-craie`, `haie`, `transat`, `chat`, `lanterne`. Plans 6 et 16 : décors existants `classe` et `boulangerie`.
+  Leçon : une caméra tournée vers la mairie (+z) inverse gauche et droite ; l'ombre de l'horloge traverse la place de (-5, -17) à (1, 7), ne pas y mettre un visage.
+  Temps mesurés : 31-79 s/image à 8 éch. (2 cœurs), moyenne ~58 → produire à 4 éch. Mouvement (soleil, ombre, foule) PAS encore vu en vidéo : à contrôler avant production.
+  SUITE : validation du décor par Pierre, puis `blender/ecrire_soleil.py` → `scripts/soleil-bloque.json` (47 phrases), contrôle des images et du mouvement, production.
   Piste « une porte ne s'ouvre que si quelqu'un t'attend » ÉCARTÉE le 26/12 : déjà prise en anglais (30 200 j'aime).
 - **Image et son soignés (consigne permanente de Pierre, 22/12)** : luminosité, contraste et équilibre musique/paroles à contrôler sur CHAQUE vidéo avant livraison.
   Commande : `finaliser.py <dossier> <h> <sortie> --etalonner --musique m.mp3 [--ecart 18] [--garder-sombre secondes] [--couper …] [--bruitages … --sons …]`.

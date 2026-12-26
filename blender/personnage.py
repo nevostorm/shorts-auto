@@ -115,7 +115,8 @@ class Personnage:
 
         def bloc(taille, p, c, os_, repere, r=0.12, rot=(0, 0, 0), rug=0.75, coupes=(), filtre=None):
             rr = min(r, min(taille) / 2 - 0.001)
-            lot.ajouter(geo.bloc_arrondi(taille, rr, 4, coupes), repere @ T(*p) @ R(*rot), matiere(c, rug), os_, filtre)
+            mat = self._peau_bronzee() if c == peau and t.get("bronzage") else matiere(c, rug)
+            lot.ajouter(geo.bloc_arrondi(taille, rr, 4, coupes), repere @ T(*p) @ R(*rot), mat, os_, filtre)
 
         # jambes (coupées au genou) + chaussures
         for cote in (-1, 1):
@@ -162,14 +163,44 @@ class Personnage:
                 return self.mat_visage, [((v[0] + visage.DEMI) / (2 * visage.DEMI), (v[1] + visage.DEMI) / (2 * visage.DEMI)) for v in Vf]
             return None
 
-        lot.ajouter(geo.bloc_arrondi((1.26, 1.26, 1.26), 0.22, 6), rh, matiere(peau, 0.65), "Head", filtre_visage)
+        lot.ajouter(geo.bloc_arrondi((1.26, 1.26, 1.26), 0.22, 6), rh, self._peau_bronzee() if t.get("bronzage") else matiere(peau, 0.65), "Head", filtre_visage)
         self._cheveux(bloc, rh)
         for a in t.get("accessoires", []) or []:
             self._accessoire_tete(bloc, rh, a)
 
         self.corps = lot.objet(self.col, self.arm)
+        if t.get("bronzage"):  # côté de chaque point du corps au repos (suit les gestes)
+            at = self.corps.data.attributes.new("cote", "FLOAT", "POINT")
+            at.data.foreach_set("value", np.concatenate(lot.V)[:, 0].astype(np.float32))
         for vg in self.corps.vertex_groups:
             vg.name = PX + vg.name
+
+    def _noeud_bronzage(self, nt):
+        """Couleur de peau : normale d'un côté, bronzée de l'autre (tenue "bronzage": couleur ; Kevin a dormi au soleil)."""
+        at = nt.nodes.new("ShaderNodeAttribute")
+        at.attribute_name = "cote"
+        gt = nt.nodes.new("ShaderNodeMath")
+        gt.operation = "GREATER_THAN"
+        gt.inputs[1].default_value = 0.0
+        mix = nt.nodes.new("ShaderNodeMix")
+        mix.data_type = "RGBA"
+        mix.inputs["A"].default_value = (*geo.lineaire(self.peau), 1)
+        mix.inputs["B"].default_value = (*geo.lineaire(self.tenue["bronzage"]), 1)
+        nt.links.new(at.outputs["Fac"], gt.inputs[0])
+        nt.links.new(gt.outputs[0], mix.inputs["Factor"])
+        return mix.outputs["Result"]
+
+    def _peau_bronzee(self):
+        if not hasattr(self, "_mat_bronze"):
+            m = bpy.data.materials.new(f"peau-{self.nom}")
+            m.use_nodes = True
+            b = m.node_tree.nodes["Principled BSDF"]
+            b.inputs["Roughness"].default_value = 0.65
+            b.inputs["Specular IOR Level"].default_value = 0.3
+            m.node_tree.links.new(self._noeud_bronzage(m.node_tree), b.inputs["Base Color"])
+            geo.transparence(m)
+            self._mat_bronze = m
+        return self._mat_bronze
 
     def _torse(self, bloc, rt, haut, type_haut):
         sombre = assombrir(haut, 0.82)
@@ -187,6 +218,14 @@ class Personnage:
             bloc((0.45, 0.25, 0.05), (0.25, 0.85, 0.51), "#ffffff", O, rt, r=0.02, rot=(0, 0, 0.5))
             for y in (0.4, 0, -0.4):
                 self.lot.ajouter(geo.disque(0.05, 16), rt @ T(0, y, 0.52), matiere("#f0f0f0"), O)
+        elif type_haut == "pyjama":  # rayures verticales, boutons, poche
+            clair = "#fbf6ec"
+            for x in (-0.78, -0.4, 0.4, 0.78):
+                bloc((0.12, 1.86, 1.03), (x, 0, 0), clair, O, rt, r=0.03)
+            bloc((0.5, 0.24, 0.05), (-0.22, 0.86, 0.52), clair, O, rt, r=0.02, rot=(0, 0, -0.5))
+            bloc((0.5, 0.24, 0.05), (0.22, 0.86, 0.52), clair, O, rt, r=0.02, rot=(0, 0, 0.5))
+            for y in (0.45, 0.05, -0.35, -0.75):
+                self.lot.ajouter(geo.disque(0.07, 16), rt @ T(0, y, 0.52), matiere(clair), O)
         elif type_haut == "costume":
             bloc((0.55, 1.0, 0.05), (0, 0.48, 0.5), "#f6f6f6", O, rt, r=0.03)
             bloc((0.16, 0.9, 0.05), (0, 0.45, 0.53), "#c62d2d", O, rt, r=0.03)
@@ -255,6 +294,12 @@ class Personnage:
         elif a == "casquette":
             bloc((1.38, 0.42, 1.38), (0, 0.6, 0), "#d8342c", H, rh, r=0.18)
             bloc((1.05, 0.08, 0.55), (0, 0.44, 0.88), "#b52a23", H, rh, r=0.03)
+        elif a.startswith("bonnet-nuit-"):  # bonnet de nuit qui retombe sur le côté : "bonnet-nuit-#couleur"
+            c = a.split("-")[-1]
+            bloc((1.46, 0.3, 1.46), (0, 0.5, 0), "#fbf6ec", H, rh, r=0.12)
+            for x, y, w, r in ((0, 0.78, 1.3, 0), (0.12, 1.08, 1.02, -0.2), (0.36, 1.3, 0.76, -0.6), (0.68, 1.34, 0.54, -1.2), (0.92, 1.14, 0.4, -1.9)):
+                bloc((w, 0.42, w), (x, y, -0.05), c, H, rh, r=0.16, rot=(0, 0, r))
+            self.lot.ajouter(geo.sphere(0.22, 16, 12), rh @ T(1.02, 0.86, -0.05), matiere("#fbf6ec", 1.0), H)
         elif a.startswith("bonnet-"):  # bonnet d'hiver à pompon : "bonnet-#couleur"
             c = a.split("-")[-1]
             bloc((1.42, 0.62, 1.42), (0, 0.72, 0), c, H, rh, r=0.26)
@@ -308,6 +353,8 @@ class Personnage:
         mix = nt.nodes.new("ShaderNodeMix")
         mix.data_type = "RGBA"
         mix.inputs["A"].default_value = (*geo.lineaire(self.peau), 1)
+        if self.tenue.get("bronzage"):
+            nt.links.new(self._noeud_bronzage(nt), mix.inputs["A"])
         nt.links.new(tex.outputs["Alpha"], mix.inputs["Factor"])
         nt.links.new(tex.outputs["Color"], mix.inputs["B"])
         nt.links.new(mix.outputs["Result"], b.inputs["Base Color"])

@@ -219,6 +219,23 @@ def _pose_brute(anim, f, g):
         return p(tete=(-0.5, 0, s(0.05, 0.03)), buste=(-0.08, 0), brasD=(1.35, 0.05, 0.1), coudeD=0.9, brasG=(0.1, 0.14))
     if anim == "regarde-poignet":
         return p(brasD=(1.0, 0, 0.45), coudeD=1.0, brasG=(0.1, 0.1), tete=(0.2, 0.22, 0.05), buste=(0.03, 0.05))
+    # --- une dispute bloque le soleil (26/12)
+    if anim in ("donne-main-D", "donne-main-G"):
+        # tient la main du voisin (D = côté x > 0) ; deux personnages à 3,9 l'un de l'autre
+        a, r = (0.12, 0.215, 0.0), (0.05 + s(0.07, 0.03), 0.06)
+        return p(brasD=a if anim[-1] == "D" else r, brasG=a if anim[-1] == "G" else r, tete=(0, 0.12 if anim[-1] == "D" else -0.12, 0))
+    if anim == "grignote":
+        # main D devant la bouche, petits coups de dents
+        return p(brasD=(0.62 + s(0.35, 0.05), 0.0, 0.98), coudeD=1.2, brasG=(0.1, 0.1), tete=(0.1 + s(0.35, 0.03), 0, 0))
+    if anim == "ebloui":
+        # main en visière au-dessus des yeux
+        return p(brasD=(1.75, 0.0, 0.62), coudeD=1.15, brasG=(0.1, 0.1), tete=(0.05, 0, -0.06), buste=(-0.04, 0))
+    if anim == "transat":
+        # allongé sur un transat, bras le long du corps
+        return p(couche=-1.05, y=0.55, avance=0.0, jambeG=0.42, jambeD=0.42, brasG=(0.2, 0.12), brasD=(0.2, 0.12), tete=(0.1, 0, 0))
+    if anim == "craie":
+        # accroupi, trace au sol de la main D
+        return p(jambeG=1.55, jambeD=-1.45, y=-0.95, avance=-0.15, buste=(0.55, -0.1), brasD=(1.0 + s(0.12, 0.08), 0, 0.2), brasG=(0.5, 0.1), tete=(0.1, 0, 0))
     return BASE
 
 

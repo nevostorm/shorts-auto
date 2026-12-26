@@ -424,6 +424,11 @@ def _falaises():
     return decors_falaises.falaises
 
 
+def _soleil():
+    import decors_soleil
+    return decors_soleil
+
+
 DECORS = {
     "rue-jour": lambda s, c, **k: rue(s, c, False, **k),
     "rue-nuit": lambda s, c, **k: rue(s, c, True, **k),
@@ -454,10 +459,13 @@ DECORS = {
     "ocean-matin": lambda s, c, **k: _ocean()(s, c, "matin", **k),
     "ocean-soir": lambda s, c, **k: _ocean()(s, c, "soir", **k),
     "ocean-nuit": lambda s, c, **k: _ocean()(s, c, "nuit", **k),
+    "soleil": lambda s, c, **k: _soleil().soleil(s, c, **k),
+    "soleil-enface": lambda s, c, **k: _soleil().soleil(s, c, enface=True, **k),
+    "cave": lambda s, c, **k: _soleil().cave(s, c, **k),
     "cinema": lambda s, c, **k: _salles().cinema(s, c, **k),
     "cinema-ecran": lambda s, c, **k: _salles().cinema_ecran(s, c, **k),
 }
-NUIT = {"ocean-nuit", "hotte", "salon-noel", "falaises-nuit", "rue-nuit", "mairie-nuit", "place-nuit", "chambre-nuit", "salon-nuit", "cinema", "cinema-ecran"}
+NUIT = {"cave", "ocean-nuit", "hotte", "salon-noel", "falaises-nuit", "rue-nuit", "mairie-nuit", "place-nuit", "chambre-nuit", "salon-nuit", "cinema", "cinema-ecran"}
 
 
 def construire(nom, scene, collection, texte=None, n_visage_foule=256, foule_animee=True, **k):
