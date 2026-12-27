@@ -252,6 +252,10 @@ Filtre PROPOSÉ par Claude avant tout script (à confirmer) : règle jamais vue 
   Voix contrôlées AVANT l'image : « Deux cents disputes » s'entendait « deux cent dix putes » → « Deux cents réconciliations » (choix de Pierre) ; plan 23, mot inventé en fin de réplique.
   1er rendu arrêté, relancé le 26/12 vers minuit avec `relire=12,23` dans `a-rendre.txt` (NOUVEAU : relit seulement ces plans, reprend les autres voix de `voix/<histoire>`).
   Leçon : lancer d'abord `etape=voix`, lire `rapport-voix.json`, puis `etape=complet` + `relire=…`.
+  **RENDUE ET FINIE le 27/12 à 4 h** (run 52020597171, 2 min 12, -14 LUFS), envoyée à Pierre, À VALIDER ; EN RÉSERVE, ne pas publier sans son accord. Retouche des plans 28 (l'ombre d'un figurant dépassait
+  la craie alors que « rien n'a bougé ») et 36 (`reflechit` fait basculer le personnage en arrière → `idle`). Finition : `finaliser.py <dossier> soleil-bloque <sortie> --etalonner
+  --garder-sombre 79.5,81.5,83,86,88.5,120,123 --musique <mix>` ; mix = comédie 625697 jusqu'à 80,3 s (porte de la cave), puis sad-piano 575883 à partir de 81,2 s. Couverture « 11 JOURS / SANS NUIT » (plan 2, image 40, --y 430).
+  Leçon : quand une ombre sert de preuve, vérifier qu'aucune AUTRE ombre ne passe dessus.
   Piste « une porte ne s'ouvre que si quelqu'un t'attend » ÉCARTÉE le 26/12 : déjà prise en anglais (30 200 j'aime).
 - **Image et son soignés (consigne permanente de Pierre, 22/12)** : luminosité, contraste et équilibre musique/paroles à contrôler sur CHAQUE vidéo avant livraison.
   Commande : `finaliser.py <dossier> <h> <sortie> --etalonner --musique m.mp3 [--ecart 18] [--garder-sombre secondes] [--couper …] [--bruitages … --sons …]`.
