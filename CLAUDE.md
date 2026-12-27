@@ -285,7 +285,11 @@ Filtre PROPOSÉ par Claude avant tout script (à confirmer) : règle jamais vue 
   **Planches VALIDÉES par Pierre le 27/12 au soir.** Voix faites et contrôlées AVANT l'image : plans 5, 9, 26, 47 relus (26 : « Sarah » s'entendait « Ça va ? » ; 9 : 99 Hz au lieu de 180, on aurait dit un autre
   personnage). Plan 32 calé sur les noms (`NOMS` dans `ecrire_numero2_ep1.py`). NOUVEAU : `voix_qwen.py` choisit la prise selon le texte ET la hauteur ; avec `relire=`, 6 prises et plus exigeant ;
   `relire=0` dans `a-rendre.txt` = garder toutes les voix telles quelles et ne faire que l'image.
-  Production complète lancée le 27/12 vers 19 h 50 → `rendu/numero2-ep1`. Musique prévue : darkly-playful 475352 jusqu'à 94,5 s (la mère arrache les affiches), puis crime-music-box 178199 jusqu'à la fin. SUITE : contrôler les planches, le plan 32 et la fin du plan 47 (noir + « J-9 »), `finaliser.py`, montrer à Pierre, NE PAS publier sans son accord.
+  **RENDUE ET FINIE le 27/12 à 23 h 40** (run 52154608722 = 3 h 14 ; retouche 33 min ; 2 min 09, -14 LUFS), envoyée à Pierre, **À VALIDER ; NE PAS publier sans son accord**.
+  Retouche des plans 37, 38, 45, 46 : le guillemet fermant s'affichait tout seul (« pas. » puis « » ») → corrigé dans `Overlays.tsx` (collé au mot d'avant), valable pour toutes les vidéos. Fin du plan 47 (noir + « J-9 ») vue : OK.
+  Finition : `finaliser.py <dossier de rendu/numero2-ep1> numero2-ep1 <sortie> --etalonner --garder-sombre 128.5 --musique <mix>` ; mix = darkly-playful 475352 jusqu'à 94,6 s (fondu 1,4 s ; la mère arrache
+  les affiches), puis crime-music-box 178199 (+1,5 dB). Couverture « FILS UNIQUE ? / PARTIE 1 » (image à 29,1 s, --y 1455 ; pas de « É » en 2e ligne, l'accent mord sur la 1re).
+  SUITE : validation de Pierre ; avant publication sur @ville.impossible.fr : nom, bio, photo de profil du compte ; puis script de l'épisode 2.
 - **Image et son soignés (consigne permanente de Pierre, 22/12)** : luminosité, contraste et équilibre musique/paroles à contrôler sur CHAQUE vidéo avant livraison.
   Commande : `finaliser.py <dossier> <h> <sortie> --etalonner --musique m.mp3 [--ecart 18] [--garder-sombre secondes] [--couper …] [--bruitages … --sons …]`.
   `--etalonner` (`etalonner.py`) éclaircit les plans sombres et renforce les plans pâles, plan par plan (~5 min) ; `--garder-sombre` protège une nuit voulue.
