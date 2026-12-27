@@ -6,4 +6,5 @@
 histoire=numero2-ep1
 moteur=blender
 etape=voix
+relire=5,9,26,47
 # Le numéro 2, épisode 1 : planches validées par Pierre le 27/12, voix d'abord

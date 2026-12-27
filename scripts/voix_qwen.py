@@ -65,6 +65,27 @@ def couper_ajout(a, sr, mots, attendu):
     return a, " ".join(x[0].strip() for x in mots), False
 
 
+def ecart_hauteur(a, sr, qui) -> float:
+    """Écart de hauteur (en octaves, au-delà d'un quart d'octave) entre une prise et la voix fixée : une prise trop grave ou trop
+    aiguë s'entend comme un autre personnage (numéro 2, plan 9 : 99 Hz au lieu de 180, texte pourtant parfait)."""
+    import soundfile as sf
+    def mediane(x, sr):
+        x = np.asarray(x, dtype=np.float32); n, v = int(0.04 * sr), []
+        for i in range(0, len(x) - n, n // 2):
+            t = x[i:i + n]
+            if np.sqrt((t ** 2).mean()) < 0.02:
+                continue
+            c = np.correlate(t - t.mean(), t - t.mean(), "full")[n - 1:]
+            lo, hi = int(sr / 450), int(sr / 70)
+            k = lo + int(np.argmax(c[lo:hi]))
+            if c[k] > 0.5 * c[0]:
+                v.append(sr / k)
+        return float(np.median(v)) if v else 0.0
+    r, sr_r = sf.read(str(VOIX / f"{qui}.wav"), dtype="float32")
+    f, g = mediane(a, sr), mediane(r if r.ndim == 1 else r.mean(axis=1), sr_r)
+    return max(0.0, abs(float(np.log2(f / g))) - 0.25) if f and g else 0.0
+
+
 def plans_a_lire(script: dict, moteur: str, tranche: str | None):
     plans = list(enumerate(script["plans"]))
     plans = [(i, p) for i, p in plans if ("emotion" in p) == (moteur == "chatterbox")]
@@ -123,7 +144,8 @@ def lignes(script_path: str, moteur: str, dossier: str, tranche: str | None = No
             raise SystemExit(f"Pas de voix fixée pour « {qui} » (voix/personnages/{qui}.wav)")
         texte = plan.get("prononciation", plan["texte"])
         meilleure = None
-        for prise in range(1, PRISES_MAX + 1):
+        relecture = bool(os.environ.get("RELIRE"))  # réplique jugée mauvaise au contrôle : plus exigeant, plus de prises
+        for prise in range(1, (6 if relecture else PRISES_MAX) + 1):
             a, sr = lire(qui, texte, plan)
             sf.write("/tmp/prise.wav", a, sr)
             ouis = [(w.word, w.start, w.end) for s in whisper.transcribe("/tmp/prise.wav", language="fr", word_timestamps=True)[0] for w in s.words]
@@ -132,12 +154,14 @@ def lignes(script_path: str, moteur: str, dossier: str, tranche: str | None = No
             if coupe:
                 print(f"plan {i} : mots ajoutés par la voix, coupés", flush=True)
             s = score(plan["texte"], entendu)
-            print(f"plan {i} ({qui}) prise {prise} : {s:.2f} « {entendu} »", flush=True)
-            if meilleure is None or s > meilleure[0]:
-                meilleure = (s, a, sr, entendu, prise)
-            if s >= SCORE_OK:
+            ecart = ecart_hauteur(a, sr, qui)
+            note = s - ecart
+            print(f"plan {i} ({qui}) prise {prise} : {s:.2f} (hauteur : -{ecart:.2f}) « {entendu} »", flush=True)
+            if meilleure is None or note > meilleure[0]:
+                meilleure = (note, s, a, sr, entendu, prise)
+            if note >= (0.95 if relecture else SCORE_OK):
                 break
-        s, a, sr, entendu, prise = meilleure
+        _, s, a, sr, entendu, prise = meilleure
         sf.write(str(sortie / f"{i}.wav"), a, sr)
         json.dump({"plan": i, "parlant": qui, "moteur": moteur, "attendu": plan["texte"], "entendu": entendu,
                    "score": round(s, 2), "prise": prise}, open(sortie / f"{i}.json", "w"), ensure_ascii=False)

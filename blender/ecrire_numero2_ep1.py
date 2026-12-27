@@ -156,7 +156,8 @@ plan("Mais cinq autres ont refusé.", "portes", cam([0, 11.4, 25.4], [0, 11.4, 2
      [p(n, x, -1.9, 0, "idle", e, y=y) for (n, e), (x, y) in zip(ORDRE, ((0, 15.2), (-3.1, 7.6), (3.1, 7.6), (-3.1, 0), (3.1, 0)))],
      r={"claque": CLAQUE}, sons=[son("porte-ferme", u - 0.02, 0.8) for u in CLAQUE], pauseApres=0.9, flash=True)
 TABLEAU = cam([0, 5.6, 12.6], [0, 5.7, 12.0], [0, 5.6, -6.7], [0, 5.7, -6.7], 45)
-plan("Kevin. La factrice. Le prof de sport. La fleuriste. Et Hugo, mon meilleur ami.", "enquete", TABLEAU, (), r={"epingles": [0.03, 0.12, 0.27, 0.5, 0.66]}, sons=[son("coup", u, 0.5) for u in (0.03, 0.12, 0.27, 0.5, 0.66)])
+NOMS = [0.03, 0.141, 0.316, 0.53, 0.745]  # calés sur la voix du 27/12 (début de chaque nom / durée du plan)
+plan("Kevin. La factrice. Le prof de sport. La fleuriste. Et Hugo, mon meilleur ami.", "enquete", TABLEAU, (), r={"epingles": NOMS}, sons=[son("coup", u, 0.5) for u in NOMS])
 plan("L'un des cinq te cache quelque chose.", "enquete", cam([-0.3, 8.0, 10.2], [-0.2, 7.8, 9.0], [0.1, 5.3, -5], None, 52), [p("sarah", 2.0, -2.0, -14, "idle", "confus")], parlant="sarah")
 plan("À ton avis, c'est qui ?", "enquete", cam([0, 6.4, 9.8], [0, 6.4, 8.6], [0, 6.35, -6.7], None, 47), pauseApres=1.0, sons=[son("question", 0.5, 0.3)])
 # ---------------------------------------------------------------- 4. le mot
