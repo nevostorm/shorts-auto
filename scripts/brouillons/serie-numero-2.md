@@ -77,6 +77,6 @@ NOUVEAU : la place et le Grand Mur des familles (immense, des centaines de cadre
 - Couverture : « FILS UNIQUE. / NUMÉRO 2. »
 ## Étude TikTok du 27/12 (vidéos relevées en français, anglais, espagnol, portugais, allemand)
 - Commentaires pour 1 000 vues : monstres, dangers, pouvoirs 0,1 à 1 ; morts qui reviennent 0,1 à 0,9 (mais jusqu'à 15 partages) ; mois, jour de naissance ou signe astro 1,7 à 10,6 au-dessus de 100 000 vues.
-- Mois de naissance, 29 février et signes astro : DÉJÀ PRIS des dizaines de fois. Fratrie : quelques vidéos à gags (412 000 et 390 000 vues au mieux), jusqu'à 16 partages pour 1 000 vues hors Roblox.
+- Mois de naissance, 29 février et signes astro : DÉJÀ PRIS des dizaines de fois. Fratrie : quelques vidéos à gags (412 000 et 390 000 vues au mieux), jusqu'à 16 partages pour 1 000 vues hors Roblox. Commentaires seulement 0,5 et 0,9 sur ces deux-là : c'est le PARI de la série.
 - « Fils unique avec le numéro 2 » : NON trouvé (recherches en français et en anglais ; la recherche espagnole n'a rien renvoyé).
 - Le « Train de 20 heures » passe en RÉSERVE : thème très copié et peu commenté.

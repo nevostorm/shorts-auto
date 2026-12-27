@@ -76,7 +76,7 @@ Objectif : 65 % à 3 s. Prudence : ~200 vues par vidéo et des sujets différent
 - Points communs des séries qui marchent : tout le monde a quelque chose SAUF le héros, moqué ; coupure sur la révélation ; suites 9 à 24 h après. « Gardien » et « héros » sont PRIS.
 - Conseil donné : après « soleil », série test en 3 parties (3 scripts écrits d'avance, même décor), parties 1 et 2 produites avant publication, partie 3 seulement si la 1 dépasse nettement 240 vues.
 - DÉCISION de Pierre (27/12) : on COMMENCE le nouveau compte par une série d'une dizaine de vidéos de 2 min ; « soleil » est finie mais mise en RÉSERVE. Proposition : `scripts/brouillons/serie-numero-2.md` (bible, script de l'épisode 1, étude des marchés), À VALIDER ; « le train de 20 h » en réserve.
-- Leçon : le spectateur commente quand il SE RECONNAÎT (mois, signe, place dans la famille), dix fois plus que pour un danger ; il partage quand c'est émouvant ou familial.
+- Leçon : le spectateur commente bien plus quand il SE RECONNAÎT (mois ou jour de naissance, signe astro : 1,7 à 10,6 commentaires pour 1 000 vues, contre 0,1 à 1 le plus souvent). PAS prouvé pour la fratrie : 0,5 et 0,9 sur les deux plus grosses vidéos ; elle est surtout partagée → poser la question « Toi, t'es lequel ? » dans la vidéo.
 PLAN VALIDÉ par Pierre le 23/12 (étape 1 FAITE le 25/12, voir relevé) :
 1. Le 25/12 au soir : stats de l'horloge et de la hotte. Nettement plus de 300 vues = compte non bloqué ; ~250 malgré une bonne rétention = tester un compte neuf ;
    ~250 avec une mauvaise rétention = améliorer les vidéos. (Groupe test estimé à 200-300 vues, chiffre non officiel.)
