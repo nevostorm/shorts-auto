@@ -1,4 +1,4 @@
-# SÉRIE « Le train de 20 heures » (PROPOSÉE à Pierre le 27/12, À VALIDER) — 10 épisodes de ~2 min
+# SÉRIE « Le train de 20 heures » (EN RÉSERVE : remplacée le 27/12 par `serie-numero-2.md`) — 10 épisodes de ~2 min
 **Accroche** : « Dans cette ville, une nuit par an, un train ramène tous les morts. Mon père n'est jamais descendu. »
 **Moteur** : s'il n'est jamais dans le train des morts, c'est qu'il est VIVANT. Une seule nuit, 1 épisode = 1 heure, de 20 h à 6 h (compte à rebours à l'écran).
 ## Règles (jamais modifiées)
