@@ -3225,7 +3225,8 @@
    "reglagesDecor": {
     "affiches": "arrachees"
    },
-   "flash": false
+   "flash": false,
+   "refaire": 1
   },
   {
    "texte": "Elle a dit : « Arrête. »",
@@ -3297,7 +3298,8 @@
     "affiches": "arrachees"
    },
    "flash": false,
-   "pauseApres": 0.8
+   "pauseApres": 0.8,
+   "refaire": 1
   },
   {
    "texte": "Cette nuit-là, on a sonné à la porte.",
@@ -3767,7 +3769,8 @@
     }
    ],
    "halo": 0.12,
-   "pauseApres": 0.4
+   "pauseApres": 0.4,
+   "refaire": 1
   },
   {
    "texte": "Pas « ta maman ».",
@@ -3819,7 +3822,8 @@
    },
    "flash": false,
    "halo": 0.12,
-   "pauseApres": 0.8
+   "pauseApres": 0.8,
+   "refaire": 1
   },
   {
    "texte": "« Maman ».",

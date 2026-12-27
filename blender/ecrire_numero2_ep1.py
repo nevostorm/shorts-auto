@@ -165,8 +165,8 @@ SOIR = {"affiches": "arrachees"}
 plan("Le soir, ma mère a vu les affiches. Elle les a toutes arrachées.", "mur-soir", cam([2.4, 5.9, -4.6], [2.0, 5.7, -6.0], [0.2, 3.2, -18], None, 54), [p("mere", 0.5, -15.4, 16, "tend", "triste", tient="affiche-dechiree")],
      [ob("affiche-morceaux", 0.4, 0, -12.8), ob("affiche-morceaux", -4.0, 0, -16.0, 130)], r=SOIR, flash=True, sons=[son("tissu", 0.55, 0.6)])
 plan("Arrête de chercher. S'il te plaît.", "mur-soir", cam([-0.7, 5.0, -8.2], [-0.6, 4.95, -9.0], [0.45, 4.2, -15], None, 46), [p("mere", 1.0, -15.0, -10, "idle", "triste")], r=SOIR, parlant="mere", emotion=0.4, pauseApres=0.4)
-plan("Elle n'a pas dit : « Il n'existe pas. »", "mur-soir", cam([-0.9, 5.0, -5.4], [-0.6, 4.9, -6.2], [0.1, 4.4, -12], None, 42), [p("heros", 0.1, -12.0, -10, "idle", "confus")], r=SOIR)
-plan("Elle a dit : « Arrête. »", "mur-soir", cam([-2.6, 6.4, -17.2], [-2.3, 6.2, -15.8], [0.4, 3.4, 4], None, 54), [p("heros", -1.6, -9.0, 10, "idle", "triste"), p("mere", 1.9, -3.0, 0, "marche", "triste", deplacement=vers(2.6, 5.0, 0, 1))], r=SOIR, pauseApres=0.8)
+plan("Elle n'a pas dit : « Il n'existe pas. »", "mur-soir", cam([-0.9, 5.0, -5.4], [-0.6, 4.9, -6.2], [0.1, 4.4, -12], None, 42), [p("heros", 0.1, -12.0, -10, "idle", "confus")], r=SOIR, refaire=1)
+plan("Elle a dit : « Arrête. »", "mur-soir", cam([-2.6, 6.4, -17.2], [-2.3, 6.2, -15.8], [0.4, 3.4, 4], None, 54), [p("heros", -1.6, -9.0, 10, "idle", "triste"), p("mere", 1.9, -3.0, 0, "marche", "triste", deplacement=vers(2.6, 5.0, 0, 1))], r=SOIR, pauseApres=0.8, refaire=1)
 plan("Cette nuit-là, on a sonné à la porte.", "chambre-nuit", cam([-2.0, 6.2, 5.8], [-2.6, 5.9, 4.6], [-5.8, 3.3, -3.4], None, 50), [p("heros-nuit", -7.2, -3.2, 52, "assis", "endormi", y=1.15, reaction={"a": 0.45, "expression": "surpris"})],
      r={**NU, "veilleuse": [-3.6, 6.4, 1.2]}, flash=True, sons=[son("sonnerie-courte", 0.42, 0.6)])
 plan("Personne. Juste un paquet.", "rue-nuit", cam([0.9, 6.6, 12.0], [0.7, 6.3, 10.4], [0.2, 2.5, -2], [0.3, 2.0, -2], 54), [p("heros-nuit", -1.5, 3.2, 160, "idle", "confus")], [ob("seuil", 0, 0, 3.6), ob("paquet", 1.0, 0.02, 0.2, 14)], r={"appoint": [[1.4, 5.2, 0.8, 9, "#ffd9a0"]]})
@@ -177,8 +177,8 @@ plan("Mon numéro 1 était vivant. Et il savait où j'habitais.", "rue-nuit", ca
 plan("Dans la poche, il y avait un mot.", "chambre-nuit", cam([1.1, 4.2, 5.4], [0.9, 3.7, 4.0], [0.25, 3.2, 1.2], [0.4, 2.7, 1.4], 42), [p("heros-nuit", 0, -0.6, 0, "tend", "confus", tient="veste-mot")], r=NU, sons=[son("page", 0.4, 0.6)])
 LU = {**NU, "appoint": [[-2.5, 6.5, 6.0, 14, "#ffe3b8"]]}
 MOT = ob("mot", 0, 4.6, 0.6)
-plan("« Ne dis rien à maman. »", "chambre-nuit", cam([0.0, 4.5, 8.4], [0.0, 4.5, 7.9], [0.0, 4.2, 0.6], None, 42), (), [MOT], r=LU, pauseApres=0.4)
-plan("Pas « ta maman ».", "chambre-nuit", cam([0.5, 4.95, 3.6], [0.35, 4.9, 3.0], [0, 4.72, -0.6], None, 40), [p("heros-nuit", 0, -0.6, 6, "idle", "gene")], r=NU, pauseApres=0.8)
+plan("« Ne dis rien à maman. »", "chambre-nuit", cam([0.0, 4.5, 8.4], [0.0, 4.5, 7.9], [0.0, 4.2, 0.6], None, 42), (), [MOT], r=LU, pauseApres=0.4, refaire=1)
+plan("Pas « ta maman ».", "chambre-nuit", cam([0.5, 4.95, 3.6], [0.35, 4.9, 3.0], [0, 4.72, -0.6], None, 40), [p("heros-nuit", 0, -0.6, 6, "idle", "gene")], r=NU, pauseApres=0.8, refaire=1)
 plan("« Maman ».", "chambre-nuit", cam([0.1, 4.4, 6.6], [0.32, 4.2, 4.3], [0.1, 4.2, 0.6], [0.32, 4.1, 0.6], 42), (), [MOT], r=LU, pauseApres=2.2, noir=[0.42, 0.56], texteEcran="J-9", texteEcranA=0.6, sons=[son("bong", 0.6, 0.6)])
 
 amb = lambda s, a, b, v: {"fichier": f"sons/{s}.wav", "dePlan": a, "aPlan": b, "volume": v, "boucle": True}

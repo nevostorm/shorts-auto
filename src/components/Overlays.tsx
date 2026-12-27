@@ -44,12 +44,20 @@ export const SousTitresGroupes: React.FC<{ mots: MotCalcule[]; motActif?: boolea
     if (g.length) groupes.push({ texte: g.map((m) => m.mot).join(" "), debut: g[0].debut, fin: g[g.length - 1].debut + g[g.length - 1].duree, mots: g });
     g = [];
   };
+  // Un guillemet fermant isolé (« pas. » + « » ») reste collé au mot d'avant : sinon il s'affiche tout seul à l'écran
+  const colles: MotCalcule[] = [];
   mots.forEach((m) => {
+    const p = colles[colles.length - 1];
+    if (p && /^»[.,?!…]*$/.test(m.mot)) colles[colles.length - 1] = { ...p, mot: `${p.mot}\u00a0${m.mot}`, duree: m.debut + m.duree - p.debut };
+    else colles.push(m);
+  });
+  const long = (t: string) => t.replace(/\s*».*$/, "").length;
+  colles.forEach((m) => {
     const vide = g.length > 0 && m.debut - (g[g.length - 1].debut + g[g.length - 1].duree) > 4;
     const signe = /^[?!:…]+$/.test(m.mot);
-    if (!signe && (vide || g.length >= 4 || g.map((x) => x.mot).join(" ").length + m.mot.length > 17)) clore();
+    if (!signe && (vide || g.length >= 4 || g.map((x) => x.mot).join(" ").length + long(m.mot) > 17)) clore();
     g.push(m);
-    if (/[.!?…,:]$/.test(m.mot)) clore();
+    if (/[.!?…,:»]$/.test(m.mot)) clore();
   });
   clore();
   const a = [...groupes].reverse().find((x) => frame >= x.debut && frame < x.fin + 5);

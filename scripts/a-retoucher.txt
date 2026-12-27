@@ -1,4 +1,4 @@
-histoire=soleil-bloque
-run=52020597171
-morceaux=6
-# plan 28 : l'ombre d'un figurant dépassait la craie alors que « rien n'a bougé » ; plan 36 : Sarah basculait en arrière au lieu de regarder le maire
+histoire=numero2-ep1
+run=52154608722
+morceaux=8
+# plans 37, 38, 45, 46 : le guillemet fermant s'affichait tout seul (corrigé dans Overlays.tsx, image inchangée)
