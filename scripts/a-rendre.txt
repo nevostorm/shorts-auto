@@ -2,9 +2,10 @@
 # (utile depuis une session Claude sans accès à `gh workflow run`).
 # etape=voix    : voix seule → branche voix/<histoire> (MP3 + rapport de contrôle)
 # relire=12,23   : (facultatif) ne relit que ces plans, reprend les autres voix de la branche voix/<histoire>
+# relire=0       : ne relit RIEN (toutes les voix déjà contrôlées sont gardées telles quelles)
 # etape=complet : voix + vidéo → branches voix/<histoire> et rendu/<histoire>
 histoire=numero2-ep1
 moteur=blender
-etape=voix
-relire=5,9,26,47
-# Le numéro 2, épisode 1 : planches validées par Pierre le 27/12, voix d'abord
+etape=complet
+relire=0
+# Le numéro 2, épisode 1 : planches validées par Pierre le 27/12, voix contrôlées (relire=0 : ne relit rien, garde toutes les voix de la branche)

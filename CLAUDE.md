@@ -282,6 +282,10 @@ Filtre PROPOSÉ par Claude avant tout script (à confirmer) : règle jamais vue 
   Écriture du mot = Patrick Hand : la garder pour l'épisode 2 (comparaison des écritures).
   À RÉGLER avant l'épisode 9 : la règle dit que le numéro brille À TRAVERS les habits, donc le manteau du maire ne peut pas cacher son 2. En attendant, ne jamais montrer le maire (plan 6 : fauteuil vide).
   SUITE : validation de la planche, puis `histoire=numero2-ep1`, `etape=voix` dans `scripts/a-rendre.txt` (push sur `mixamo`), lire `rapport-voix.json` (plan 32 : caler `epingles` sur les noms ; plan 36 : émotion), puis `etape=complet`.
+  **Planches VALIDÉES par Pierre le 27/12 au soir.** Voix faites et contrôlées AVANT l'image : plans 5, 9, 26, 47 relus (26 : « Sarah » s'entendait « Ça va ? » ; 9 : 99 Hz au lieu de 180, on aurait dit un autre
+  personnage). Plan 32 calé sur les noms (`NOMS` dans `ecrire_numero2_ep1.py`). NOUVEAU : `voix_qwen.py` choisit la prise selon le texte ET la hauteur ; avec `relire=`, 6 prises et plus exigeant ;
+  `relire=0` dans `a-rendre.txt` = garder toutes les voix telles quelles et ne faire que l'image.
+  Production complète lancée le 27/12 vers 19 h 50 → `rendu/numero2-ep1`. SUITE : contrôler les planches, le plan 32 et la fin du plan 47 (noir + « J-9 »), `finaliser.py`, montrer à Pierre, NE PAS publier sans son accord.
 - **Image et son soignés (consigne permanente de Pierre, 22/12)** : luminosité, contraste et équilibre musique/paroles à contrôler sur CHAQUE vidéo avant livraison.
   Commande : `finaliser.py <dossier> <h> <sortie> --etalonner --musique m.mp3 [--ecart 18] [--garder-sombre secondes] [--couper …] [--bruitages … --sons …]`.
   `--etalonner` (`etalonner.py`) éclaircit les plans sombres et renforce les plans pâles, plan par plan (~5 min) ; `--garder-sombre` protège une nuit voulue.
