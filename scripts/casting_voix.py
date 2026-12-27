@@ -98,6 +98,16 @@ CASTING = {
         ],
         "repliques": ["Une seule ? Ça ne vaut rien. Il en faut deux."],
     },
+    "mere": {  # mère du héros (série « Le numéro 2 ») : elle aime son fils et lui cache quelque chose, jamais méchante
+        "ref": "Écoute, mon grand, on en a déjà parlé. Mange pendant que c'est chaud, et après, tu iras faire tes devoirs. Le reste, ce n'est pas important.",
+        "descriptions": [
+            "French woman, 42 years old, mother, warm low-pitched voice, tender but tired, soft-spoken, natural conversational tone, normal pace.",
+            "French woman, 45 years old, mother, medium-low pitch, slightly husky voice, guarded and reserved, short dry sentences hiding emotion, normal pace.",
+            "French woman, 40 years old, mother, clear medium pitch, gentle and a little fragile, worried undertone, sincere, never shrill, normal pace.",
+        ],
+        "hauteur": (150, 240),
+        "repliques": ["C'est une erreur. Ça arrive.", "Arrête de chercher. S'il te plaît.", "Où tu as trouvé ça ?"],
+    },
 }
 
 
