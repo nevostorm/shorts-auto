@@ -2152,9 +2152,9 @@
     {
      "id": "maire",
      "position": [
-      -3.4,
+      -4.8,
       0,
-      8.2
+      8.6
      ],
      "rotationY": 85,
      "anim": "regarde-bas",
@@ -2177,7 +2177,7 @@
      },
      {
       "centre": [
-       -6.6,
+       -10.0,
        1.6
       ],
       "n": 6,
@@ -2732,12 +2732,12 @@
     {
      "id": "sarah",
      "position": [
-      1.9,
+      1.7,
       0,
       -1.0
      ],
-     "rotationY": 205,
-     "anim": "reflechit",
+     "rotationY": 236,
+     "anim": "idle",
      "expression": "confus"
     },
     {

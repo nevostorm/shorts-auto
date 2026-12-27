@@ -1,4 +1,4 @@
-histoire=maison-de-ta-mere
-run=51590633631
+histoire=soleil-bloque
+run=52020597171
 morceaux=6
-# plan 19 : le héros souriait en coin (→ inquiet) ; plan 38 : mères visibles trop tôt à la fenêtre (→ lampes au loin)
+# plan 28 : l'ombre d'un figurant dépassait la craie alors que « rien n'a bougé » ; plan 36 : Sarah basculait en arrière au lieu de regarder le maire

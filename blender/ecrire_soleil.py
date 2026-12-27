@@ -122,6 +122,8 @@ plan("Moi, j'ai triché.", cam([-0.6, 5.0, -7.4], [-0.3, 4.9, -6.6], [2.2, 4.1, 
 plan("C'est bon, je te pardonne.", cam([0.2, 5.6, -16.4], [0.1, 5.4, -15.2], [0, 3.4, 0], None, 50),
      [p("heros", 2.4, 0, 240, "tend", "content"), p("sarah", -2.4, 0, 120, "bras-croises", "confus")], r=FACE, parlant="heros")
 c, q, o, r = essai("28")
+r["foules"][1]["centre"] = [-10.0, 1.6]              # plus à gauche : aucune ombre de figurant ne doit dépasser la craie
+q[0]["position"] = [-4.8, 0, 8.6]
 plan("Tout le monde a regardé l'ombre.", c, q, r=r, pauseApres=0.9)
 plan("Rien. On ne ment pas au soleil.", cam([1.4, 3.6, 2.6], [1.0, 3.6, 1.2], [-2.2, 5.6, -13], None, 56), [p("heros", -0.9, -8.0, 192, "idle", "gene")], pauseApres=0.3)
 # ---------------------------------------------------------------- 5. la cave (gardée telle quelle)
@@ -143,7 +145,7 @@ plan("Et l'ombre n'avait pas bougé.", cam([0.6, 13.0, 26.0], [0.6, 12.2, 24.4],
      r={"foules": [foule(-6.2, 2.0, 6, 3.4, (0.6, 14)), foule(7.6, -0.6, 6, 3.4, (0.6, 14))]}, pauseApres=0.8)
 # ---------------------------------------------------------------- 6. les biscottes
 plan("Donc quelqu'un d'autre était fâché.", cam([0.4, 5.4, -13.6], [0.3, 5.2, -12.4], [0, 3.6, 3], None, 46),
-     [p("sarah", 1.9, -1.0, 205, "reflechit", "confus"), p("maire", -2.4, 6.6, 172, "grignote", "gene", tient="biscotte")], pauseApres=0.3)
+     [p("sarah", 1.7, -1.0, 236, "idle", "confus"), p("maire", -2.4, 6.6, 172, "grignote", "gene", tient="biscotte")], pauseApres=0.3)
 plan("Pourquoi vous n'achetez plus de pain ?", cam([0.2, 5.7, -16.0], [0.1, 5.5, -14.8], [0, 3.4, 0.6], None, 50),
      [p("sarah", 2.5, 0, 240, "pointe", "colere"), p("maire", -2.4, 0.8, 140, "grignote", "gene", tient="biscotte", reaction={"a": 0.6, "expression": "peur"})], parlant="sarah")
 plan("J'ai entendu ton secret, petit. Je ne l'ai dit qu'à lui.", cam([4.4, 5.5, -8.6], [3.8, 5.3, -7.8], [-0.9, 3.8, 1], None, 44),
