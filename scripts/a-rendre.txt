@@ -3,8 +3,7 @@
 # etape=voix    : voix seule → branche voix/<histoire> (MP3 + rapport de contrôle)
 # relire=12,23   : (facultatif) ne relit que ces plans, reprend les autres voix de la branche voix/<histoire>
 # etape=complet : voix + vidéo → branches voix/<histoire> et rendu/<histoire>
-histoire=soleil-bloque
+histoire=numero2-ep1
 moteur=blender
-etape=complet
-relire=12,23
-# une dispute bloque le soleil : lancement du 26/12, planche des 47 plans validée par Pierre
+etape=voix
+# Le numéro 2, épisode 1 : planches validées par Pierre le 27/12, voix d'abord
