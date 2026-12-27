@@ -258,17 +258,18 @@ Filtre PROPOSÉ par Claude avant tout script (à confirmer) : règle jamais vue 
   Leçon : quand une ombre sert de preuve, vérifier qu'aucune AUTRE ombre ne passe dessus.
   Piste « une porte ne s'ouvre que si quelqu'un t'attend » ÉCARTÉE le 26/12 : déjà prise en anglais (30 200 j'aime).
 - **SÉRIE « Le numéro 2 », ÉPISODE 1 (EN COURS)** : bible et script VALIDÉS par Pierre le 27/12 → `scripts/brouillons/serie-numero-2.md`.
-  Voix de la mère : 3 propositions faites le 27/12 (branche `voix-casting-mere` ; 1 = chaude et fatiguée 186 Hz, 2 = réservée 203 Hz, 3 = douce et fragile 223 Hz), envoyées à Pierre, CHOIX À FAIRE.
-  Ensuite : copier `propositions/mere-<n>.wav` dans `voix/personnages/mere.wav` + `mere.json` (modèle : `sarah.json`). Plan 36 : essayer `emotion` (Chatterbox).
+  Voix de la mère : 3 propositions faites le 27/12 (branche `voix-casting-mere` ; 1 = chaude et fatiguée 186 Hz, 2 = réservée 203 Hz, 3 = douce et fragile 223 Hz), envoyées à Pierre → **voix 2 FIXÉE** (`voix/personnages/mere.wav`). Plan 36 : essayer `emotion` (Chatterbox).
   Casting : le workflow se lance par push sur `mixamo` ; régler `CIBLES` et `SORTIE` (une branche par casting, la publication écrase la branche).
-  Décor fait le 27/12, 10 images envoyées à Pierre, À VALIDER : `blender/decors_mur.py` (réglages dans l'en-tête) = `mur` (jour) et `mur-soir` (heure bleue, conseillé).
+  Décor fait le 27/12, 10 images envoyées à Pierre, GARDÉ TEL QUEL : `blender/decors_mur.py` (réglages dans l'en-tête) = `mur` (jour) et `mur-soir` (heure bleue) ; **plan 1 AU SOIR**.
+  Pierre, 27/12, en réponse aux trois choix (voix, soir ou jour, décor) : « fais toujours ce que tu considères être les meilleurs choix » → trancher soi-même les choix artistiques et le dire en une ligne ;
+  lui montrer quand même la planche des plans avant le rendu et la vidéo finie, et ne JAMAIS publier sans son accord.
   Essais : `blender/controle/numero2/faire_controle.py` puis `plan.py` ; planche : `blender/controle/numero2/planche.jpg`. Personnages (factrice, prof, fleuriste, mère) : même fichier.
   Numéros : `blender/numeros.py`, tenue `"numero": 2` ; `"allume": 0 à 1` ou {de, a, u} sur le personnage du plan = il s'embrase (étreinte). Gestes `calin-D` / `calin-G` (côte à côte, ~2,4, tournés de 20°).
   Ajouts : accessoires `tablier-#couleur`, `casquette-#couleur` ; objet `affiche-cherche` (geste `tend`) ; réglages `affiches`, `foules` (`numeros` = du 1er rang au fond).
   Choix : la mère porte un 3 (un 1 à côté du trou ferait croire que c'est elle) ; jamais de haut blanc ou jaune (chiffre illisible) ; `bras-croises` cache le numéro.
   Leçon : poitrines au-dessus de 63 % de la hauteur, sinon les sous-titres couvrent les numéros.
   Temps mesurés : 133-168 s/image à 8 éch. (2 cœurs), 2 à 3 fois « soleil » → produire à 4 éch. et ALLÉGER avant production (225 cadres, chiffres transparents). Mouvement et embrasement PAS encore vus en vidéo.
-  SUITE : choix de la voix, validation du décor ; puis veste, paquet, mot, grille + valise (plan 23), bureau du maire (plan 6), portraits de Sarah (plan 32) ; tous les plans (`blender/ecrire_numero2_ep1.py`).
+  SUITE : alléger le décor ; veste, paquet, mot, grille + valise (plan 23), bureau du maire (plan 6), portraits de Sarah (plan 32) ; tous les plans (`blender/ecrire_numero2_ep1.py`).
 - **Image et son soignés (consigne permanente de Pierre, 22/12)** : luminosité, contraste et équilibre musique/paroles à contrôler sur CHAQUE vidéo avant livraison.
   Commande : `finaliser.py <dossier> <h> <sortie> --etalonner --musique m.mp3 [--ecart 18] [--garder-sombre secondes] [--couper …] [--bruitages … --sons …]`.
   `--etalonner` (`etalonner.py`) éclaircit les plans sombres et renforce les plans pâles, plan par plan (~5 min) ; `--garder-sombre` protège une nuit voulue.
