@@ -1,0 +1,12 @@
+mere-1-r1	3.0s	C'est une erreur. Ça arrive.
+mere-1-r2	3.0s	Arrête de chercher, s'il te plaît.
+mere-1-r3	1.1s	Où tu as trouvé ça ?
+mere-1	10.6s	Écoute mon grand, on en a déjà parlé, mange pendant que c'est chaud et après tu iras faire tes devoirs, le reste ce n'est pas important.
+mere-2-r1	2.5s	C'est une erreur. Ça arrive.
+mere-2-r2	2.7s	Arrête de chercher, s'il te plaît.
+mere-2-r3	1.1s	Où tu as trouvé ça ?
+mere-2	9.3s	« Écoute, mon grand, on en a déjà parlé. Mange pendant que c'est chaud et après, tu iras faire tes devoirs. Le reste, ce n'est pas important. »
+mere-3-r1	2.7s	C'est une erreur. Ça arrive.
+mere-3-r2	3.0s	Arrête de chercher. S'il te plaît.
+mere-3-r3	1.4s	Où tu as trouvé ça ?
+mere-3	10.2s	Écoute, mon grand, on en a déjà parlé. Manche pendant que c'est chaud et après, tu iras faire tes devoirs. Le reste, ce n'est pas important.
