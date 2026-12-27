@@ -44,7 +44,7 @@ Règles :
 2. La règle seule dans la 1re phrase, dite en 2 à 4 s (~40 caractères ; celle du fil rouge en faisait 71). Un danger n'est PAS obligatoire (corrigé le 23/12 au soir).
 3. Ensuite, une conséquence concrète et drôle toutes les 2-3 s, chacune avec SON image et SON lieu ; le héros peut n'arriver que vers 16-30 s (corrigé le 23/12 au soir :
    « avant 8 s » était faux, 6 succès français sur 8 le présentent plus tard).
-4. Durée ~2 min, confirmée par Pierre le 23/12 (comme les concurrents) ; un nouvel événement toutes les 15-20 s.
+4. Durée 1 min 30 à 2 min, un peu plus n'est pas grave (Pierre, 27/12 ; avant : ~2 min) ; un nouvel événement toutes les 15-20 s.
 5. PARI à tester : sujet d'amour ou de relation, avec un dilemme qui divise posé vers le milieu (à la fin, il reste ~14 % du public).
 Objectif : 65 % à 3 s. Prudence : ~200 vues par vidéo et des sujets différents → tendances, pas des preuves.
 **Relevé complet du 25/12 vers 18 h 45 (les 13 vidéos ; REMPLACE les conclusions tirées du tableau ci-dessus)** — % encore présents :
@@ -75,7 +75,7 @@ Objectif : 65 % à 3 s. Prudence : ~200 vues par vidéo et des sujets différent
 - @narvovaska5 (93 200 abonnés) : surtout des histoires seules, 13 000 à 1,2 M → la série n'est pas obligatoire.
 - Points communs des séries qui marchent : tout le monde a quelque chose SAUF le héros, moqué ; coupure sur la révélation ; suites 9 à 24 h après. « Gardien » et « héros » sont PRIS.
 - Conseil donné : après « soleil », série test en 3 parties (3 scripts écrits d'avance, même décor), parties 1 et 2 produites avant publication, partie 3 seulement si la 1 dépasse nettement 240 vues.
-- DÉCISION de Pierre (27/12) : on COMMENCE le nouveau compte par une série d'une dizaine de vidéos de 2 min ; « soleil » est finie mais mise en RÉSERVE. Proposition : `scripts/brouillons/serie-numero-2.md` (bible, script de l'épisode 1, étude des marchés), À VALIDER ; « le train de 20 h » en réserve.
+- DÉCISION de Pierre (27/12) : on COMMENCE le nouveau compte par une série d'une dizaine de vidéos de 2 min ; « soleil » est finie mais mise en RÉSERVE. Proposition : `scripts/brouillons/serie-numero-2.md` (bible, script de l'épisode 1, étude des marchés), **VALIDÉE par Pierre le 27/12** : enquête à cinq suspects, Kevin est le frère, script de l'épisode 1 tel quel, 3 épisodes d'abord puis décision ; chaque épisode doit être intéressant MÊME REGARDÉ SEUL (format dans la bible). SUITE : casting de la mère (3 propositions), décor (place + Grand Mur des familles, numéros lumineux), images fixes à montrer AVANT tout rendu ; « le train de 20 h » en réserve.
 - Leçon : le spectateur commente bien plus quand il SE RECONNAÎT (mois ou jour de naissance, signe astro : 1,7 à 10,6 commentaires pour 1 000 vues, contre 0,1 à 1 le plus souvent). PAS prouvé pour la fratrie : 0,5 et 0,9 sur les deux plus grosses vidéos ; elle est surtout partagée → poser la question « Toi, t'es lequel ? » dans la vidéo.
 - Étude LARGE du 27/12 (tous thèmes, 37 comparés ; doc de Pierre « Étude TikTok : quels thèmes font réagir ») : on commente pour DONNER UNE RÉPONSE (« qui est le coupable ? » 6,5 à 11,7 pour 1 000 vues), on partage en pensant à quelqu'un (fratrie 21,3), on enregistre une fiction à suivre (36,9). → « Le numéro 2 » devient une enquête à cinq suspects.
 PLAN VALIDÉ par Pierre le 23/12 (étape 1 FAITE le 25/12, voir relevé) :
@@ -252,7 +252,7 @@ Filtre PROPOSÉ par Claude avant tout script (à confirmer) : règle jamais vue 
   Voix contrôlées AVANT l'image : « Deux cents disputes » s'entendait « deux cent dix putes » → « Deux cents réconciliations » (choix de Pierre) ; plan 23, mot inventé en fin de réplique.
   1er rendu arrêté, relancé le 26/12 vers minuit avec `relire=12,23` dans `a-rendre.txt` (NOUVEAU : relit seulement ces plans, reprend les autres voix de `voix/<histoire>`).
   Leçon : lancer d'abord `etape=voix`, lire `rapport-voix.json`, puis `etape=complet` + `relire=…`.
-  **RENDUE ET FINIE le 27/12 à 4 h** (run 52020597171, 2 min 12, -14 LUFS), envoyée à Pierre, À VALIDER ; EN RÉSERVE, ne pas publier sans son accord. Retouche des plans 28 (l'ombre d'un figurant dépassait
+  **RENDUE ET FINIE le 27/12 à 4 h** (run 52020597171, 2 min 12, -14 LUFS), VALIDÉE par Pierre le 27/12 ; EN RÉSERVE, ne pas publier sans son accord. Retouche des plans 28 (l'ombre d'un figurant dépassait
   la craie alors que « rien n'a bougé ») et 36 (`reflechit` fait basculer le personnage en arrière → `idle`). Finition : `finaliser.py <dossier> soleil-bloque <sortie> --etalonner
   --garder-sombre 79.5,81.5,83,86,88.5,120,123 --musique <mix>` ; mix = comédie 625697 jusqu'à 80,3 s (porte de la cave), puis sad-piano 575883 à partir de 81,2 s. Couverture « 11 JOURS / SANS NUIT » (plan 2, image 40, --y 430).
   Leçon : quand une ombre sert de preuve, vérifier qu'aucune AUTRE ombre ne passe dessus.

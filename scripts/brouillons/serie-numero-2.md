@@ -1,4 +1,4 @@
-# SÉRIE « Le numéro 2 » (À VALIDER par Pierre, 27/12) — 10 épisodes de ~2 min, compte à rebours J-10 → jour J
+# SÉRIE « Le numéro 2 » (VALIDÉE par Pierre le 27/12) — 10 épisodes de 1 min 30 à 2 min, compte à rebours J-10 → jour J
 **Accroche** : « Dans cette ville, on naît avec un numéro. Je suis fils unique. Et j'ai le numéro 2. »
 ## Règles (jamais modifiées)
 1. Chacun naît avec son rang de naissance, qui brille sur la poitrine à travers les habits : 1er enfant = 1, 2e = 2… Même mère = même suite. Il ne change jamais et ne se trompe jamais.
@@ -11,6 +11,13 @@ Indices dès l'épisode 1 : la mère sert double frites à Kevin ; Kevin recule 
 ## Moteur : une enquête (ajouté après l'étude large du 27/12)
 Cinq suspects, tous des 1, ont refusé le câlin : Kevin, la factrice, le prof de sport, la fleuriste, Hugo. Chaque épisode montre un indice, innocente quelqu'un et demande « C'est qui ? ».
 Kevin est innocenté À TORT à l'épisode 3 (acte de naissance au nom du maire). Suspects innocentés : prof (2), Kevin à tort (3), fleuriste (4), factrice (5), Hugo (6).
+## Format de chaque épisode (demande de Pierre, 27/12)
+- Durée : 1 min 30 à 2 min ; un peu plus de 2 min n'est pas grave.
+- Chaque épisode est une histoire INTÉRESSANTE MÊME REGARDÉE SEULE, sans avoir vu les autres :
+  1. ouverture « Dans cette ville, on naît avec un numéro. Je suis fils unique, et j'ai le numéro 2. » + ce qu'il risque (moins de 10 s, jamais « précédemment ») ;
+  2. SA propre question, posée tôt (un suspect, un lieu, un problème), avec ses gags et ses péripéties ;
+  3. SA réponse avant la fin (le suspect est innocenté, le secret du jour est révélé) ;
+  4. seulement ensuite, la coupure qui donne envie du suivant.
 ## Épisodes (fin = coupure)
 1. J-10 — Le numéro 2 sans 1. Fin : une vieille veste et un mot, « Ne dis rien à maman. »
 2. J-9 — Avec Sarah, il compare les écritures de toute la ville. Sa mère voit la veste : « Où tu as trouvé ça ? » C'est elle qui l'avait tricotée.
@@ -26,7 +33,7 @@ Kevin est innocenté À TORT à l'épisode 3 (acte de naissance au nom du maire)
 NOUVEAU : la place et le Grand Mur des familles (immense, des centaines de cadres, celui du héros a un trou) ; sert aux 10 épisodes. Existants : cantine, cour, rue, rue-nuit, chambre, mairie.
 À fabriquer : numéro lumineux sur la poitrine, veste, paquet, affiches, cadre troué. Voix à créer : la mère (casting : 3 propositions).
 
-# SCRIPT DE L'ÉPISODE 1 (À VALIDER)
+# SCRIPT DE L'ÉPISODE 1 (VALIDÉ par Pierre le 27/12, ~2 min 05, tel quel)
 ## Le monde
 1. Dans cette ville, on naît avec un numéro. *(plan large : la place, le mur géant, la foule de face, un numéro qui brille sur chaque poitrine)*
 2. Le premier enfant, c'est le 1. Le deuxième, le 2. Le troisième, le 3. *(trois frères alignés, du plus grand au plus petit)*
