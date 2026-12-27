@@ -1,0 +1,425 @@
+[
+ {
+  "plan": 0,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Dans cette ville, on naît avec un numéro.",
+  "entendu": "Dans cette ville, on est avec un numéro.",
+  "score": 0.88,
+  "prise": 1
+ },
+ {
+  "plan": 1,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Le premier enfant, c'est le 1. Le deuxième, le 2. Le troisième, le 3.",
+  "entendu": "Le premier enfant, c 'est le 1, le 2e, le 2, le 3e, le 3.",
+  "score": 0.81,
+  "prise": 2
+ },
+ {
+  "plan": 2,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Les 1 se font gronder pour tout le monde.",
+  "entendu": "Les 1 se font gronder pour tout le monde.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 3,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Les 2 portent les vieux habits des 1.",
+  "entendu": "Les deux portent les vieux habits des uns.",
+  "score": 0.88,
+  "prise": 1
+ },
+ {
+  "plan": 4,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Les 3 n'ont aucune photo d'eux bébés.",
+  "entendu": "Les trois n 'ont aucune photo de bébé.",
+  "score": 0.71,
+  "prise": 2
+ },
+ {
+  "plan": 5,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Et le petit dernier a le droit à tout.",
+  "entendu": "Et le petit dernier à le droit à tout.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 6,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Toi, t'es lequel ?",
+  "entendu": "Toi, t 'es lequel ?",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 7,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Quand deux frères se serrent dans les bras, leurs numéros s'allument.",
+  "entendu": "Quand deux frères se serrent dans les bras, leur numéro s 'allume.",
+  "score": 0.75,
+  "prise": 1
+ },
+ {
+  "plan": 8,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Un numéro ne se trompe jamais.",
+  "entendu": "Un numéro ne se trompe jamais.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 9,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Moi, je suis fils unique.",
+  "entendu": "Moi, je suis fils unique.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 10,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Et j'ai le numéro 2.",
+  "entendu": "Et j 'ai le numéro 2.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 11,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Sur le mur des familles, dans notre cadre, il y a un trou.",
+  "entendu": "Sur le mur des familles, dans notre cadre, il y a un trou.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 12,
+  "parlant": "mere",
+  "moteur": "qwen",
+  "attendu": "C'est une erreur. Ça arrive.",
+  "entendu": "C 'est une erreur. Ça arrive.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 13,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "En trois cents ans, ce n'est jamais arrivé.",
+  "entendu": "En 300 ans, ce n 'est jamais arrivé.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 14,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Au collège, on m'appelle « le numéro 2 de personne ».",
+  "entendu": "Au collège, on m 'appelle le numéro 2 de personne.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 15,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "C'est Kevin qui a trouvé le surnom. Le fils du maire.",
+  "entendu": "C 'est Kevin qui a trouvé le surnom, le fils du maire.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 16,
+  "parlant": "kevin",
+  "moteur": "chatterbox",
+  "attendu": "Même ton numéro 1, il t'a fui !",
+  "entendu": "Même ton numéro 1, il t 'a fui !",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 17,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Et ma mère, à la cantine, lui sert toujours double ration de frites.",
+  "entendu": "Et ma mère, à la cantine, lui sert toujours double ration de frites.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 18,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "À lui.",
+  "entendu": "A lui.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 19,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Moi, j'ai des haricots.",
+  "entendu": "Moi, j 'ai des haricots.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 20,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Mais cette année, c'est grave.",
+  "entendu": "Mais cette année, c 'est grave.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 21,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "À seize ans, tu te présentes à la mairie avec tous ceux qui sont nés avant toi.",
+  "entendu": "À 16 ans, tu te présentes à la mairie avec tous ceux qui sont nés avant toi.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 22,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "S'il en manque un, tu quittes la ville.",
+  "entendu": "S 'il en manque un, tu quittes la ville !",
+  "score": 1.0,
+  "prise": 2
+ },
+ {
+  "plan": 23,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "J'ai seize ans dans dix jours.",
+  "entendu": "J 'ai 16 ans dans dix jours.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 24,
+  "parlant": "sarah",
+  "moteur": "qwen",
+  "attendu": "Alors on a dix jours pour le trouver.",
+  "entendu": "Alors on a dix jours pour le trouver.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 25,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Sarah, c'est un 3. Chez elle, personne ne remarque quand elle disparaît.",
+  "entendu": "Sarah, c 'est un trois. Chez elle, personne ne remarque quand elle disparaît.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 26,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "On a collé des affiches partout.",
+  "entendu": "On a collé des affiches partout.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 27,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Douze numéros 1 sont venus.",
+  "entendu": "12 n°1 sont venus",
+  "score": 0.8,
+  "prise": 1
+ },
+ {
+  "plan": 28,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Je les ai tous serrés dans mes bras. Rien ne s'est allumé.",
+  "entendu": "Je les ai tous serrés dans mes bras. Rien ne s 'est allumé.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 29,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "La treizième n'était même pas un 1. Elle voulait juste un câlin.",
+  "entendu": "La 13ème n 'était même pas un 1. Elle voulait juste un câlin.",
+  "score": 0.89,
+  "prise": 1
+ },
+ {
+  "plan": 30,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Mais cinq autres ont refusé.",
+  "entendu": "Mais cinq autres ont refusé.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 31,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Kevin. La factrice. Le prof de sport. La fleuriste. Et Hugo, mon meilleur ami.",
+  "entendu": "Kevin, la factrice, le prof de sport, la fleuriste et Hugo, mon meilleur ami.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 32,
+  "parlant": "sarah",
+  "moteur": "qwen",
+  "attendu": "L'un des cinq te cache quelque chose.",
+  "entendu": "L 'un des cinq te cache quelque chose.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 33,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "À ton avis, c'est qui ?",
+  "entendu": "À ton avis, c 'est qui ?",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 34,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Le soir, ma mère a vu les affiches. Elle les a toutes arrachées.",
+  "entendu": "Le soir, ma mère a vu les affiches. Elle les a toutes arrachées.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 35,
+  "parlant": "mere",
+  "moteur": "chatterbox",
+  "attendu": "Arrête de chercher. S'il te plaît.",
+  "entendu": "Arrête de chercher, s 'il te plaît.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 36,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Elle n'a pas dit : « Il n'existe pas. »",
+  "entendu": "Elle n 'a pas dit, il n 'existe pas.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 37,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Elle a dit : « Arrête. »",
+  "entendu": "Elle a dit... Arrête !",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 38,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Cette nuit-là, on a sonné à la porte.",
+  "entendu": "Cette nuit là, on a sonné à la porte.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 39,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Personne. Juste un paquet.",
+  "entendu": "Personne. Juste un paquet.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 40,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Dedans, une vieille veste. Usée aux coudes.",
+  "entendu": "Dedans une vieille veste, usée au coude.",
+  "score": 0.71,
+  "prise": 1
+ },
+ {
+  "plan": 41,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Les 2 portent toujours les vieux habits des 1.",
+  "entendu": "Les deux portent toujours les vieux habits des uns.",
+  "score": 0.89,
+  "prise": 2
+ },
+ {
+  "plan": 42,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Mon numéro 1 était vivant. Et il savait où j'habitais.",
+  "entendu": "Mon numéro 1 était vivant, et il savait où j 'habitais.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 43,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Dans la poche, il y avait un mot.",
+  "entendu": "Dans la poche, il y avait un mot.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 44,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "« Ne dis rien à maman. »",
+  "entendu": "Ne dis rien à maman.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 45,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Pas « ta maman ».",
+  "entendu": "Pas ta maman.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 46,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "« Maman ».",
+  "entendu": "Maman",
+  "score": 1.0,
+  "prise": 4
+ }
+]
