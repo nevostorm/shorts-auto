@@ -27,11 +27,15 @@ export const Short: React.FC<{ script: Script; fond?: string }> = ({ script, fon
         return (
           <Sequence key={i} from={plan.debut} durationInFrames={plan.duree} name={`Plan ${i + 1}`}>
             {fond ? <FondImages dossier={fond} debut={plan.debut} /> : <Scene plan={plan} script={script} mots={mots} />}
-            {plan.texteEcran && <TexteEcran texte={plan.texteEcran} immediat={i === 0} chute={plan.texteChute} />}
+            {plan.texteEcran && (
+              <Sequence from={Math.round((plan.texteEcranA ?? 0) * plan.duree)} layout="none">
+                <TexteEcran texte={plan.texteEcran} immediat={i === 0} chute={plan.texteChute} />
+                {i > 0 && !plan.texteChute && <Audio src={staticFile("sons/pop.wav")} volume={0.5} />}
+              </Sequence>
+            )}
             {flash && <Flash />}
             {/* bruitages automatiques : « whoosh » sur les flashs, « pop » sur les textes */}
             {flash && <Audio src={staticFile("sons/whoosh.wav")} volume={0.25} />}
-            {plan.texteEcran && i > 0 && !plan.texteChute && <Audio src={staticFile("sons/pop.wav")} volume={0.5} />}
             {i === 0 && <Audio src={staticFile("sons/whoosh.wav")} volume={0.45} />}
             {plan.sons?.map((s, k) => (
               <Sequence key={k} from={Math.round((s.a ?? 0) * plan.duree)}>

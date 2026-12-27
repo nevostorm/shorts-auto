@@ -133,18 +133,20 @@ def plateau(b, p, seed):
         b.bloc((0.3, 0.1, 0.3), (0.35, 0.08, -0.22), "#f1c40f", r=0.04, ombre=False)
 
 
-def cantine(scene, collection, texte=None, **_):
+def cantine(scene, collection, texte=None, service=0.0, **_):
+    """`service` : avance le comptoir (z = -5,6 + service) pour que la cantinière tienne debout derrière (1,9 suffit)."""
     texte = texte or "MENU\nFrites - Poisson"
     d = Decor(scene, collection)
     b = d.b
     B.piece(d, "#f2d5a3", B.texture_carrelage("#e3ddd2"), (8, 10), mur_haut="#fbf6ec", plinthe="#d99a4e")
     B.lumiere_interieur(scene, collection, d.fond, soleil_p=(16, 13, 8))
-    with b.groupe((0, 0, -5.6)):
+    with b.groupe((0, 0, -5.6 + service)):
         b.bloc((14, 2.2, 1.6), (0, 1.1, 0), "#c0c7cf", r=0.06, metal=0.5, rug=0.3)
         b.bloc((14.2, 0.12, 1.8), (0, 2.25, 0), "#9aa3ad", r=0.03, metal=0.6, rug=0.25)
         for i, x in enumerate((-5, -2.5, 0, 2.5, 5)):
             b.bloc((1.9, 0.35, 1.0), (x, 2.4, 0), ["#e67e22", "#27ae60", "#c0392b", "#f1c40f", "#8e5a33"][i], r=0.08)
-        b.bloc((14, 0.1, 1.2), (0, 3.8, 0.1), "#d6eaf8", r=0.02, rug=0.05, metal=0.1)
+        if not service:
+            b.bloc((14, 0.1, 1.2), (0, 3.8, 0.1), "#d6eaf8", r=0.02, rug=0.05, metal=0.1)
     B.panneau(d, texte, (5, 2.4), T(0, 6.4, -6.9), fond="#2d3436", couleur="#ffeaa7", craie=True)
     B.horloge(b, (-6.5, 6.4, -6.85))
     for z in (0, 7):
@@ -345,20 +347,21 @@ def bureau(b, p, rotY=0.0, nuit=False):
         B.chaise(b, (0, 0, 1.3), math.pi, "#e0533d")
 
 
-def chambre(scene, collection, nuit=False, **_):
+def chambre(scene, collection, nuit=False, affiches=True, veilleuse=(-6, 3.5, -3), **_):
     d = Decor(scene, collection)
     b = d.b
     B.piece(d, "#8fb8de", B.texture_parquet("#b98a5e"), (5, 7), plafond="#c9d3de")
     B.lumiere_interieur(scene, collection, d.fond, chaude=nuit, soleil_p=(8, 14, -4), intensite=0.55 if nuit else 1)
     if nuit:
-        B.point(collection, (-6, 3.5, -3), 25, "#ffb86b", 12, portee_typique=4)
+        B.point(collection, tuple(veilleuse), 25, "#ffb86b", 12, portee_typique=4)
     B.fenetre_mur(b, (4, 4.8, -6.9), nuit=nuit, t=(3.4, 3))
     b.bloc((0.9, 4.4, 0.15), (1.6, 4.6, -6.75), "#e0533d", r=0.08)
     b.bloc((0.9, 4.4, 0.15), (6.4, 4.6, -6.75), "#e0533d", r=0.08)
     lit(b, (-7, 0, -3.5), math.pi / 2)
     bureau(b, (7.6, 0, 0.5), -math.pi / 2, nuit)
-    B.affiche(b, (-4, 5.6, -6.9), 11, t=(2, 2.8))
-    B.affiche(b, (-1, 6, -6.9), 12)
+    if affiches:
+        B.affiche(b, (-4, 5.6, -6.9), 11, t=(2, 2.8))
+        B.affiche(b, (-1, 6, -6.9), 12)
     B.affiche(b, (9.9, 5.6, -3), 13, rot=(0, -math.pi / 2, 0))
     B.etagere(b, (-9.4, 0, 4), 14, rot=(0, math.pi / 2, 0), l=3)
     b.maille(geo.disque(3, 48), (0, 0.02, 1), (-math.pi / 2, 0, 0), "#f2c14e", 1.0, ombre=False)

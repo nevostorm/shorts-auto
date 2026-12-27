@@ -288,5 +288,7 @@ def construire(lot, type_, couleur=None, base=None):
             briques.table(b, (0, 0, 0), (2.6, 2), 1.9, couleur or "#b98552")
         else:
             briques.arbre(b, (0, 0, 0), 9)
+    elif __import__("decors_numero2").objet(lot, type_, couleur, base):  # série « Le numéro 2 »
+        pass
     else:
         raise ValueError(f"objet inconnu : {type_}")

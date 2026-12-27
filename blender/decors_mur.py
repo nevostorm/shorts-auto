@@ -8,8 +8,9 @@ Cadre du HÉROS : milieu du mur, rangée du bas (centre CADRE_HEROS, 3,3 x 3,5) 
 Personnage devant son cadre : z = -18 environ, rotationY 180 (de dos) ou 0 (dos au mur).
 
 Réglages (`reglagesDecor`) :
-  foules    : [{"centre": [x, z], "n", "rayon", "aplat" (0-1, écrase en z), "vers": [x, z], "expr" (ou liste), "anim", "ecart" (3,4), "numeros": [du 1er rang au fond]}] : passants avec un numéro
-  affiches  : True = affiches « CHERCHE NUMÉRO 1 » collées partout (à partir du plan 27)
+  foules    : [{"centre": [x, z], "n", "rayon", "aplat" (0-1, écrase en z), "vers": [x, z], "expr" (ou liste), "anim", "ecart" (3,4), "numeros": [du 1er rang au fond],
+              "tourne": [u0, u1] = ils regardent d'abord ailleurs puis se tournent vers "vers"}] : passants avec un numéro
+  affiches  : True = affiches « CHERCHE NUMÉRO 1 » collées partout (à partir du plan 27) ; "arrachees" = il n'en reste que des lambeaux
   echelle   : True = échelle roulante contre le mur (défaut)
   lampe     : [x, y, z, intensité, couleur] ou liste : lampe d'appoint
 """
@@ -106,6 +107,7 @@ def _famille(seed, n):
 def _cadre(seed, n, w, h):
     """Cadre d'une famille de n enfants, centré, face vers +z."""
     def dessin(b):
+        b.seg = 1                       # 225 cadres : arrondis simples, normales lissées (69 000 -> ~14 000 faces par modèle)
         c = choisir(CADRES, f"cc{seed}")
         b.bloc((w - 0.1, h - 0.1, 0.12), (0, 0, 0.04), choisir(FONDS, f"cf{seed}"), r=0.03, rug=0.95)
         _bordure(b, w, h, c)
@@ -212,6 +214,7 @@ def passant(i, numero=None):
 def mur(scene, collection, heure="jour", foules=(), affiches=False, echelle=True, lampe=None, texte=None, **_):
     d = decors.Decor(scene, collection, False)
     d.portee = 600
+    d.arbre_lumieres = False
     b, col = d.b, d.col
     soir = heure == "soir"
     if soir:
@@ -321,7 +324,12 @@ def mur(scene, collection, heure="jour", foules=(), affiches=False, echelle=True
     if affiches:
         for i, a in enumerate((-0.31, -0.235, -0.135, -0.085, 0.0, 0.12, 0.235, 0.33)):
             m = place_mur(a, 1.75, 0.6) @ R(0, 0, 0.14 * (random(f"af{i}") - 0.5))
-            affiche(b.lot, m, 1.95)
+            if affiches == "arrachees":
+                import decors_numero2
+                for j, q in enumerate(((0, 0.34, 0.72, 1), (0.6, 1, 0.8, 1), (0.1, 0.5, 0, 0.16))):
+                    decors_numero2._morceau(b.lot, m @ T(1.95 * ((q[0] + q[1]) / 2 - 0.5), 2.67 * ((q[2] + q[3]) / 2 - 0.5), 0.05), f"ar{i}{j}", *q)
+            else:
+                affiche(b.lot, m, 1.95)
 
     # --- passants
     for j, f in enumerate(foules):
@@ -341,5 +349,21 @@ def mur(scene, collection, heure="jour", foules=(), affiches=False, echelle=True
         if f.get("numeros"):                 # numéros imposés, du premier rang vers le fond
             for q, g in enumerate(sorted(gens, key=lambda g: -g["pos"][2])):
                 g["tenue"]["numero"] = f["numeros"][q % len(f["numeros"])]
+        if f.get("tourne"):
+            for g in gens:
+                g["tourne"] = (*f["tourne"], g["rot"], g["rot"] + (1 if random(f"mt{g['graine']}") > 0.5 else -1) * (0.9 + 1.5 * random(f"mu{g['graine']}")))
         d.gens += gens
+    if any("tourne" in g for g in d.gens):
+        base = d.poser
+
+        def poser(frame):
+            u = frame / max(1, d.duree)
+            for g in d.gens:
+                if "tourne" in g:
+                    u0, u1, fin, debut = g["tourne"]
+                    r = 0.25 * random(f"mv{g['graine']}") * (u1 - u0)           # pas tous en même temps
+                    k = max(0.0, min(1.0, (u - u0 - r) / max(1e-6, (u1 - u0) * 0.75)))
+                    g["rot"] = debut + (fin - debut) * k * k * (3 - 2 * k)
+            base(frame)
+        d.poser = poser
     return d

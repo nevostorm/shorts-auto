@@ -144,6 +144,11 @@ class Personnage:
             if type_haut == "tshirt":
                 bloc((0.98, 0.6, 0.98), (0, -0.25, 0), haut, f"{n}Arm", rb, r=0.14)
             bloc((0.86, 0.42, 0.86), (0, -1.78, 0), peau, f"{n}Hand", rb, r=0.16)
+            if type_haut == "vieux-pull":  # manches trop longues qui cachent les mains, coude rapiécé
+                bloc((1.16, 1.2, 1.16), (0, -0.52, 0), haut, f"{n}Arm", rb, r=0.2, rug=1.0)
+                bloc((1.14, 1.5, 1.14), (0, -1.32, 0), haut, f"{n}ForeArm", rb, r=0.2, rug=1.0)
+                bloc((1.22, 0.26, 1.22), (0, -2.0, 0), assombrir(haut, 0.75), f"{n}ForeArm", rb, r=0.1, rug=1.0)
+                bloc((0.62, 0.62, 0.05), (0, -1.05, 0.57), "#e8cf9a" if cote == 1 else "#7fa8c9", f"{n}ForeArm", rb, r=0.02, rug=1.0, rot=(0, 0, 0.15))
             if f"fil-{'D' if cote == 1 else 'G'}" in (t.get("accessoires") or []):
                 # fil rouge noué au poignet : deux tours et un nœud devant
                 for dy, e in ((-1.47, 1.04), (-1.36, 1.02)):
@@ -219,6 +224,15 @@ class Personnage:
             bloc((0.45, 0.25, 0.05), (0.25, 0.85, 0.51), "#ffffff", O, rt, r=0.02, rot=(0, 0, 0.5))
             for y in (0.4, 0, -0.4):
                 self.lot.ajouter(geo.disque(0.05, 16), rt @ T(0, y, 0.52), matiere("#f0f0f0"), O)
+        elif type_haut == "vieux-pull":  # hérité de l'aîné : trop grand, bouloché, troué, rapiécé
+            bloc((2.36, 2.45, 1.32), (0, -0.2, 0), haut, O, rt, r=0.24, rug=1.0)
+            bloc((2.44, 0.3, 1.4), (0, -1.36, 0), sombre, O, rt, r=0.12, rug=1.0)
+            bloc((1.3, 0.24, 1.36), (0, 0.98, 0), sombre, O, rt, r=0.1, rug=1.0)
+            bloc((0.6, 0.55, 0.05), (-0.78, -0.92, 0.66), "#e8cf9a", O, rt, r=0.02, rot=(0, 0, 0.2), rug=1.0)
+            bloc((0.5, 0.45, 0.05), (0.86, 0.5, 0.66), "#7fa8c9", O, rt, r=0.02, rot=(0, 0, -0.25), rug=1.0)
+            for x, y, r in ((0.8, -0.9, 0.2), (-0.86, 0.42, 0.14), (0.5, -1.12, 0.1)):
+                self.lot.ajouter(geo.disque(r, 9), rt @ T(x, y, 0.668), matiere(assombrir(haut, 0.25), 1.0), O)
+                bloc((r * 1.7, 0.035, 0.03), (x, y + r * 0.2, 0.675), haut, O, rt, r=0.01, rot=(0, 0, 0.4), rug=1.0)
         elif type_haut == "pyjama":  # rayures verticales, boutons, poche
             clair = "#fbf6ec"
             for x in (-0.78, -0.4, 0.4, 0.78):
@@ -233,7 +247,7 @@ class Personnage:
             bloc((0.5, 1.15, 0.06), (-0.42, 0.4, 0.51), sombre, O, rt, r=0.03, rot=(0, 0, 0.22))
             bloc((0.5, 1.15, 0.06), (0.42, 0.4, 0.51), sombre, O, rt, r=0.03, rot=(0, 0, -0.22))
         acc = self.tenue.get("accessoires", []) or []
-        devant = 0.60 if type_haut in ("sweat", "costume") else 0.575
+        devant = 0.60 if type_haut in ("sweat", "costume") else 0.70 if type_haut == "vieux-pull" else 0.575
         for a in acc:
             if a.startswith("tablier-"):  # tablier : "tablier-#couleur"
                 c = a.split("-")[-1]

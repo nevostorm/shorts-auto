@@ -91,6 +91,7 @@ class Briques:
         self.lot = lot
         self.lot_so = lot_so or lot
         self.pile = [T()]
+        self.seg = 3  # finesse des arrondis (1 = objets lointains ou répétés : 5 fois moins de faces)
 
     @property
     def m(self):
@@ -113,7 +114,7 @@ class Briques:
     def bloc(self, t, p=(0, 0, 0), c="#888888", r=0.06, rot=(0, 0, 0), rug=0.85, metal=0.0, emissif=None, ombre=True):
         rr = min(r, min(t) / 2 - 0.001)
         mat = matiere(c, rug, metal, emissif, 1.4 if emissif else 0.0)
-        self._lot(ombre).ajouter(geo.bloc_arrondi(t, rr, 3), self.m @ T(*p) @ R(*rot), mat)
+        self._lot(ombre).ajouter(geo.bloc_arrondi(t, rr, self.seg), self.m @ T(*p) @ R(*rot), mat)
 
     def maille(self, forme, p=(0, 0, 0), rot=(0, 0, 0), c="#888888", rug=1.0, metal=0.0, mat=None, ombre=True,
                emissif=None, force=1.0, echelle=None):

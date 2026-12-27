@@ -434,7 +434,16 @@ def _mur():
     return decors_mur
 
 
+def _numero2():
+    import decors_numero2
+    return decors_numero2
+
+
 DECORS = {
+    "bureau-maire": lambda s, c, **k: _numero2().bureau_maire(s, c, **k),
+    "porte-ville": lambda s, c, **k: _numero2().porte_ville(s, c, **k),
+    "portes": lambda s, c, **k: _numero2().portes(s, c, **k),
+    "enquete": lambda s, c, **k: _numero2().enquete(s, c, **k),
     "mur": lambda s, c, **k: _mur().mur(s, c, "jour", **k),
     "mur-soir": lambda s, c, **k: _mur().mur(s, c, "soir", **k),
     "rue-jour": lambda s, c, **k: rue(s, c, False, **k),
@@ -475,9 +484,20 @@ DECORS = {
 NUIT = {"cave", "ocean-nuit", "hotte", "salon-noel", "falaises-nuit", "rue-nuit", "mairie-nuit", "place-nuit", "chambre-nuit", "salon-nuit", "cinema", "cinema-ecran"}
 
 
-def construire(nom, scene, collection, texte=None, n_visage_foule=256, foule_animee=True, **k):
-    """Construit le décor `nom` (identifiant de script) et ses figurants."""
+def construire(nom, scene, collection, texte=None, n_visage_foule=256, foule_animee=True, numeros=False, humeur_foule=None, appoint=(), **k):
+    """Construit le décor `nom` (identifiant de script) et ses figurants.
+    `numeros` : chaque figurant porte son rang de naissance (série « Le numéro 2 ») ; `humeur_foule` : {"expr": [...], "anim": [...]} ;
+    `appoint` : lampes d'appoint [[x, y, z, intensité, couleur], …]."""
     d = DECORS[nom](scene, collection, texte=texte, **k)
+    for a in appoint:
+        B.point(collection, tuple(a[:3]), a[3], a[4], rayon=0.6)
+    if numeros:
+        import decors_mur
+        for i, g in enumerate(d.gens):
+            g["tenue"] = {**g["tenue"], **{c: v for c, v in decors_mur.passant(400 + i).items() if c in ("numero", "haut")}}
+    for i, g in enumerate(d.gens if humeur_foule else ()):
+        g["expr"] = choisir(humeur_foule.get("expr", [g["expr"]]), f"hf{i}")
+        g["anim"] = choisir(humeur_foule.get("anim", [g["anim"]]), f"ha{i}")
     d.nuit = nom in NUIT
     if d.fond is not None:
         # fond d'une pièce, vu au-dessus des murs dans les plans larges : dans Remotion il sort blanc dans les

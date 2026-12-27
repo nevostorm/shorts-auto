@@ -322,6 +322,8 @@ class RenduPlan:
         c.denoiser = "OPENIMAGEDENOISE"
         c.denoising_prefilter = reglages.get("prefiltre", "ACCURATE")
         c.denoising_input_passes = "RGB_ALBEDO_NORMAL"
+        # « mur » : sans arbre de lumières, image 2 fois plus rapide et plus proche de la référence à 64 éch. (mesuré le 27/12)
+        c.use_light_tree = getattr(self.decor, "arbre_lumieres", True)
         self.scene.render.use_persistent_data = not reglages.get("sans_persistance")
         self.t_construction = time.time() - t0
 
@@ -428,9 +430,12 @@ class RenduPlan:
         rgb = np.asarray(im, dtype=np.float32) / 255
         nuit = self.decor.nuit
         if nuit and self.r.get("halo", True):
-            rgb = halo(rgb, 0.9)
+            rgb = halo(rgb, self.plan.get("halo", 0.9))  # "halo" du plan : 0.12 avec les numéros lumineux, sinon ils brûlent
         if self.r.get("vignette", True):
             rgb = vignette(rgb, sombre=0.45 if nuit else 0.22)
+        if self.plan.get("noir"):  # fondu au noir : "noir": [début, fin] en part du plan
+            n0, n1 = self.plan["noir"]
+            rgb = rgb * (1 - lisse(borne((f / self.plan["duree"] - n0) / max(1e-6, n1 - n0))))
         Image.fromarray((np.clip(rgb, 0, 1) * 255 + 0.5).astype(np.uint8)).save(chemin)
         Path(tmp).unlink()
         return dt

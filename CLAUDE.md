@@ -269,7 +269,19 @@ Filtre PROPOSÉ par Claude avant tout script (à confirmer) : règle jamais vue 
   Choix : la mère porte un 3 (un 1 à côté du trou ferait croire que c'est elle) ; jamais de haut blanc ou jaune (chiffre illisible) ; `bras-croises` cache le numéro.
   Leçon : poitrines au-dessus de 63 % de la hauteur, sinon les sous-titres couvrent les numéros.
   Temps mesurés : 133-168 s/image à 8 éch. (2 cœurs), 2 à 3 fois « soleil » → produire à 4 éch. et ALLÉGER avant production (225 cadres, chiffres transparents). Mouvement et embrasement PAS encore vus en vidéo.
-  SUITE : alléger le décor ; veste, paquet, mot, grille + valise (plan 23), bureau du maire (plan 6), portraits de Sarah (plan 32) ; tous les plans (`blender/ecrire_numero2_ep1.py`).
+  **Tous les plans écrits le 27/12 au soir** : `python blender/ecrire_numero2_ep1.py` → `scripts/numero2-ep1.json` (47 plans, textes identiques au script validé ; NE PAS modifier le JSON à la main).
+  Planches `blender/controle/numero2/planche-plans-1.jpg` et `-2.jpg` envoyées à Pierre, À VALIDER avant toute production.
+  Lumière : monde au soir (1, 2, 7-9), histoire de jour (10-34), soir (35-38), nuit (39-47).
+  Décor allégé, même image : `use_light_tree` coupé pour « mur » (`arbre_lumieres = False`, 2 fois plus rapide à petite taille ET plus proche de la référence à 64 éch.) + cadres à arrondis simples (`Briques.seg = 1`).
+  Mesuré à 1080p, 4 éch., 2 cœurs : 72 → 46-53 s/image (dont ~15 s de débruitage). `couts.json` : mur 3,2 → 1,35 (estimé).
+  `blender/decors_numero2.py` (réglages dans l'en-tête) : décors `bureau-maire`, `porte-ville` (`grille`), `portes` (`claque`), `enquete` (`epingles`) ;
+  objets `veste`, `veste-mot`, `paquet`, `mot`, `plateau-frites`, `plateau-haricots`, `album-1/2/3`, `valise(-main)`, `calendrier`, `affiche-dechiree`, `affiche-morceaux`, `cornet`, `seuil`, `grande-table`.
+  Réglages de tout décor : `numeros: True` (figurants numérotés), `humeur_foule`, `appoint` (lampes) ; mur : `affiches: "arrachees"`, foule `tourne` ; cantine `service` ; chambre `affiches`, `veilleuse`.
+  Champs de plan : `halo` (0,12 la nuit, sinon les numéros brûlent), `noir` (fondu au noir), `texteEcranA` (moment du texteEcran). Tenue `typeHaut: "vieux-pull"`. Police manuscrite : Patrick Hand (OFL).
+  Mouvement contrôlé en petite taille : numéros qui s'allument (8), foule qui se tourne (7), Kevin qui recule (17), herse (23), Sarah qui sort (26), portes (31), photos (32). La fin du plan 47 (noir + « J-9 ») n'a PAS été vue avec Remotion.
+  Écriture du mot = Patrick Hand : la garder pour l'épisode 2 (comparaison des écritures).
+  À RÉGLER avant l'épisode 9 : la règle dit que le numéro brille À TRAVERS les habits, donc le manteau du maire ne peut pas cacher son 2. En attendant, ne jamais montrer le maire (plan 6 : fauteuil vide).
+  SUITE : validation de la planche, puis `histoire=numero2-ep1`, `etape=voix` dans `scripts/a-rendre.txt` (push sur `mixamo`), lire `rapport-voix.json` (plan 32 : caler `epingles` sur les noms ; plan 36 : émotion), puis `etape=complet`.
 - **Image et son soignés (consigne permanente de Pierre, 22/12)** : luminosité, contraste et équilibre musique/paroles à contrôler sur CHAQUE vidéo avant livraison.
   Commande : `finaliser.py <dossier> <h> <sortie> --etalonner --musique m.mp3 [--ecart 18] [--garder-sombre secondes] [--couper …] [--bruitages … --sons …]`.
   `--etalonner` (`etalonner.py`) éclaircit les plans sombres et renforce les plans pâles, plan par plan (~5 min) ; `--garder-sombre` protège une nuit voulue.
