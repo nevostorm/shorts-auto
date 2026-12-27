@@ -285,7 +285,7 @@ Filtre PROPOSÉ par Claude avant tout script (à confirmer) : règle jamais vue 
   **Planches VALIDÉES par Pierre le 27/12 au soir.** Voix faites et contrôlées AVANT l'image : plans 5, 9, 26, 47 relus (26 : « Sarah » s'entendait « Ça va ? » ; 9 : 99 Hz au lieu de 180, on aurait dit un autre
   personnage). Plan 32 calé sur les noms (`NOMS` dans `ecrire_numero2_ep1.py`). NOUVEAU : `voix_qwen.py` choisit la prise selon le texte ET la hauteur ; avec `relire=`, 6 prises et plus exigeant ;
   `relire=0` dans `a-rendre.txt` = garder toutes les voix telles quelles et ne faire que l'image.
-  Production complète lancée le 27/12 vers 19 h 50 → `rendu/numero2-ep1`. SUITE : contrôler les planches, le plan 32 et la fin du plan 47 (noir + « J-9 »), `finaliser.py`, montrer à Pierre, NE PAS publier sans son accord.
+  Production complète lancée le 27/12 vers 19 h 50 → `rendu/numero2-ep1`. Musique prévue : darkly-playful 475352 jusqu'à 94,5 s (la mère arrache les affiches), puis crime-music-box 178199 jusqu'à la fin. SUITE : contrôler les planches, le plan 32 et la fin du plan 47 (noir + « J-9 »), `finaliser.py`, montrer à Pierre, NE PAS publier sans son accord.
 - **Image et son soignés (consigne permanente de Pierre, 22/12)** : luminosité, contraste et équilibre musique/paroles à contrôler sur CHAQUE vidéo avant livraison.
   Commande : `finaliser.py <dossier> <h> <sortie> --etalonner --musique m.mp3 [--ecart 18] [--garder-sombre secondes] [--couper …] [--bruitages … --sons …]`.
   `--etalonner` (`etalonner.py`) éclaircit les plans sombres et renforce les plans pâles, plan par plan (~5 min) ; `--garder-sombre` protège une nuit voulue.
