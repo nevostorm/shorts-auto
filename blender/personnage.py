@@ -78,6 +78,7 @@ class Personnage:
         self.cache_visage = visage.Cache(n_visage)
         self.n = n_visage
         self.objets = {}
+        self.numero = None
         self.rest = reperes(REPOS)
         self._armature()
         self._maillage()
@@ -232,6 +233,18 @@ class Personnage:
             bloc((0.5, 1.15, 0.06), (-0.42, 0.4, 0.51), sombre, O, rt, r=0.03, rot=(0, 0, 0.22))
             bloc((0.5, 1.15, 0.06), (0.42, 0.4, 0.51), sombre, O, rt, r=0.03, rot=(0, 0, -0.22))
         acc = self.tenue.get("accessoires", []) or []
+        devant = 0.60 if type_haut in ("sweat", "costume") else 0.575
+        for a in acc:
+            if a.startswith("tablier-"):  # tablier : "tablier-#couleur"
+                c = a.split("-")[-1]
+                bloc((1.5, 1.75, 0.08), (0, -0.2, 0.5), c, O, rt, r=0.03)
+                bloc((2.06, 0.2, 1.06), (0, -0.72, 0), assombrir(c, 0.85), O, rt, r=0.05)
+                for x in (-0.6, 0.6):
+                    bloc((0.2, 0.42, 0.08), (x, 0.82, 0.5), c, O, rt, r=0.03)
+                devant = 0.62
+        if self.tenue.get("numero"):  # rang de naissance qui brille à travers les habits (numeros.py)
+            import numeros
+            self.numero = numeros.NumeroPoitrine(self, self.tenue["numero"], self.lot, rt, devant)
         if "sifflet" in acc:
             g = rt @ T(0, 0.35, 0.53)
             bloc((0.05, 0.75, 0.03), (-0.25, 0.35, 0), "#c0392b", O, g, r=0.01, rot=(0, 0, 0.5))
@@ -291,9 +304,10 @@ class Personnage:
             g = rh @ T(0, -0.07, 0.64)
             bloc((0.24, 0.09, 0.04), (-0.12, 0, 0), "#2a1c14", H, g, r=0.03, rot=(0, 0, 0.18))
             bloc((0.24, 0.09, 0.04), (0.12, 0, 0), "#2a1c14", H, g, r=0.03, rot=(0, 0, -0.18))
-        elif a == "casquette":
-            bloc((1.38, 0.42, 1.38), (0, 0.6, 0), "#d8342c", H, rh, r=0.18)
-            bloc((1.05, 0.08, 0.55), (0, 0.44, 0.88), "#b52a23", H, rh, r=0.03)
+        elif a == "casquette" or a.startswith("casquette-"):  # rouge, ou "casquette-#couleur"
+            c = a.split("-")[-1] if "#" in a else "#d8342c"
+            bloc((1.38, 0.42, 1.38), (0, 0.6, 0), c, H, rh, r=0.18)
+            bloc((1.05, 0.08, 0.55), (0, 0.44, 0.88), assombrir(c, 0.84), H, rh, r=0.03)
         elif a.startswith("bonnet-nuit-"):  # bonnet de nuit qui retombe sur le côté : "bonnet-nuit-#couleur"
             c = a.split("-")[-1]
             bloc((1.46, 0.3, 1.46), (0, 0.5, 0), "#fbf6ec", H, rh, r=0.12)
@@ -441,7 +455,7 @@ class Personnage:
 
     def poser(self, frame, position=(0, 0, 0), rotation_y=0.0, anim="idle", expression="neutre", graine=0,
               regard=0.0, parole=0.0, pop=99, pose=None, tient=None, couleur_objet=None, visible=True, opacite=1.0,
-              geste_parole=0.0, debut=0, fondu=None, graine_pose=None):
+              geste_parole=0.0, debut=0, fondu=None, graine_pose=None, allume=0.0):
         """fondu = (geste précédent, début de ce geste, k 0→1) pendant une transition de geste ;
         debut = image où le geste actuel a commencé (gestes Mixamo joués une fois) ;
         graine_pose = graine des gestes (défaut : len de l'id, comme plan.py)."""
@@ -481,6 +495,8 @@ class Personnage:
                 pb[PX + nom].matrix_basis = ref.inverted() @ pose_mat[nom]
 
         self.pose_mat = pose_mat
+        if self.numero:
+            self.numero.lueur(allume)
         self._maj_visage(expression, frame, graine, regard, parole)
 
         # objet dans la main droite du code (x > 0, os Left*) ; à deux mains, recentré devant le corps

@@ -231,6 +231,14 @@ def _pose_brute(anim, f, g):
         tenu, libre = (0.12, 0.215, 0.0), ((c if d else -c) * -0.6, 0.08, 0.05)
         return p(brasD=tenu if d else libre, brasG=libre if d else tenu, jambeG=c, jambeD=-c, y=0.08 * math.cos(ph) ** 2,
                  tete=(0.05, 0.1 if d else -0.1, 0))
+    # --- série « Le numéro 2 » (27/12)
+    if anim in ("calin-D", "calin-G"):
+        # étreinte côte à côte, bras autour des épaules du voisin (D = côté x > 0), têtes penchées l'une vers l'autre ;
+        # à ~2,3 l'un de l'autre, tournés de 20° l'un vers l'autre : visages et numéros restent visibles
+        d = anim[-1] == "D"
+        autour, libre = (-0.35, 1.3, 0.0), (0.12, 0.08, 0.0)
+        return p(brasD=autour if d else libre, brasG=libre if d else autour, buste=(0.03, 0),
+                 roulis=-0.05 if d else 0.05, tete=(0.02, 0.18 if d else -0.18, -0.2 if d else 0.2))
     if anim == "frissonne":
         # debout, bras serrés contre soi, tremble de froid ou de peur (sans le corps plié de « tremble » Mixamo)
         return p(brasG=(1.05 + s(1.5, 0.05), 0, 0.75), brasD=(1.05 + s(1.5, 0.05, 1), 0, 0.75), coudeG=0.5, coudeD=0.5, buste=(0.08, s(1.6, 0.015)),

@@ -233,6 +233,9 @@ def construire(lot, type_, couleur=None, base=None):
         B((1.52, 0.4, 0.82), (0, 0.5, 0), c="#fbf6ec", r=0.03)
         for i in range(4):
             B((0.16, 0.5, 0.62), (-0.45 + i * 0.3, 1.05, 0), c="#e0a45c", r=0.04)
+    elif type_ == "affiche-cherche":  # « CHERCHE NUMÉRO 1 » : 1,9 x 2,6, face vers +z, origine au centre
+        import decors_mur
+        decors_mur.affiche(lot, base @ T(0, -0.85, 0.35))   # tenue par le haut, le visage reste visible
     elif type_ == "liste":  # longue liste de noms rayés, tenue en haut
         B((1.0, 0.09, 0.12), (0, 0.12, 0.2), c="#8b5a33", r=0.03)
         B((0.95, 2.5, 0.03), (0, -1.1, 0.2), c="#fffaf0", r=0.01)

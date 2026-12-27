@@ -429,7 +429,14 @@ def _soleil():
     return decors_soleil
 
 
+def _mur():
+    import decors_mur
+    return decors_mur
+
+
 DECORS = {
+    "mur": lambda s, c, **k: _mur().mur(s, c, "jour", **k),
+    "mur-soir": lambda s, c, **k: _mur().mur(s, c, "soir", **k),
     "rue-jour": lambda s, c, **k: rue(s, c, False, **k),
     "rue-nuit": lambda s, c, **k: rue(s, c, True, **k),
     "classe": lambda s, c, **k: _salles().classe(s, c, **k),

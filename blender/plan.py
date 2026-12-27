@@ -394,13 +394,17 @@ class RenduPlan:
             expr = reac["expression"] if bascule is not None and f >= bascule else p.get("expression", "neutre")
             pop = f - bascule if bascule is not None and f >= bascule else f
             graine = sum(ord(ch) for ch in p["id"])
+            allume = p.get("allume", 0)  # numéro de naissance qui s'embrase : 0 à 1 ou {"de", "a", "u"} (numeros.py)
+            if isinstance(allume, dict):
+                u0, u1 = allume.get("u", (0.3, 0.5))
+                allume = allume["de"] + (allume["a"] - allume["de"]) * lisse(borne((f / duree - u0) / max(1e-6, u1 - u0)))
             parle = p.get("parle") or plan.get("parlant") == p["id"]
             self.persos[p["id"]].poser(f, e["pos"], rot, e["anim"], expr, graine=graine, regard=p.get("regard", 0),
                                        parole=max(parole, 0.01) if parle else 0,  # > 0 même entre deux mots : il parle
                                        pop=pop, debut=debut, fondu=fondu,
                                        graine_pose=g_pose, tient=p.get("tient"),
                                        geste_parole=self.parle_lisse(f) if parle else 0,
-                                       couleur_objet=p.get("couleurObjet"), opacite=opacite)
+                                       couleur_objet=p.get("couleurObjet"), opacite=opacite, allume=allume)
         for o, ob in self.mobiles:
             if o.get("porteur"):  # objet qui descend se poser sur la tête d'un personnage, puis la suit ("pose": [u0, u1], "haut")
                 q = self.persos[o["porteur"]]
