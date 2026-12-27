@@ -8,12 +8,15 @@
 Le numéro 1 du héros, c'est KEVIN, celui qui se moque de lui. Leur mère, seule et sans argent, l'a confié bébé au maire et a signé un papier : interdiction d'en parler. Kevin l'a appris il y a
 une semaine en trouvant ce papier. Le maire le surveille : il se moque le jour, il dépose les paquets la nuit.
 Indices dès l'épisode 1 : la mère sert double frites à Kevin ; Kevin recule pour que le héros ne le touche pas ; le mot dit « maman », pas « ta mère ».
+## Moteur : une enquête (ajouté après l'étude large du 27/12)
+Cinq suspects, tous des 1, ont refusé le câlin : Kevin, la factrice, le prof de sport, la fleuriste, Hugo. Chaque épisode montre un indice, innocente quelqu'un et demande « C'est qui ? ».
+Kevin est innocenté À TORT à l'épisode 3 (acte de naissance au nom du maire). Suspects innocentés : prof (2), Kevin à tort (3), fleuriste (4), factrice (5), Hugo (6).
 ## Épisodes (fin = coupure)
 1. J-10 — Le numéro 2 sans 1. Fin : une vieille veste et un mot, « Ne dis rien à maman. »
 2. J-9 — Avec Sarah, il compare les écritures de toute la ville. Sa mère voit la veste : « Où tu as trouvé ça ? » C'est elle qui l'avait tricotée.
 3. J-8 — Elle avoue : il existe, il est en ville, elle a signé pour se taire. Fin : 2e paquet, une moitié de photo.
 4. J-7 — La nuit, dans les registres de la mairie : la page est arrachée. Quelqu'un est déjà là. Kevin. Il les laisse partir.
-5. J-6 — Fausse piste : la factrice cache son numéro sous une écharpe. C'est un 2, à qui il manque aussi son 1.
+5. J-6 — Fausse piste : la factrice porte un faux 1, peint. C'est un 2, à qui il manque aussi son 1.
 6. J-5 — Ils sont plusieurs dans ce cas. Point commun : le maire. Il fait arracher toutes les affiches.
 7. J-4 — Kevin et le héros se battent devant tout le collège. Leurs deux numéros s'allument.
 8. J-3 — Kevin raconte. Les doubles frites, les paquets. Le maire l'enferme : sans héritier numéro 1, il perd la mairie.
@@ -55,28 +58,35 @@ NOUVEAU : la place et le Grand Mur des familles (immense, des centaines de cadre
 26. Sarah, c'est un 3. Chez elle, personne ne remarque quand elle disparaît.
 27. On a collé des affiches partout. *(« CHERCHE NUMÉRO 1. PERDU DEPUIS TOUJOURS. »)*
 28. Douze numéros 1 sont venus. *(file d'attente devant chez lui)*
-29. Je les ai tous serrés dans mes bras.
-30. Un facteur. Un boucher. Une dame qui voulait juste un câlin.
-31. Rien ne s'est allumé.
+29. Je les ai tous serrés dans mes bras. Rien ne s'est allumé.
+30. La treizième n'était même pas un 1. Elle voulait juste un câlin.
+31. Mais cinq autres ont refusé. *(cinq portes qui claquent)*
+32. Kevin. La factrice. Le prof de sport. La fleuriste. Et Hugo, mon meilleur ami. *(cinq portraits accrochés au tableau de Sarah)*
+33. Sarah : L'un des cinq te cache quelque chose.
+34. À ton avis, c'est qui ? *(1 s de silence, les cinq portraits plein écran)*
 ## Le mot
-32. Le soir, ma mère a vu les affiches. Elle les a toutes arrachées.
-33. Mère : Arrête de chercher. S'il te plaît. *(émotion)*
-34. Elle n'a pas dit : « Il n'existe pas. »
-35. Elle a dit : « Arrête. » *(silence)*
-36. Cette nuit-là, on a sonné à la porte.
-37. Personne. Juste un paquet.
-38. Dedans, une vieille veste. Usée aux coudes.
-39. Les 2 portent toujours les vieux habits des 1. *(il comprend, visage qui change)*
-40. Mon numéro 1 était vivant. Et il savait où j'habitais.
-41. Dans la poche, il y avait un mot.
-42. « Ne dis rien à maman. » *(gros plan sur le papier)*
-43. Pas « ta maman ». *(silence)*
-44. « Maman ». *(noir ; texte : « J-9 »)*
+35. Le soir, ma mère a vu les affiches. Elle les a toutes arrachées.
+36. Mère : Arrête de chercher. S'il te plaît. *(émotion)*
+37. Elle n'a pas dit : « Il n'existe pas. »
+38. Elle a dit : « Arrête. » *(silence)*
+39. Cette nuit-là, on a sonné à la porte.
+40. Personne. Juste un paquet.
+41. Dedans, une vieille veste. Usée aux coudes.
+42. Les 2 portent toujours les vieux habits des 1. *(il comprend, visage qui change)*
+43. Mon numéro 1 était vivant. Et il savait où j'habitais.
+44. Dans la poche, il y avait un mot.
+45. « Ne dis rien à maman. » *(gros plan sur le papier)*
+46. Pas « ta maman ». *(silence)*
+47. « Maman ». *(noir ; texte : « J-9 »)*
 ## Publication
-- Titre : Je suis fils unique… et j'ai le numéro 2. PARTIE 1. Et toi, t'es quel numéro ? 👇  Commentaire épinglé : « Moi je suis un 2 😭 et toi ? Tague ton numéro 1 »
+- Titre : Je suis fils unique… et j'ai le numéro 2. PARTIE 1. C'est qui, à ton avis ? 👇  Commentaire épinglé : « Kevin, la factrice, le prof, la fleuriste ou Hugo ? Et toi, t'es quel numéro ? »
 - Couverture : « FILS UNIQUE. / NUMÉRO 2. »
 ## Étude TikTok du 27/12 (vidéos relevées en français, anglais, espagnol, portugais, allemand)
 - Commentaires pour 1 000 vues : monstres, dangers, pouvoirs 0,1 à 1 ; morts qui reviennent 0,1 à 0,9 (mais jusqu'à 15 partages) ; mois, jour de naissance ou signe astro 1,7 à 10,6 au-dessus de 100 000 vues.
 - Mois de naissance, 29 février et signes astro : DÉJÀ PRIS des dizaines de fois. Fratrie : quelques vidéos à gags (412 000 et 390 000 vues au mieux), jusqu'à 16 partages pour 1 000 vues hors Roblox. Commentaires seulement 0,5 et 0,9 sur ces deux-là : c'est le PARI de la série.
 - « Fils unique avec le numéro 2 » : NON trouvé (recherches en français et en anglais ; la recherche espagnole n'a rien renvoyé).
 - Le « Train de 20 heures » passe en RÉSERVE : thème très copié et peu commenté.
+## Étude large du 27/12 (48 recherches, tous thèmes, ~12 vidéos chacune ; médianes des vidéos de plus de 20 000 vues)
+- Commentaires pour 1 000 vues : « qui est le tueur ? » Roblox en anglais 11,7 (vidéos de 19 à 33 s) ; énigmes « qui est le coupable » 6,5 ; débats football 4,9 ; « qui a raison ? » 3,7 ; signes et tests 2,3 ; fratrie 0,7.
+- Partages : travail 26,7 ; « tu préfères » 25,9 ; fratrie 21,3 ; couple 20,1 ; nostalgie 18,1. Enregistrements : fictions Roblox dramatiques 36,9.
+- LIMITE : l'effet « devine » est mesuré sur des vidéos courtes ; une histoire de 68 s du même genre fait 1,7. Les vrais récits de frère caché font peu réagir (0,3).
