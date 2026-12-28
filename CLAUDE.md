@@ -289,7 +289,14 @@ Filtre PROPOSÉ par Claude avant tout script (à confirmer) : règle jamais vue 
   Retouche des plans 37, 38, 45, 46 : le guillemet fermant s'affichait tout seul (« pas. » puis « » ») → corrigé dans `Overlays.tsx` (collé au mot d'avant), valable pour toutes les vidéos. Fin du plan 47 (noir + « J-9 ») vue : OK.
   Finition : `finaliser.py <dossier de rendu/numero2-ep1> numero2-ep1 <sortie> --etalonner --garder-sombre 128.5 --musique <mix>` ; mix = darkly-playful 475352 jusqu'à 94,6 s (fondu 1,4 s ; la mère arrache
   les affiches), puis crime-music-box 178199 (+1,5 dB). Couverture « FILS UNIQUE ? / PARTIE 1 » (image à 29,1 s, --y 1455 ; pas de « É » en 2e ligne, l'accent mord sur la 1re).
-  SUITE : validation de Pierre ; avant publication sur @ville.impossible.fr : nom, bio, photo de profil du compte ; puis script de l'épisode 2.
+  **VALIDÉE par Pierre le 28/12, PROGRAMMÉE sur @ville.impossible.fr le vendredi 01/01/2027 à 18 h 30** (couverture, étiquette IA activée ; vérification de contenu TikTok en erreur, comme d'habitude).
+  Description : « Je suis fils unique… et j'ai le numéro 2. C'est qui, à ton avis ? 👇 PARTIE 1 » + #histoire #fratrie #filsunique #storytime #villeimpossible (ce dernier non proposé par TikTok, resté en texte simple).
+  Compte : nom et bio gardés, photo de profil = visage du héros devant le mur (image à 29,1 s, carré de 690 px à x 165, y 190).
+  À FAIRE à la sortie : épingler « Kevin, la factrice, le prof, la fleuriste ou Hugo ? Et toi, t'es quel numéro ? ».
+  SUITE : script de l'épisode 2, sortie visée le samedi 02/01 à 18 h 30 (suite ~24 h après).
+- **IDÉE de Pierre (28/12), PAS décidée** : série « envoyé dans son MMORPG favori, sans pouvoir et sans argent », le public vote pour le faire évoluer très lentement.
+  Recherche TikTok du 28/12 (3 recherches, chiffres = j'aime) : Roblox + magie/RPG en anglais 110 000 à 670 000 (« Everyone has to be a hero. Except me » 672 700) ; en français, réincarnation dans un MMO 14 400 au mieux ;
+  histoires à choix en commentaires presque toutes très faibles (16 à 117), sauf « L'Alerte » de « Le Choix » (8 686).
 - **Image et son soignés (consigne permanente de Pierre, 22/12)** : luminosité, contraste et équilibre musique/paroles à contrôler sur CHAQUE vidéo avant livraison.
   Commande : `finaliser.py <dossier> <h> <sortie> --etalonner --musique m.mp3 [--ecart 18] [--garder-sombre secondes] [--couper …] [--bruitages … --sons …]`.
   `--etalonner` (`etalonner.py`) éclaircit les plans sombres et renforce les plans pâles, plan par plan (~5 min) ; `--garder-sombre` protège une nuit voulue.
