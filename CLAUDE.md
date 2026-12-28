@@ -297,6 +297,10 @@ Filtre PROPOSÉ par Claude avant tout script (à confirmer) : règle jamais vue 
 - **IDÉE de Pierre (28/12), PAS décidée** : série « envoyé dans son MMORPG favori, sans pouvoir et sans argent », le public vote pour le faire évoluer très lentement.
   Recherche TikTok du 28/12 (3 recherches, chiffres = j'aime) : Roblox + magie/RPG en anglais 110 000 à 670 000 (« Everyone has to be a hero. Except me » 672 700) ; en français, réincarnation dans un MMO 14 400 au mieux ;
   histoires à choix en commentaires presque toutes très faibles (16 à 117), sauf « L'Alerte » de « Le Choix » (8 686).
+  Précision de Pierre (28/12 au soir) : le héros n'est pas FAIBLE, il est INSIGNIFIANT ; il peut commencer comme PNJ.
+  Concurrence PNJ (TikTok, 28/12) : @serie.animation.fr « Niveau 1, épisode 1 : Le PNJ » (2D, Léon, PNJ à l'entrée de la ville, répète une phrase, niveaux, chat niveau 87 ; 627 vues en 9 h, 17 abonnés) → NE PAS reprendre
+  niveaux, points bloqués, maire qui cache, chat. En anglais, « trapped / born as an NPC » Roblox : 1 à 49 j'aime. Aucun gros succès PNJ trouvé.
+  Angle PROPOSÉ par Claude, à valider : un PNJ ne peut dire que les mots qu'il possède (départ : « Bienvenue, voyageur. ») ; il gagne UN mot par épisode, le public choisit entre deux mots ; à lancer après l'épisode 3 du numéro 2.
 - **Image et son soignés (consigne permanente de Pierre, 22/12)** : luminosité, contraste et équilibre musique/paroles à contrôler sur CHAQUE vidéo avant livraison.
   Commande : `finaliser.py <dossier> <h> <sortie> --etalonner --musique m.mp3 [--ecart 18] [--garder-sombre secondes] [--couper …] [--bruitages … --sons …]`.
   `--etalonner` (`etalonner.py`) éclaircit les plans sombres et renforce les plans pâles, plan par plan (~5 min) ; `--garder-sombre` protège une nuit voulue.
