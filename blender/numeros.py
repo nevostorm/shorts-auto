@@ -36,7 +36,7 @@ def image_chiffre(n, px=384):
 
     def trait(epais, plein):
         def d(skia, c):
-            f = skia.Font(skia.Typeface.MakeFromFile(str(B.POLICES / "Poppins-Black.ttf")), px * 0.70)
+            f = skia.Font(skia.Typeface.MakeFromFile(str(B.POLICES / "Poppins-Black.ttf")), px * (0.70 if n < 10 else 0.50))
             t = str(n)
             r = skia.Rect()
             f.measureText(t, skia.TextEncoding.kUTF8, r)

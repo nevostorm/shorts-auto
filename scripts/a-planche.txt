@@ -1,0 +1,3 @@
+# Images fixes des plans (workflow « Images fixes ») : plans= vide pour tous, sinon 1,5,12@0.3
+histoire=numero2-ep2
+plans=

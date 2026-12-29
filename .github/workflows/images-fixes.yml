@@ -1,0 +1,58 @@
+# Images fixes des plans d'un script (planche à valider AVANT tout rendu) : ~5 min, aucune voix, aucune vidéo.
+# Lancement : modifier scripts/a-planche.txt (histoire=…, plans= vide pour tous, ou 1,5,12@0.3) et pousser.
+# Résultat : branche planche/<histoire> (une image par plan, écrasée à chaque lancement).
+name: Images fixes
+on:
+  push:
+    branches: [mixamo, "numero2-*"]
+    paths: [scripts/a-planche.txt]
+permissions:
+  contents: write
+concurrency:
+  group: images-fixes-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix: { i: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13", cache: pip, cache-dependency-path: blender/requirements.txt }
+      - name: Installer Blender (bpy)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1 > /dev/null
+          pip install -q -r blender/requirements.txt
+      - id: lire
+        run: grep -E '^(histoire|plans)=[A-Za-z0-9,.@-]*$' scripts/a-planche.txt >> "$GITHUB_OUTPUT"
+      - env:
+          H: ${{ steps.lire.outputs.histoire }}
+          P: ${{ steps.lire.outputs.plans }}
+        run: python blender/images_fixes.py "scripts/$H.json" ${{ matrix.i }} 12 fixes --plans "$P" 2>&1 | tee "journal-${{ matrix.i }}.txt"; mkdir -p fixes; tail -c 3000 "journal-${{ matrix.i }}.txt" > "fixes/journal-${{ matrix.i }}.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "fixes-${{ matrix.i }}", retention-days: 2, path: fixes/ }
+  publier:
+    needs: images
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: lire
+        run: grep -E '^histoire=[A-Za-z0-9-]+$' scripts/a-planche.txt >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with: { pattern: "fixes-*", merge-multiple: true, path: publi }
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          HISTOIRE: ${{ steps.lire.outputs.histoire }}
+        run: |
+          cd publi && echo "${{ github.sha }}" > commit.txt
+          git init -q -b "planche/$HISTOIRE"
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add . && git commit -q -m "Images fixes $HISTOIRE"
+          git push -f -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "planche/$HISTOIRE"

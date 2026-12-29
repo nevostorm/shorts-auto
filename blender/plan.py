@@ -63,6 +63,13 @@ def position_objet(o, f, duree):
     k = lisse(borne((f - d0) / max(1, d1 - d0)))
     bond = 0.15 * abs(math.sin(f * 0.55)) if d.get("sautille") and d0 <= f < d1 else 0
     v = d["vers"]
+    if d.get("droit"):                      # vitesse constante (ballon tiré ou qui roule) au lieu d'un départ et d'un arrêt en douceur
+        k = borne((f - d0) / max(1, d1 - d0))
+    r = d.get("puis")                       # second trajet après le choc : {"vers", "fin", "bond"} (le ballon rebondit)
+    if r and f > d1:
+        q = borne((f - d1) / max(1, r["fin"] * duree - d1))
+        w = r["vers"]
+        return tuple(v[i] + (w[i] - v[i]) * q + (4 * r.get("bond", 1) * q * (1 - q) if i == 1 else 0) for i in range(3))
     return (p[0] + (v[0] - p[0]) * k, p[1] + (v[1] - p[1]) * k + bond, p[2] + (v[2] - p[2]) * k)
 
 
@@ -367,7 +374,13 @@ class RenduPlan:
                 pos, lac = self.decor.monde(o["sur"], f, o["position"])
                 ob.matrix_world = geo.vers_blender(T(*pos) @ R(0, lac, 0))
                 continue
-            ob.location = (geo.CONV @ Vector((*position_objet(o, f, duree), 1))).to_3d()
+            pos = position_objet(o, f, duree)
+            if o.get("roule"):                  # "roule": rayon → tourne selon la distance parcourue en z
+                ob.matrix_world = geo.vers_blender(T(*pos) @ R((pos[2] - o["position"][2]) / o["roule"], 0, 0))
+            elif o.get("bat"):                  # "bat" : ailes de papillon (écrasement en x) et petit vol en zigzag
+                ob.matrix_world = geo.vers_blender(T(pos[0], pos[1] + 0.25 * math.sin(f * 0.35), pos[2]) @ S(0.45 + 0.55 * abs(math.sin(f * 0.8)), 1, 1))
+            else:
+                ob.location = (geo.CONV @ Vector((*pos, 1))).to_3d()
         parole = self.parole(f)
         for p in tous:
             e = etats[p["id"]]

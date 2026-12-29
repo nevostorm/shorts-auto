@@ -351,7 +351,8 @@ def objet(lot, type_, couleur, base):
         for a in (0.4, 2.2, 4.1):
             b.bloc((0.1, 0.34, 0.1), (0.35 * math.cos(a), 0.4, 0.35 * math.sin(a)), "#f7a3bd", r=0.045)
     else:
-        return False
+        import decors_numero2_ep2
+        return decors_numero2_ep2.objet(lot, type_, couleur, base)
     return True
 
 
@@ -580,7 +581,9 @@ def _polaroid(q, i):
     q.maille(geo.sphere(0.15, 16, 12), (0, 1.62, 0.16), c="#d8281e", rug=0.25)
 
 
-def enquete(scene, collection, epingles=None, **_):
+def enquete(scene, collection, epingles=None, barres=None, vedettes=None, vide=False, jour="J-10", **_):
+    """`barres` : {"prof": u} = croix rouge tracée à ce moment (0 = déjà là) ; `vedettes` : {"kevin": u, …} = le portrait grossit un instant ;
+    `vide` : liège nu (sans portraits, ni fils, ni post-it) ; `jour` : post-it du compte à rebours."""
     d = DecorAnime(scene, collection)
     b, col = d.b, d.col
     B.piece(d, "#a98bc4", B.texture_parquet("#b98a5e"), (5, 7), plafond="#d8cfe2", hauteur=13)
@@ -591,7 +594,7 @@ def enquete(scene, collection, epingles=None, **_):
     for i in range(150):
         b.maille(geo.disque(0.05 + 0.06 * random(f"kr{i}"), 7), (8.4 * (random(f"kx{i}") - 0.5), y0 + 10.8 * (random(f"ky{i}") - 0.5), -6.612), c=choisir(["#b98852", "#dcb483", "#a87743"], f"kc{i}"), ombre=False)
     # post-it et plan de la ville
-    for x, y, c, a, t in ((-3.55, 6.6, "#ffe066", 0.08, "?"), (3.6, 6.4, "#ff9fb2", -0.1, "J-10"), (-2.2, 2.6, "#9fe0c0", 0.06, "QUI ?"), (2.3, 2.3, "#ffe066", -0.05, "NUMÉRO 1")):
+    for x, y, c, a, t in ((-3.55, 6.6, "#ffe066", 0.08, "?"), (3.6, 6.4, "#ff9fb2", -0.1, jour), (-2.2, 2.6, "#9fe0c0", 0.06, "QUI ?"), (2.3, 2.3, "#ffe066", -0.05, "NUMÉRO 1")) if not vide else ():
         B.panneau(d, t, (1.35, 1.0), T(x, y, -6.55) @ R(0, 0, a), fond=c, couleur="#23283c", epaisseur=0.03)
     # fils rouges : de portrait en portrait, tendus sur le liège
     pts = [(x, y + 1.4) for _, x, y, _ in SUSPECTS]
@@ -603,6 +606,15 @@ def enquete(scene, collection, epingles=None, **_):
     for s in (-1, 1):
         B.etagere(b, (s * 7.6, 0, -6.4), 80 + s, l=3)
     B.plante(b, (-5.6, 0, -5.4))
+    if vide:
+        for *_x, ob in fils:
+            ob.hide_render = True
+        return d
+    croix = []
+    for cle, uc in (barres or {}).items():                  # deux traits de feutre, l'un après l'autre
+        i = CLES.index(cle)
+        for k, s in enumerate((-1, 1)):
+            croix.append((i, uc + 0.12 * k, s, d.piece(f"croix-{i}{k}", lambda q: q.bloc((0.3, 4.1, 0.05), (0, -2.05, 0), "#e0261c", r=0.024, rug=0.5))))
     obs = [d.piece(f"portrait-{i}", lambda q, i=i: _polaroid(q, i)) for i in range(5)]
 
     def bouge(u, f):
@@ -613,7 +625,14 @@ def enquete(scene, collection, epingles=None, **_):
             n = 99 if epingles is None else (u - epingles[i]) * d.duree       # la photo arrive de l'avant et se plaque en 6 images
             k = max(0.0, min(1.0, (n + 6) / 6))
             ob.hide_render = k <= 0
-            e = 0.86 + 0.9 * (1 - k) ** 2 + (0.06 * math.exp(-n / 3) * math.cos(n) if n > 0 else 0)
-            ob.matrix_world = geo.vers_blender(T(x, y, -6.5 + 3.0 * (1 - k)) @ R(0, 0, a + 0.5 * (1 - k)) @ S(e))
+            v = (vedettes or {}).get(CLES[i])
+            z = math.exp(-(((u - v - 0.05) / 0.055) ** 2)) if v is not None else 0
+            e = 0.86 + 0.13 * z + 0.9 * (1 - k) ** 2 + (0.06 * math.exp(-n / 3) * math.cos(n) if n > 0 else 0)
+            ob.matrix_world = geo.vers_blender(T(x, y, -6.5 + 0.25 * z + 3.0 * (1 - k)) @ R(0, 0, a + 0.5 * (1 - k)) @ S(e))
+        for i, uc, s, ob in croix:
+            _, x, y, a = SUSPECTS[i]
+            k = 1.0 if uc <= 0 else max(0.0, min(1.0, (u - uc) / 0.09))
+            ob.hide_render = k <= 0
+            ob.matrix_world = geo.vers_blender(T(x, y, -5.52 + 0.01 * s) @ R(0, 0, a) @ T(s * 1.12, 1.35, 0) @ R(0, 0, -s * 0.72) @ S(0.86, 0.86 * max(k, 0.01), 0.86))
     d.mobiles.append(bouge)
     return d

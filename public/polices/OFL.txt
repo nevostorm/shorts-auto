@@ -93,3 +93,21 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
 PatrickHand-Regular.ttf : Patrick Hand, Copyright (c) 2010-2012 Patrick Wagesreiter, SIL Open Font License 1.1 (Google Fonts).
+
+---- Écritures du concours (épisode 2 du « Numéro 2 »), toutes sous licence SIL Open Font License 1.1 ----
+== kalam
+Copyright (c) 2014, Indian Type Foundry (info@indiantypefoundry.com).
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+== gloria-hallelujah
+Copyright (c) 2010, Kimberly Geswein (kimberlygeswein.com)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+== indie-flower
+Copyright 2010 The Indie Flower Authors (kimberlygeswein.com),
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+== gochi-hand
+Copyright (c) 2011, Juan Pablo del Peral (juandelperal@htfonts.com), 
+with Reserved Font Names "Gochi" and "Gochi Hand"
+
