@@ -301,8 +301,10 @@ Filtre PROPOSÉ par Claude avant tout script (à confirmer) : règle jamais vue 
   Concurrence PNJ (TikTok, 28/12) : @serie.animation.fr « Niveau 1, épisode 1 : Le PNJ » (2D, Léon, PNJ à l'entrée de la ville, répète une phrase, niveaux, chat niveau 87 ; 627 vues en 9 h, 17 abonnés) → NE PAS reprendre
   niveaux, points bloqués, maire qui cache, chat. En anglais, « trapped / born as an NPC » Roblox : 1 à 49 j'aime. Aucun gros succès PNJ trouvé.
   **Angle voulu par Pierre (28/12 au soir)** : un DÉVELOPPEMENT ; il essaie de se faire une place avec des métiers et des aventures, d'abord très nuls (humour), puis de plus en plus sérieux. (Angle « il gagne des mots » de Claude : écarté.)
-  PROPOSÉ par Claude, à valider : règle « un PNJ inutile s'efface » (il commence presque transparent, chaque métier le rend un peu plus visible) ; 1 épisode = 1 métier ; paliers nul → utile → sérieux ;
-  le public vote l'ORDRE de deux métiers déjà écrits (le perdant passe juste après, donc production d'avance possible). Appui : le thème « travail » est le plus partagé de l'étude du 27/12 (26,7 pour 1 000 vues).
+  **Précision de Pierre (29/12)** : PAS un nouveau métier par vidéo, plutôt une nouvelle APPROCHE dans la même activité. Son exemple : il vend des composants, ça marche moyennement ; à la fin il croise une sorcière
+  qui a besoin d'herbes et un forgeron qui a besoin de minerai → le CHOIX du public naît de l'histoire. Changer complètement de métier n'arrive que plus tard.
+  PROPOSÉ par Claude, à valider : règle « un PNJ inutile s'efface » (presque transparent au début, un peu plus visible quand il sert à quelqu'un) ; deux scripts courts de la suite écrits d'avance, seul le gagnant est produit
+  (vote clos à 24 h, sans vote Claude choisit), le perdant garde une conséquence plus tard ; chaque épisode a sa petite réussite ou son échec avant le choix. Appui : « travail » = thème le plus partagé de l'étude du 27/12 (26,7 pour 1 000 vues).
   Lancement conseillé après l'épisode 3 du numéro 2.
 - **Image et son soignés (consigne permanente de Pierre, 22/12)** : luminosité, contraste et équilibre musique/paroles à contrôler sur CHAQUE vidéo avant livraison.
   Commande : `finaliser.py <dossier> <h> <sortie> --etalonner --musique m.mp3 [--ecart 18] [--garder-sombre secondes] [--couper …] [--bruitages … --sons …]`.
