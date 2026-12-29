@@ -1,0 +1,398 @@
+[
+ {
+  "plan": 0,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Dans cette ville, on naît avec un numéro.",
+  "entendu": "Dans cette ville, on est avec un numéro.",
+  "score": 0.88,
+  "prise": 1
+ },
+ {
+  "plan": 1,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Le 1, c'est l'aîné. Le 2, c'est le suivant.",
+  "entendu": "Le 1, c 'est l 'aîné. Le 2, c 'est le suivant.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 2,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Moi, je suis fils unique. Et j'ai le numéro 2.",
+  "entendu": "Moi, je suis fils unique. Et j 'ai le numéro 2.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 3,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Dans neuf jours, j'ai seize ans. Sans mon numéro 1, on me chasse de la ville.",
+  "entendu": "Dans 9 jours, j 'ai 16 ans. Sans mon numéro 1, on me chasse de la ville.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 4,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Cette nuit, il a laissé une veste devant ma porte, et un mot.",
+  "entendu": "Cette nuit, il a laissé une veste devant ma porte et un mot.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 5,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "« Ne dis rien à maman. »",
+  "entendu": "Ne dis rien à Maman.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 6,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Pas de nom. Mais une écriture.",
+  "entendu": "Pas de nom, mais une écriture.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 7,
+  "parlant": "sarah",
+  "moteur": "qwen",
+  "attendu": "Alors on va comparer avec toute la ville.",
+  "entendu": "Alors on va comparer avec toute la ville.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 8,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "On a inventé un concours : « Écris un mot à ta maman. »",
+  "entendu": "On a inventé un concours. Écris un mot à ta maman.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 9,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "À gagner : des frites à vie.",
+  "entendu": "À gagner. Des frites à vie.",
+  "score": 1.0,
+  "prise": 2
+ },
+ {
+  "plan": 10,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Les 1 ont écrit : « Maman, c'était pas moi. »",
+  "entendu": "Les uns ont écrit. Maman, c 'était pas moi !",
+  "score": 0.89,
+  "prise": 1
+ },
+ {
+  "plan": 11,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Les 2 : « Maman, je veux des habits NEUFS. »",
+  "entendu": "Les deux, maman, je veux des habits neufs.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 12,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Les 3 : « Maman, tu m'as oublié au supermarché. »",
+  "entendu": "Les trois, maman, tu m 'as oublié au supermarché.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 13,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Et les petits derniers : « Maman, achète. »",
+  "entendu": "Et les petits derniers ! Maman, achète !",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 14,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Et toi, t'écrirais quoi ?",
+  "entendu": "Et toi, t 'écrirais quoi ?",
+  "score": 1.0,
+  "prise": 4
+ },
+ {
+  "plan": 15,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Kevin, lui, a rendu une feuille blanche.",
+  "entendu": "Kevin, lui, a rendu une feuille blanche.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 16,
+  "parlant": "kevin",
+  "moteur": "qwen",
+  "attendu": "J'ai rien à dire à ma mère.",
+  "entendu": "J 'ai rien à dire à ma mère.",
+  "score": 1.0,
+  "prise": 2
+ },
+ {
+  "plan": 17,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "On a tout comparé. Quatre cents mots doux.",
+  "entendu": "On a tout comparé. 400 mots doux.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 18,
+  "parlant": "sarah",
+  "moteur": "qwen",
+  "attendu": "Attends. Celui-là.",
+  "entendu": "Attends, celui -là.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 19,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "La même écriture penchée. Les mêmes « m ».",
+  "entendu": "La même écriture penchée. Les mêmes aimes.",
+  "score": 0.86,
+  "prise": 1
+ },
+ {
+  "plan": 20,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "C'était celui du prof de sport.",
+  "entendu": "C 'était celui du prof de sport.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 21,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Un numéro 1. Et hier, il a refusé mon câlin.",
+  "entendu": "Un numéro un. Et hier, il a refusé mon câlin.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 22,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Entre frères, quand on se serre dans les bras, les numéros s'allument.",
+  "entendu": "Entre frères, quand on se sert dans les bras, les numéros s 'allument.",
+  "score": 0.92,
+  "prise": 2
+ },
+ {
+  "plan": 23,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Mais lui, il ne serre personne. Sauf quand son équipe marque un but.",
+  "entendu": "Mais lui, il ne sert personne, sauf quand son équipe marque un but.",
+  "score": 0.92,
+  "prise": 1
+ },
+ {
+  "plan": 24,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Problème : je n'ai jamais marqué de ma vie.",
+  "entendu": "Problème, je n 'ai jamais marqué de ma vie.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 25,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Première mi-temps : j'ai raté le ballon.",
+  "entendu": "Première mi -temps, j 'ai raté le ballon.",
+  "score": 1.0,
+  "prise": 2
+ },
+ {
+  "plan": 26,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Deuxième mi-temps : lui, il ne m'a pas raté.",
+  "entendu": "Deuxième mi -temps, lui, il ne m 'a pas raté.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 27,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Dernière minute. Dans les buts d'en face, il y avait Sarah.",
+  "entendu": "Dernière minute. Dans les buts d 'en face, il y avait Sarah.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 28,
+  "parlant": "sarah",
+  "moteur": "chatterbox",
+  "attendu": "Oh ! Un papillon !",
+  "entendu": "Oh, un papillon.",
+  "score": 1.0,
+  "prise": 2
+ },
+ {
+  "plan": 29,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "J'ai tiré. Le ballon a roulé. Très lentement.",
+  "entendu": "J 'ai tiré. Le ballon a roulé. Très lentement.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 30,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "But !",
+  "entendu": "But !",
+  "score": 1.0,
+  "prise": 3
+ },
+ {
+  "plan": 31,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Le prof a couru. Et il m'a serré dans ses bras.",
+  "entendu": "Le prof a couru et il m 'a serré dans ses bras.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 32,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "J'ai regardé nos numéros.",
+  "entendu": "J 'ai regardé nos numéros.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 33,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Rien.",
+  "entendu": "Rien.",
+  "score": 1.0,
+  "prise": 2
+ },
+ {
+  "plan": 34,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Ce n'était pas lui. Lui, il a quatorze petits frères. Les câlins, il n'en peut plus.",
+  "entendu": "Ce n 'était pas lui. Lui, il a 14 petits frères. Les calins, il n 'en peut plus.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 35,
+  "parlant": "sarah",
+  "moteur": "qwen",
+  "attendu": "Il en reste quatre.",
+  "entendu": "Il en reste quatre.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 36,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Kevin. La factrice. La fleuriste. Hugo. À ton avis, c'est qui ?",
+  "entendu": "Kevin, la factrice, la fleuriste Hugo, à ton avis c 'est qui ?",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 37,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Le soir, j'ai enfilé la veste.",
+  "entendu": "Le soir, j 'ai enfilé la veste.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 38,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Les 2 portent les vieux habits des 1. Pour la première fois, moi aussi.",
+  "entendu": "Les deux portent les vieux habits des uns, pour la première fois moi aussi.",
+  "score": 0.93,
+  "prise": 1
+ },
+ {
+  "plan": 39,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Je n'ai pas entendu ma mère rentrer.",
+  "entendu": "Je n 'ai pas entendu ma mère rentrer.",
+  "score": 1.0,
+  "prise": 2
+ },
+ {
+  "plan": 40,
+  "parlant": "mere",
+  "moteur": "chatterbox",
+  "attendu": "Où tu as trouvé ça ?",
+  "entendu": "Où tu as trouvé ça ?",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 41,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Je n'ai rien dit.",
+  "entendu": "Je n 'ai rien dit.",
+  "score": 1.0,
+  "prise": 2
+ },
+ {
+  "plan": 42,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Elle a retourné le col. Dessous, il y avait un petit 1, brodé à la main.",
+  "entendu": "Elle a retourné le col. De dessous, il y avait un petit un brodé à la main.",
+  "score": 0.97,
+  "prise": 1
+ },
+ {
+  "plan": 43,
+  "parlant": "mere",
+  "moteur": "chatterbox",
+  "attendu": "C'est moi qui l'ai tricotée.",
+  "entendu": "C 'est moi qui l 'ai tricoté.",
+  "score": 0.86,
+  "prise": 2
+ }
+]
