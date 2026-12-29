@@ -146,7 +146,7 @@ plan("« Kevin. Premier enfant. Fils du maire. »", "mur", cam([0.15, 6.0, -4.6]
 plan("T'es content ? Maintenant, lâche-moi.", "mur", cam([-0.6, 5.1, -3.9], [-0.4, 5.0, -5.0], [0, 4.0, -12], None, 46), [p("kevin", 0, -12.0, -6, "idle", "colere", regard=0.5, reaction={"a": 0.6, "expression": "triste"})], r=SOL, parlant="kevin", emotion=0.5)
 plan("C'était signé. Tamponné. Officiel.", "mur", cam([-0.55, 5.4, -8.2], [0.55, 5.2, -8.0], [-0.55, 5.0, -12], [0.5, 4.95, -12], 46), (), [ACTE], r=CL, sons=[son("stylo", 0.12, 0.5), son("coup", 0.4, 0.7), son("coup", 0.72, 0.8)])
 SANS = {"barres": {"prof": -1}, "jour": "J-8", "decroche": {"kevin": 0}}
-plan("Sarah a décroché sa photo. Il en restait trois.", "enquete", cam([-0.1, 7.9, 13.0], [-0.1, 7.5, 11.8], [0, 6.2, -5], None, 54), [p("sarah", 0.1, 0.9, -4, "tend", "triste", tient="polaroid-kevin-main")], r=SANS, flash=True, sons=[son("page", 0.1, 0.5)])
+plan("Sarah a décroché sa photo. Il en restait trois.", "enquete", cam([-0.1, 7.9, 13.0], [-0.1, 7.5, 11.8], [0, 4.6, -5], None, 54), [p("sarah", 0.1, 0.9, -4, "tend", "triste", tient="polaroid-kevin-main")], r=SANS, flash=True, sons=[son("page", 0.1, 0.5)])
 plan("Et toi, tu l'aurais décrochée ?", "enquete", cam([-0.6, 7.7, 8.2], [-0.7, 7.8, 7.0], [-0.8, 7.5, -6], None, 48), (), [ob("polaroid-kevin", 0.35, 6.0, -1.0, -6, taille=0.9)], r=SANS, pauseApres=1.0, sons=[son("question", 0.55, 0.3)])
 # ---------------------------------------------------------------- 5. la photo
 plan("Cette nuit-là, on a encore sonné à la porte.", "rue-nuit", cam([-1.7, 6.0, 1.6], [-1.4, 5.6, -0.4], [0.1, 3.4, -13], None, 50), [p("heros-nuit", 0.0, -17.0, 0, "marche", "gene", deplacement=vers(0.0, -12.6, 0.4, 0.85), reaction={"a": 0.86, "expression": "surpris"})],

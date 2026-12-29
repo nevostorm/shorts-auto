@@ -1,4 +1,4 @@
-histoire=numero2-ep1
-run=52154608722
-morceaux=8
-# plans 37, 38, 45, 46 : le guillemet fermant s'affichait tout seul (corrigé dans Overlays.tsx, image inchangée)
+histoire=numero2-ep3
+run=52523811366
+morceaux=6
+# plan 39 : le sous-titre couvrait le visage de Sarah (caméra visée plus bas)
