@@ -310,6 +310,9 @@ Filtre PROPOSÉ par Claude avant tout script (à confirmer) : règle jamais vue 
   **Planches VALIDÉES par Pierre le 29/12, production lancée le 29/12 vers 3 h.** Voix contrôlées AVANT l'image : plans 12 (« neufs » avalé), 15, 29, 35 (« les câlins » déformé), 38 (trop aigu), 43 relus ;
   bruit parasite à la fin du plan 29 coupé à la main dans `voix/numero2-ep2` (→ ne pas relire ce plan). Plans 23, 24, 27, 32 et 37 calés sur la voix, vérifiés en images fixes aux instants clés.
   Vérifier un calage AVANT rendu : pousser les props AVEC les mots (`voix_qwen.py assembler`) comme `scripts/<nom>.json` sur une branche `numero2-…` temporaire + `a-planche.txt` → les images fixes ont alors les vraies durées.
+  **RENDUE le 29/12 à 5 h 30** (run 52426790443 = 2 h 50 ; 2 min 10), contrôlée plan par plan : aucune retouche. Envoyée à Pierre SANS MUSIQUE (son PC était éteint), **À VALIDER ; NE PAS publier sans son accord**.
+  Finition : `finaliser.py <dossier de rendu/numero2-ep2> numero2-ep2 <sortie> --etalonner --musique <mix> --titre "MON FRÈRE ?\\nPARTIE 2" --image 93.9 --y 1455` (sans `--garder-sombre` : la chambre du soir gagne à être éclaircie, le noir final reste noir).
+  MUSIQUE À AJOUTER (Téléchargements de Pierre) : darkly-playful 475352 jusqu'à 108,7 s (plan 38, il enfile la veste), puis crime-music-box 178199 (+1,5 dB), comme à l'épisode 1. Vérifier l'équilibre avec les silences des plans 33-34 (91,6 à 96,5 s).
 - **SÉRIE MMORPG (idée de Pierre du 28/12, plan validé le 29/12)** : « envoyé dans son MMORPG favori, sans pouvoir et sans argent », le public vote pour le faire évoluer très lentement.
   Recherche TikTok du 28/12 (3 recherches, chiffres = j'aime) : Roblox + magie/RPG en anglais 110 000 à 670 000 (« Everyone has to be a hero. Except me » 672 700) ; en français, réincarnation dans un MMO 14 400 au mieux ;
   histoires à choix en commentaires presque toutes très faibles (16 à 117), sauf « L'Alerte » de « Le Choix » (8 686).
