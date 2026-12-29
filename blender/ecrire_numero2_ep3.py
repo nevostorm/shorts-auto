@@ -72,8 +72,8 @@ def ce(de, a, v, v2=None, fov=50):
 
 NUM = {"numeros": True}
 # ---------------------------------------------------------------- 1. l'aveu
-FILE = [[-1.35, 3.4, 6], [1.35, 1.0, -6], [-1.35, -1.4, 6]]
-plan("Dans cette ville, on naît avec un numéro.", "cantine", cam([0.0, 7.9, 18.6], [0.0, 7.5, 17.4], [0, 2.9, 0], None, 58), [p("mere-cantine", 1.5, -5.5, 0, "salut", "content")],
+FILE = [[1.35, 3.0, -16], [-0.9, -1.2, -10]]
+plan("Dans cette ville, on naît avec un numéro.", "cantine", cam([-5.4, 7.6, 17.6], [-4.8, 7.2, 16.6], [1.9, 3.1, 0], None, 56), [p("mere-cantine", -2.6, -5.5, -6, "salut", "content")],
      r={**NUM, "service": 2.0, "attables": True, "passants": [{"places": FILE, "numeros": [2, 1, 3, 4, 1], "expr": ["content", "rire"], "anim": ["marche"], "va": [0, 2.6], "graine": 210}]}, sons=[son("cloche", 0.05, 0.25)])
 plan("Je suis fils unique. Et j'ai le numéro 2.", "cantine", cam([0.9, 5.3, 11.0], [0.5, 5.0, 9.0], [0.1, 3.9, 1], None, 48), [p("heros", 0, 1.0, 6, "idle", "gene")],
      r={**NUM, "service": 2.0, "attables": True}, sons=[son("bong", 0.55, 0.3)])
@@ -116,7 +116,7 @@ RANG1, RANG2 = [[-4.6, -1.2, 6], [-2.3, -1.2, 3]], [[-3.5, -3.9, 4], [-1.2, -3.9
 CLASSE = {**NUM, "passants": [{"places": RANG1, "numeros": [3, 1], "expr": ["content", "rire"], "graine": 300}, {"places": RANG2, "numeros": [2, 4, 1, 3], "expr": ["content", "neutre", "rire"], "graine": 320}]}
 plan("Plan A : la photo de classe. « Serrez-vous ! »", "cour", cam([0.0, 6.0, 15.6], [0.0, 5.8, 14.6], [0, 3.9, -1], None, 48), [p("heros", 0.0, -1.0, 4, "idle", "content", reaction={"a": 0.55, "anim": "calin-D", "expression": "rire"}), p("kevin", 2.35, -1.0, -4, "idle", "neutre", reaction={"a": 0.62, "expression": "peur"})],
      r=CLASSE, texteEcran="PLAN A", flash=True, sons=[son("clic", 0.5, 0.6)])
-plan("Kevin est parti se mettre tout au bout.", "cour", cam([0.6, 5.6, 15.4], [4.7, 5.4, 15.2], [0.8, 3.8, -1], [4.8, 3.7, -1], 48), [p("heros", 0.0, -1.0, 24, "calin-D", "surpris", reaction={"a": 0.5, "expression": "triste"}), p("kevin", 2.35, 0.9, 40, "idle", "gene", deplacement=vers(6.9, -0.6, 0.02, 0.62), reaction={"a": 0.68, "expression": "fier"})],
+plan("Kevin est parti se mettre tout au bout.", "cour", cam([0.6, 5.6, 15.4], [3.9, 5.4, 15.4], [0.8, 3.8, -1], [4.0, 3.7, -1], 48), [p("heros", 0.0, -1.0, 24, "calin-D", "surpris", reaction={"a": 0.5, "expression": "triste"}), p("kevin", 2.35, 0.9, 40, "idle", "gene", deplacement=vers(6.3, -0.6, 0.02, 0.62), reaction={"a": 0.68, "expression": "fier"})],
      r=CLASSE, sons=[son("pas-beton", 0.1, 0.5)])
 plan("Plan B : trébucher devant lui. Il m'a regardé tomber.", "rue-jour", cam([0.9, 5.6, 14.6], [0.8, 5.2, 13.4], [0.3, 3.3, 0], None, 50),
      [p("heros", -8.0, 1.4, 90, "court", "content", rotationFixe=True, deplacement=vers(-3.3, 1.4, 0, 0.36, "court"), reaction={"a": 0.36, "anim": "s-etale", "expression": "choque"}), p("kevin", 2.7, 0.0, -38, "idle", "neutre", reaction={"a": 0.6, "expression": "confus"})],
