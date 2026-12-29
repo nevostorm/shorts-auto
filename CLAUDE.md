@@ -304,7 +304,10 @@ Filtre PROPOSÉ par Claude avant tout script (à confirmer) : règle jamais vue 
   **Précision de Pierre (29/12)** : PAS un nouveau métier par vidéo, plutôt une nouvelle APPROCHE dans la même activité. Son exemple : il vend des composants, ça marche moyennement ; à la fin il croise une sorcière
   qui a besoin d'herbes et un forgeron qui a besoin de minerai → le CHOIX du public naît de l'histoire. Changer complètement de métier n'arrive que plus tard.
   **Règle « un PNJ inutile s'efface » VALIDÉE par Pierre le 29/12.** Personnages : PAS les mêmes à chaque épisode, ils vont et viennent comme dans une série ; seul le héros est toujours là.
-  PROPOSÉ par Claude : un absent est peut-être parti… ou effacé (mystère de fond) ; au plus un nouveau personnage PARLANT par épisode (voix à créer), les autres sont cités par le narrateur ; le village reste le même.
+  PROPOSÉ par Claude : un absent est peut-être parti… ou effacé (mystère de fond) ; au plus un nouveau personnage PARLANT par épisode (voix à créer), les autres sont cités par le narrateur.
+  **Lieux (Pierre, 29/12)** : ils changent aussi et doivent être SOIGNÉS ; monde MÉDIÉVAL (ses exemples : mine, forêt, champ de bataille, château). Proposé : un grand lieu nouveau par épisode, le village comme point de retour.
+  **Savoir du héros (Pierre, 29/12)** : il a joué à ce jeu, il s'y connaît donc un peu d'avance, et cela aiguille ses choix. Proposé : il connaît le jeu côté JOUEUR, pas côté PNJ → son savoir donne un indice avant
+  chaque choix, juste mais incomplet, jamais la réponse ; jeu inventé, aucun nom ni élément d'un vrai MMORPG.
   Détail de la règle et du vote (proposé) : règle « un PNJ inutile s'efface » (presque transparent au début, un peu plus visible quand il sert à quelqu'un) ; deux scripts courts de la suite écrits d'avance, seul le gagnant est produit
   (vote clos à 24 h, sans vote Claude choisit), le perdant garde une conséquence plus tard ; chaque épisode a sa petite réussite ou son échec avant le choix. Appui : « travail » = thème le plus partagé de l'étude du 27/12 (26,7 pour 1 000 vues).
   Lancement conseillé après l'épisode 3 du numéro 2.
