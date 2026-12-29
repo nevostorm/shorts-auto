@@ -357,6 +357,9 @@ Filtre PROPOSÉ par Claude avant tout script (à confirmer) : règle jamais vue 
   Détail de la règle et du vote (proposé) : règle « un PNJ inutile s'efface » (presque transparent au début, un peu plus visible quand il sert à quelqu'un) ; deux scripts courts de la suite écrits d'avance, seul le gagnant est produit
   (vote clos à 24 h, sans vote Claude choisit), le perdant garde une conséquence plus tard ; chaque épisode a sa petite réussite ou son échec avant le choix. Appui : « travail » = thème le plus partagé de l'étude du 27/12 (26,7 pour 1 000 vues).
   Lancement conseillé après l'épisode 3 du numéro 2.
+  **Bible courte + scripts des épisodes 1 à 3 écrits le 29/12** → `scripts/brouillons/serie-mmorpg.md`, À VALIDER par Pierre ; RIEN n'est construit (ni décor, ni voix).
+  Titre provisoire « Passant » ; règle : servir ou perdre de la couleur chaque soir, effacé = oublié de tous sauf du héros. Épisode 1 = village, puis mine (2) et forêt (3) dans l'ordre du vote (plans [A/B] en deux versions).
+  SUITE : validation des scripts, puis scripts 4 et 5 (champ de bataille, château), casting du forgeron et de la sorcière (3 propositions chacun), décor du village en images fixes.
 - **Image et son soignés (consigne permanente de Pierre, 22/12)** : luminosité, contraste et équilibre musique/paroles à contrôler sur CHAQUE vidéo avant livraison.
   Commande : `finaliser.py <dossier> <h> <sortie> --etalonner --musique m.mp3 [--ecart 18] [--garder-sombre secondes] [--couper …] [--bruitages … --sons …]`.
   `--etalonner` (`etalonner.py`) éclaircit les plans sombres et renforce les plans pâles, plan par plan (~5 min) ; `--garder-sombre` protège une nuit voulue.
