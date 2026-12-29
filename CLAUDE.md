@@ -323,6 +323,7 @@ Filtre PROPOSÉ par Claude avant tout script (à confirmer) : règle jamais vue 
   Ajouts : mur `echelle: {"penche"}` + personnage `"sur": "echelle"` (penche avec elle) ; cantine `attables` ; enquete `decroche` ; geste `s-etale` (s'étale vers l'avant) ; expression `crispe` (yeux fermés, dents serrées).
   Choix : bébé jamais vu de face, inconnu du plan 7 en silhouette ; signature de l'engagement ≠ signature de l'acte ; plans 6 à 8 avec la mère jeune (cheveux longs), voix off de la mère au 6 (`voixDe`).
   Leçon : caméra sous le plafond (y < 8,5) dans les pièces. Mouvement vérifié à plusieurs instants, PAS en continu.
+  **Planches VALIDÉES par Pierre le 29/12 ; voix lancées le 29/12.**
   SUITE : validation des planches, puis `histoire=numero2-ep3`, `etape=voix` dans `scripts/a-rendre.txt` (push sur `mixamo`), lire `rapport-voix.json`, caler les plans 15, 23, 26, 35, 38 et 45 (`noir`, `texteEcranA`) sur la voix, puis `etape=complet`.
 - **SÉRIE MMORPG (idée de Pierre du 28/12, plan validé le 29/12)** : « envoyé dans son MMORPG favori, sans pouvoir et sans argent », le public vote pour le faire évoluer très lentement.
   Recherche TikTok du 28/12 (3 recherches, chiffres = j'aime) : Roblox + magie/RPG en anglais 110 000 à 670 000 (« Everyone has to be a hero. Except me » 672 700) ; en français, réincarnation dans un MMO 14 400 au mieux ;

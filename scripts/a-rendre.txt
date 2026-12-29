@@ -4,8 +4,7 @@
 # relire=12,23   : (facultatif) ne relit que ces plans, reprend les autres voix de la branche voix/<histoire>
 # relire=0       : ne relit RIEN (toutes les voix déjà contrôlées sont gardées telles quelles)
 # etape=complet : voix + vidéo → branches voix/<histoire> et rendu/<histoire>
-histoire=numero2-ep2
+histoire=numero2-ep3
 moteur=blender
-etape=complet
-relire=0
-# Le numéro 2, épisode 2 : planches validées par Pierre le 29/12, voix contrôlées et plans calés (relire=0 : garde toutes les voix)
+etape=voix
+# Le numéro 2, épisode 3 : planches validées par Pierre le 29/12, voix seules d'abord
