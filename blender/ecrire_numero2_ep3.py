@@ -120,7 +120,7 @@ plan("Kevin est parti se mettre tout au bout.", "cour", cam([0.6, 5.6, 15.4], [3
      r=CLASSE, sons=[son("pas-beton", 0.1, 0.5)])
 plan("Plan B : trébucher devant lui. Il m'a regardé tomber.", "rue-jour", cam([0.9, 5.6, 14.6], [0.8, 5.2, 13.4], [0.3, 3.3, 0], None, 50),
      [p("heros", -8.0, 1.4, 90, "court", "content", rotationFixe=True, deplacement=vers(-3.3, 1.4, 0, 0.3, "court"), reaction={"a": 0.3, "anim": "s-etale", "expression": "choque"}), p("kevin", 2.7, 0.0, -38, "idle", "neutre", reaction={"a": 0.6, "expression": "confus"})],
-     texteEcran="PLAN B", flash=True, sons=[son("whoosh", 0.3, 0.5), son("choc-sourd", 0.4, 0.6)])
+     texteEcran="PLAN B", flash=True, sons=[son("whoosh", 0.28, 0.5), son("choc-sourd", 0.34, 0.6)])
 plan("Il restait toujours à un mètre. La longueur exacte de mes bras.", "cour", cam([-0.2, 5.0, 16.4], [-0.2, 4.8, 15.4], [-0.2, 3.7, 0], None, 48), [p("heros", -3.15, 0, 72, "tend", "triste"), p("kevin", 2.75, 0, -40, "mains-hanches", "malicieux")], [ob("metre", 0.35, 4.95, 0.4, 0, taille=0.82)], r=NUM, sons=[son("tic", 0.5, 0.5)])
 HT = 5.05                                                   # il est debout sur le 4e barreau
 plan("Plan C : par le haut.", "mur", ce((-1.8, 4.6, 18.4), (-1.4, 5.0, 17.0), (-0.3, 6.7, 0), None, 55), [p("heros", 0, 0.85, 0, "mains-hanches", "malicieux", y=HT, sur="echelle"), pe("kevin", -6.4, 3.0, 70, "marche", "neutre", deplacement={"vers": E(1.6, 0, 2.6), "debut": 0, "fin": 1, "anim": "marche"})],
@@ -138,7 +138,7 @@ SOL = {}
 plan("Pour une fois, il ne se moquait pas.", "mur", cam([0.7, 5.1, -4.8], [0.5, 5.0, -5.8], [0, 4.1, -12], None, 44), [p("kevin", 0, -12.0, 6, "idle", "gene")], r=SOL, flash=True, pauseApres=0.3)
 plan("Alors je lui ai demandé : « Kevin… t'es mon frère ? »", "mur", cam([0.1, 5.2, -1.2], [0.05, 5.0, -2.6], [0, 3.9, -12], None, 48), [p("heros", -1.95, -12.0, 42, "idle", "gene"), p("kevin", 1.95, -12.0, -30, "idle", "confus", reaction={"a": 0.72, "expression": "surpris"})], r=SOL, pauseApres=1.0, sons=[son("tictac-lent", 0.8, 0.4)])
 # ---------------------------------------------------------------- 4. le papier
-plan("Attends-moi là.", "mur", cam([0.6, 5.1, -3.8], [0.5, 5.0, -4.6], [0.1, 4.0, -12], None, 46), [p("kevin", 0, -12.0, 4, "idle", "gene", deplacement=vers(7.0, -9.0, 0.5, 0.96, "court"))], r=SOL, parlant="kevin", pauseApres=0.7)
+plan("Attends-moi là.", "mur", cam([0.6, 5.1, -3.8], [0.5, 5.0, -4.6], [0.1, 4.0, -12], None, 46), [p("kevin", 0, -12.0, 4, "idle", "gene", deplacement=vers(7.0, -9.0, 0.56, 1.12, "court"))], r=SOL, parlant="kevin", pauseApres=0.5)
 plan("Il est revenu avec son acte de naissance.", "mur", cam([-0.4, 5.0, -0.6], [-0.2, 4.9, -1.8], [0.1, 3.7, -12], None, 50), [p("heros", -2.2, -12.4, 40, "idle", "surpris"), p("kevin", 9.0, -10.0, -20, "tend", "gene", tient="acte-main", deplacement=vers(1.25, -11.2, 0.0, 0.5, "court"))], r=SOL, flash=True, pauseApres=0.5, sons=[son("page", 0.55, 0.6)])
 ACTE = ob("acte-pouce", 0, 6.3, -12.0)
 CL = {"lampe": [-2.5, 9.0, -4.0, 16, "#fff4e0"]}

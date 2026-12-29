@@ -323,8 +323,11 @@ Filtre PROPOSÉ par Claude avant tout script (à confirmer) : règle jamais vue 
   Ajouts : mur `echelle: {"penche"}` + personnage `"sur": "echelle"` (penche avec elle) ; cantine `attables` ; enquete `decroche` ; geste `s-etale` (s'étale vers l'avant) ; expression `crispe` (yeux fermés, dents serrées).
   Choix : bébé jamais vu de face, inconnu du plan 7 en silhouette ; signature de l'engagement ≠ signature de l'acte ; plans 6 à 8 avec la mère jeune (cheveux longs), voix off de la mère au 6 (`voixDe`).
   Leçon : caméra sous le plafond (y < 8,5) dans les pièces. Mouvement vérifié à plusieurs instants, PAS en continu.
-  **Planches VALIDÉES par Pierre le 29/12 ; voix lancées le 29/12.**
-  SUITE : validation des planches, puis `histoire=numero2-ep3`, `etape=voix` dans `scripts/a-rendre.txt` (push sur `mixamo`), lire `rapport-voix.json`, caler les plans 15, 23, 26, 35, 38 et 45 (`noir`, `texteEcranA`) sur la voix, puis `etape=complet`.
+  **Planches VALIDÉES par Pierre le 29/12, voix contrôlées AVANT l'image, production lancée le 29/12 vers 14 h.** Plans 23, 38, 45 relus ; bruits parasites coupés à la main dans `voix/numero2-ep3`
+  (plans 5 et 31, fin de réplique Chatterbox : texte parfait selon Whisper, mais bruit 0,5 à 1,5 s après) ; pause du 45 raccourcie → ne PAS relire ces plans.
+  Leçon : Whisper ne signale pas ces bruits → regarder les silences et l'énergie en fin de réplique, surtout sur les plans `emotion`.
+  Plans 15, 21, 23, 25, 26, 34, 35, 38, 42 et 45 calés sur la voix, vérifiés en images fixes aux instants clés.
+  SUITE : contrôler le rendu plan par plan (`rendu/numero2-ep3`), musique comme aux épisodes 1 et 2 (darkly-playful 475352 puis crime-music-box 178199), couverture, envoi à Pierre, **NE PAS publier sans son accord**.
 - **SÉRIE MMORPG (idée de Pierre du 28/12, plan validé le 29/12)** : « envoyé dans son MMORPG favori, sans pouvoir et sans argent », le public vote pour le faire évoluer très lentement.
   Recherche TikTok du 28/12 (3 recherches, chiffres = j'aime) : Roblox + magie/RPG en anglais 110 000 à 670 000 (« Everyone has to be a hero. Except me » 672 700) ; en français, réincarnation dans un MMO 14 400 au mieux ;
   histoires à choix en commentaires presque toutes très faibles (16 à 117), sauf « L'Alerte » de « Le Choix » (8 686).

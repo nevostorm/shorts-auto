@@ -6,6 +6,6 @@
 # etape=complet : voix + vidéo → branches voix/<histoire> et rendu/<histoire>
 histoire=numero2-ep3
 moteur=blender
-etape=voix
-relire=23,29,38,45
-# Le numéro 2, épisode 3 : répliques douteuses relues
+etape=complet
+relire=0
+# Le numéro 2, épisode 3 : voix contrôlées et plans calés le 29/12 (relire=0 : garde toutes les voix)

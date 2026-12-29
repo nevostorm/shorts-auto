@@ -2655,12 +2655,12 @@
    "sons": [
     {
      "son": "whoosh",
-     "a": 0.3,
+     "a": 0.28,
      "volume": 0.5
     },
     {
      "son": "choc-sourd",
-     "a": 0.4,
+     "a": 0.34,
      "volume": 0.6
     }
    ],
@@ -3392,8 +3392,8 @@
        0,
        -9.0
       ],
-      "debut": 0.5,
-      "fin": 0.96,
+      "debut": 0.56,
+      "fin": 1.12,
       "anim": "court"
      }
     }
@@ -3401,7 +3401,7 @@
    "reglagesDecor": {},
    "flash": false,
    "parlant": "kevin",
-   "pauseApres": 0.7
+   "pauseApres": 0.5
   },
   {
    "texte": "Il est revenu avec son acte de naissance.",
