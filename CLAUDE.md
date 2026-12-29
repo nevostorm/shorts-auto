@@ -327,7 +327,11 @@ Filtre PROPOSÉ par Claude avant tout script (à confirmer) : règle jamais vue 
   (plans 5 et 31, fin de réplique Chatterbox : texte parfait selon Whisper, mais bruit 0,5 à 1,5 s après) ; pause du 45 raccourcie → ne PAS relire ces plans.
   Leçon : Whisper ne signale pas ces bruits → regarder les silences et l'énergie en fin de réplique, surtout sur les plans `emotion`.
   Plans 15, 21, 23, 25, 26, 34, 35, 38, 42 et 45 calés sur la voix, vérifiés en images fixes aux instants clés.
-  SUITE : contrôler le rendu plan par plan (`rendu/numero2-ep3`), musique comme aux épisodes 1 et 2 (darkly-playful 475352 puis crime-music-box 178199), couverture, envoi à Pierre, **NE PAS publier sans son accord**.
+  **RENDUE ET FINIE le 29/12 vers 17 h 15** (run 52523811366 = 3 h ; 2 min 15, -14 LUFS, musique 18 dB sous la voix), envoyée à Pierre, **À VALIDER ; NE PAS publier sans son accord**.
+  Retouche du plan 39 (20 min) : le sous-titre couvrait le visage de Sarah, caméra visée plus bas. Leçon : contrôler les planches AVEC la bande des sous-titres (64 à 74 % de la hauteur).
+  Finition : `finaliser.py <dossier de rendu/numero2-ep3> numero2-ep3 <sortie> --etalonner --musique <mix> --titre "C'EST KEVIN ?\\nPARTIE 3" --image 80.25 --y 1455` ;
+  mix = darkly-playful 475352 jusqu'à 113,9 s (plan 41, on sonne à la porte ; fondu 1,4 s), puis crime-music-box 178199 (+1,5 dB).
+  SUITE : validation de Pierre, puis programmation sur @ville.impossible.fr dimanche 03/01/2027 à 18 h 30 ; commentaire à épingler : « Regardez bien le papier de Kevin. 👀 ».
 - **SÉRIE MMORPG (idée de Pierre du 28/12, plan validé le 29/12)** : « envoyé dans son MMORPG favori, sans pouvoir et sans argent », le public vote pour le faire évoluer très lentement.
   Recherche TikTok du 28/12 (3 recherches, chiffres = j'aime) : Roblox + magie/RPG en anglais 110 000 à 670 000 (« Everyone has to be a hero. Except me » 672 700) ; en français, réincarnation dans un MMO 14 400 au mieux ;
   histoires à choix en commentaires presque toutes très faibles (16 à 117), sauf « L'Alerte » de « Le Choix » (8 686).
