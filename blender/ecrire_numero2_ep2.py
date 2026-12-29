@@ -71,7 +71,7 @@ plan("Dans cette ville, on naît avec un numéro.", "rue-jour", cam([0, 8.2, 18.
      r={"passants": [{"places": MATIN, "numeros": [1, 2, 3, 2, 1, 3, 1, 4, 1, 2, 3, 2, 1, 2, 1, 3, 2, 1, 5], "anim": "marche", "va": [0, 4.5], "graine": 20}]}, sons=[son("cloche", 0.05, 0.25)])
 plan("Le 1, c'est l'aîné. Le 2, c'est le suivant.", "rue-jour", cam([0.1, 4.6, 9.6], [0.1, 4.4, 8.4], [0, 3.35, -2], None, 50),
      [p("aine", -1.75, -1.6, 8, "mains-hanches", "fier"), p("gros-pull", 1.75, -1.0, -8, "salut", "content")], r={"passants": [{"places": [[-5.4, -9, 10], [5.6, -10, -8]], "numeros": [2, 1], "graine": 60}]})
-plan("Moi, je suis fils unique. Et j'ai le numéro 2.", "mur", cam([1.6, 5.4, -9.4], [1.1, 5.0, -11.4], [0.5, 4.5, -23], [0.9, 4.0, -20], 52), [p("heros", 2.35, -17.4, -4, "idle", "gene")], flash=True, sons=[son("bong", 0.62, 0.3)])
+plan("Moi, je suis fils unique. Et j'ai le numéro 2.", "mur", cam([1.6, 5.4, -9.4], [1.1, 5.0, -11.4], [0.5, 4.5, -23], [0.9, 4.0, -20], 52), [p("heros", 1.95, -17.4, -2, "idle", "gene")], flash=True, sons=[son("bong", 0.62, 0.3)])
 plan("Dans neuf jours, j'ai seize ans. Sans mon numéro 1, on me chasse de la ville.", "porte-ville", cam([-3.4, 2.6, 6.8], [-2.6, 2.7, 5.6], [-0.4, 4.5, -8], None, 60),
      [p("heros", 0.4, -2.6, -14, "idle", "triste", tient="valise-main")], r={"grille": {"de": 1, "a": 0, "u": [0.55, 0.78], "mode": "chute"}}, texteEcran="J-9", sons=[son("choc-metal", 0.76, 0.8)])
 plan("Cette nuit, il a laissé une veste devant ma porte, et un mot.", "rue-nuit", cam([0.6, 4.4, -1.6], [0.4, 4.5, -3.2], [0.0, 3.7, -13], None, 50), [p("heros-nuit", 0, -12.0, 0, "tend", "surpris", tient="veste-mot")],
@@ -95,7 +95,7 @@ plan("Les 2 : « Maman, je veux des habits NEUFS. »", "chambre", cam([-0.1, 5.4
 plan("Les 3 : « Maman, tu m'as oublié au supermarché. »", "supermarche", cam([0.1, 5.4, 13.8], [0.1, 4.9, 11.6], [0, 4.1, 0], None, 46), [p("oublie", 0, 1.0, 0, "bras-leves", "triste")],
      [ob("concours-3", 0, 5.5, 1.35, taille=1.25)], sons=[son("vent", 0.05, 0.2)])
 plan("Et les petits derniers : « Maman, achète. »", "supermarche", cam([-0.1, 7.6, 14.2], [-0.1, 7.4, 13.0], [0, 5.0, 1.0], None, 48),
-     [p("dernier", 0, 0.7, 0, "bras-leves", "rire", y=2.75), p("maman-courses", 2.35, -2.2, -14, "idle", "etourdi")], [ob("concours-5", 0, 7.95, 1.05, taille=1.25), ob("caddie-plein", 0, 0, 1.2, 0, taille=1.15)], sons=[son("pieces", 0.35, 0.5)])
+     [p("dernier", 0, 0.7, 0, "bras-leves", "rire", y=2.75), p("maman-courses", 2.35, -2.2, -14, "idle", "etourdi")], [ob("concours-5", 0, 7.6, 1.05, taille=1.25), ob("caddie-plein", 0, 0, 1.2, 0, taille=1.15)], sons=[son("pieces", 0.35, 0.5)])
 plan("Et toi, t'écrirais quoi ?", "enquete", cam([0, 6.5, 3.4], [0, 6.45, 2.4], [0, 6.1, -6.5], None, 44), (), [ob("feuille-toi", 0, 6.5, -6.42, taille=1.12), ob("crayon-geant", 0.45, 6.55, -6.1, taille=1.0)], r=LIEGE, pauseApres=1.0, sons=[son("stylo", 0.15, 0.6)])
 plan("Kevin, lui, a rendu une feuille blanche.", "cour", cam([0.9, 6.0, 11.0], [0.7, 5.8, 9.8], [0.0, 3.8, 0], None, 46),
      [p("kevin", 0, 0.4, 6, "tend", "gene", tient="feuille-blanche"), p("copain1", -2.5, -4.2, 14, "idle", "content"), p("copain2", 2.6, -4.4, -10, "idle", "neutre")], r=NUM, flash=True)
@@ -120,7 +120,7 @@ plan("Mais lui, il ne serre personne. Sauf quand son équipe marque un but.", "s
      [ob("ballon-foot", 0.4, 0.55, -20.9)], r=stade(0.4, -5.8), sons=[son("applaudissements", 0.5, 0.5)])
 plan("Problème : je n'ai jamais marqué de ma vie.", "stade", cam([0.2, 3.4, 5.4], [0.2, 3.5, 4.0], [0, 3.6, -6], None, 50), [p("heros", 0, -5.0, 0, "idle", "gene")], [ob("ballon-foot", 1.35, 0.55, -3.8)], r=stade(0.2, 4.0))
 plan("Première mi-temps : j'ai raté le ballon.", "stade", cam([5.6, 3.6, 2.4], [5.2, 3.4, 1.6], [-0.4, 2.3, -7.5], None, 52),
-     [p("heros", -5.6, -7.0, 90, "court", "determine", rotationFixe=True, deplacement=vers(0.2, -7.2, 0, 0.42, "court"), reaction={"a": 0.42, "anim": "trebuche", "expression": "choque"})],
+     [p("heros", -5.6, -7.0, 90, "court", "determine", rotationFixe=True, deplacement=vers(0.2, -7.2, 0, 0.34, "court"), reaction={"a": 0.34, "anim": "trebuche", "expression": "choque"})],
      [ob("ballon-foot", 1.5, 0.55, -5.9)], r=stade(5.2, 1.6), sons=[son("whoosh", 0.4, 0.5), son("choc-sourd", 0.68, 0.6)])
 plan("Deuxième mi-temps : lui, il ne m'a pas raté.", "stade", cam([3.4, 4.6, 3.4], [2.9, 4.5, 2.2], [0.2, 3.7, -7], None, 50),
      [p("heros", -0.6, -7.0, 40, "idle", "peur", reaction={"a": 0.60, "anim": "tombe", "expression": "ko"})],
@@ -129,7 +129,7 @@ plan("Dernière minute. Dans les buts d'en face, il y avait Sarah.", "stade", ca
      [ob("ballon-foot", 0.2, 0.55, -10.2)], r=stade(0.9, -1.0))
 plan("Oh ! Un papillon !", "stade", cam([-0.4, 4.0, -9.6], [-0.2, 4.0, -10.2], [0.3, 3.5, -19], [1.7, 3.6, -19], 52), [p("sarah", -1.0, -18.8, 14, "montre", "surpris", deplacement=vers(5.6, -17.6, 0.5, 1.0), reaction={"a": 0.35, "expression": "content"})],
      [ob("papillon", 0.3, 5.7, -17.4, 0, taille=0.95, bat=True, deplacement={"vers": [3.9, 6.0, -17.2], "debut": 0.2, "fin": 1.0})], r=stade(-0.2, -10.2), parlant="sarah", emotion=0.8, pauseApres=0.6)
-plan("J'ai tiré. Le ballon a roulé. Très lentement.", "stade", cam([2.6, 2.0, -5.2], [2.2, 1.5, -12.0], [-0.1, 1.6, -17], [-0.1, 1.5, -21], 52), [p("heros", -0.8, -10.0, 178, "idle", "neutre")],
+plan("J'ai tiré. Le ballon a roulé. Très lentement.", "stade", cam([3.3, 2.6, -3.4], [2.2, 1.5, -12.0], [-0.1, 1.6, -17], [-0.1, 1.5, -21], 52), [p("heros", -0.8, -10.0, 178, "idle", "neutre")],
      [ob("ballon-foot", 0.0, 0.55, -11.4, roule=0.55, deplacement={"vers": [0.0, 0.55, -17.6], "debut": 0.12, "fin": 1.0, "droit": True})], r=stade(2.2, -12.0), pauseApres=0.8, sons=[son("coup", 0.1, 0.5), son("tictac-lent", 0.45, 0.4)])
 plan("But !", "stade", cam([0.6, 3.0, -24.9], [0.5, 3.0, -24.5], [0.0, 2.7, -12], None, 58), [p("heros", -0.6, -14.2, 178, "idle", "surpris", reaction={"a": 0.35, "anim": "victoire", "expression": "choque"}), p("eleve1", -3.5, -10.2, 168, "victoire", "rire"), p("eleve2", 3.3, -10.0, 192, "victoire", "rire")],
      [ob("ballon-foot", 0.9, 0.55, -18.0, roule=0.55, deplacement={"vers": [0.8, 0.55, -20.5], "debut": 0, "fin": 0.5, "droit": True})], sons=[son("applaudissements", 0.25, 0.7)], r=stade(0.5, -24.5), flash=True, pauseApres=0.5)
@@ -139,18 +139,18 @@ plan("Le prof a couru. Et il m'a serré dans ses bras.", "stade", cam([0.6, 5.0,
 plan("J'ai regardé nos numéros.", "stade", cam([0.2, 4.6, -4.9], [0.15, 4.4, -5.9], [0.1, 3.75, -14], None, 46), [p("heros", 1.25, -13.4, -20, "calin-G", "surpris", reaction={"a": 0.55, "expression": "gene"}), p("prof", -1.25, -13.6, 20, "calin-D", "rire")], r=stade(0.15, -5.9), pauseApres=1.0, sons=[son("tictac-lent", 0.3, 0.4)])
 plan("Rien.", "stade", cam([0.15, 4.2, -5.7], [0.15, 4.0, -6.4], [0.1, 3.6, -14], None, 44), [p("heros", 1.25, -13.4, -20, "calin-G", "triste"), p("prof", -1.25, -13.6, 20, "calin-D", "confus")], r=stade(0.15, -6.4), pauseApres=0.7, sons=[son("faux", 0.1, 0.35)])
 # les quatorze : accrochés partout (x, y, z, rotation, geste)
-GRAPPE = {2: (-3.75, 0, -1.8, 14, "calin-D"), 3: (3.75, 0, -1.8, -14, "calin-G"), 4: (-1.95, 0, 0.2, 14, "calin-D"), 5: (1.95, 0, 0.2, -14, "calin-G"), 6: (-2.75, 1.4, -5.0, 6, "saute"), 7: (2.75, 1.4, -5.0, -6, "saute"),
-          8: (-1.6, 3.75, 0.0, 12, "assis"), 9: (1.6, 3.75, 0.0, -12, "assis"), 10: (-1.2, 0, 3.0, 5, "idle"), 11: (1.2, 0, 3.0, -5, "idle"), 12: (-2.9, 0, 2.6, 10, "saute"), 13: (2.9, 0, 2.6, -10, "saute"), 14: (0.0, 5.05, 0.0, 0, "assis"), 15: (0.0, 0, 4.4, 0, "salut")}
-plan("Ce n'était pas lui. Lui, il a quatorze petits frères. Les câlins, il n'en peut plus.", "salon", cam([0.1, 8.8, 17.0], [0.1, 8.2, 15.4], [0, 3.5, 0], None, 50),
+GRAPPE = {2: (-3.75, 0, -1.8, 14, "calin-D"), 3: (3.75, 0, -1.8, -14, "calin-G"), 4: (-1.95, 0, 0.2, 14, "calin-D"), 5: (1.95, 0, 0.2, -14, "calin-G"), 6: (-3.3, 3.0, -5.3, 6, "salut"), 7: (3.3, 3.0, -5.3, -6, "bras-leves"),
+          8: (-1.6, 3.75, 0.0, 12, "assis"), 9: (1.6, 3.75, 0.0, -12, "assis"), 10: (-1.2, 0, 3.0, 5, "idle"), 11: (1.2, 0, 3.0, -5, "idle"), 12: (-2.8, 0, 2.6, 10, "salut"), 13: (2.8, 0, 2.6, -10, "idle"), 14: (0.0, 5.05, 0.0, 0, "assis"), 15: (0.0, 0, 4.4, 0, "salut")}
+plan("Ce n'était pas lui. Lui, il a quatorze petits frères. Les câlins, il n'en peut plus.", "salon", cam([0.1, 7.0, 16.6], [0.1, 6.8, 15.0], [0, 3.3, 0], None, 48),
      [p("prof", 0, 0, 0, "idle", "etourdi")] + [p(f"petit-{n}", x, z, r, a, ["rire", "content"][n % 2], y=y) for n, (x, y, z, r, a) in GRAPPE.items()], flash=True, sons=[son("boing", 0.32, 0.4)])
 plan("Il en reste quatre.", "enquete", cam([-0.3, 8.0, 10.2], [-0.2, 7.8, 9.0], [0.1, 5.3, -5], None, 52), [p("sarah", 2.0, -2.0, -14, "idle", "determine")], r={"barres": {"prof": 0.12}, "jour": "J-9"}, parlant="sarah", sons=[son("stylo", 0.12, 0.7)], flash=True)
 plan("Kevin. La factrice. La fleuriste. Hugo. À ton avis, c'est qui ?", "enquete", cam([0, 6.4, 12.2], [0, 6.4, 11.4], [0, 6.0, -6.7], None, 47), (),
-     r={"barres": {"prof": 0}, "jour": "J-9", "vedettes": {"kevin": 0.02, "factrice": 0.16, "fleuriste": 0.33, "hugo": 0.49}}, sons=[son("coup", u, 0.4) for u in (0.03, 0.17, 0.34, 0.5)] + [son("question", 0.62, 0.3)], pauseApres=1.0)
+     r={"barres": {"prof": -1}, "jour": "J-9", "vedettes": {"kevin": 0.02, "factrice": 0.16, "fleuriste": 0.33, "hugo": 0.49}}, sons=[son("coup", u, 0.4) for u in (0.03, 0.17, 0.34, 0.5)] + [son("question", 0.62, 0.3)], pauseApres=1.0)
 # ---------------------------------------------------------------- 4. la veste
 SOIR = {"affiches": False, "veilleuse": [-4.5, 6.2, 3.6], "appoint": [[3.4, 7.0, 7.5, 16, "#ffe3b8"]]}
 plan("Le soir, j'ai enfilé la veste.", "chambre-nuit", cam([0.3, 5.0, 11.4], [0.2, 4.7, 9.8], [0, 3.5, 0], None, 46), [p("heros-veste", 0, 0, 0, "idle", "neutre")], r=SOIR, flash=True, sons=[son("tissu", 0.3, 0.6)])
 plan("Les 2 portent les vieux habits des 1. Pour la première fois, moi aussi.", "chambre-nuit", cam([0.9, 4.8, 8.4], [0.5, 4.7, 6.6], [0, 3.8, 0], [0, 4.0, 0], 46), [p("heros-veste", 0, 0, 4, "mains-hanches", "neutre", reaction={"a": 0.55, "expression": "content"})], r=SOIR, pauseApres=0.4)
-plan("Je n'ai pas entendu ma mère rentrer.", "chambre-nuit", cam([1.7, 5.0, 9.4], [1.5, 4.9, 8.6], [0.2, 3.9, -2], None, 50), [p("heros-veste", -0.75, 1.2, 6, "idle", "content"), p("mere", 7.6, -5.0, -22, "marche", "neutre", deplacement=vers(2.3, -4.0, 0, 0.62), reaction={"a": 0.66, "expression": "choque"})], r=SOIR, sons=[son("porte-ouvre", 0.0, 0.35)])
+plan("Je n'ai pas entendu ma mère rentrer.", "chambre-nuit", cam([1.7, 5.0, 10.2], [1.5, 4.9, 9.4], [-0.1, 3.9, -2], None, 50), [p("heros-veste", -0.75, 1.2, 6, "idle", "content"), p("mere", 7.6, -5.0, -22, "marche", "neutre", deplacement=vers(2.3, -4.0, 0, 0.62), reaction={"a": 0.66, "expression": "choque"})], r=SOIR, sons=[son("porte-ouvre", 0.0, 0.35)])
 plan("Où tu as trouvé ça ?", "chambre-nuit", cam([0.5, 5.1, 6.6], [0.4, 5.0, 5.6], [0.1, 4.2, -1], None, 44), [p("mere", 0.2, -0.8, -6, "idle", "surpris")], r=SOIR, parlant="mere", emotion=0.45, pauseApres=0.4)
 plan("Je n'ai rien dit.", "chambre-nuit", cam([-0.6, 5.0, 5.6], [-0.4, 4.95, 4.9], [0, 4.3, -1], None, 42), [p("heros-veste", 0, -0.6, -6, "idle", "gene", regard=1)], r=SOIR, pauseApres=0.5)
 COL = ob("col-brode", 0, 4.42, 0.72)

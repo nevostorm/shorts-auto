@@ -227,7 +227,7 @@ def objet(lot, type_, couleur, base):
         for v in [(0, s, t * o) for s in (-1, 1) for t in (-1, 1)] + [(s, t * o, 0) for s in (-1, 1) for t in (-1, 1)] + [(t * o, 0, s) for s in (-1, 1) for t in (-1, 1)]:
             n = math.sqrt(sum(q * q for q in v))
             x, y, z = (q / n for q in v)
-            lot.ajouter(geo.sphere(0.2, 12, 8), base @ T(0.545 * x, 0.545 * y, 0.545 * z) @ R(0, math.atan2(x, z), 0) @ R(-math.asin(y), 0, 0) @ S(1, 1, 0.12), geo.matiere("#1b1e27", 0.45))
+            lot.ajouter(geo.sphere(0.23, 18, 12), base @ T(0.5 * x, 0.5 * y, 0.5 * z) @ R(0, math.atan2(x, z), 0) @ R(-math.asin(y), 0, 0) @ S(1, 1, 0.26), geo.matiere("#1b1e27", 0.45))
     elif type_ == "papillon":
         c = couleur or "#ff8a1f"
         b.maille(geo.capsule(0.05, 0.4, 6, 10), (0, 0, 0), (0.5, 0, 0), "#2a2320", 0.6)
