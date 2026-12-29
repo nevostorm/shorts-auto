@@ -263,7 +263,8 @@ def objet(lot, type_, couleur, base):
             b.bloc((0.03, 0.09, 0.035), (-0.14 + i * 0.048, -0.29, 0.09), fil, r=0.012, rot=(0, 0, 0.2), rug=0.8)
         b.bloc((0.02, 0.3, 0.02), (0.24, -0.36, 0.1), fil, r=0.006, rot=(0, 0, 0.5), rug=0.8)      # le fil qui dépasse
     else:
-        return False
+        import decors_numero2_ep3
+        return decors_numero2_ep3.objet(lot, type_, couleur, base)
     return True
 
 

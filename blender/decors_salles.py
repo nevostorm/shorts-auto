@@ -133,8 +133,11 @@ def plateau(b, p, seed):
         b.bloc((0.3, 0.1, 0.3), (0.35, 0.08, -0.22), "#f1c40f", r=0.04, ombre=False)
 
 
-def cantine(scene, collection, texte=None, service=0.0, **_):
-    """`service` : avance le comptoir (z = -5,6 + service) pour que la cantinière tienne debout derrière (1,9 suffit)."""
+ASSISE = 0.82                                               # hauteur d'un élève assis sur un banc de la cantine
+
+
+def cantine(scene, collection, texte=None, service=0.0, attables=False, **_):
+    """`attables` : élèves assis sur les bancs du fond des tables, face à l'allée. `service` : avance le comptoir (z = -5,6 + service) pour que la cantinière tienne debout derrière (1,9 suffit)."""
     texte = texte or "MENU\nFrites - Poisson"
     d = Decor(scene, collection)
     b = d.b
@@ -157,6 +160,9 @@ def cantine(scene, collection, texte=None, service=0.0, **_):
         b.bloc((0.9, 0.15, 9), (x + 1.9, 1.1, 2), "#e67e22", r=0.04)
         for j, z in enumerate((-1, 1.2, 3.4, 5.6)):
             plateau(b, (x + (0.6 if j % 2 else -0.6), 1.92, z), i * 4 + j)
+            if attables:
+                s = 1 if x > 0 else -1
+                d.figurant(figurant(700 + i * 4 + j), (s * 8.3, ASSISE, z), -s * math.pi / 2, ["rire", "content", "neutre", "content"][(i + j) % 4], "assis", graine=70 + i * 4 + j)
     for x in (-4, 0, 4):
         for z in (-1, 6):
             B.plafonnier(b, (x, 8.4, z))

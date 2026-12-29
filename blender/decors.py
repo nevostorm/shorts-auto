@@ -445,6 +445,7 @@ DECORS = {
     "portes": lambda s, c, **k: _numero2().portes(s, c, **k),
     "enquete": lambda s, c, **k: _numero2().enquete(s, c, **k),
     "supermarche": lambda s, c, **k: __import__("decors_numero2_ep2").supermarche(s, c, **k),
+    "piece-vide-nuit": lambda s, c, **k: __import__("decors_numero2_ep3").piece_vide(s, c, **k),
     "mur": lambda s, c, **k: _mur().mur(s, c, "jour", **k),
     "mur-soir": lambda s, c, **k: _mur().mur(s, c, "soir", **k),
     "rue-jour": lambda s, c, **k: rue(s, c, False, **k),
@@ -482,7 +483,7 @@ DECORS = {
     "cinema": lambda s, c, **k: _salles().cinema(s, c, **k),
     "cinema-ecran": lambda s, c, **k: _salles().cinema_ecran(s, c, **k),
 }
-NUIT = {"cave", "ocean-nuit", "hotte", "salon-noel", "falaises-nuit", "rue-nuit", "mairie-nuit", "place-nuit", "chambre-nuit", "salon-nuit", "cinema", "cinema-ecran"}
+NUIT = {"cave", "piece-vide-nuit", "ocean-nuit", "hotte", "salon-noel", "falaises-nuit", "rue-nuit", "mairie-nuit", "place-nuit", "chambre-nuit", "salon-nuit", "cinema", "cinema-ecran"}
 
 
 def construire(nom, scene, collection, texte=None, n_visage_foule=256, foule_animee=True, numeros=False, humeur_foule=None, appoint=(), passants=(), **k):

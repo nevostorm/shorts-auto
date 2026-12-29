@@ -84,6 +84,8 @@ class Personnage:
         self._maillage()
 
     # ---------- squelette ----------
+    bascule = None  # rotation ajoutée par un support mobile (échelle qui glisse), posée par plan.py
+
     def _armature(self):
         arm = bpy.data.armatures.new(f"squelette-{self.nom}")
         ob = bpy.data.objects.new(f"squelette-{self.nom}", arm)
@@ -511,7 +513,7 @@ class Personnage:
         clip = pose is None and mixamo.a_geste(anim)
         tremble = math.sin(frame * 2.1) * 0.05 if anim == "tremble" and not clip else 0
         e = self.tenue.get("taille", 1) or 1
-        racine = T(position[0] + tremble, position[1], position[2]) @ R(0, rotation_y, 0) @ S(e)
+        racine = T(position[0] + tremble, position[1], position[2]) @ (self.bascule or T()) @ R(0, rotation_y, 0) @ S(e)
         self.arm.matrix_world = geo.vers_blender(racine)
 
         pose_mat = self._source(anim, frame, debut, g, pose, geste_parole, respire, hoche, rebond)

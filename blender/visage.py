@@ -37,6 +37,7 @@ E = {
     "endormi": dict(oeil="ferme", taille=0.12, pupille=0.06, sourcils=(0.05, -0.05), bouche="o", tailleBouche=0.05),
     "etourdi": dict(oeil="spirale", taille=0.14, pupille=0, sourcils=(0.25, -0.25), hauteurSourcils=(0.38, 0.38), bouche="vague", tailleBouche=0.12),
     "determine": dict(oeil="rond", taille=0.115, pupille=0.07, paupiere=0.2, sourcils=(-0.35, 0.35), hauteurSourcils=(0.27, 0.27), bouche="coin", tailleBouche=0.12),
+    "crispe": dict(oeil="ferme", taille=0.13, pupille=0.07, sourcils=(-0.3, 0.3), hauteurSourcils=(0.24, 0.24), bouche="serre", tailleBouche=0.13, effets=["sueur"]),
     "ko": dict(oeil="croix", taille=0.12, pupille=0, sourcils=(0.2, -0.2), bouche="langue", tailleBouche=0.1),
 }
 EXPRESSIONS = list(E.keys())

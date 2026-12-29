@@ -414,6 +414,8 @@ class RenduPlan:
                 u0, u1 = allume.get("u", (0.3, 0.5))
                 allume = allume["de"] + (allume["a"] - allume["de"]) * lisse(borne((f / duree - u0) / max(1e-6, u1 - u0)))
             parle = p.get("parle") or plan.get("parlant") == p["id"]
+            if p.get("sur") and hasattr(self.decor, "bascule"):
+                self.persos[p["id"]].bascule = self.decor.bascule(f)
             self.persos[p["id"]].poser(f, e["pos"], rot, e["anim"], expr, graine=graine, regard=p.get("regard", 0),
                                        parole=max(parole, 0.01) if parle else 0,  # > 0 même entre deux mots : il parle
                                        pop=pop, debut=debut, fondu=fondu,

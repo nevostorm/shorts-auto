@@ -11,7 +11,8 @@ Réglages (`reglagesDecor`) :
   foules    : [{"centre": [x, z], "n", "rayon", "aplat" (0-1, écrase en z), "vers": [x, z], "expr" (ou liste), "anim", "ecart" (3,4), "numeros": [du 1er rang au fond],
               "tourne": [u0, u1] = ils regardent d'abord ailleurs puis se tournent vers "vers"}] : passants avec un numéro
   affiches  : True = affiches « CHERCHE NUMÉRO 1 » collées partout (à partir du plan 27) ; "arrachees" = il n'en reste que des lambeaux
-  echelle   : True = échelle roulante contre le mur (défaut)
+  echelle   : True = échelle roulante contre le mur (défaut) ; {"penche": radians, ou {"de", "a", "u", "mode"}} = elle glisse sur le côté (> 0 : vers la droite),
+              et un personnage `"sur": "echelle"` (position dans SON repère : x de côté, y le long des barreaux, z devant) la suit et penche avec elle
   lampe     : [x, y, z, intensité, couleur] ou liste : lampe d'appoint
 """
 import math
@@ -211,6 +212,32 @@ def passant(i, numero=None):
     return t
 
 
+def _echelle_mobile(d, ob, penche):
+    """Échelle qui glisse : pivote sur sa roue du côté où elle part ; donne aussi le repère de qui est dessus."""
+    from decors_numero2 import valeur
+    socle = place_mur(0.24, 0, 0) @ T(0, 0, 3.6)
+
+    def angle(f):
+        return -valeur(penche, f / max(1, d.duree))
+
+    def repere(f):
+        a = angle(f)
+        x = -1.0 if a > 0 else 1.0
+        return socle @ T(x, 0, 0) @ R(0, 0, a) @ T(-x, 0, 0) @ R(-0.165, 0, 0)
+
+    def monde(nom, f, pos):
+        return tuple((repere(f) @ T(*pos)).translation), -0.24
+
+    d.monde = monde
+    d.bascule = lambda f: R(0, -0.24, 0) @ R(0, 0, angle(f)) @ R(0, 0.24, 0)
+    base = d.poser
+
+    def poser(frame):
+        base(frame)
+        ob.matrix_world = geo.vers_blender(repere(frame))
+    d.poser = poser
+
+
 def mur(scene, collection, heure="jour", foules=(), affiches=False, echelle=True, lampe=None, texte=None, **_):
     d = decors.Decor(scene, collection, False)
     d.portee = 600
@@ -298,13 +325,20 @@ def mur(scene, collection, heure="jour", foules=(), affiches=False, echelle=True
 
     if echelle:                                         # échelle roulante, à droite
         b.pile.append(place_mur(0.24, 0, 0))
-        with b.groupe((0, 0, 3.6), (-0.165, 0, 0)):
+        def montants(q):
             for s in (-1, 1):
-                b.bloc((0.22, 21, 0.3), (s * 1.0, 10.5, 0), "#a5713f", r=0.07)
+                q.bloc((0.22, 21, 0.3), (s * 1.0, 10.5, 0), "#a5713f", r=0.07)
             for i in range(17):
-                b.bloc((2.0, 0.18, 0.22), (0, 1.1 + i * 1.2, 0), "#c08a50", r=0.06)
-        for s in (-1, 1):
-            b.maille(geo.cylindre(0.42, 0.42, 0.26, 20), (s * 1.0, 0.42, 3.6), (0, 0, math.pi / 2), "#2c3038", 0.5)
+                q.bloc((2.0, 0.18, 0.22), (0, 1.1 + i * 1.2, 0), "#c08a50", r=0.06)
+            for s in (-1, 1):
+                q.maille(geo.cylindre(0.42, 0.42, 0.26, 20), (s * 1.0, 0.42, 0), (0, 0, math.pi / 2), "#2c3038", 0.5)
+        if isinstance(echelle, dict):
+            lot = geo.Lot("echelle")
+            montants(B.Briques(lot))
+            _echelle_mobile(d, lot.objet(col), echelle.get("penche", 0))
+        else:
+            with b.groupe((0, 0, 3.6), (-0.165, 0, 0)):
+                montants(b)
         b.pile.pop()
 
     # --- maisons autour de la place

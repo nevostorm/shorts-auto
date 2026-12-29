@@ -581,8 +581,9 @@ def _polaroid(q, i):
     q.maille(geo.sphere(0.15, 16, 12), (0, 1.62, 0.16), c="#d8281e", rug=0.25)
 
 
-def enquete(scene, collection, epingles=None, barres=None, vedettes=None, vide=False, jour="J-10", **_):
-    """`barres` : {"prof": u} = croix rouge tracée à ce moment (0 = déjà là) ; `vedettes` : {"kevin": u, …} = le portrait grossit un instant ;
+def enquete(scene, collection, epingles=None, barres=None, vedettes=None, vide=False, jour="J-10", decroche=None, **_):
+    """`decroche` : {"kevin": u} = portrait retiré à ce moment (0 = déjà), il reste la punaise et une trace claire.
+    `barres` : {"prof": u} = croix rouge tracée à ce moment (0 = déjà là) ; `vedettes` : {"kevin": u, …} = le portrait grossit un instant ;
     `vide` : liège nu (sans portraits, ni fils, ni post-it) ; `jour` : post-it du compte à rebours."""
     d = DecorAnime(scene, collection)
     b, col = d.b, d.col
@@ -615,6 +616,11 @@ def enquete(scene, collection, epingles=None, barres=None, vedettes=None, vide=F
         i = CLES.index(cle)
         for k, s in enumerate((-1, 1)):
             croix.append((i, uc + 0.12 * k, s, d.piece(f"croix-{i}{k}", lambda q: q.bloc((0.3, 4.1, 0.05), (0, -2.05, 0), "#e0261c", r=0.024, rug=0.5))))
+    for cle in decroche or {}:
+        _, x, y, a = SUSPECTS[CLES.index(cle)]
+        with b.groupe((x, y, -6.6), (0, 0, a), 0.86):
+            b.bloc((3.0, 3.55, 0.012), (0, 0, 0), "#e6c493", r=0.004, rug=1.0, ombre=False)
+            b.maille(geo.sphere(0.15, 16, 12), (0, 1.62, 0.12), c="#d8281e", rug=0.25)
     obs = [d.piece(f"portrait-{i}", lambda q, i=i: _polaroid(q, i)) for i in range(5)]
 
     def bouge(u, f):
@@ -624,7 +630,7 @@ def enquete(scene, collection, epingles=None, barres=None, vedettes=None, vide=F
             _, x, y, a = SUSPECTS[i]
             n = 99 if epingles is None else (u - epingles[i]) * d.duree       # la photo arrive de l'avant et se plaque en 6 images
             k = max(0.0, min(1.0, (n + 6) / 6))
-            ob.hide_render = k <= 0
+            ob.hide_render = k <= 0 or u >= (decroche or {}).get(CLES[i], 9)
             v = (vedettes or {}).get(CLES[i])
             z = math.exp(-(((u - v - 0.05) / 0.055) ** 2)) if v is not None else 0
             e = 0.86 + 0.13 * z + 0.9 * (1 - k) ** 2 + (0.06 * math.exp(-n / 3) * math.cos(n) if n > 0 else 0)

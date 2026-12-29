@@ -1,0 +1,4235 @@
+{
+ "titre": "Et si mon numéro 1, c'était celui qui se moque de moi ? PARTIE 3",
+ "sousTitres": "groupes",
+ "echantillons": 4,
+ "personnages": {
+  "heros": {
+   "peau": "#eab892",
+   "haut": "#348ed7",
+   "typeHaut": "sweat",
+   "bas": "#23283c",
+   "cheveux": "#5a3a22",
+   "coiffure": "boucles",
+   "numero": 2
+  },
+  "sarah": {
+   "peau": "#f0c9a8",
+   "haut": "#9b59b6",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#a0442b",
+   "coiffure": "longue",
+   "numero": 3
+  },
+  "hugo": {
+   "peau": "#f6d2b8",
+   "haut": "#e74c3c",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#e2c27a",
+   "coiffure": "boucles",
+   "numero": 1
+  },
+  "kevin": {
+   "peau": "#eab892",
+   "haut": "#1f9d57",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#3b2a1a",
+   "coiffure": "courte",
+   "numero": 1
+  },
+  "mere": {
+   "peau": "#eab892",
+   "haut": "#c96f5e",
+   "typeHaut": "chemise",
+   "bas": "#4a4560",
+   "cheveux": "#5a3a22",
+   "coiffure": "chignon",
+   "numero": 3
+  },
+  "factrice": {
+   "peau": "#8d5a3b",
+   "haut": "#2c5aa0",
+   "typeHaut": "chemise",
+   "bas": "#23335c",
+   "cheveux": "#1a1a1a",
+   "coiffure": "longue",
+   "accessoires": [
+    "casquette-#f2b632"
+   ],
+   "numero": 1
+  },
+  "prof": {
+   "peau": "#f0c9a8",
+   "haut": "#c0392b",
+   "typeHaut": "tshirt",
+   "bas": "#2b2f3a",
+   "cheveux": "#c9a15a",
+   "coiffure": "courte",
+   "accessoires": [
+    "moustache"
+   ],
+   "numero": 1
+  },
+  "fleuriste": {
+   "peau": "#d9a27c",
+   "haut": "#e58fb0",
+   "typeHaut": "tshirt",
+   "bas": "#5b7a4a",
+   "cheveux": "#a0442b",
+   "coiffure": "boucles",
+   "accessoires": [
+    "tablier-#3f7d4f"
+   ],
+   "numero": 1
+  },
+  "frere1": {
+   "peau": "#d9a27c",
+   "bas": "#2c3e50",
+   "cheveux": "#2a1c14",
+   "coiffure": "boucles",
+   "haut": "#c0392b",
+   "typeHaut": "sweat",
+   "taille": 1.1,
+   "numero": 1
+  },
+  "frere2": {
+   "peau": "#d9a27c",
+   "bas": "#2c3e50",
+   "cheveux": "#2a1c14",
+   "coiffure": "boucles",
+   "haut": "#7a4fb0",
+   "typeHaut": "sweat",
+   "taille": 0.88,
+   "numero": 2
+  },
+  "frere3": {
+   "peau": "#d9a27c",
+   "bas": "#2c3e50",
+   "cheveux": "#2a1c14",
+   "coiffure": "boucles",
+   "haut": "#1f7a6b",
+   "typeHaut": "tshirt",
+   "taille": 0.66,
+   "numero": 3
+  },
+  "heros-nuit": {
+   "peau": "#eab892",
+   "haut": "#5f8fd0",
+   "typeHaut": "pyjama",
+   "bas": "#5f8fd0",
+   "cheveux": "#5a3a22",
+   "coiffure": "boucles",
+   "numero": 2
+  },
+  "mere-cantine": {
+   "peau": "#eab892",
+   "haut": "#c96f5e",
+   "typeHaut": "chemise",
+   "bas": "#4a4560",
+   "cheveux": "#5a3a22",
+   "coiffure": "chignon",
+   "numero": 3,
+   "accessoires": [
+    "tablier-#f4f1ea"
+   ]
+  },
+  "pere": {
+   "peau": "#d9a27c",
+   "haut": "#34495e",
+   "typeHaut": "chemise",
+   "bas": "#5d6d7e",
+   "cheveux": "#2a1c14",
+   "coiffure": "courte",
+   "accessoires": [
+    "moustache"
+   ],
+   "taille": 1.12,
+   "numero": 2
+  },
+  "petit4": {
+   "peau": "#d9a27c",
+   "bas": "#2c3e50",
+   "cheveux": "#2a1c14",
+   "coiffure": "boucles",
+   "haut": "#c0567f",
+   "typeHaut": "tshirt",
+   "taille": 0.56,
+   "numero": 4
+  },
+  "gros-pull": {
+   "peau": "#d9a27c",
+   "bas": "#2c3e50",
+   "cheveux": "#2a1c14",
+   "coiffure": "boucles",
+   "haut": "#a8514a",
+   "typeHaut": "vieux-pull",
+   "taille": 0.86,
+   "numero": 2
+  },
+  "aine": {
+   "peau": "#d9a27c",
+   "bas": "#2c3e50",
+   "cheveux": "#2a1c14",
+   "coiffure": "boucles",
+   "haut": "#1f7ab0",
+   "typeHaut": "sweat",
+   "taille": 1.0,
+   "numero": 1,
+   "chaussures": "#e8483a"
+  },
+  "dernier": {
+   "peau": "#f0c9a8",
+   "haut": "#7a4fb0",
+   "typeHaut": "tshirt",
+   "bas": "#2c5aa0",
+   "cheveux": "#e2c27a",
+   "coiffure": "bol",
+   "taille": 0.7,
+   "numero": 5
+  },
+  "inconnu1": {
+   "peau": "#f6d2b8",
+   "haut": "#1f7a6b",
+   "typeHaut": "chemise",
+   "bas": "#5d4a3a",
+   "cheveux": "#c9a15a",
+   "coiffure": "courte",
+   "accessoires": [
+    "lunettes"
+   ],
+   "numero": 1
+  },
+  "inconnu2": {
+   "peau": "#6b4430",
+   "haut": "#c0392b",
+   "typeHaut": "tshirt",
+   "bas": "#23283c",
+   "cheveux": "#1a1a1a",
+   "coiffure": "chignon",
+   "numero": 2
+  },
+  "copain1": {
+   "peau": "#b97a56",
+   "haut": "#d9742b",
+   "typeHaut": "sweat",
+   "bas": "#2c3e50",
+   "cheveux": "#1a1a1a",
+   "coiffure": "courte",
+   "numero": 2
+  },
+  "copain2": {
+   "peau": "#f6d2b8",
+   "haut": "#7a4fb0",
+   "typeHaut": "tshirt",
+   "bas": "#3b3b3b",
+   "cheveux": "#c9a15a",
+   "coiffure": "longue",
+   "numero": 4
+  },
+  "ado3": {
+   "peau": "#8d5a3b",
+   "haut": "#d9742b",
+   "typeHaut": "chemise",
+   "bas": "#23283c",
+   "cheveux": "#1a1a1a",
+   "coiffure": "boucles",
+   "numero": 3
+  },
+  "ado2": {
+   "peau": "#8d5a3b",
+   "haut": "#1f7a6b",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#1a1a1a",
+   "coiffure": "longue",
+   "taille": 1.04,
+   "numero": 2
+  },
+  "ado1": {
+   "peau": "#8d5a3b",
+   "haut": "#7a2f55",
+   "typeHaut": "costume",
+   "bas": "#7a2f55",
+   "cheveux": "#1a1a1a",
+   "coiffure": "courte",
+   "taille": 1.1,
+   "numero": 1
+  },
+  "exile": {
+   "peau": "#f0c9a8",
+   "haut": "#7b5e8b",
+   "typeHaut": "sweat",
+   "bas": "#2c3e50",
+   "cheveux": "#7a4a26",
+   "coiffure": "courte",
+   "numero": 3
+  },
+  "pere-s": {
+   "peau": "#f0c9a8",
+   "haut": "#2c5aa0",
+   "typeHaut": "chemise",
+   "bas": "#5d6d7e",
+   "cheveux": "#a0442b",
+   "coiffure": "courte",
+   "accessoires": [
+    "lunettes"
+   ],
+   "taille": 1.1,
+   "numero": 1
+  },
+  "mere-s": {
+   "peau": "#f0c9a8",
+   "haut": "#1f7a6b",
+   "typeHaut": "tshirt",
+   "bas": "#4a4560",
+   "cheveux": "#8a3a24",
+   "coiffure": "chignon",
+   "taille": 1.05,
+   "numero": 2
+  },
+  "soeur1": {
+   "peau": "#f0c9a8",
+   "haut": "#c0392b",
+   "typeHaut": "sweat",
+   "bas": "#2c3e50",
+   "cheveux": "#a0442b",
+   "coiffure": "boucles",
+   "numero": 1
+  },
+  "soeur2": {
+   "peau": "#f0c9a8",
+   "haut": "#d9742b",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#a0442b",
+   "coiffure": "courte",
+   "taille": 0.94,
+   "numero": 2
+  },
+  "soeur4": {
+   "peau": "#f0c9a8",
+   "haut": "#c0567f",
+   "typeHaut": "tshirt",
+   "bas": "#3b4a6b",
+   "cheveux": "#a0442b",
+   "coiffure": "longue",
+   "taille": 0.62,
+   "numero": 4
+  },
+  "treizieme": {
+   "peau": "#eab892",
+   "haut": "#8a3f8f",
+   "typeHaut": "chemise",
+   "bas": "#3b3b3b",
+   "cheveux": "#d9d9d9",
+   "coiffure": "chignon",
+   "accessoires": [
+    "lunettes"
+   ],
+   "numero": 4
+  },
+  "ombre": {
+   "peau": "#07090f",
+   "haut": "#0a0d16",
+   "typeHaut": "sweat",
+   "bas": "#07090f",
+   "chaussures": "#07090f",
+   "cheveux": "#07090f",
+   "coiffure": "bol"
+  },
+  "un1": {
+   "peau": "#b97a56",
+   "haut": "#c0392b",
+   "typeHaut": "sweat",
+   "bas": "#23283c",
+   "cheveux": "#1a1a1a",
+   "coiffure": "courte",
+   "taille": 1.0,
+   "accessoires": [],
+   "numero": 1
+  },
+  "un2": {
+   "peau": "#f6d2b8",
+   "haut": "#2c5aa0",
+   "typeHaut": "chemise",
+   "bas": "#5d6d7e",
+   "cheveux": "#d9d9d9",
+   "coiffure": "courte",
+   "taille": 1.02,
+   "accessoires": [
+    "moustache"
+   ],
+   "numero": 1
+  },
+  "un3": {
+   "peau": "#6b4430",
+   "haut": "#d9742b",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#1a1a1a",
+   "coiffure": "chignon",
+   "taille": 1.0,
+   "accessoires": [],
+   "numero": 1
+  },
+  "un4": {
+   "peau": "#f0c9a8",
+   "haut": "#1f7a6b",
+   "typeHaut": "tshirt",
+   "bas": "#23283c",
+   "cheveux": "#e2c27a",
+   "coiffure": "longue",
+   "taille": 0.72,
+   "accessoires": [],
+   "numero": 1
+  },
+  "un5": {
+   "peau": "#d9a27c",
+   "haut": "#7a4fb0",
+   "typeHaut": "costume",
+   "bas": "#5d6d7e",
+   "cheveux": "#2a1c14",
+   "coiffure": "courte",
+   "taille": 1.12,
+   "accessoires": [
+    "lunettes"
+   ],
+   "numero": 1
+  },
+  "un6": {
+   "peau": "#eab892",
+   "haut": "#c0567f",
+   "typeHaut": "chemise",
+   "bas": "#2c3e50",
+   "cheveux": "#d9d9d9",
+   "coiffure": "chignon",
+   "taille": 0.94,
+   "accessoires": [
+    "lunettes"
+   ],
+   "numero": 1
+  },
+  "un7": {
+   "peau": "#8d5a3b",
+   "haut": "#1f7ab0",
+   "typeHaut": "sweat",
+   "bas": "#23283c",
+   "cheveux": "#1a1a1a",
+   "coiffure": "boucles",
+   "taille": 1.05,
+   "accessoires": [],
+   "numero": 1
+  },
+  "un8": {
+   "peau": "#f6d2b8",
+   "haut": "#a8322c",
+   "typeHaut": "tshirt",
+   "bas": "#5d6d7e",
+   "cheveux": "#a0442b",
+   "coiffure": "bol",
+   "taille": 0.66,
+   "accessoires": [],
+   "numero": 1
+  },
+  "un9": {
+   "peau": "#b97a56",
+   "haut": "#34495e",
+   "typeHaut": "costume",
+   "bas": "#2c3e50",
+   "cheveux": "#1a1a1a",
+   "coiffure": "longue",
+   "taille": 1.0,
+   "accessoires": [],
+   "numero": 1
+  },
+  "un10": {
+   "peau": "#eab892",
+   "haut": "#3f7d4f",
+   "typeHaut": "sweat",
+   "bas": "#23283c",
+   "cheveux": "#7a4a26",
+   "coiffure": "courte",
+   "taille": 1.1,
+   "accessoires": [
+    "casquette"
+   ],
+   "numero": 1
+  },
+  "un11": {
+   "peau": "#f0c9a8",
+   "haut": "#7b5e3b",
+   "typeHaut": "chemise",
+   "bas": "#5d6d7e",
+   "cheveux": "#4a2f1d",
+   "coiffure": "courte",
+   "taille": 0.98,
+   "accessoires": [
+    "moustache"
+   ],
+   "numero": 1
+  },
+  "un12": {
+   "peau": "#6b4430",
+   "haut": "#c0392b",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#2a1c14",
+   "coiffure": "boucles",
+   "taille": 0.9,
+   "accessoires": [],
+   "numero": 1
+  },
+  "heros-veste": {
+   "peau": "#eab892",
+   "haut": "#c98a2c",
+   "typeHaut": "veste-tricot",
+   "bas": "#23283c",
+   "cheveux": "#5a3a22",
+   "coiffure": "boucles",
+   "numero": 2
+  },
+  "eleve1": {
+   "peau": "#8d5a3b",
+   "haut": "#1f7ab0",
+   "typeHaut": "sweat",
+   "bas": "#23283c",
+   "cheveux": "#1a1a1a",
+   "coiffure": "courte",
+   "numero": 1
+  },
+  "eleve2": {
+   "peau": "#f6d2b8",
+   "haut": "#c0567f",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#c9a15a",
+   "coiffure": "longue",
+   "taille": 0.95,
+   "numero": 4
+  },
+  "eleve3": {
+   "peau": "#b97a56",
+   "haut": "#d9742b",
+   "typeHaut": "sweat",
+   "bas": "#2c3e50",
+   "cheveux": "#1a1a1a",
+   "coiffure": "boucles",
+   "taille": 0.92,
+   "numero": 3
+  },
+  "oublie": {
+   "peau": "#f0c9a8",
+   "haut": "#1f7a6b",
+   "typeHaut": "sweat",
+   "bas": "#2c3e50",
+   "cheveux": "#7a4a26",
+   "coiffure": "bol",
+   "taille": 0.72,
+   "numero": 3
+  },
+  "maman-courses": {
+   "peau": "#f0c9a8",
+   "haut": "#c96f5e",
+   "typeHaut": "chemise",
+   "bas": "#4a4560",
+   "cheveux": "#e2c27a",
+   "coiffure": "longue",
+   "taille": 1.02,
+   "numero": 2
+  },
+  "petit-2": {
+   "peau": "#f0c9a8",
+   "haut": "#7a4fb0",
+   "typeHaut": "tshirt",
+   "bas": "#5d4a3a",
+   "cheveux": "#c9a15a",
+   "coiffure": "boucles",
+   "taille": 0.8,
+   "numero": 2
+  },
+  "petit-3": {
+   "peau": "#f0c9a8",
+   "haut": "#d9742b",
+   "typeHaut": "sweat",
+   "bas": "#23283c",
+   "cheveux": "#c9a15a",
+   "coiffure": "courte",
+   "taille": 0.77,
+   "numero": 3
+  },
+  "petit-4": {
+   "peau": "#f0c9a8",
+   "haut": "#c0567f",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#c9a15a",
+   "coiffure": "bol",
+   "taille": 0.74,
+   "numero": 4
+  },
+  "petit-5": {
+   "peau": "#f0c9a8",
+   "haut": "#1f7ab0",
+   "typeHaut": "sweat",
+   "bas": "#5d4a3a",
+   "cheveux": "#c9a15a",
+   "coiffure": "boucles",
+   "taille": 0.71,
+   "numero": 5
+  },
+  "petit-6": {
+   "peau": "#f0c9a8",
+   "haut": "#3f7d4f",
+   "typeHaut": "tshirt",
+   "bas": "#23283c",
+   "cheveux": "#c9a15a",
+   "coiffure": "courte",
+   "taille": 0.68,
+   "numero": 6
+  },
+  "petit-7": {
+   "peau": "#f0c9a8",
+   "haut": "#2c5aa0",
+   "typeHaut": "sweat",
+   "bas": "#2c3e50",
+   "cheveux": "#c9a15a",
+   "coiffure": "bol",
+   "taille": 0.65,
+   "numero": 7
+  },
+  "petit-8": {
+   "peau": "#f0c9a8",
+   "haut": "#1f7a6b",
+   "typeHaut": "tshirt",
+   "bas": "#5d4a3a",
+   "cheveux": "#c9a15a",
+   "coiffure": "boucles",
+   "taille": 0.62,
+   "numero": 8
+  },
+  "petit-9": {
+   "peau": "#f0c9a8",
+   "haut": "#7a4fb0",
+   "typeHaut": "sweat",
+   "bas": "#23283c",
+   "cheveux": "#c9a15a",
+   "coiffure": "courte",
+   "taille": 0.59,
+   "numero": 9
+  },
+  "petit-10": {
+   "peau": "#f0c9a8",
+   "haut": "#d9742b",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#c9a15a",
+   "coiffure": "bol",
+   "taille": 0.56,
+   "numero": 10
+  },
+  "petit-11": {
+   "peau": "#f0c9a8",
+   "haut": "#c0567f",
+   "typeHaut": "sweat",
+   "bas": "#5d4a3a",
+   "cheveux": "#c9a15a",
+   "coiffure": "boucles",
+   "taille": 0.53,
+   "numero": 11
+  },
+  "petit-12": {
+   "peau": "#f0c9a8",
+   "haut": "#1f7ab0",
+   "typeHaut": "tshirt",
+   "bas": "#23283c",
+   "cheveux": "#c9a15a",
+   "coiffure": "courte",
+   "taille": 0.5,
+   "numero": 12
+  },
+  "petit-13": {
+   "peau": "#f0c9a8",
+   "haut": "#3f7d4f",
+   "typeHaut": "sweat",
+   "bas": "#2c3e50",
+   "cheveux": "#c9a15a",
+   "coiffure": "bol",
+   "taille": 0.47,
+   "numero": 13
+  },
+  "petit-14": {
+   "peau": "#f0c9a8",
+   "haut": "#2c5aa0",
+   "typeHaut": "tshirt",
+   "bas": "#5d4a3a",
+   "cheveux": "#c9a15a",
+   "coiffure": "boucles",
+   "taille": 0.44,
+   "numero": 14
+  },
+  "petit-15": {
+   "peau": "#f0c9a8",
+   "haut": "#1f7a6b",
+   "typeHaut": "sweat",
+   "bas": "#23283c",
+   "cheveux": "#c9a15a",
+   "coiffure": "courte",
+   "taille": 0.41,
+   "numero": 15
+  },
+  "mere-jeune": {
+   "peau": "#eab892",
+   "haut": "#e07f6a",
+   "typeHaut": "tshirt",
+   "bas": "#4a4560",
+   "cheveux": "#5a3a22",
+   "coiffure": "longue",
+   "numero": 3
+  },
+  "heros-petit": {
+   "peau": "#eab892",
+   "haut": "#5fb0ea",
+   "typeHaut": "tshirt",
+   "bas": "#23283c",
+   "cheveux": "#5a3a22",
+   "coiffure": "boucles",
+   "numero": 2,
+   "taille": 0.55
+  },
+  "kevin-petit": {
+   "peau": "#eab892",
+   "haut": "#1f9d57",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#3b2a1a",
+   "coiffure": "courte",
+   "numero": 1,
+   "taille": 0.58
+  },
+  "ombre-grande": {
+   "peau": "#07090f",
+   "haut": "#0a0d16",
+   "typeHaut": "sweat",
+   "bas": "#07090f",
+   "chaussures": "#07090f",
+   "cheveux": "#07090f",
+   "coiffure": "bol",
+   "taille": 1.16
+  },
+  "convive1": {
+   "peau": "#8d5a3b",
+   "haut": "#1f7ab0",
+   "typeHaut": "sweat",
+   "bas": "#23283c",
+   "cheveux": "#1a1a1a",
+   "coiffure": "courte",
+   "numero": 2
+  },
+  "convive2": {
+   "peau": "#f6d2b8",
+   "haut": "#c0567f",
+   "typeHaut": "tshirt",
+   "bas": "#2c3e50",
+   "cheveux": "#c9a15a",
+   "coiffure": "longue",
+   "taille": 1.0,
+   "numero": 4
+  }
+ },
+ "plans": [
+  {
+   "texte": "Dans cette ville, on naît avec un numéro.",
+   "decor": "cantine",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0.0,
+      8.0,
+      18.2
+     ],
+     [
+      0.0,
+      7.4,
+      16.8
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      3.1,
+      0
+     ],
+     [
+      0,
+      3.1,
+      0
+     ]
+    ],
+    "fov": 54
+   },
+   "personnages": [
+    {
+     "id": "mere-cantine",
+     "position": [
+      0.3,
+      0,
+      -5.5
+     ],
+     "rotationY": 0,
+     "anim": "salut",
+     "expression": "content"
+    }
+   ],
+   "reglagesDecor": {
+    "numeros": true,
+    "service": 2.0,
+    "attables": true,
+    "passants": [
+     {
+      "places": [
+       [
+        -1.5,
+        3.2,
+        10
+       ],
+       [
+        1.5,
+        2.6,
+        -8
+       ],
+       [
+        -0.2,
+        0.0,
+        2
+       ],
+       [
+        -2.4,
+        -0.8,
+        12
+       ],
+       [
+        2.3,
+        -0.6,
+        -12
+       ]
+      ],
+      "numeros": [
+       2,
+       1,
+       3,
+       4,
+       1
+      ],
+      "expr": [
+       "content",
+       "rire"
+      ],
+      "anim": [
+       "marche"
+      ],
+      "va": [
+       0,
+       2.6
+      ],
+      "graine": 210
+     }
+    ]
+   },
+   "flash": false,
+   "sons": [
+    {
+     "son": "cloche",
+     "a": 0.05,
+     "volume": 0.25
+    }
+   ]
+  },
+  {
+   "texte": "Je suis fils unique. Et j'ai le numéro 2.",
+   "decor": "cantine",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0.9,
+      5.3,
+      11.0
+     ],
+     [
+      0.5,
+      5.0,
+      9.0
+     ]
+    ],
+    "vers": [
+     [
+      0.1,
+      3.9,
+      1
+     ],
+     [
+      0.1,
+      3.9,
+      1
+     ]
+    ],
+    "fov": 48
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      1.0
+     ],
+     "rotationY": 6,
+     "anim": "idle",
+     "expression": "gene"
+    }
+   ],
+   "reglagesDecor": {
+    "numeros": true,
+    "service": 2.0,
+    "attables": true
+   },
+   "flash": false,
+   "sons": [
+    {
+     "son": "bong",
+     "a": 0.55,
+     "volume": 0.3
+    }
+   ]
+  },
+  {
+   "texte": "Dans huit jours, j'ai seize ans. Sans mon numéro 1, on me chasse de la ville.",
+   "decor": "porte-ville",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      3.2,
+      2.4,
+      9.6
+     ],
+     [
+      2.6,
+      2.8,
+      8.0
+     ]
+    ],
+    "vers": [
+     [
+      0.2,
+      4.6,
+      -8
+     ],
+     [
+      0.2,
+      4.6,
+      -8
+     ]
+    ],
+    "fov": 58
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -0.3,
+      0,
+      1.2
+     ],
+     "rotationY": 8,
+     "anim": "idle",
+     "expression": "triste",
+     "tient": "valise-main"
+    }
+   ],
+   "reglagesDecor": {
+    "grille": {
+     "de": 1,
+     "a": 0,
+     "u": [
+      0.55,
+      0.78
+     ],
+     "mode": "chute"
+    }
+   },
+   "flash": true,
+   "texteEcran": "J-8",
+   "sons": [
+    {
+     "son": "choc-metal",
+     "a": 0.76,
+     "volume": 0.8
+    }
+   ]
+  },
+  {
+   "texte": "Et hier soir, ma mère a craqué.",
+   "decor": "chambre-nuit",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0.6,
+      5.6,
+      13.4
+     ],
+     [
+      0.4,
+      5.2,
+      11.6
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      3.6,
+      0
+     ],
+     [
+      0,
+      3.6,
+      0
+     ]
+    ],
+    "fov": 48
+   },
+   "personnages": [
+    {
+     "id": "mere",
+     "position": [
+      1.55,
+      0,
+      0.2
+     ],
+     "rotationY": -12,
+     "anim": "idle",
+     "expression": "triste",
+     "reaction": {
+      "a": 0.45,
+      "anim": "pleure",
+      "expression": "triste"
+     }
+    },
+    {
+     "id": "heros-veste",
+     "position": [
+      -1.75,
+      0,
+      -0.4
+     ],
+     "rotationY": 34,
+     "anim": "idle",
+     "expression": "surpris"
+    }
+   ],
+   "reglagesDecor": {
+    "affiches": false,
+    "veilleuse": [
+     -4.5,
+     6.2,
+     3.6
+    ],
+    "appoint": [
+     [
+      3.4,
+      7.0,
+      7.5,
+      16,
+      "#ffe3b8"
+     ]
+    ]
+   },
+   "flash": true,
+   "halo": 0.12
+  },
+  {
+   "texte": "Il existe.",
+   "decor": "chambre-nuit",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0.3,
+      5.2,
+      7.0
+     ],
+     [
+      0.2,
+      5.1,
+      5.6
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      4.25,
+      0
+     ],
+     [
+      0,
+      4.25,
+      0
+     ]
+    ],
+    "fov": 42
+   },
+   "personnages": [
+    {
+     "id": "mere",
+     "position": [
+      0.1,
+      0,
+      -0.4
+     ],
+     "rotationY": -4,
+     "anim": "idle",
+     "expression": "triste"
+    }
+   ],
+   "reglagesDecor": {
+    "affiches": false,
+    "veilleuse": [
+     -4.5,
+     6.2,
+     3.6
+    ],
+    "appoint": [
+     [
+      3.4,
+      7.0,
+      7.5,
+      16,
+      "#ffe3b8"
+     ]
+    ]
+   },
+   "flash": false,
+   "halo": 0.12,
+   "parlant": "mere",
+   "emotion": 0.45,
+   "pauseApres": 1.0,
+   "sons": [
+    {
+     "son": "bong",
+     "a": 0.55,
+     "volume": 0.35
+    }
+   ]
+  },
+  {
+   "texte": "J'étais seule. Je n'avais même pas de quoi le nourrir.",
+   "decor": "piece-vide-nuit",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0.3,
+      6.0,
+      14.6
+     ],
+     [
+      0.2,
+      4.9,
+      11.6
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      3.3,
+      0
+     ],
+     [
+      0,
+      2.9,
+      0
+     ]
+    ],
+    "fov": 48
+   },
+   "personnages": [
+    {
+     "id": "mere-jeune",
+     "position": [
+      -0.9,
+      0,
+      -0.6
+     ],
+     "rotationY": 14,
+     "anim": "idle",
+     "expression": "triste"
+    }
+   ],
+   "reglagesDecor": {
+    "appoint": [
+     [
+      -3.4,
+      6.4,
+      6.5,
+      12,
+      "#ffdcae"
+     ]
+    ]
+   },
+   "flash": true,
+   "objets": [
+    {
+     "type": "couffin",
+     "position": [
+      1.75,
+      0,
+      0.9
+     ],
+     "rotationY": -14
+    },
+    {
+     "type": "bol-vide",
+     "position": [
+      -1.3,
+      0,
+      2.7
+     ],
+     "rotationY": 10,
+     "taille": 1.25
+    }
+   ],
+   "halo": 0.12,
+   "voixDe": "mere",
+   "emotion": 0.45,
+   "sons": [
+    {
+     "son": "vent",
+     "a": 0.05,
+     "volume": 0.25
+    }
+   ]
+  },
+  {
+   "texte": "Alors elle l'a confié à quelqu'un, bébé.",
+   "decor": "rue-nuit",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      1.9,
+      5.6,
+      10.6
+     ],
+     [
+      1.6,
+      5.3,
+      9.2
+     ]
+    ],
+    "vers": [
+     [
+      0.1,
+      3.4,
+      -1
+     ],
+     [
+      0.1,
+      3.4,
+      -1
+     ]
+    ],
+    "fov": 48
+   },
+   "personnages": [
+    {
+     "id": "ombre-grande",
+     "position": [
+      1.7,
+      0,
+      3.0
+     ],
+     "rotationY": 196,
+     "anim": "tend",
+     "expression": "neutre"
+    },
+    {
+     "id": "mere-jeune",
+     "position": [
+      -0.5,
+      0,
+      -2.2
+     ],
+     "rotationY": 14,
+     "anim": "tend",
+     "expression": "triste"
+    }
+   ],
+   "reglagesDecor": {
+    "appoint": [
+     [
+      -3.2,
+      7.0,
+      2.6,
+      26,
+      "#ffd9a0"
+     ]
+    ]
+   },
+   "flash": false,
+   "objets": [
+    {
+     "type": "couffin",
+     "position": [
+      0.25,
+      2.05,
+      0.2
+     ],
+     "rotationY": 10,
+     "taille": 0.82
+    }
+   ],
+   "halo": 0.12,
+   "sons": [
+    {
+     "son": "vent",
+     "a": 0.1,
+     "volume": 0.25
+    }
+   ]
+  },
+  {
+   "texte": "Avec une veste tricotée trop grande. Pour qu'elle dure longtemps.",
+   "decor": "piece-vide-nuit",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0.2,
+      5.4,
+      9.8
+     ],
+     [
+      0.3,
+      4.4,
+      7.6
+     ]
+    ],
+    "vers": [
+     [
+      0.1,
+      3.3,
+      0
+     ],
+     [
+      0.3,
+      2.9,
+      0
+     ]
+    ],
+    "fov": 48
+   },
+   "personnages": [
+    {
+     "id": "mere-jeune",
+     "position": [
+      0,
+      0,
+      -0.6
+     ],
+     "rotationY": 2,
+     "anim": "tend",
+     "expression": "content",
+     "tient": "veste"
+    }
+   ],
+   "reglagesDecor": {
+    "appoint": [
+     [
+      -3.4,
+      6.4,
+      6.5,
+      12,
+      "#ffdcae"
+     ]
+    ]
+   },
+   "flash": false,
+   "objets": [
+    {
+     "type": "couffin",
+     "position": [
+      2.0,
+      0,
+      2.6
+     ],
+     "rotationY": -20,
+     "taille": 0.9
+    }
+   ],
+   "halo": 0.12,
+   "sons": [
+    {
+     "son": "tissu",
+     "a": 0.15,
+     "volume": 0.5
+    }
+   ],
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "J'ai demandé où il était.",
+   "decor": "chambre-nuit",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -0.7,
+      5.0,
+      6.8
+     ],
+     [
+      -0.5,
+      4.95,
+      5.8
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      4.1,
+      0
+     ],
+     [
+      0,
+      4.1,
+      0
+     ]
+    ],
+    "fov": 44
+   },
+   "personnages": [
+    {
+     "id": "heros-veste",
+     "position": [
+      0,
+      0,
+      -0.4
+     ],
+     "rotationY": -8,
+     "anim": "idle",
+     "expression": "surpris"
+    }
+   ],
+   "reglagesDecor": {
+    "affiches": false,
+    "veilleuse": [
+     -4.5,
+     6.2,
+     3.6
+    ],
+    "appoint": [
+     [
+      3.4,
+      7.0,
+      7.5,
+      16,
+      "#ffe3b8"
+     ]
+    ]
+   },
+   "flash": true,
+   "halo": 0.12
+  },
+  {
+   "texte": "Ici. Je le vois tous les jours.",
+   "decor": "chambre-nuit",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0.9,
+      5.2,
+      7.6
+     ],
+     [
+      0.7,
+      5.1,
+      6.4
+     ]
+    ],
+    "vers": [
+     [
+      0.2,
+      4.15,
+      0
+     ],
+     [
+      0.2,
+      4.15,
+      0
+     ]
+    ],
+    "fov": 44
+   },
+   "personnages": [
+    {
+     "id": "mere",
+     "position": [
+      0.4,
+      0,
+      -0.6
+     ],
+     "rotationY": 10,
+     "anim": "idle",
+     "expression": "triste",
+     "regard": -0.6,
+     "reaction": {
+      "a": 0.45,
+      "expression": "neutre"
+     }
+    }
+   ],
+   "reglagesDecor": {
+    "affiches": false,
+    "veilleuse": [
+     -4.5,
+     6.2,
+     3.6
+    ],
+    "appoint": [
+     [
+      3.4,
+      7.0,
+      7.5,
+      16,
+      "#ffe3b8"
+     ]
+    ]
+   },
+   "flash": false,
+   "halo": 0.12,
+   "parlant": "mere",
+   "emotion": 0.45,
+   "pauseApres": 0.4
+  },
+  {
+   "texte": "Mais elle a signé un papier. Si elle dit son nom, il perd tout.",
+   "decor": "piece-vide-nuit",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0.0,
+      5.0,
+      6.4
+     ],
+     [
+      0.0,
+      4.9,
+      5.2
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      4.35,
+      0
+     ],
+     [
+      0,
+      4.35,
+      0
+     ]
+    ],
+    "fov": 46
+   },
+   "personnages": [],
+   "reglagesDecor": {
+    "appoint": [
+     [
+      -1.6,
+      6.8,
+      5.2,
+      9,
+      "#fff0d8"
+     ]
+    ]
+   },
+   "flash": false,
+   "objets": [
+    {
+     "type": "papier-secret",
+     "position": [
+      0,
+      4.9,
+      0
+     ],
+     "rotationY": 0
+    },
+    {
+     "type": "crayon-geant",
+     "position": [
+      1.0,
+      3.72,
+      0.25
+     ],
+     "rotationY": 0,
+     "taille": 0.8
+    }
+   ],
+   "halo": 0.12,
+   "sons": [
+    {
+     "son": "stylo",
+     "a": 0.12,
+     "volume": 0.6
+    },
+    {
+     "son": "bong",
+     "a": 0.72,
+     "volume": 0.35
+    }
+   ]
+  },
+  {
+   "texte": "Sous son lit, il y avait deux valises. Une pour moi. Une pour elle.",
+   "decor": "chambre-nuit",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0.4,
+      1.9,
+      11.6
+     ],
+     [
+      0.1,
+      1.7,
+      9.4
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      1.9,
+      0
+     ],
+     [
+      0,
+      1.75,
+      0
+     ]
+    ],
+    "fov": 50
+   },
+   "personnages": [
+    {
+     "id": "heros-veste",
+     "position": [
+      -0.1,
+      0,
+      -3.1
+     ],
+     "rotationY": 0,
+     "anim": "idle",
+     "expression": "triste"
+    }
+   ],
+   "reglagesDecor": {
+    "affiches": false,
+    "appoint": [
+     [
+      0.6,
+      3.6,
+      8.5,
+      12,
+      "#ffe3b8"
+     ]
+    ]
+   },
+   "flash": false,
+   "objets": [
+    {
+     "type": "lit-haut",
+     "position": [
+      0,
+      0,
+      1.0
+     ],
+     "rotationY": 0
+    },
+    {
+     "type": "valise",
+     "position": [
+      -1.25,
+      0,
+      3.2
+     ],
+     "rotationY": 8,
+     "couleur": "#3d7cc9",
+     "taille": 1.12
+    },
+    {
+     "type": "valise",
+     "position": [
+      1.25,
+      0,
+      3.2
+     ],
+     "rotationY": -8,
+     "couleur": "#c96f5e",
+     "taille": 1.12
+    },
+    {
+     "type": "etiquette-lui",
+     "position": [
+      -1.2,
+      0.95,
+      3.72
+     ],
+     "rotationY": 8,
+     "taille": 0.95
+    },
+    {
+     "type": "etiquette-moi",
+     "position": [
+      1.2,
+      0.95,
+      3.72
+     ],
+     "rotationY": -8,
+     "taille": 0.95
+    }
+   ],
+   "halo": 0.12,
+   "pauseApres": 0.4,
+   "sons": [
+    {
+     "son": "bois-grince",
+     "a": 0.05,
+     "volume": 0.3
+    }
+   ]
+  },
+  {
+   "texte": "Elle le voit tous les jours ? Elle travaille où, ta mère ?",
+   "decor": "enquete",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0.2,
+      6.8,
+      11.0
+     ],
+     [
+      0.1,
+      6.5,
+      9.8
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      4.9,
+      -5
+     ],
+     [
+      0,
+      4.9,
+      -5
+     ]
+    ],
+    "fov": 52
+   },
+   "personnages": [
+    {
+     "id": "sarah",
+     "position": [
+      1.65,
+      0,
+      -2.2
+     ],
+     "rotationY": -24,
+     "anim": "idle",
+     "expression": "confus"
+    },
+    {
+     "id": "heros",
+     "position": [
+      -1.75,
+      0,
+      -2.6
+     ],
+     "rotationY": 34,
+     "anim": "idle",
+     "expression": "neutre"
+    }
+   ],
+   "reglagesDecor": {
+    "barres": {
+     "prof": -1
+    },
+    "jour": "J-8"
+   },
+   "flash": true,
+   "parlant": "sarah"
+  },
+  {
+   "texte": "À la cantine.",
+   "decor": "cantine",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0.5,
+      5.8,
+      6.6
+     ],
+     [
+      0.3,
+      5.6,
+      5.4
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      4.2,
+      -5
+     ],
+     [
+      0,
+      4.2,
+      -5
+     ]
+    ],
+    "fov": 46
+   },
+   "personnages": [
+    {
+     "id": "mere-cantine",
+     "position": [
+      0,
+      0,
+      -5.5
+     ],
+     "rotationY": 4,
+     "anim": "salut",
+     "expression": "content"
+    }
+   ],
+   "reglagesDecor": {
+    "numeros": true,
+    "service": 2.0
+   },
+   "flash": false,
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Et à la cantine, un seul élève a toujours double ration de frites.",
+   "decor": "cantine",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0.0,
+      7.6,
+      14.2
+     ],
+     [
+      0.0,
+      7.0,
+      11.4
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      3.8,
+      0
+     ],
+     [
+      0,
+      4.0,
+      0
+     ]
+    ],
+    "fov": 50
+   },
+   "personnages": [
+    {
+     "id": "convive1",
+     "position": [
+      -2.9,
+      0,
+      0.2
+     ],
+     "rotationY": 12,
+     "anim": "tend",
+     "expression": "triste",
+     "tient": "plateau-haricots"
+    },
+    {
+     "id": "kevin",
+     "position": [
+      0,
+      0,
+      0.9
+     ],
+     "rotationY": 0,
+     "anim": "tend",
+     "expression": "neutre",
+     "tient": "plateau-frites"
+    },
+    {
+     "id": "convive2",
+     "position": [
+      2.9,
+      0,
+      0.2
+     ],
+     "rotationY": -12,
+     "anim": "tend",
+     "expression": "triste",
+     "tient": "plateau-haricots"
+    }
+   ],
+   "reglagesDecor": {
+    "numeros": true,
+    "service": 2.0
+   },
+   "flash": false,
+   "sons": [
+    {
+     "son": "boing",
+     "a": 0.7,
+     "volume": 0.3
+    }
+   ]
+  },
+  {
+   "texte": "Kevin.",
+   "decor": "cantine",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0.5,
+      5.6,
+      7.0
+     ],
+     [
+      0.4,
+      5.4,
+      5.6
+     ]
+    ],
+    "vers": [
+     [
+      0.05,
+      3.9,
+      0
+     ],
+     [
+      0.05,
+      3.9,
+      0
+     ]
+    ],
+    "fov": 44
+   },
+   "personnages": [
+    {
+     "id": "kevin",
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotationY": 4,
+     "anim": "grignote",
+     "expression": "fier"
+    }
+   ],
+   "reglagesDecor": {
+    "numeros": true,
+    "service": 2.0
+   },
+   "flash": false,
+   "objets": [
+    {
+     "type": "grande-table",
+     "position": [
+      0,
+      0,
+      2.2
+     ],
+     "rotationY": 0
+    },
+    {
+     "type": "plateau-frites",
+     "position": [
+      1.05,
+      2.1,
+      2.2
+     ],
+     "rotationY": 8,
+     "taille": 0.85
+    }
+   ],
+   "pauseApres": 0.6,
+   "sons": [
+    {
+     "son": "bong",
+     "a": 0.1,
+     "volume": 0.45
+    }
+   ]
+  },
+  {
+   "texte": "Celui qui se moque de moi depuis la maternelle.",
+   "decor": "classe",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0.3,
+      3.5,
+      9.6
+     ],
+     [
+      0.2,
+      3.2,
+      8.2
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      2.1,
+      0
+     ],
+     [
+      0,
+      2.1,
+      0
+     ]
+    ],
+    "fov": 46
+   },
+   "personnages": [
+    {
+     "id": "kevin-petit",
+     "position": [
+      1.15,
+      0,
+      0.4
+     ],
+     "rotationY": -40,
+     "anim": "moque",
+     "expression": "rire"
+    },
+    {
+     "id": "heros-petit",
+     "position": [
+      -1.15,
+      0,
+      0.6
+     ],
+     "rotationY": 14,
+     "anim": "idle",
+     "expression": "triste"
+    }
+   ],
+   "reglagesDecor": {
+    "eleves": false
+   },
+   "flash": true,
+   "objets": [
+    {
+     "type": "ballon",
+     "position": [
+      2.2,
+      0.45,
+      2.0
+     ],
+     "rotationY": 0,
+     "couleur": "#e74c3c"
+    }
+   ],
+   "texteDecor": "Maternelle",
+   "sons": [
+    {
+     "son": "boing",
+     "a": 0.35,
+     "volume": 0.3
+    }
+   ]
+  },
+  {
+   "texte": "Oh non.",
+   "decor": "enquete",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0.3,
+      5.3,
+      7.2
+     ],
+     [
+      0.25,
+      5.2,
+      6.2
+     ]
+    ],
+    "vers": [
+     [
+      0.05,
+      4.2,
+      0
+     ],
+     [
+      0.05,
+      4.2,
+      0
+     ]
+    ],
+    "fov": 44
+   },
+   "personnages": [
+    {
+     "id": "sarah",
+     "position": [
+      0.1,
+      0,
+      -0.8
+     ],
+     "rotationY": -6,
+     "anim": "idle",
+     "expression": "gene"
+    }
+   ],
+   "reglagesDecor": {
+    "barres": {
+     "prof": -1
+    },
+    "jour": "J-8"
+   },
+   "flash": false,
+   "parlant": "sarah",
+   "emotion": 0.5,
+   "pauseApres": 0.4,
+   "sons": [
+    {
+     "son": "faux",
+     "a": 0.5,
+     "volume": 0.3
+    }
+   ]
+  },
+  {
+   "texte": "Entre frères, quand on se serre dans les bras, les numéros s'allument.",
+   "decor": "salon",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0.1,
+      4.8,
+      10.6
+     ],
+     [
+      0.05,
+      4.6,
+      9.2
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      3.5,
+      0
+     ],
+     [
+      0,
+      3.5,
+      0
+     ]
+    ],
+    "fov": 48
+   },
+   "personnages": [
+    {
+     "id": "prof",
+     "position": [
+      -1.3,
+      0,
+      0
+     ],
+     "rotationY": 20,
+     "anim": "idle",
+     "expression": "neutre",
+     "reaction": {
+      "a": 0.35,
+      "anim": "calin-D",
+      "expression": "rire"
+     },
+     "allume": {
+      "de": 0,
+      "a": 1,
+      "u": [
+       0.66,
+       0.82
+      ]
+     }
+    },
+    {
+     "id": "petit-2",
+     "position": [
+      1.25,
+      0,
+      0.2
+     ],
+     "rotationY": -20,
+     "anim": "idle",
+     "expression": "neutre",
+     "taille": 0.86,
+     "reaction": {
+      "a": 0.35,
+      "anim": "calin-G",
+      "expression": "rire"
+     },
+     "allume": {
+      "de": 0,
+      "a": 1,
+      "u": [
+       0.66,
+       0.82
+      ]
+     }
+    }
+   ],
+   "reglagesDecor": {},
+   "flash": true,
+   "sons": [
+    {
+     "son": "vrai",
+     "a": 0.69,
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "texte": "Il me fallait donc un câlin de Kevin.",
+   "decor": "cour",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0.6,
+      5.0,
+      12.6
+     ],
+     [
+      0.5,
+      4.9,
+      11.4
+     ]
+    ],
+    "vers": [
+     [
+      0.1,
+      3.7,
+      0
+     ],
+     [
+      0.1,
+      3.7,
+      0
+     ]
+    ],
+    "fov": 48
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -1.7,
+      0,
+      1.2
+     ],
+     "rotationY": 38,
+     "anim": "haussement",
+     "expression": "content"
+    },
+    {
+     "id": "kevin",
+     "position": [
+      1.75,
+      0,
+      -0.4
+     ],
+     "rotationY": 20,
+     "anim": "idle",
+     "expression": "degout"
+    }
+   ],
+   "reglagesDecor": {
+    "numeros": true
+   },
+   "flash": false
+  },
+  {
+   "texte": "Plan A : la photo de classe. « Serrez-vous ! »",
+   "decor": "cour",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0.0,
+      6.0,
+      15.6
+     ],
+     [
+      0.0,
+      5.8,
+      14.6
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      3.9,
+      -1
+     ],
+     [
+      0,
+      3.9,
+      -1
+     ]
+    ],
+    "fov": 48
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0.0,
+      0,
+      -1.0
+     ],
+     "rotationY": 4,
+     "anim": "idle",
+     "expression": "content",
+     "reaction": {
+      "a": 0.55,
+      "anim": "calin-D",
+      "expression": "rire"
+     }
+    },
+    {
+     "id": "kevin",
+     "position": [
+      2.35,
+      0,
+      -1.0
+     ],
+     "rotationY": -4,
+     "anim": "idle",
+     "expression": "neutre",
+     "reaction": {
+      "a": 0.62,
+      "expression": "peur"
+     }
+    }
+   ],
+   "reglagesDecor": {
+    "numeros": true,
+    "passants": [
+     {
+      "places": [
+       [
+        -4.6,
+        -1.2,
+        6
+       ],
+       [
+        -2.3,
+        -1.2,
+        3
+       ],
+       [
+        4.6,
+        -1.2,
+        -6
+       ]
+      ],
+      "numeros": [
+       3,
+       1,
+       2
+      ],
+      "expr": [
+       "content",
+       "rire"
+      ],
+      "graine": 300
+     },
+     {
+      "places": [
+       [
+        -3.5,
+        -3.9,
+        4
+       ],
+       [
+        -1.2,
+        -3.9,
+        2
+       ],
+       [
+        1.2,
+        -3.9,
+        -2
+       ],
+       [
+        3.5,
+        -3.9,
+        -4
+       ]
+      ],
+      "numeros": [
+       2,
+       4,
+       1,
+       3
+      ],
+      "expr": [
+       "content",
+       "neutre",
+       "rire"
+      ],
+      "graine": 320
+     }
+    ]
+   },
+   "flash": true,
+   "texteEcran": "PLAN A",
+   "sons": [
+    {
+     "son": "clic",
+     "a": 0.5,
+     "volume": 0.6
+    }
+   ]
+  },
+  {
+   "texte": "Kevin est parti se mettre tout au bout.",
+   "decor": "cour",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0.6,
+      5.6,
+      15.4
+     ],
+     [
+      4.6,
+      5.4,
+      14.6
+     ]
+    ],
+    "vers": [
+     [
+      0.6,
+      3.8,
+      -1
+     ],
+     [
+      5.4,
+      3.7,
+      -1
+     ]
+    ],
+    "fov": 48
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0.0,
+      0,
+      -1.0
+     ],
+     "rotationY": 24,
+     "anim": "calin-D",
+     "expression": "surpris",
+     "reaction": {
+      "a": 0.5,
+      "expression": "triste"
+     }
+    },
+    {
+     "id": "kevin",
+     "position": [
+      2.35,
+      0,
+      0.9
+     ],
+     "rotationY": 40,
+     "anim": "idle",
+     "expression": "gene",
+     "deplacement": {
+      "vers": [
+       8.2,
+       0,
+       -0.6
+      ],
+      "debut": 0.02,
+      "fin": 0.66,
+      "anim": "marche"
+     },
+     "reaction": {
+      "a": 0.68,
+      "expression": "fier"
+     }
+    }
+   ],
+   "reglagesDecor": {
+    "numeros": true,
+    "passants": [
+     {
+      "places": [
+       [
+        -4.6,
+        -1.2,
+        6
+       ],
+       [
+        -2.3,
+        -1.2,
+        3
+       ],
+       [
+        4.6,
+        -1.2,
+        -6
+       ]
+      ],
+      "numeros": [
+       3,
+       1,
+       2
+      ],
+      "expr": [
+       "content",
+       "rire"
+      ],
+      "graine": 300
+     },
+     {
+      "places": [
+       [
+        -3.5,
+        -3.9,
+        4
+       ],
+       [
+        -1.2,
+        -3.9,
+        2
+       ],
+       [
+        1.2,
+        -3.9,
+        -2
+       ],
+       [
+        3.5,
+        -3.9,
+        -4
+       ]
+      ],
+      "numeros": [
+       2,
+       4,
+       1,
+       3
+      ],
+      "expr": [
+       "content",
+       "neutre",
+       "rire"
+      ],
+      "graine": 320
+     }
+    ]
+   },
+   "flash": false,
+   "sons": [
+    {
+     "son": "pas-beton",
+     "a": 0.1,
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "texte": "Plan B : trébucher devant lui. Il m'a regardé tomber.",
+   "decor": "rue-jour",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      4.6,
+      4.9,
+      10.4
+     ],
+     [
+      4.0,
+      4.6,
+      9.2
+     ]
+    ],
+    "vers": [
+     [
+      0.1,
+      2.8,
+      -1
+     ],
+     [
+      0.1,
+      2.8,
+      -1
+     ]
+    ],
+    "fov": 50
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -5.4,
+      0,
+      0.6
+     ],
+     "rotationY": 90,
+     "anim": "court",
+     "expression": "content",
+     "rotationFixe": true,
+     "deplacement": {
+      "vers": [
+       -0.9,
+       0,
+       0.6
+      ],
+      "debut": 0,
+      "fin": 0.36,
+      "anim": "court"
+     },
+     "reaction": {
+      "a": 0.36,
+      "anim": "tombe",
+      "expression": "ko"
+     }
+    },
+    {
+     "id": "kevin",
+     "position": [
+      2.1,
+      0,
+      -1.6
+     ],
+     "rotationY": -30,
+     "anim": "idle",
+     "expression": "neutre",
+     "reaction": {
+      "a": 0.6,
+      "expression": "confus"
+     }
+    }
+   ],
+   "reglagesDecor": {},
+   "flash": true,
+   "texteEcran": "PLAN B",
+   "sons": [
+    {
+     "son": "whoosh",
+     "a": 0.36,
+     "volume": 0.5
+    },
+    {
+     "son": "choc-sourd",
+     "a": 0.45,
+     "volume": 0.6
+    }
+   ]
+  },
+  {
+   "texte": "Il restait toujours à un mètre. La longueur exacte de mes bras.",
+   "decor": "cour",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0.0,
+      5.0,
+      14.6
+     ],
+     [
+      0.0,
+      4.8,
+      13.4
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      3.7,
+      0
+     ],
+     [
+      0,
+      3.7,
+      0
+     ]
+    ],
+    "fov": 48
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -3.15,
+      0,
+      0
+     ],
+     "rotationY": 72,
+     "anim": "tend",
+     "expression": "triste"
+    },
+    {
+     "id": "kevin",
+     "position": [
+      2.75,
+      0,
+      0
+     ],
+     "rotationY": -40,
+     "anim": "mains-hanches",
+     "expression": "malicieux"
+    }
+   ],
+   "reglagesDecor": {
+    "numeros": true
+   },
+   "flash": false,
+   "objets": [
+    {
+     "type": "metre",
+     "position": [
+      0.35,
+      4.95,
+      0.4
+     ],
+     "rotationY": 0,
+     "taille": 0.82
+    }
+   ],
+   "sons": [
+    {
+     "son": "tic",
+     "a": 0.5,
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "texte": "Plan C : par le haut.",
+   "decor": "mur",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      4.63,
+      3.4,
+      -3.64
+     ],
+     [
+      5.35,
+      4.0,
+      -4.9
+     ]
+    ],
+    "vers": [
+     [
+      10.27,
+      4.6,
+      -19.14
+     ],
+     [
+      10.27,
+      4.6,
+      -19.14
+     ]
+    ],
+    "fov": 52
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      5.05,
+      0.85
+     ],
+     "rotationY": 0,
+     "anim": "bras-leves",
+     "expression": "malicieux",
+     "sur": "echelle"
+    },
+    {
+     "id": "kevin",
+     "position": [
+      3.15,
+      0,
+      -17.79
+     ],
+     "rotationY": 56.2,
+     "anim": "marche",
+     "expression": "neutre",
+     "deplacement": {
+      "vers": [
+       11.01,
+       0,
+       -16.28
+      ],
+      "debut": 0,
+      "fin": 1,
+      "anim": "marche"
+     }
+    }
+   ],
+   "reglagesDecor": {
+    "echelle": {
+     "penche": 0
+    }
+   },
+   "flash": true,
+   "texteEcran": "PLAN C"
+  },
+  {
+   "texte": "Sauf que l'échelle a glissé.",
+   "decor": "mur",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      7.61,
+      7.2,
+      -7.43
+     ],
+     [
+      8.92,
+      6.4,
+      -7.73
+     ]
+    ],
+    "vers": [
+     [
+      10.37,
+      7.4,
+      -19.11
+     ],
+     [
+      11.63,
+      6.6,
+      -18.8
+     ]
+    ],
+    "fov": 54
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      5.05,
+      0.85
+     ],
+     "rotationY": 0,
+     "anim": "bras-leves",
+     "expression": "malicieux",
+     "sur": "echelle",
+     "reaction": {
+      "a": 0.3,
+      "anim": "victoire",
+      "expression": "terrifie"
+     }
+    }
+   ],
+   "reglagesDecor": {
+    "echelle": {
+     "penche": {
+      "de": 0,
+      "a": 0.34,
+      "u": [
+       0.3,
+       1.0
+      ],
+      "mode": "chute"
+     }
+    }
+   },
+   "flash": false,
+   "sons": [
+    {
+     "son": "grince",
+     "a": 0.25,
+     "volume": 0.7
+    },
+    {
+     "son": "whoosh",
+     "a": 0.7,
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "texte": "J'ai fermé les yeux.",
+   "decor": "mur",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      10.65,
+      9.0,
+      -11.43
+     ],
+     [
+      10.84,
+      8.9,
+      -12.2
+     ]
+    ],
+    "vers": [
+     [
+      12.31,
+      8.6,
+      -18.64
+     ],
+     [
+      12.31,
+      8.6,
+      -18.64
+     ]
+    ],
+    "fov": 46
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      5.05,
+      0.85
+     ],
+     "rotationY": 0,
+     "anim": "frissonne",
+     "expression": "crispe",
+     "sur": "echelle"
+    }
+   ],
+   "reglagesDecor": {
+    "echelle": {
+     "penche": 0.34
+    }
+   },
+   "flash": false,
+   "sons": [
+    {
+     "son": "vent",
+     "a": 0.05,
+     "volume": 0.4
+    }
+   ]
+  },
+  {
+   "texte": "Et rien.",
+   "decor": "mur",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      10.89,
+      8.9,
+      -12.4
+     ],
+     [
+      11.03,
+      8.8,
+      -12.98
+     ]
+    ],
+    "vers": [
+     [
+      12.36,
+      8.7,
+      -18.63
+     ],
+     [
+      12.36,
+      8.7,
+      -18.63
+     ]
+    ],
+    "fov": 46
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      5.05,
+      0.85
+     ],
+     "rotationY": 0,
+     "anim": "frissonne",
+     "expression": "crispe",
+     "sur": "echelle",
+     "reaction": {
+      "a": 0.5,
+      "anim": "idle",
+      "expression": "surpris"
+     }
+    }
+   ],
+   "reglagesDecor": {
+    "echelle": {
+     "penche": 0.34
+    }
+   },
+   "flash": false,
+   "pauseApres": 1.0,
+   "sons": [
+    {
+     "son": "tictac-lent",
+     "a": 0.35,
+     "volume": 0.4
+    }
+   ]
+  },
+  {
+   "texte": "Kevin tenait l'échelle. À deux mains.",
+   "decor": "mur",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      10.2,
+      9.4,
+      -5.36
+     ],
+     [
+      9.57,
+      4.9,
+      -4.9
+     ]
+    ],
+    "vers": [
+     [
+      12.22,
+      8.6,
+      -18.66
+     ],
+     [
+      12.12,
+      4.9,
+      -18.69
+     ]
+    ],
+    "fov": 52
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      5.05,
+      0.85
+     ],
+     "rotationY": 0,
+     "anim": "idle",
+     "expression": "surpris",
+     "sur": "echelle"
+    },
+    {
+     "id": "kevin",
+     "position": [
+      14.45,
+      0,
+      -17.08
+     ],
+     "rotationY": -75.8,
+     "anim": "tend",
+     "expression": "crispe"
+    }
+   ],
+   "reglagesDecor": {
+    "echelle": {
+     "penche": 0.34
+    }
+   },
+   "flash": false,
+   "sons": [
+    {
+     "son": "choc-bois",
+     "a": 0.35,
+     "volume": 0.6
+    }
+   ],
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Il aurait pu me rattraper, moi. Il a rattrapé l'échelle.",
+   "decor": "mur",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      13.04,
+      4.0,
+      -8.58
+     ],
+     [
+      12.84,
+      4.0,
+      -9.86
+     ]
+    ],
+    "vers": [
+     [
+      13.04,
+      3.6,
+      -17.84
+     ],
+     [
+      13.04,
+      3.6,
+      -17.84
+     ]
+    ],
+    "fov": 48
+   },
+   "personnages": [
+    {
+     "id": "kevin",
+     "position": [
+      14.45,
+      0,
+      -17.08
+     ],
+     "rotationY": -63.8,
+     "anim": "tend",
+     "expression": "determine",
+     "reaction": {
+      "a": 0.55,
+      "expression": "gene"
+     }
+    },
+    {
+     "id": "heros",
+     "position": [
+      0,
+      5.05,
+      0.85
+     ],
+     "rotationY": 0,
+     "anim": "idle",
+     "expression": "confus",
+     "sur": "echelle"
+    }
+   ],
+   "reglagesDecor": {
+    "echelle": {
+     "penche": 0.34
+    }
+   },
+   "flash": false
+  },
+  {
+   "texte": "T'es malade ? T'aurais pu te tuer !",
+   "decor": "mur",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      12.26,
+      4.9,
+      -10.0
+     ],
+     [
+      12.4,
+      4.85,
+      -11.0
+     ]
+    ],
+    "vers": [
+     [
+      13.82,
+      4.0,
+      -17.24
+     ],
+     [
+      13.82,
+      4.0,
+      -17.24
+     ]
+    ],
+    "fov": 46
+   },
+   "personnages": [
+    {
+     "id": "kevin",
+     "position": [
+      14.45,
+      0,
+      -17.08
+     ],
+     "rotationY": -41.8,
+     "anim": "tend",
+     "expression": "peur"
+    }
+   ],
+   "reglagesDecor": {
+    "echelle": {
+     "penche": 0.34
+    }
+   },
+   "flash": false,
+   "parlant": "kevin",
+   "emotion": 0.8,
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Pour une fois, il ne se moquait pas.",
+   "decor": "mur",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0.7,
+      5.1,
+      -4.8
+     ],
+     [
+      0.5,
+      5.0,
+      -5.8
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      4.1,
+      -12
+     ],
+     [
+      0,
+      4.1,
+      -12
+     ]
+    ],
+    "fov": 44
+   },
+   "personnages": [
+    {
+     "id": "kevin",
+     "position": [
+      0,
+      0,
+      -12.0
+     ],
+     "rotationY": 6,
+     "anim": "idle",
+     "expression": "gene"
+    }
+   ],
+   "reglagesDecor": {},
+   "flash": true,
+   "pauseApres": 0.3
+  },
+  {
+   "texte": "Alors je lui ai demandé : « Kevin… t'es mon frère ? »",
+   "decor": "mur",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0.1,
+      5.2,
+      -1.2
+     ],
+     [
+      0.05,
+      5.0,
+      -2.6
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      3.9,
+      -12
+     ],
+     [
+      0,
+      3.9,
+      -12
+     ]
+    ],
+    "fov": 48
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -1.95,
+      0,
+      -12.0
+     ],
+     "rotationY": 42,
+     "anim": "idle",
+     "expression": "gene"
+    },
+    {
+     "id": "kevin",
+     "position": [
+      1.95,
+      0,
+      -12.0
+     ],
+     "rotationY": -30,
+     "anim": "idle",
+     "expression": "neutre",
+     "reaction": {
+      "a": 0.72,
+      "expression": "surpris"
+     }
+    }
+   ],
+   "reglagesDecor": {},
+   "flash": false,
+   "pauseApres": 1.0,
+   "sons": [
+    {
+     "son": "tictac-lent",
+     "a": 0.8,
+     "volume": 0.4
+    }
+   ]
+  },
+  {
+   "texte": "Attends-moi là.",
+   "decor": "mur",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0.6,
+      5.1,
+      -3.8
+     ],
+     [
+      0.5,
+      5.0,
+      -4.6
+     ]
+    ],
+    "vers": [
+     [
+      0.1,
+      4.0,
+      -12
+     ],
+     [
+      0.1,
+      4.0,
+      -12
+     ]
+    ],
+    "fov": 46
+   },
+   "personnages": [
+    {
+     "id": "kevin",
+     "position": [
+      0,
+      0,
+      -12.0
+     ],
+     "rotationY": 4,
+     "anim": "idle",
+     "expression": "gene",
+     "deplacement": {
+      "vers": [
+       7.0,
+       0,
+       -9.0
+      ],
+      "debut": 0.72,
+      "fin": 1.3,
+      "anim": "court"
+     }
+    }
+   ],
+   "reglagesDecor": {},
+   "flash": false,
+   "parlant": "kevin",
+   "pauseApres": 0.7
+  },
+  {
+   "texte": "Il est revenu avec son acte de naissance.",
+   "decor": "mur",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -0.4,
+      5.0,
+      -0.6
+     ],
+     [
+      -0.2,
+      4.9,
+      -1.8
+     ]
+    ],
+    "vers": [
+     [
+      0.1,
+      3.7,
+      -12
+     ],
+     [
+      0.1,
+      3.7,
+      -12
+     ]
+    ],
+    "fov": 50
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -2.2,
+      0,
+      -12.4
+     ],
+     "rotationY": 40,
+     "anim": "idle",
+     "expression": "surpris"
+    },
+    {
+     "id": "kevin",
+     "position": [
+      9.0,
+      0,
+      -10.0
+     ],
+     "rotationY": -20,
+     "anim": "tend",
+     "expression": "neutre",
+     "tient": "acte-main",
+     "deplacement": {
+      "vers": [
+       1.45,
+       0,
+       -11.2
+      ],
+      "debut": 0.0,
+      "fin": 0.5,
+      "anim": "tend"
+     }
+    }
+   ],
+   "reglagesDecor": {},
+   "flash": true,
+   "sons": [
+    {
+     "son": "page",
+     "a": 0.55,
+     "volume": 0.6
+    }
+   ]
+  },
+  {
+   "texte": "« Kevin. Premier enfant. Fils du maire. »",
+   "decor": "mur",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0.15,
+      6.0,
+      -4.6
+     ],
+     [
+      0.1,
+      6.05,
+      -5.8
+     ]
+    ],
+    "vers": [
+     [
+      0.12,
+      5.8,
+      -12
+     ],
+     [
+      0.1,
+      5.85,
+      -12
+     ]
+    ],
+    "fov": 46
+   },
+   "personnages": [],
+   "reglagesDecor": {
+    "lampe": [
+     -2.5,
+     9.0,
+     -4.0,
+     16,
+     "#fff4e0"
+    ]
+   },
+   "flash": false,
+   "objets": [
+    {
+     "type": "acte-pouce",
+     "position": [
+      0,
+      6.3,
+      -12.0
+     ],
+     "rotationY": 0
+    }
+   ],
+   "sons": [
+    {
+     "son": "page",
+     "a": 0.02,
+     "volume": 0.5
+    }
+   ],
+   "pauseApres": 0.8
+  },
+  {
+   "texte": "T'es content ? Maintenant, lâche-moi.",
+   "decor": "mur",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -0.6,
+      5.1,
+      -3.9
+     ],
+     [
+      -0.4,
+      5.0,
+      -5.0
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      4.0,
+      -12
+     ],
+     [
+      0,
+      4.0,
+      -12
+     ]
+    ],
+    "fov": 46
+   },
+   "personnages": [
+    {
+     "id": "kevin",
+     "position": [
+      0,
+      0,
+      -12.0
+     ],
+     "rotationY": -6,
+     "anim": "idle",
+     "expression": "colere",
+     "regard": 0.5,
+     "reaction": {
+      "a": 0.6,
+      "expression": "triste"
+     }
+    }
+   ],
+   "reglagesDecor": {},
+   "flash": false,
+   "parlant": "kevin",
+   "emotion": 0.5
+  },
+  {
+   "texte": "C'était signé. Tamponné. Officiel.",
+   "decor": "mur",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -0.55,
+      5.4,
+      -8.2
+     ],
+     [
+      0.55,
+      5.2,
+      -8.0
+     ]
+    ],
+    "vers": [
+     [
+      -0.55,
+      5.0,
+      -12
+     ],
+     [
+      0.5,
+      4.95,
+      -12
+     ]
+    ],
+    "fov": 46
+   },
+   "personnages": [],
+   "reglagesDecor": {
+    "lampe": [
+     -2.5,
+     9.0,
+     -4.0,
+     16,
+     "#fff4e0"
+    ]
+   },
+   "flash": false,
+   "objets": [
+    {
+     "type": "acte-pouce",
+     "position": [
+      0,
+      6.3,
+      -12.0
+     ],
+     "rotationY": 0
+    }
+   ],
+   "sons": [
+    {
+     "son": "stylo",
+     "a": 0.12,
+     "volume": 0.5
+    },
+    {
+     "son": "coup",
+     "a": 0.42,
+     "volume": 0.7
+    },
+    {
+     "son": "coup",
+     "a": 0.72,
+     "volume": 0.8
+    }
+   ]
+  },
+  {
+   "texte": "Sarah a décroché sa photo. Il en restait trois.",
+   "decor": "enquete",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -0.2,
+      7.8,
+      12.2
+     ],
+     [
+      -0.1,
+      7.3,
+      10.8
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      5.6,
+      -5
+     ],
+     [
+      0,
+      5.6,
+      -5
+     ]
+    ],
+    "fov": 52
+   },
+   "personnages": [
+    {
+     "id": "sarah",
+     "position": [
+      0.2,
+      0,
+      -2.0
+     ],
+     "rotationY": -4,
+     "anim": "tend",
+     "expression": "triste",
+     "tient": "polaroid-kevin-main"
+    }
+   ],
+   "reglagesDecor": {
+    "barres": {
+     "prof": -1
+    },
+    "jour": "J-8",
+    "decroche": {
+     "kevin": 0
+    }
+   },
+   "flash": true,
+   "sons": [
+    {
+     "son": "page",
+     "a": 0.1,
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "texte": "Et toi, tu l'aurais décrochée ?",
+   "decor": "enquete",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -0.4,
+      7.4,
+      6.2
+     ],
+     [
+      -0.5,
+      7.5,
+      5.0
+     ]
+    ],
+    "vers": [
+     [
+      -0.6,
+      6.9,
+      -6
+     ],
+     [
+      -0.6,
+      6.9,
+      -6
+     ]
+    ],
+    "fov": 46
+   },
+   "personnages": [],
+   "reglagesDecor": {
+    "barres": {
+     "prof": -1
+    },
+    "jour": "J-8",
+    "decroche": {
+     "kevin": 0
+    }
+   },
+   "flash": false,
+   "objets": [
+    {
+     "type": "polaroid-kevin",
+     "position": [
+      0.0,
+      6.6,
+      -1.6
+     ],
+     "rotationY": -4,
+     "taille": 0.86
+    }
+   ],
+   "pauseApres": 1.0,
+   "sons": [
+    {
+     "son": "question",
+     "a": 0.55,
+     "volume": 0.3
+    }
+   ]
+  },
+  {
+   "texte": "Cette nuit-là, on a encore sonné à la porte.",
+   "decor": "rue-nuit",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -1.7,
+      6.0,
+      1.6
+     ],
+     [
+      -1.4,
+      5.6,
+      -0.4
+     ]
+    ],
+    "vers": [
+     [
+      0.1,
+      3.4,
+      -13
+     ],
+     [
+      0.1,
+      3.4,
+      -13
+     ]
+    ],
+    "fov": 50
+   },
+   "personnages": [
+    {
+     "id": "heros-nuit",
+     "position": [
+      0.0,
+      0,
+      -17.0
+     ],
+     "rotationY": 0,
+     "anim": "marche",
+     "expression": "gene",
+     "deplacement": {
+      "vers": [
+       0.0,
+       0,
+       -12.6
+      ],
+      "debut": 0.4,
+      "fin": 0.85,
+      "anim": "marche"
+     },
+     "reaction": {
+      "a": 0.86,
+      "expression": "surpris"
+     }
+    }
+   ],
+   "reglagesDecor": {
+    "appoint": [
+     [
+      0.4,
+      6.2,
+      -7.6,
+      16,
+      "#ffd9a0"
+     ]
+    ]
+   },
+   "flash": true,
+   "objets": [
+    {
+     "type": "seuil",
+     "position": [
+      0,
+      0,
+      -13.2
+     ],
+     "rotationY": 180
+    },
+    {
+     "type": "paquet",
+     "position": [
+      1.0,
+      0.02,
+      -10.4
+     ],
+     "rotationY": -16,
+     "taille": 0.95
+    }
+   ],
+   "halo": 0.12,
+   "sons": [
+    {
+     "son": "sonnerie-courte",
+     "a": 0.35,
+     "volume": 0.6
+    }
+   ]
+  },
+  {
+   "texte": "Un deuxième paquet. Dedans, une moitié de photo.",
+   "decor": "chambre-nuit",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0.4,
+      5.5,
+      9.6
+     ],
+     [
+      0.2,
+      5.1,
+      7.4
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      3.7,
+      0
+     ],
+     [
+      0,
+      3.7,
+      0
+     ]
+    ],
+    "fov": 46
+   },
+   "personnages": [
+    {
+     "id": "heros-nuit",
+     "position": [
+      0,
+      0,
+      -0.6
+     ],
+     "rotationY": 0,
+     "anim": "tend",
+     "expression": "surpris",
+     "tient": "demi-photo-main"
+    }
+   ],
+   "reglagesDecor": {
+    "affiches": false,
+    "appoint": [
+     [
+      -2.5,
+      6.8,
+      6.6,
+      15,
+      "#ffe3b8"
+     ]
+    ]
+   },
+   "flash": false,
+   "objets": [
+    {
+     "type": "paquet",
+     "position": [
+      2.7,
+      0,
+      -1.2
+     ],
+     "rotationY": -20
+    }
+   ],
+   "halo": 0.12,
+   "sons": [
+    {
+     "son": "page",
+     "a": 0.55,
+     "volume": 0.6
+    }
+   ]
+  },
+  {
+   "texte": "Ma mère, toute jeune. Un bébé dans les bras. Un 1 sur la poitrine.",
+   "decor": "chambre-nuit",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0.0,
+      4.6,
+      6.6
+     ],
+     [
+      0.05,
+      4.35,
+      4.3
+     ]
+    ],
+    "vers": [
+     [
+      0.05,
+      4.35,
+      0
+     ],
+     [
+      0.1,
+      4.2,
+      0
+     ]
+    ],
+    "fov": 46
+   },
+   "personnages": [],
+   "reglagesDecor": {
+    "affiches": false,
+    "appoint": [
+     [
+      -2.5,
+      6.8,
+      6.6,
+      15,
+      "#ffe3b8"
+     ]
+    ]
+   },
+   "flash": false,
+   "objets": [
+    {
+     "type": "demi-photo",
+     "position": [
+      0,
+      4.75,
+      0
+     ],
+     "rotationY": 0
+    }
+   ],
+   "halo": 0.12,
+   "sons": [
+    {
+     "son": "tictac-lent",
+     "a": 0.65,
+     "volume": 0.4
+    }
+   ]
+  },
+  {
+   "texte": "Son visage était sur l'autre moitié.",
+   "decor": "chambre-nuit",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0.2,
+      4.35,
+      4.6
+     ],
+     [
+      1.0,
+      4.25,
+      4.0
+     ]
+    ],
+    "vers": [
+     [
+      0.35,
+      4.25,
+      0
+     ],
+     [
+      1.05,
+      4.2,
+      0
+     ]
+    ],
+    "fov": 44
+   },
+   "personnages": [],
+   "reglagesDecor": {
+    "affiches": false,
+    "appoint": [
+     [
+      -2.5,
+      6.8,
+      6.6,
+      15,
+      "#ffe3b8"
+     ]
+    ]
+   },
+   "flash": false,
+   "objets": [
+    {
+     "type": "demi-photo",
+     "position": [
+      0,
+      4.75,
+      0
+     ],
+     "rotationY": 0
+    }
+   ],
+   "halo": 0.12,
+   "pauseApres": 0.5,
+   "sons": [
+    {
+     "son": "faux",
+     "a": 0.5,
+     "volume": 0.25
+    }
+   ]
+  },
+  {
+   "texte": "Derrière, une phrase : « Le reste est à la mairie. Viens la nuit. »",
+   "decor": "chambre-nuit",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0.0,
+      4.6,
+      6.4
+     ],
+     [
+      0.0,
+      4.5,
+      5.3
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      4.3,
+      0
+     ],
+     [
+      0,
+      4.3,
+      0
+     ]
+    ],
+    "fov": 46
+   },
+   "personnages": [],
+   "reglagesDecor": {
+    "affiches": false,
+    "appoint": [
+     [
+      -2.5,
+      6.8,
+      6.6,
+      15,
+      "#ffe3b8"
+     ]
+    ]
+   },
+   "flash": false,
+   "objets": [
+    {
+     "type": "demi-verso",
+     "position": [
+      0,
+      4.75,
+      0
+     ],
+     "rotationY": 0
+    }
+   ],
+   "halo": 0.12,
+   "pauseApres": 2.4,
+   "noir": [
+    0.72,
+    0.8
+   ],
+   "texteEcran": "J-7",
+   "texteEcranA": 0.82,
+   "sons": [
+    {
+     "son": "page",
+     "a": 0.03,
+     "volume": 0.6
+    },
+    {
+     "son": "bong",
+     "a": 0.81,
+     "volume": 0.6
+    }
+   ]
+  }
+ ],
+ "ambiances": [
+  {
+   "fichier": "sons/nuit.wav",
+   "dePlan": 4,
+   "aPlan": 12,
+   "volume": 0.08,
+   "boucle": true
+  },
+  {
+   "fichier": "sons/nuit.wav",
+   "dePlan": 41,
+   "aPlan": 44,
+   "volume": 0.1,
+   "boucle": true
+  }
+ ]
+}
