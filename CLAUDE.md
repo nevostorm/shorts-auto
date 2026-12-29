@@ -295,8 +295,18 @@ Filtre PROPOSÉ par Claude avant tout script (à confirmer) : règle jamais vue 
   À FAIRE à la sortie : épingler « Kevin, la factrice, le prof, la fleuriste ou Hugo ? Et toi, t'es quel numéro ? ».
 - **« Le numéro 2 », ÉPISODES 2 ET 3** : scripts VALIDÉS par Pierre le 29/12 → `scripts/brouillons/serie-numero-2.md`. Sorties visées : samedi 02/01 puis dimanche 03/01, 18 h 30.
   Aucune voix nouvelle (le prof est cité par le narrateur). « maire » et « mère » se prononcent pareil : ne jamais mélanger les deux dans une phrase.
-  SUITE : épisode 2 d'abord = `blender/ecrire_numero2_ep2.py` (modèle : `ecrire_numero2_ep1.py`), objets à fabriquer (liste sous le script), planche des plans à montrer à Pierre AVANT le rendu,
+  Méthode : épisode 2 d'abord = `blender/ecrire_numero2_ep2.py` (modèle : `ecrire_numero2_ep1.py`), objets à fabriquer (liste sous le script), planche des plans à montrer à Pierre AVANT le rendu,
   puis `etape=voix`, contrôle, `etape=complet`. Ensuite l'épisode 3, même méthode.
+  **Épisode 2 : objets et 44 plans faits le 29/12** : `python blender/ecrire_numero2_ep2.py` → `scripts/numero2-ep2.json` (NE PAS modifier le JSON à la main ; le script refuse tout texte différent du script validé).
+  Planches `blender/controle/numero2/planche-ep2-1.jpg` et `-2.jpg` envoyées à Pierre, À VALIDER avant toute production.
+  `blender/decors_numero2_ep2.py` (liste dans l'en-tête) : décor `supermarche`, mots du concours (une écriture par rang), `mot-penche`/`mot-prof` (`-m` = « m » entourés), `affiche-concours`, `table-concours`, `tas-mots`,
+  `loupe`, `ballon-foot`, `papillon`, `caddie-plein`, `col-brode` ; tenue `typeHaut: "veste-tricot"` (veste portée, haut #c98a2c) ; numéros à deux chiffres (10 à 15) ; `enquete` : `barres`, `vedettes`, `vide`, `jour`.
+  Réglage de tout décor : `passants` (figurants numérotés placés à la main, file, marche). Objets : `deplacement.droit`, `deplacement.puis` (rebond), `roule`, `bat`.
+  Choix : le mot du prof dit « Maman, c'était pas moi. » (c'est un 1, et c'est la réponse de l'épisode) ; l'écriture du mot est un peu plus penchée qu'à l'épisode 1 (le texte dit « penchée ») ; Kevin gêné avec sa feuille blanche.
+  Leçons : stade = lampe claire près de la caméra (`stade()`), sinon la pelouse verdit les visages ; `choque` = yeux blancs sans pupilles, préférer `surpris` ; feuille tenue au-dessus de la tête (`bras-leves`) = visage, numéro et texte lisibles.
+  **NOUVEAU workflow « Images fixes »** (`images-fixes.yml`) : `scripts/a-planche.txt` (histoire, plans=1,5,12@0.3) + push sur `mixamo` ou `numero2-*` → branche `planche/<histoire>` en ~5 min ; montage : `scripts/planche_fixes.py`.
+  Indispensable quand la session tourne sur une machine ARM (`bpy` n'y existe pas). Mouvement vérifié à plusieurs instants par plan, PAS en continu.
+  SUITE : validation des planches, puis `histoire=numero2-ep2`, `etape=voix` dans `scripts/a-rendre.txt` (push sur `mixamo`), lire `rapport-voix.json`, caler `vedettes` du plan 37 sur les noms et les plans 24, 27, 32 sur la voix, puis `etape=complet`.
 - **SÉRIE MMORPG (idée de Pierre du 28/12, plan validé le 29/12)** : « envoyé dans son MMORPG favori, sans pouvoir et sans argent », le public vote pour le faire évoluer très lentement.
   Recherche TikTok du 28/12 (3 recherches, chiffres = j'aime) : Roblox + magie/RPG en anglais 110 000 à 670 000 (« Everyone has to be a hero. Except me » 672 700) ; en français, réincarnation dans un MMO 14 400 au mieux ;
   histoires à choix en commentaires presque toutes très faibles (16 à 117), sauf « L'Alerte » de « Le Choix » (8 686).
