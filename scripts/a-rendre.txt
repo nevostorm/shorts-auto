@@ -7,4 +7,5 @@
 histoire=numero2-ep3
 moteur=blender
 etape=voix
-# Le numéro 2, épisode 3 : planches validées par Pierre le 29/12, voix seules d'abord
+relire=23,29,38,45
+# Le numéro 2, épisode 3 : répliques douteuses relues

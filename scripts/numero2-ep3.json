@@ -2662,7 +2662,8 @@
      "a": 0.45,
      "volume": 0.6
     }
-   ]
+   ],
+   "prononciation": "Plan B. Trébucher devant lui. Il m'a regardé tomber."
   },
   {
    "texte": "Il restait toujours à un mètre. La longueur exacte de mes bras.",
@@ -3093,7 +3094,8 @@
      "volume": 0.6
     }
    ],
-   "pauseApres": 0.3
+   "pauseApres": 0.3,
+   "prononciation": "Kevin tenait l'échelle, à deux mains."
   },
   {
    "texte": "Il aurait pu me rattraper, moi. Il a rattrapé l'échelle.",
@@ -4198,7 +4200,8 @@
      "a": 0.81,
      "volume": 0.6
     }
-   ]
+   ],
+   "prononciation": "Derrière, une phrase. Le reste est à la mairie. Viens, la nuit."
   }
  ],
  "ambiances": [

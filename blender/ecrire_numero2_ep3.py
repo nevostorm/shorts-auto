@@ -158,6 +158,11 @@ plan("Ma mère, toute jeune. Un bébé dans les bras. Un 1 sur la poitrine.", "c
 plan("Son visage était sur l'autre moitié.", "chambre-nuit", cam([0.2, 4.35, 4.6], [1.0, 4.25, 4.0], [0.35, 4.25, 0], [1.05, 4.2, 0], 44), (), [PHOTO], r=LU, pauseApres=0.5, sons=[son("faux", 0.5, 0.25)])
 plan("Derrière, une phrase : « Le reste est à la mairie. Viens la nuit. »", "chambre-nuit", cam([0.0, 4.6, 6.4], [0.0, 4.5, 5.3], [0, 4.3, 0], None, 46), (), [ob("demi-verso", 0, 4.75, 0)], r=LU, pauseApres=2.4, noir=[0.72, 0.8], texteEcran="J-7", texteEcranA=0.82, sons=[son("page", 0.03, 0.6), son("bong", 0.81, 0.6)])
 
+# lecture guidée (sous-titres inchangés) : répliques mal entendues à la 1re prise
+for deb, lu in {"Plan B": "Plan B. Trébucher devant lui. Il m'a regardé tomber.", "Kevin tenait": "Kevin tenait l'échelle, à deux mains.",
+                "Derrière": "Derrière, une phrase. Le reste est à la mairie. Viens, la nuit."}.items():
+    next(q for q in plans if q["texte"].startswith(deb))["prononciation"] = lu
+
 amb = lambda s, a, b, v: {"fichier": f"sons/{s}.wav", "dePlan": a, "aPlan": b, "volume": v, "boucle": True}
 n = lambda t: next(i for i, q in enumerate(plans, 1) if q["texte"].startswith(t))
 script = {"titre": "Et si mon numéro 1, c'était celui qui se moque de moi ? PARTIE 3", "sousTitres": "groupes", "echantillons": 4, "personnages": persos, "plans": plans,
