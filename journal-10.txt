@@ -1,0 +1,16 @@
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+Unable to revert mtime: /usr/share/fonts
+Unable to revert mtime: /usr/share/fonts/truetype
+Unable to revert mtime: /usr/share/fonts/truetype/dejavu
+Unable to revert mtime: /usr/share/fonts/truetype/lato
+Unable to revert mtime: /usr/share/fonts/truetype/liberation
+Unable to revert mtime: /usr/share/fonts/truetype/noto
+00:04.890  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:12.282  render           | Saved: 'fixes/brut-29-70/0070.png.brut.png'
+image 70/100 : 7.3 s
+{"plan": 29, "duree_images": 101, "reglages": {"ech": 8, "res": 0.5, "seuil": 0.01, "rebonds": 6, "foule_figee": false, "sans_persistance": false, "debruiteur": "oidn", "prefiltre": "ACCURATE", "visage": 1024}, "construction_s": 4.6, "temps_s": [7.32]}
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+00:02.668  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:10.798  render           | Saved: 'fixes/brut-31-44/0044.png.brut.png'
+image 44/62 : 8.0 s
+{"plan": 31, "duree_images": 63, "reglages": {"ech": 8, "res": 0.5, "seuil": 0.01, "rebonds": 6, "foule_figee": false, "sans_persistance": false, "debruiteur": "oidn", "prefiltre": "ACCURATE", "visage": 1024}, "construction_s": 2.42, "temps_s": [8.04]}
