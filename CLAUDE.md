@@ -308,6 +308,9 @@ Filtre PROPOSÉ par Claude avant tout script (à confirmer) : règle jamais vue 
   **Lieux (Pierre, 29/12)** : ils changent aussi et doivent être SOIGNÉS ; monde MÉDIÉVAL (ses exemples : mine, forêt, champ de bataille, château). Proposé : un grand lieu nouveau par épisode, le village comme point de retour.
   **Savoir du héros (Pierre, 29/12)** : il a joué à ce jeu, il s'y connaît donc un peu d'avance, et cela aiguille ses choix. Proposé : il connaît le jeu côté JOUEUR, pas côté PNJ → son savoir donne un indice avant
   chaque choix, juste mais incomplet, jamais la réponse ; jeu inventé, aucun nom ni élément d'un vrai MMORPG.
+  **Rythme (Pierre, 29/12)** : UN ÉPISODE PAR JOUR visé à la diffusion, avec plus de temps de production avant.
+  Proposé : 5 épisodes finis AVANT la 1re publication ; le vote décide de l'ORDRE (REMPLACE « seul le gagnant est produit ») : gagnant le lendemain, l'autre le surlendemain, les deux déjà rendus, avec 2-3 plans du second
+  retouchés selon le vote (« tu arrives après l'autre ») ; donc un choix tous les 2 épisodes environ ; scripts et planches validés par lots.
   Détail de la règle et du vote (proposé) : règle « un PNJ inutile s'efface » (presque transparent au début, un peu plus visible quand il sert à quelqu'un) ; deux scripts courts de la suite écrits d'avance, seul le gagnant est produit
   (vote clos à 24 h, sans vote Claude choisit), le perdant garde une conséquence plus tard ; chaque épisode a sa petite réussite ou son échec avant le choix. Appui : « travail » = thème le plus partagé de l'étude du 27/12 (26,7 pour 1 000 vues).
   Lancement conseillé après l'épisode 3 du numéro 2.
