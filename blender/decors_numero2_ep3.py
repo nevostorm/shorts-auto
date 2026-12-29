@@ -8,7 +8,7 @@ Objets :
                  -main : tenus à deux mains. L'autre moitié (le visage) : `_demi` avec le bord opposé, à faire plus tard.
   bebe-bras    : bébé couché dans la veste trop grande (sert à fabriquer la photo). couffin : panier, le visage reste caché par la capote ; le 1 brille sous la laine.
   papier-secret : l'engagement signé ; metre : mètre ruban tendu, 4 unités ; lit-haut : lit sur pieds (valises dessous) ; etiquette-lui / etiquette-moi ;
-  polaroid-kevin(-main) : sa photo décrochée ; bol-vide.
+  polaroid-kevin(-main) : sa photo décrochée ; bol-vide ; entree : couloir derrière la porte `seuil`.
 Réglages ajoutés ailleurs : mur `echelle: {"penche": …}` (decors_mur.py : `"sur": "echelle"` porte un personnage), cantine `attables`, enquete `decroche`.
 """
 import math
@@ -236,6 +236,13 @@ def objet(lot, type_, couleur, base):
         numeros.plaquer(lot, base @ T(0.35, 1.42, 0.735), 1.45, numeros.matiere_chiffre(1))
         for s in (-1,):
             b.maille(geo.tore(0.55, 0.06, 8, 24, math.pi), (0.1, 1.0, s * 0.83), (0, 0, 0), f2, 0.9)
+    elif type_ == "entree":                                 # derrière la porte du héros (objet seuil) : couloir éclairé, au lieu de la rue
+        b.bloc((12, 11, 0.2), (0, 5.5, -5.2), "#d9b98c", r=0.02, rug=0.95)
+        b.bloc((12, 0.1, 5.2), (0, 0.02, -2.6), "#8a5a38", r=0.02, rug=0.6)
+        for s in (-1, 1):
+            b.bloc((0.2, 11, 5.2), (s * 3.4, 5.5, -2.6), "#cfae80", r=0.02, rug=0.95)
+        b.bloc((1.5, 1.9, 0.12), (1.7, 5.3, -5.05), "#7a4a2a", r=0.04)
+        b.bloc((1.2, 1.6, 0.06), (1.7, 5.3, -4.97), "#bfe0c4", r=0.02)
     elif type_ == "bol-vide":
         b.maille(geo.cylindre(0.62, 0.36, 0.42, 28), (0, 0.23, 0), c="#e8e2d4", rug=0.4)
         b.maille(geo.cylindre(0.53, 0.53, 0.02, 28), (0, 0.445, 0), c="#8f8a80", rug=0.6)

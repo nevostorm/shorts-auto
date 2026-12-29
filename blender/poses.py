@@ -149,6 +149,11 @@ def _pose_brute(anim, f, g):
         k = min(1, f / 12)
         e = k * k
         return p(couche=-e * (math.pi / 2), y=e * 0.5, brasG=(1.8 * (1 - e) + 0.2, 0.6), brasD=(1.8 * (1 - e) + 0.2, 0.6), jambeG=0.4 * (1 - e), jambeD=0.1)
+    if anim == "s-etale":
+        # trébuche en courant et s'étale de tout son long vers l'avant, bras tendus
+        k = min(1, f / 11)
+        e = k * k
+        return p(couche=e * (math.pi / 2), y=e * 0.5, brasG=(0.6 + 2.3 * e, 0.25), brasD=(0.6 + 2.3 * e, 0.25), jambeG=0.1 - 0.15 * e, jambeD=-0.5 * (1 - e), tete=(-0.45 * e, 0.0, 0))
     if anim == "essouffle":
         return p(buste=(0.55 + s(0.5, 0.04), 0), brasG=(0.75, -0.05), brasD=(0.75, -0.05), tete=(0.1 + s(0.5, 0.05), 0, 0), y=-0.1)
     if anim == "lance":

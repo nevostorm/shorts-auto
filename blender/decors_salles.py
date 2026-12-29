@@ -137,7 +137,7 @@ ASSISE = 0.82                                               # hauteur d'un élè
 
 
 def cantine(scene, collection, texte=None, service=0.0, attables=False, **_):
-    """`attables` : élèves assis sur les bancs du fond des tables, face à l'allée. `service` : avance le comptoir (z = -5,6 + service) pour que la cantinière tienne debout derrière (1,9 suffit)."""
+    """`attables` : élèves assis sur les bancs du fond des tables, face à l'allée ; tables rapprochées. `service` : avance le comptoir (z = -5,6 + service) pour que la cantinière tienne debout derrière (1,9 suffit)."""
     texte = texte or "MENU\nFrites - Poisson"
     d = Decor(scene, collection)
     b = d.b
@@ -154,7 +154,7 @@ def cantine(scene, collection, texte=None, service=0.0, attables=False, **_):
     B.horloge(b, (-6.5, 6.4, -6.85))
     for z in (0, 7):
         B.fenetre_mur(b, (9.9, 4.8, z), (0, -math.pi / 2, 0))
-    for i, x in enumerate((-6.2, 6.2)):
+    for i, x in enumerate((-4.6, 4.6) if attables else (-6.2, 6.2)):
         B.table(b, (x, 0, 2), (2.6, 9), 1.8, "#e9e3d6", pieds="#7f8c8d")
         b.bloc((0.9, 0.15, 9), (x - 1.9, 1.1, 2), "#e67e22", r=0.04)
         b.bloc((0.9, 0.15, 9), (x + 1.9, 1.1, 2), "#e67e22", r=0.04)
@@ -162,7 +162,7 @@ def cantine(scene, collection, texte=None, service=0.0, attables=False, **_):
             plateau(b, (x + (0.6 if j % 2 else -0.6), 1.92, z), i * 4 + j)
             if attables:
                 s = 1 if x > 0 else -1
-                d.figurant(figurant(700 + i * 4 + j), (s * 8.3, ASSISE, z), -s * math.pi / 2, ["rire", "content", "neutre", "content"][(i + j) % 4], "assis", graine=70 + i * 4 + j)
+                d.figurant(figurant(700 + i * 4 + j), (s * 6.7, ASSISE, z), -s * math.pi / 2, ["rire", "content", "neutre", "content"][(i + j) % 4], "assis", graine=70 + i * 4 + j)
     for x in (-4, 0, 4):
         for z in (-1, 6):
             B.plafonnier(b, (x, 8.4, z))
