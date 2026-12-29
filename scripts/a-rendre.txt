@@ -7,4 +7,5 @@
 histoire=numero2-ep2
 moteur=blender
 etape=voix
+relire=12,15,29,35,38,43
 # Le numéro 2, épisode 2 : planches validées par Pierre le 29/12, voix d'abord (contrôle avant l'image)

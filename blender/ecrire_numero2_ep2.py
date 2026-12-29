@@ -91,7 +91,7 @@ HAUT = 6.95                                                 # feuille tenue à b
 plan("Les 1 ont écrit : « Maman, c'était pas moi. »", "salon", cam([0.1, 5.7, 13.0], [0.1, 5.6, 11.8], [0, 4.75, 0], None, 46), [p("aine", 0, 0, 0, "bras-leves", "gene")],
      [ob("concours-1", 0, HAUT, 0.35, taille=1.25), ob("kit:food/plate-broken", 1.5, 0.03, 1.2, 20, taille=1.9)], flash=True, sons=[son("casse", 0.0, 0.35)])
 plan("Les 2 : « Maman, je veux des habits NEUFS. »", "chambre", cam([-0.1, 5.4, 12.6], [-0.1, 5.3, 11.4], [0, 4.4, 0], None, 46), [p("gros-pull", 0, 0, 0, "bras-leves", "furieux")],
-     [ob("concours-2", 0, 6.35, 0.35, taille=1.25)], r={"affiches": False})
+     [ob("concours-2", 0, 6.35, 0.35, taille=1.25)], r={"affiches": False}, prononciation="Les deux : Maman, je veux des habits neufs.")
 plan("Les 3 : « Maman, tu m'as oublié au supermarché. »", "supermarche", cam([0.1, 5.4, 13.8], [0.1, 4.9, 11.6], [0, 4.1, 0], None, 46), [p("oublie", 0, 1.0, 0, "bras-leves", "triste")],
      [ob("concours-3", 0, 5.5, 1.35, taille=1.25)], sons=[son("vent", 0.05, 0.2)])
 plan("Et les petits derniers : « Maman, achète. »", "supermarche", cam([-0.1, 7.6, 14.2], [-0.1, 7.4, 13.0], [0, 5.0, 1.0], None, 48),
