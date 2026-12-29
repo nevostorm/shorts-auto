@@ -73,7 +73,7 @@ def ce(de, a, v, v2=None, fov=50):
 NUM = {"numeros": True}
 # ---------------------------------------------------------------- 1. l'aveu
 FILE = [[-1.35, 3.4, 6], [1.35, 1.0, -6], [-1.35, -1.4, 6]]
-plan("Dans cette ville, on naît avec un numéro.", "cantine", cam([0.0, 9.6, 18.8], [0.0, 9.0, 17.6], [0, 2.7, 0], None, 60), [p("mere-cantine", 1.5, -5.5, 0, "salut", "content")],
+plan("Dans cette ville, on naît avec un numéro.", "cantine", cam([0.0, 7.9, 18.6], [0.0, 7.5, 17.4], [0, 2.9, 0], None, 58), [p("mere-cantine", 1.5, -5.5, 0, "salut", "content")],
      r={**NUM, "service": 2.0, "attables": True, "passants": [{"places": FILE, "numeros": [2, 1, 3, 4, 1], "expr": ["content", "rire"], "anim": ["marche"], "va": [0, 2.6], "graine": 210}]}, sons=[son("cloche", 0.05, 0.25)])
 plan("Je suis fils unique. Et j'ai le numéro 2.", "cantine", cam([0.9, 5.3, 11.0], [0.5, 5.0, 9.0], [0.1, 3.9, 1], None, 48), [p("heros", 0, 1.0, 6, "idle", "gene")],
      r={**NUM, "service": 2.0, "attables": True}, sons=[son("bong", 0.55, 0.3)])
@@ -104,7 +104,7 @@ plan("À la cantine.", "cantine", cam([0.5, 5.8, 6.6], [0.3, 5.6, 5.4], [0, 4.2,
 plan("Et à la cantine, un seul élève a toujours double ration de frites.", "cantine", cam([0.0, 7.6, 16.0], [0.0, 7.0, 13.4], [0, 3.8, 0], [0, 4.0, 0], 50),
      [p("convive1", -2.65, -1.0, 12, "tend", "triste", tient="plateau-haricots"), p("kevin", 0, 0.9, 0, "tend", "neutre", tient="plateau-frites"), p("convive2", 2.65, -1.0, -12, "tend", "triste", tient="plateau-haricots")], r={**NUM, "service": 2.0}, sons=[son("boing", 0.7, 0.3)])
 plan("Kevin.", "cantine", cam([0.5, 5.6, 7.0], [0.4, 5.4, 5.6], [0.05, 3.9, 0], None, 44), [p("kevin", 0, 0, 4, "grignote", "fier")], [ob("grande-table", 0, 0, 2.2), ob("plateau-frites", 1.05, 2.1, 2.2, 8, taille=0.85)], r={**NUM, "service": 2.0}, pauseApres=0.6, sons=[son("bong", 0.1, 0.45)])
-plan("Celui qui se moque de moi depuis la maternelle.", "classe", cam([0.3, 3.5, 9.6], [0.2, 3.2, 8.2], [0, 2.1, 0], None, 46), [p("kevin-petit", 1.15, 0.4, -40, "moque", "rire"), p("heros-petit", -1.15, 0.6, 14, "idle", "triste")], [ob("ballon", 2.2, 0.45, 2.0, couleur="#e74c3c")],
+plan("Celui qui se moque de moi depuis la maternelle.", "classe", cam([0.3, 3.5, 10.4], [0.2, 3.2, 9.2], [0.1, 2.3, 0], None, 50), [p("kevin-petit", 1.15, 0.4, -40, "moque", "rire"), p("heros-petit", -1.15, 0.6, 14, "idle", "triste")], [ob("ballon", 2.2, 0.45, 2.0, couleur="#e74c3c")],
      r={"eleves": False}, texteDecor="École\nmaternelle", flash=True, sons=[son("boing", 0.35, 0.3)])
 plan("Oh non.", "enquete", cam([0.3, 5.3, 7.2], [0.25, 5.2, 6.2], [0.05, 4.2, 0], None, 44), [p("sarah", 0.1, -0.8, -6, "idle", "gene")], r=TAB, parlant="sarah", emotion=0.5, pauseApres=0.4, sons=[son("faux", 0.5, 0.3)])
 # ---------------------------------------------------------------- 3. les trois plans
@@ -112,18 +112,18 @@ plan("Entre frères, quand on se serre dans les bras, les numéros s'allument.",
      [p("prof", -1.3, 0, 20, "idle", "neutre", reaction={"a": 0.35, "anim": "calin-D", "expression": "rire"}, allume={"de": 0, "a": 1, "u": [0.66, 0.82]}),
       p("petit-2", 1.25, 0.2, -20, "idle", "neutre", taille=0.86, reaction={"a": 0.35, "anim": "calin-G", "expression": "rire"}, allume={"de": 0, "a": 1, "u": [0.66, 0.82]})], sons=[son("vrai", 0.69, 0.5)], flash=True)
 plan("Il me fallait donc un câlin de Kevin.", "cour", cam([0.6, 5.0, 12.6], [0.5, 4.9, 11.4], [0.1, 3.7, 0], None, 48), [p("heros", -1.7, 1.2, 38, "haussement", "content"), p("kevin", 1.75, -0.4, 20, "idle", "degout")], r=NUM)
-RANG1, RANG2 = [[-4.6, -1.2, 6], [-2.3, -1.2, 3], [4.6, -1.2, -6]], [[-3.5, -3.9, 4], [-1.2, -3.9, 2], [1.2, -3.9, -2], [3.5, -3.9, -4]]
-CLASSE = {**NUM, "passants": [{"places": RANG1, "numeros": [3, 1, 2], "expr": ["content", "rire"], "graine": 300}, {"places": RANG2, "numeros": [2, 4, 1, 3], "expr": ["content", "neutre", "rire"], "graine": 320}]}
+RANG1, RANG2 = [[-4.6, -1.2, 6], [-2.3, -1.2, 3]], [[-3.5, -3.9, 4], [-1.2, -3.9, 2], [1.2, -3.9, -2], [3.5, -3.9, -4]]
+CLASSE = {**NUM, "passants": [{"places": RANG1, "numeros": [3, 1], "expr": ["content", "rire"], "graine": 300}, {"places": RANG2, "numeros": [2, 4, 1, 3], "expr": ["content", "neutre", "rire"], "graine": 320}]}
 plan("Plan A : la photo de classe. « Serrez-vous ! »", "cour", cam([0.0, 6.0, 15.6], [0.0, 5.8, 14.6], [0, 3.9, -1], None, 48), [p("heros", 0.0, -1.0, 4, "idle", "content", reaction={"a": 0.55, "anim": "calin-D", "expression": "rire"}), p("kevin", 2.35, -1.0, -4, "idle", "neutre", reaction={"a": 0.62, "expression": "peur"})],
      r=CLASSE, texteEcran="PLAN A", flash=True, sons=[son("clic", 0.5, 0.6)])
-plan("Kevin est parti se mettre tout au bout.", "cour", cam([0.6, 5.6, 15.4], [6.4, 5.4, 14.8], [0.8, 3.8, -1], [6.6, 3.7, -1], 48), [p("heros", 0.0, -1.0, 24, "calin-D", "surpris", reaction={"a": 0.5, "expression": "triste"}), p("kevin", 2.35, 0.9, 40, "idle", "gene", deplacement=vers(8.7, -0.6, 0.02, 0.62), reaction={"a": 0.68, "expression": "fier"})],
+plan("Kevin est parti se mettre tout au bout.", "cour", cam([0.6, 5.6, 15.4], [4.7, 5.4, 15.2], [0.8, 3.8, -1], [4.8, 3.7, -1], 48), [p("heros", 0.0, -1.0, 24, "calin-D", "surpris", reaction={"a": 0.5, "expression": "triste"}), p("kevin", 2.35, 0.9, 40, "idle", "gene", deplacement=vers(6.9, -0.6, 0.02, 0.62), reaction={"a": 0.68, "expression": "fier"})],
      r=CLASSE, sons=[son("pas-beton", 0.1, 0.5)])
 plan("Plan B : trébucher devant lui. Il m'a regardé tomber.", "rue-jour", cam([0.9, 5.6, 14.6], [0.8, 5.2, 13.4], [0.3, 3.3, 0], None, 50),
      [p("heros", -8.0, 1.4, 90, "court", "content", rotationFixe=True, deplacement=vers(-3.3, 1.4, 0, 0.36, "court"), reaction={"a": 0.36, "anim": "s-etale", "expression": "choque"}), p("kevin", 2.7, 0.0, -38, "idle", "neutre", reaction={"a": 0.6, "expression": "confus"})],
      texteEcran="PLAN B", flash=True, sons=[son("whoosh", 0.36, 0.5), son("choc-sourd", 0.45, 0.6)])
 plan("Il restait toujours à un mètre. La longueur exacte de mes bras.", "cour", cam([-0.2, 5.0, 16.4], [-0.2, 4.8, 15.4], [-0.2, 3.7, 0], None, 48), [p("heros", -3.15, 0, 72, "tend", "triste"), p("kevin", 2.75, 0, -40, "mains-hanches", "malicieux")], [ob("metre", 0.35, 4.95, 0.4, 0, taille=0.82)], r=NUM, sons=[son("tic", 0.5, 0.5)])
 HT = 5.05                                                   # il est debout sur le 4e barreau
-plan("Plan C : par le haut.", "mur", ce((-1.8, 4.6, 18.4), (-1.4, 5.0, 17.0), (-0.3, 6.1, 0), None, 54), [p("heros", 0, 0.85, 0, "mains-hanches", "malicieux", y=HT, sur="echelle"), pe("kevin", -6.4, 3.0, 70, "marche", "neutre", deplacement={"vers": E(1.6, 0, 2.6), "debut": 0, "fin": 1, "anim": "marche"})],
+plan("Plan C : par le haut.", "mur", ce((-1.8, 4.6, 18.4), (-1.4, 5.0, 17.0), (-0.3, 6.7, 0), None, 55), [p("heros", 0, 0.85, 0, "mains-hanches", "malicieux", y=HT, sur="echelle"), pe("kevin", -6.4, 3.0, 70, "marche", "neutre", deplacement={"vers": E(1.6, 0, 2.6), "debut": 0, "fin": 1, "anim": "marche"})],
      r={"echelle": {"penche": 0}}, texteEcran="PLAN C", flash=True)
 plan("Sauf que l'échelle a glissé.", "mur", ce((0.4, 7.2, 12.0), (1.6, 6.4, 11.4), (0.3, 7.4, 0), (1.6, 6.6, 0), 54), [p("heros", 0, 0.85, 0, "bras-leves", "malicieux", y=HT, sur="echelle", reaction={"a": 0.3, "anim": "victoire", "expression": "terrifie"})],
      r={"echelle": {"penche": {"de": 0, "a": 0.34, "u": [0.3, 1.0], "mode": "chute"}}}, sons=[son("grince", 0.25, 0.7), son("whoosh", 0.7, 0.5)])
@@ -146,7 +146,7 @@ plan("« Kevin. Premier enfant. Fils du maire. »", "mur", cam([0.15, 6.0, -4.6]
 plan("T'es content ? Maintenant, lâche-moi.", "mur", cam([-0.6, 5.1, -3.9], [-0.4, 5.0, -5.0], [0, 4.0, -12], None, 46), [p("kevin", 0, -12.0, -6, "idle", "colere", regard=0.5, reaction={"a": 0.6, "expression": "triste"})], r=SOL, parlant="kevin", emotion=0.5)
 plan("C'était signé. Tamponné. Officiel.", "mur", cam([-0.55, 5.4, -8.2], [0.55, 5.2, -8.0], [-0.55, 5.0, -12], [0.5, 4.95, -12], 46), (), [ACTE], r=CL, sons=[son("stylo", 0.12, 0.5), son("coup", 0.42, 0.7), son("coup", 0.72, 0.8)])
 SANS = {"barres": {"prof": -1}, "jour": "J-8", "decroche": {"kevin": 0}}
-plan("Sarah a décroché sa photo. Il en restait trois.", "enquete", cam([-0.1, 7.9, 13.0], [-0.1, 7.5, 11.8], [0, 6.2, -5], None, 54), [p("sarah", 0.1, 2.4, -4, "tend", "triste", tient="polaroid-kevin-main")], r=SANS, flash=True, sons=[son("page", 0.1, 0.5)])
+plan("Sarah a décroché sa photo. Il en restait trois.", "enquete", cam([-0.1, 7.9, 13.0], [-0.1, 7.5, 11.8], [0, 6.2, -5], None, 54), [p("sarah", 0.1, 0.9, -4, "tend", "triste", tient="polaroid-kevin-main")], r=SANS, flash=True, sons=[son("page", 0.1, 0.5)])
 plan("Et toi, tu l'aurais décrochée ?", "enquete", cam([-0.6, 7.7, 8.2], [-0.7, 7.8, 7.0], [-0.8, 7.5, -6], None, 48), (), [ob("polaroid-kevin", 0.35, 6.0, -1.0, -6, taille=0.9)], r=SANS, pauseApres=1.0, sons=[son("question", 0.55, 0.3)])
 # ---------------------------------------------------------------- 5. la photo
 plan("Cette nuit-là, on a encore sonné à la porte.", "rue-nuit", cam([-1.7, 6.0, 1.6], [-1.4, 5.6, -0.4], [0.1, 3.4, -13], None, 50), [p("heros-nuit", 0.0, -17.0, 0, "marche", "gene", deplacement=vers(0.0, -12.6, 0.4, 0.85), reaction={"a": 0.86, "expression": "surpris"})],
