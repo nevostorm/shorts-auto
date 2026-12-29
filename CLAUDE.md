@@ -294,7 +294,7 @@ Filtre PROPOSÉ par Claude avant tout script (à confirmer) : règle jamais vue 
   Compte : nom et bio gardés, photo de profil = visage du héros devant le mur (image à 29,1 s, carré de 690 px à x 165, y 190).
   À FAIRE à la sortie : épingler « Kevin, la factrice, le prof, la fleuriste ou Hugo ? Et toi, t'es quel numéro ? ».
   SUITE : script de l'épisode 2, sortie visée le samedi 02/01 à 18 h 30 (suite ~24 h après).
-- **IDÉE de Pierre (28/12), PAS décidée** : série « envoyé dans son MMORPG favori, sans pouvoir et sans argent », le public vote pour le faire évoluer très lentement.
+- **SÉRIE MMORPG (idée de Pierre du 28/12, plan validé le 29/12)** : « envoyé dans son MMORPG favori, sans pouvoir et sans argent », le public vote pour le faire évoluer très lentement.
   Recherche TikTok du 28/12 (3 recherches, chiffres = j'aime) : Roblox + magie/RPG en anglais 110 000 à 670 000 (« Everyone has to be a hero. Except me » 672 700) ; en français, réincarnation dans un MMO 14 400 au mieux ;
   histoires à choix en commentaires presque toutes très faibles (16 à 117), sauf « L'Alerte » de « Le Choix » (8 686).
   Précision de Pierre (28/12 au soir) : le héros n'est pas FAIBLE, il est INSIGNIFIANT ; il peut commencer comme PNJ.
@@ -308,6 +308,8 @@ Filtre PROPOSÉ par Claude avant tout script (à confirmer) : règle jamais vue 
   **Lieux (Pierre, 29/12)** : ils changent aussi et doivent être SOIGNÉS ; monde MÉDIÉVAL (ses exemples : mine, forêt, champ de bataille, château). Proposé : un grand lieu nouveau par épisode, le village comme point de retour.
   **Savoir du héros (Pierre, 29/12)** : il a joué à ce jeu, il s'y connaît donc un peu d'avance, et cela aiguille ses choix. Proposé : il connaît le jeu côté JOUEUR, pas côté PNJ → son savoir donne un indice avant
   chaque choix, juste mais incomplet, jamais la réponse ; jeu inventé, aucun nom ni élément d'un vrai MMORPG.
+  **PLAN VALIDÉ par Pierre le 29/12 (« on part là-dessus »)**, propositions ci-dessous comprises : « numéro 2 » épisodes 1 à 3 du 1er au 3 janvier, production MMORPG à partir du 4, lancement vers le 11 (estimation) ;
+  si le « numéro 2 » prend bien, on le continue et le MMORPG est décalé. Prochaine étape MMORPG : bible courte + scripts des épisodes 1 à 3, à montrer avant toute construction.
   **Rythme (Pierre, 29/12)** : UN ÉPISODE PAR JOUR visé à la diffusion, avec plus de temps de production avant.
   Proposé : 5 épisodes finis AVANT la 1re publication ; le vote décide de l'ORDRE (REMPLACE « seul le gagnant est produit ») : gagnant le lendemain, l'autre le surlendemain, les deux déjà rendus, avec 2-3 plans du second
   retouchés selon le vote (« tu arrives après l'autre ») ; donc un choix tous les 2 épisodes environ ; scripts et planches validés par lots.
