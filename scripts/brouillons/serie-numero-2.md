@@ -88,6 +88,114 @@ NOUVEAU : la place et le Grand Mur des familles (immense, des centaines de cadre
 ## Publication
 - Titre : Je suis fils unique… et j'ai le numéro 2. PARTIE 1. C'est qui, à ton avis ? 👇  Commentaire épinglé : « Kevin, la factrice, le prof, la fleuriste ou Hugo ? Et toi, t'es quel numéro ? »
 - Couverture : « FILS UNIQUE. / NUMÉRO 2. »
+# SCRIPT DE L'ÉPISODE 2 « L'écriture » (VALIDÉ par Pierre le 29/12, ~2 min 05, tel quel) — J-9, sortie visée samedi 02/01 à 18 h 30
+Question : qui a écrit le mot ? Réponse : pas le prof de sport (innocenté par le câlin).
+## Le mot
+1. Dans cette ville, on naît avec un numéro. *(plan large nouveau : la rue le matin, un numéro sur chaque poitrine)*
+2. Le 1, c'est l'aîné. Le 2, c'est le suivant.
+3. Moi, je suis fils unique. Et j'ai le numéro 2.
+4. Dans neuf jours, j'ai seize ans. Sans mon numéro 1, on me chasse de la ville.
+5. Cette nuit, il a laissé une veste devant ma porte, et un mot.
+6. « Ne dis rien à maman. »
+7. Pas de nom. Mais une écriture.
+8. Sarah : Alors on va comparer avec toute la ville.
+## Le concours
+9. On a inventé un concours : « Écris un mot à ta maman. »
+10. À gagner : des frites à vie. *(file d'attente immense)*
+11. Les 1 ont écrit : « Maman, c'était pas moi. »
+12. Les 2 : « Maman, je veux des habits NEUFS. »
+13. Les 3 : « Maman, tu m'as oublié au supermarché. »
+14. Et les petits derniers : « Maman, achète. »
+15. Et toi, t'écrirais quoi ? *(1 s de silence)*
+16. Kevin, lui, a rendu une feuille blanche.
+17. Kevin : J'ai rien à dire à ma mère. *(il détourne les yeux)*
+18. On a tout comparé. Quatre cents mots doux.
+19. Sarah : Attends. Celui-là.
+20. La même écriture penchée. Les mêmes « m ». *(les deux papiers côte à côte)*
+21. C'était celui du prof de sport.
+## Le match
+22. Un numéro 1. Et hier, il a refusé mon câlin.
+23. Entre frères, quand on se serre dans les bras, les numéros s'allument.
+24. Mais lui, il ne serre personne. Sauf quand son équipe marque un but.
+25. Problème : je n'ai jamais marqué de ma vie.
+26. Première mi-temps : j'ai raté le ballon.
+27. Deuxième mi-temps : lui, il ne m'a pas raté. *(ballon en pleine tête)*
+28. Dernière minute. Dans les buts d'en face, il y avait Sarah.
+29. Sarah : Oh ! Un papillon ! *(elle quitte sa cage)*
+30. J'ai tiré. Le ballon a roulé. Très lentement.
+31. But !
+32. Le prof a couru. Et il m'a serré dans ses bras.
+33. J'ai regardé nos numéros. *(silence)*
+34. Rien.
+35. Ce n'était pas lui. Lui, il a quatorze petits frères. Les câlins, il n'en peut plus. *(ils sont tous accrochés à lui, numéros 2 à 15)*
+36. Sarah : Il en reste quatre.
+37. Kevin. La factrice. La fleuriste. Hugo. À ton avis, c'est qui ? *(1 s de silence)*
+## La veste
+38. Le soir, j'ai enfilé la veste.
+39. Les 2 portent les vieux habits des 1. Pour la première fois, moi aussi. *(il sourit)*
+40. Je n'ai pas entendu ma mère rentrer.
+41. Mère : Où tu as trouvé ça ?
+42. Je n'ai rien dit.
+43. Elle a retourné le col. Dessous, il y avait un petit 1, brodé à la main.
+44. Mère : C'est moi qui l'ai tricotée. *(noir ; texte : « J-8 »)*
+## Publication et production
+- Titre : Il m'a laissé un mot… mais qui l'a écrit ? PARTIE 2  Commentaire épinglé : « T'es un 1, un 2, un 3 ou le petit dernier ? Écris ton mot à ta maman 👇 »
+- Indices : feuille blanche de Kevin (16-17). À fabriquer : mots du concours, deux papiers côte à côte, veste PORTÉE par le héros, petit 1 brodé sous le col, quatorze petits frères.
+# SCRIPT DE L'ÉPISODE 3 « L'échelle » (VALIDÉ par Pierre le 29/12, ~2 min 10, tel quel) — J-8, sortie visée dimanche 03/01 à 18 h 30
+Question : est-ce Kevin ? Réponse : non, d'après un papier officiel (innocenté À TORT). Le narrateur n'affirme JAMAIS que Kevin est innocent. Le pouce sur la ligne « Mère » s'explique à l'épisode 8.
+## L'aveu
+1. Dans cette ville, on naît avec un numéro. *(plan large nouveau : la cantine)*
+2. Je suis fils unique. Et j'ai le numéro 2.
+3. Dans huit jours, j'ai seize ans. Sans mon numéro 1, on me chasse de la ville.
+4. Et hier soir, ma mère a craqué.
+5. Mère : Il existe. *(silence)*
+6. Mère : J'étais seule. Je n'avais même pas de quoi le nourrir.
+7. Alors elle l'a confié à quelqu'un, bébé.
+8. Avec une veste tricotée trop grande. Pour qu'elle dure longtemps.
+9. J'ai demandé où il était.
+10. Mère : Ici. Je le vois tous les jours.
+11. Mais elle a signé un papier. Si elle dit son nom, il perd tout.
+12. Sous son lit, il y avait deux valises. Une pour moi. Une pour elle.
+## Le suspect
+13. Sarah : Elle le voit tous les jours ? Elle travaille où, ta mère ?
+14. À la cantine.
+15. Et à la cantine, un seul élève a toujours double ration de frites.
+16. Kevin. *(il mange, montagne de frites)*
+17. Celui qui se moque de moi depuis la maternelle.
+18. Sarah : Oh non.
+## Les trois plans
+19. Entre frères, quand on se serre dans les bras, les numéros s'allument.
+20. Il me fallait donc un câlin de Kevin.
+21. Plan A : la photo de classe. « Serrez-vous ! »
+22. Kevin est parti se mettre tout au bout.
+23. Plan B : trébucher devant lui. Il m'a regardé tomber.
+24. Il restait toujours à un mètre. La longueur exacte de mes bras.
+25. Plan C : par le haut. *(en haut de l'échelle du Grand Mur, Kevin passe dessous)*
+26. Sauf que l'échelle a glissé.
+27. J'ai fermé les yeux.
+28. Et rien. *(silence)*
+29. Kevin tenait l'échelle. À deux mains.
+30. Il aurait pu me rattraper, moi. Il a rattrapé l'échelle.
+31. Kevin : T'es malade ? T'aurais pu te tuer !
+32. Pour une fois, il ne se moquait pas.
+33. Alors je lui ai demandé : « Kevin… t'es mon frère ? » *(silence)*
+## Le papier
+34. Kevin : Attends-moi là.
+35. Il est revenu avec son acte de naissance.
+36. « Kevin. Premier enfant. Fils du maire. » *(gros plan : son pouce cache la ligne « Mère », personne ne le dit)*
+37. Kevin : T'es content ? Maintenant, lâche-moi.
+38. C'était signé. Tamponné. Officiel.
+39. Sarah a décroché sa photo. Il en restait trois.
+40. Et toi, tu l'aurais décrochée ? *(1 s de silence)*
+## La photo
+41. Cette nuit-là, on a encore sonné à la porte.
+42. Un deuxième paquet. Dedans, une moitié de photo.
+43. Ma mère, toute jeune. Un bébé dans les bras. Un 1 sur la poitrine.
+44. Son visage était sur l'autre moitié.
+45. Derrière, une phrase : « Le reste est à la mairie. Viens la nuit. » *(noir ; texte : « J-7 »)*
+## Publication et production
+- Titre : Et si mon numéro 1, c'était celui qui se moque de moi ? PARTIE 3  Commentaire épinglé : « Regardez bien le papier de Kevin. 👀 »
+- À fabriquer : acte de naissance (pouce sur « Mère »), demi-photo (visage du bébé manquant, 1 visible) et son verso, échelle qui glisse. L'épisode 4 part du verso : la mairie, la nuit.
 ## Étude TikTok du 27/12 (vidéos relevées en français, anglais, espagnol, portugais, allemand)
 - Commentaires pour 1 000 vues : monstres, dangers, pouvoirs 0,1 à 1 ; morts qui reviennent 0,1 à 0,9 (mais jusqu'à 15 partages) ; mois, jour de naissance ou signe astro 1,7 à 10,6 au-dessus de 100 000 vues.
 - Mois de naissance, 29 février et signes astro : DÉJÀ PRIS des dizaines de fois. Fratrie : quelques vidéos à gags (412 000 et 390 000 vues au mieux), jusqu'à 16 partages pour 1 000 vues hors Roblox. Commentaires seulement 0,5 et 0,9 sur ces deux-là : c'est le PARI de la série.

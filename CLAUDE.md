@@ -293,7 +293,10 @@ Filtre PROPOSÉ par Claude avant tout script (à confirmer) : règle jamais vue 
   Description : « Je suis fils unique… et j'ai le numéro 2. C'est qui, à ton avis ? 👇 PARTIE 1 » + #histoire #fratrie #filsunique #storytime #villeimpossible (ce dernier non proposé par TikTok, resté en texte simple).
   Compte : nom et bio gardés, photo de profil = visage du héros devant le mur (image à 29,1 s, carré de 690 px à x 165, y 190).
   À FAIRE à la sortie : épingler « Kevin, la factrice, le prof, la fleuriste ou Hugo ? Et toi, t'es quel numéro ? ».
-  SUITE : script de l'épisode 2, sortie visée le samedi 02/01 à 18 h 30 (suite ~24 h après).
+- **« Le numéro 2 », ÉPISODES 2 ET 3** : scripts VALIDÉS par Pierre le 29/12 → `scripts/brouillons/serie-numero-2.md`. Sorties visées : samedi 02/01 puis dimanche 03/01, 18 h 30.
+  Aucune voix nouvelle (le prof est cité par le narrateur). « maire » et « mère » se prononcent pareil : ne jamais mélanger les deux dans une phrase.
+  SUITE : épisode 2 d'abord = `blender/ecrire_numero2_ep2.py` (modèle : `ecrire_numero2_ep1.py`), objets à fabriquer (liste sous le script), planche des plans à montrer à Pierre AVANT le rendu,
+  puis `etape=voix`, contrôle, `etape=complet`. Ensuite l'épisode 3, même méthode.
 - **SÉRIE MMORPG (idée de Pierre du 28/12, plan validé le 29/12)** : « envoyé dans son MMORPG favori, sans pouvoir et sans argent », le public vote pour le faire évoluer très lentement.
   Recherche TikTok du 28/12 (3 recherches, chiffres = j'aime) : Roblox + magie/RPG en anglais 110 000 à 670 000 (« Everyone has to be a hero. Except me » 672 700) ; en français, réincarnation dans un MMO 14 400 au mieux ;
   histoires à choix en commentaires presque toutes très faibles (16 à 117), sauf « L'Alerte » de « Le Choix » (8 686).
