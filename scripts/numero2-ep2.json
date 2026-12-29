@@ -719,8 +719,8 @@
      {
       "places": [
        [
-        -3.4,
-        2.4,
+        -3.0,
+        2.2,
         4
        ],
        [
@@ -729,8 +729,8 @@
         0
        ],
        [
-        3.5,
-        2.2,
+        3.1,
+        2.0,
         -4
        ],
        [
@@ -970,11 +970,11 @@
     {
      "id": "heros",
      "position": [
-      1.7,
+      2.35,
       0,
-      -17.6
+      -17.4
      ],
-     "rotationY": 2,
+     "rotationY": -4,
      "anim": "idle",
      "expression": "gene"
     }
@@ -1009,13 +1009,13 @@
     ],
     "vers": [
      [
-      0.5,
-      5.4,
+      -0.4,
+      4.5,
       -8
      ],
      [
-      0.5,
-      5.4,
+      -0.4,
+      4.5,
       -8
      ]
     ],
@@ -1154,12 +1154,12 @@
      [
       0,
       6.4,
-      2.6
+      4.8
      ],
      [
       0,
       6.4,
-      1.4
+      3.7
      ]
     ],
     "vers": [
@@ -1178,7 +1178,16 @@
    },
    "personnages": [],
    "reglagesDecor": {
-    "vide": true
+    "vide": true,
+    "appoint": [
+     [
+      -1.5,
+      9.5,
+      1.5,
+      22,
+      "#fff1e0"
+     ]
+    ]
    },
    "flash": true,
    "objets": [
@@ -1190,7 +1199,7 @@
       -6.42
      ],
      "rotationY": 0,
-     "taille": 1.45
+     "taille": 1.28
     }
    ],
    "sons": [
@@ -1236,7 +1245,16 @@
    },
    "personnages": [],
    "reglagesDecor": {
-    "vide": true
+    "vide": true,
+    "appoint": [
+     [
+      -1.5,
+      9.5,
+      1.5,
+      22,
+      "#fff1e0"
+     ]
+    ]
    },
    "flash": false,
    "objets": [
@@ -1327,7 +1345,16 @@
     }
    ],
    "reglagesDecor": {
-    "vide": true
+    "vide": true,
+    "appoint": [
+     [
+      -1.5,
+      9.5,
+      1.5,
+      22,
+      "#fff1e0"
+     ]
+    ]
    },
    "flash": false,
    "objets": [
@@ -1353,24 +1380,24 @@
     "de": [
      [
       0.1,
-      5.7,
-      12.4
+      5.9,
+      14.2
      ],
      [
       0.1,
-      5.5,
-      11.0
+      5.7,
+      12.9
      ]
     ],
     "vers": [
      [
       0,
-      4.35,
+      5.0,
       0
      ],
      [
       0,
-      4.35,
+      5.0,
       0
      ]
     ],
@@ -1409,11 +1436,11 @@
      "type": "affiche-concours",
      "position": [
       0,
-      7.0,
-      1.0
+      8.05,
+      0.9
      ],
      "rotationY": 0,
-     "taille": 1.05
+     "taille": 1.12
     }
    ],
    "sons": [
@@ -1432,14 +1459,14 @@
    "camera": {
     "de": [
      [
-      2.4,
-      8.4,
-      19.4
+      0.6,
+      8.6,
+      19.0
      ],
      [
-      2.0,
+      0.4,
       10.0,
-      19.8
+      19.4
      ]
     ],
     "vers": [
@@ -1460,22 +1487,22 @@
     {
      "id": "heros",
      "position": [
-      -2.6,
+      -3.5,
       0,
-      6.2
+      4.6
      ],
-     "rotationY": 155,
+     "rotationY": 120,
      "anim": "idle",
      "expression": "surpris"
     },
     {
      "id": "sarah",
      "position": [
-      2.7,
+      3.6,
       0,
-      6.6
+      4.4
      ],
-     "rotationY": 200,
+     "rotationY": 235,
      "anim": "idle",
      "expression": "content"
     }
@@ -1592,9 +1619,9 @@
     {
      "type": "kit:food/plate-broken",
      "position": [
-      1.7,
+      1.5,
       0.03,
-      2.2
+      1.2
      ],
      "rotationY": 20,
      "taille": 1.9
@@ -1800,7 +1827,7 @@
      "type": "concours-5",
      "position": [
       0,
-      7.65,
+      7.95,
       1.05
      ],
      "rotationY": 0,
@@ -1859,7 +1886,16 @@
    },
    "personnages": [],
    "reglagesDecor": {
-    "vide": true
+    "vide": true,
+    "appoint": [
+     [
+      -1.5,
+      9.5,
+      1.5,
+      22,
+      "#fff1e0"
+     ]
+    ]
    },
    "flash": false,
    "objets": [
@@ -1867,21 +1903,21 @@
      "type": "feuille-toi",
      "position": [
       0,
-      6.6,
+      6.5,
       -6.42
      ],
      "rotationY": 0,
-     "taille": 1.5
+     "taille": 1.12
     },
     {
      "type": "crayon-geant",
      "position": [
-      1.35,
-      6.9,
-      -6.0
+      0.45,
+      6.55,
+      -6.1
      ],
      "rotationY": 0,
-     "taille": 1.5
+     "taille": 1.0
     }
    ],
    "pauseApres": 1.0,
@@ -1935,7 +1971,7 @@
      ],
      "rotationY": 6,
      "anim": "tend",
-     "expression": "neutre",
+     "expression": "gene",
      "tient": "feuille-blanche"
     },
     {
@@ -2080,7 +2116,16 @@
     }
    ],
    "reglagesDecor": {
-    "vide": true
+    "vide": true,
+    "appoint": [
+     [
+      -1.5,
+      9.5,
+      1.5,
+      22,
+      "#fff1e0"
+     ]
+    ]
    },
    "flash": true,
    "objets": [
@@ -2173,25 +2218,25 @@
    "camera": {
     "de": [
      [
-      0.5,
-      5.3,
-      8.6
+      0.4,
+      5.5,
+      10.0
      ],
      [
-      0.4,
-      5.1,
-      7.2
+      0.3,
+      5.3,
+      8.8
      ]
     ],
     "vers": [
      [
       0.1,
-      3.95,
+      3.8,
       0
      ],
      [
       0.1,
-      3.95,
+      3.8,
       0
      ]
     ],
@@ -2212,7 +2257,16 @@
     }
    ],
    "reglagesDecor": {
-    "vide": true
+    "vide": true,
+    "appoint": [
+     [
+      -1.5,
+      9.5,
+      1.5,
+      22,
+      "#fff1e0"
+     ]
+    ]
    },
    "flash": false,
    "objets": [
@@ -2302,23 +2356,23 @@
      [
       0,
       6.75,
-      3.4
+      4.2
      ],
      [
       0,
       6.75,
-      2.2
+      3.1
      ]
     ],
     "vers": [
      [
       0,
-      6.0,
+      6.1,
       -6.5
      ],
      [
       0,
-      6.0,
+      6.1,
       -6.5
      ]
     ],
@@ -2326,7 +2380,16 @@
    },
    "personnages": [],
    "reglagesDecor": {
-    "vide": true
+    "vide": true,
+    "appoint": [
+     [
+      -1.5,
+      9.5,
+      1.5,
+      22,
+      "#fff1e0"
+     ]
+    ]
    },
    "flash": false,
    "objets": [
@@ -2334,21 +2397,21 @@
      "type": "mot-penche-m",
      "position": [
       -0.05,
-      8.35,
+      8.3,
       -6.42
      ],
      "rotationY": 0,
-     "taille": 1.38
+     "taille": 1.27
     },
     {
      "type": "mot-prof-m",
      "position": [
       0.05,
-      5.3,
+      5.5,
       -6.4
      ],
      "rotationY": 0,
-     "taille": 1.38
+     "taille": 1.27
     }
    ],
    "sons": [
@@ -2405,7 +2468,16 @@
     }
    ],
    "reglagesDecor": {
-    "numeros": true
+    "numeros": true,
+    "appoint": [
+     [
+      1.0,
+      6.5,
+      9.2,
+      70,
+      "#ffeadf"
+     ]
+    ]
    },
    "flash": true,
    "sons": [
@@ -2424,14 +2496,14 @@
    "camera": {
     "de": [
      [
-      2.0,
-      11.6,
-      11.6
+      3.6,
+      11.9,
+      12.6
      ],
      [
-      2.2,
-      11.4,
-      10.6
+      3.7,
+      11.6,
+      11.4
      ]
     ],
     "vers": [
@@ -2452,11 +2524,11 @@
     {
      "id": "heros",
      "position": [
-      0.9,
+      1.0,
       7.6,
-      2.5
+      2.2
      ],
-     "rotationY": 150,
+     "rotationY": 135,
      "anim": "calin-D",
      "expression": "content"
     },
@@ -2684,7 +2756,16 @@
     }
    ],
    "reglagesDecor": {
-    "numeros": true
+    "numeros": true,
+    "appoint": [
+     [
+      0.4,
+      6.5,
+      -5.8,
+      70,
+      "#ffeadf"
+     ]
+    ]
    },
    "flash": false,
    "objets": [
@@ -2752,7 +2833,16 @@
     }
    ],
    "reglagesDecor": {
-    "numeros": true
+    "numeros": true,
+    "appoint": [
+     [
+      0.2,
+      6.5,
+      4.0,
+      70,
+      "#ffeadf"
+     ]
+    ]
    },
    "flash": false,
    "objets": [
@@ -2829,7 +2919,16 @@
     }
    ],
    "reglagesDecor": {
-    "numeros": true
+    "numeros": true,
+    "appoint": [
+     [
+      5.2,
+      6.5,
+      1.6,
+      70,
+      "#ffeadf"
+     ]
+    ]
    },
    "flash": false,
    "objets": [
@@ -2907,7 +3006,16 @@
     }
    ],
    "reglagesDecor": {
-    "numeros": true
+    "numeros": true,
+    "appoint": [
+     [
+      2.9,
+      6.5,
+      2.2,
+      70,
+      "#ffeadf"
+     ]
+    ]
    },
    "flash": false,
    "objets": [
@@ -2966,19 +3074,19 @@
       1.4
      ],
      [
-      1.1,
+      0.9,
       5.5,
       -1.0
      ]
     ],
     "vers": [
      [
-      0,
+      -0.1,
       2.9,
       -20
      ],
      [
-      0,
+      -0.1,
       2.9,
       -20
      ]
@@ -3010,7 +3118,16 @@
     }
    ],
    "reglagesDecor": {
-    "numeros": true
+    "numeros": true,
+    "appoint": [
+     [
+      0.9,
+      6.5,
+      -1.0,
+      70,
+      "#ffeadf"
+     ]
+    ]
    },
    "flash": false,
    "objets": [
@@ -3070,9 +3187,9 @@
      "expression": "surpris",
      "deplacement": {
       "vers": [
-       6.8,
+       5.6,
        0,
-       -17.4
+       -17.6
       ],
       "debut": 0.5,
       "fin": 1.0,
@@ -3080,30 +3197,39 @@
      },
      "reaction": {
       "a": 0.35,
-      "expression": "malicieux"
+      "expression": "content"
      }
     }
    ],
    "reglagesDecor": {
-    "numeros": true
+    "numeros": true,
+    "appoint": [
+     [
+      -0.2,
+      6.5,
+      -10.2,
+      70,
+      "#ffeadf"
+     ]
+    ]
    },
    "flash": false,
    "objets": [
     {
      "type": "papillon",
      "position": [
-      0.6,
-      6.0,
-      -16.6
+      0.3,
+      5.7,
+      -17.4
      ],
      "rotationY": 0,
-     "taille": 1.15,
+     "taille": 0.95,
      "bat": true,
      "deplacement": {
       "vers": [
-       5.4,
-       6.2,
-       -16.4
+       3.9,
+       6.0,
+       -17.2
       ],
       "debut": 0.2,
       "fin": 1.0
@@ -3160,7 +3286,16 @@
     }
    ],
    "reglagesDecor": {
-    "numeros": true
+    "numeros": true,
+    "appoint": [
+     [
+      2.2,
+      6.5,
+      -12.0,
+      70,
+      "#ffeadf"
+     ]
+    ]
    },
    "flash": false,
    "objets": [
@@ -3207,39 +3342,39 @@
    "camera": {
     "de": [
      [
-      0.7,
-      2.6,
-      -22.6
+      0.6,
+      3.0,
+      -24.9
      ],
      [
-      0.6,
-      2.7,
-      -22.2
+      0.5,
+      3.0,
+      -24.5
      ]
     ],
     "vers": [
      [
-      -0.1,
-      3.0,
-      -10
+      0.0,
+      2.7,
+      -12
      ],
      [
-      -0.1,
-      3.0,
-      -10
+      0.0,
+      2.7,
+      -12
      ]
     ],
-    "fov": 60
+    "fov": 58
    },
    "personnages": [
     {
      "id": "heros",
      "position": [
-      -0.3,
+      -0.6,
       0,
-      -13.6
+      -14.2
      ],
-     "rotationY": 0,
+     "rotationY": 178,
      "anim": "idle",
      "expression": "surpris",
      "reaction": {
@@ -3251,28 +3386,37 @@
     {
      "id": "eleve1",
      "position": [
-      -4.4,
+      -3.5,
       0,
-      -9.4
+      -10.2
      ],
-     "rotationY": 12,
+     "rotationY": 168,
      "anim": "victoire",
      "expression": "rire"
     },
     {
      "id": "eleve2",
      "position": [
-      4.0,
+      3.3,
       0,
-      -9.0
+      -10.0
      ],
-     "rotationY": -12,
+     "rotationY": 192,
      "anim": "victoire",
      "expression": "rire"
     }
    ],
    "reglagesDecor": {
-    "numeros": true
+    "numeros": true,
+    "appoint": [
+     [
+      0.5,
+      6.5,
+      -24.5,
+      70,
+      "#ffeadf"
+     ]
+    ]
    },
    "flash": true,
    "objets": [
@@ -3281,15 +3425,15 @@
      "position": [
       0.9,
       0.55,
-      -18.4
+      -18.0
      ],
      "rotationY": 0,
      "roule": 0.55,
      "deplacement": {
       "vers": [
-       0.75,
+       0.8,
        0.55,
-       -20.0
+       -20.5
       ],
       "debut": 0,
       "fin": 0.5,
@@ -3381,7 +3525,16 @@
     }
    ],
    "reglagesDecor": {
-    "numeros": true
+    "numeros": true,
+    "appoint": [
+     [
+      0.4,
+      6.5,
+      -4.6,
+      70,
+      "#ffeadf"
+     ]
+    ]
    },
    "flash": false,
    "sons": [
@@ -3405,24 +3558,24 @@
    "camera": {
     "de": [
      [
-      0.1,
-      4.5,
-      -5.8
+      0.2,
+      4.6,
+      -4.9
      ],
      [
-      0.05,
-      4.3,
-      -6.8
+      0.15,
+      4.4,
+      -5.9
      ]
     ],
     "vers": [
      [
-      0,
+      0.1,
       3.75,
       -14
      ],
      [
-      0,
+      0.1,
       3.75,
       -14
      ]
@@ -3458,7 +3611,16 @@
     }
    ],
    "reglagesDecor": {
-    "numeros": true
+    "numeros": true,
+    "appoint": [
+     [
+      0.15,
+      6.5,
+      -5.9,
+      70,
+      "#ffeadf"
+     ]
+    ]
    },
    "flash": false,
    "pauseApres": 1.0,
@@ -3478,24 +3640,24 @@
    "camera": {
     "de": [
      [
-      0.05,
-      4.1,
-      -6.4
+      0.15,
+      4.2,
+      -5.7
      ],
      [
-      0.05,
-      3.95,
-      -7.0
+      0.15,
+      4.0,
+      -6.4
      ]
     ],
     "vers": [
      [
-      0,
+      0.1,
       3.6,
       -14
      ],
      [
-      0,
+      0.1,
       3.6,
       -14
      ]
@@ -3527,7 +3689,16 @@
     }
    ],
    "reglagesDecor": {
-    "numeros": true
+    "numeros": true,
+    "appoint": [
+     [
+      0.15,
+      6.5,
+      -6.4,
+      70,
+      "#ffeadf"
+     ]
+    ]
    },
    "flash": false,
    "pauseApres": 0.7,
@@ -3548,28 +3719,28 @@
     "de": [
      [
       0.1,
-      6.0,
-      18.6
+      8.8,
+      17.0
      ],
      [
       0.1,
-      5.6,
-      17.0
+      8.2,
+      15.4
      ]
     ],
     "vers": [
      [
       0,
-      3.75,
+      3.5,
       0
      ],
      [
       0,
-      3.75,
+      3.5,
       0
      ]
     ],
-    "fov": 46
+    "fov": 50
    },
    "personnages": [
     {
@@ -3586,133 +3757,133 @@
     {
      "id": "petit-2",
      "position": [
-      -2.5,
+      -3.75,
       0,
-      -0.7
+      -1.8
      ],
-     "rotationY": 22,
+     "rotationY": 14,
      "anim": "calin-D",
      "expression": "rire"
     },
     {
      "id": "petit-3",
      "position": [
-      2.5,
+      3.75,
       0,
-      -0.7
+      -1.8
      ],
-     "rotationY": -22,
+     "rotationY": -14,
      "anim": "calin-G",
      "expression": "content"
     },
     {
      "id": "petit-4",
      "position": [
-      -4.1,
+      -1.95,
       0,
-      -2.2
+      0.2
      ],
-     "rotationY": 18,
-     "anim": "salut",
+     "rotationY": 14,
+     "anim": "calin-D",
      "expression": "rire"
     },
     {
      "id": "petit-5",
      "position": [
-      4.1,
+      1.95,
       0,
-      -2.2
+      0.2
      ],
-     "rotationY": -18,
-     "anim": "salut",
+     "rotationY": -14,
+     "anim": "calin-G",
      "expression": "content"
     },
     {
      "id": "petit-6",
      "position": [
-      -1.9,
-      0,
-      1.3
+      -2.75,
+      1.4,
+      -5.0
      ],
-     "rotationY": 10,
-     "anim": "calin-D",
+     "rotationY": 6,
+     "anim": "saute",
      "expression": "rire"
     },
     {
      "id": "petit-7",
      "position": [
-      1.9,
-      0,
-      1.3
+      2.75,
+      1.4,
+      -5.0
      ],
-     "rotationY": -10,
-     "anim": "calin-G",
+     "rotationY": -6,
+     "anim": "saute",
      "expression": "content"
     },
     {
      "id": "petit-8",
      "position": [
-      -3.2,
-      0,
-      2.0
+      -1.6,
+      3.75,
+      0.0
      ],
      "rotationY": 12,
-     "anim": "saute",
+     "anim": "assis",
      "expression": "rire"
     },
     {
      "id": "petit-9",
      "position": [
-      3.2,
-      0,
-      2.0
+      1.6,
+      3.75,
+      0.0
      ],
      "rotationY": -12,
-     "anim": "saute",
+     "anim": "assis",
      "expression": "content"
     },
     {
      "id": "petit-10",
      "position": [
-      -0.95,
+      -1.2,
       0,
-      2.5
+      3.0
      ],
-     "rotationY": 6,
-     "anim": "bras-leves",
+     "rotationY": 5,
+     "anim": "idle",
      "expression": "rire"
     },
     {
      "id": "petit-11",
      "position": [
-      0.95,
+      1.2,
       0,
-      2.5
+      3.0
      ],
-     "rotationY": -6,
-     "anim": "bras-leves",
+     "rotationY": -5,
+     "anim": "idle",
      "expression": "content"
     },
     {
      "id": "petit-12",
      "position": [
-      -1.75,
-      3.75,
-      0.0
+      -2.9,
+      0,
+      2.6
      ],
-     "rotationY": 12,
-     "anim": "assis",
+     "rotationY": 10,
+     "anim": "saute",
      "expression": "rire"
     },
     {
      "id": "petit-13",
      "position": [
-      1.75,
-      3.75,
-      0.0
+      2.9,
+      0,
+      2.6
      ],
-     "rotationY": -12,
-     "anim": "assis",
+     "rotationY": -10,
+     "anim": "saute",
      "expression": "content"
     },
     {
@@ -3731,7 +3902,7 @@
      "position": [
       0.0,
       0,
-      3.7
+      4.4
      ],
      "rotationY": 0,
      "anim": "salut",
@@ -3819,23 +3990,23 @@
      [
       0,
       6.4,
-      10.6
+      12.2
      ],
      [
       0,
       6.4,
-      9.4
+      11.4
      ]
     ],
     "vers": [
      [
       0,
-      6.2,
+      6.0,
       -6.7
      ],
      [
       0,
-      6.2,
+      6.0,
       -6.7
      ]
     ],
@@ -4062,11 +4233,11 @@
     {
      "id": "heros-veste",
      "position": [
-      -1.3,
+      -0.75,
       0,
-      1.6
+      1.2
      ],
-     "rotationY": 10,
+     "rotationY": 6,
      "anim": "idle",
      "expression": "content"
     },
@@ -4077,14 +4248,14 @@
       0,
       -5.0
      ],
-     "rotationY": -70,
+     "rotationY": -22,
      "anim": "marche",
      "expression": "neutre",
      "deplacement": {
       "vers": [
-       2.5,
+       2.3,
        0,
-       -4.2
+       -4.0
       ],
       "debut": 0,
       "fin": 0.62,

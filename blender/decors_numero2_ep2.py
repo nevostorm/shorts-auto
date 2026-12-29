@@ -66,7 +66,7 @@ def _mot_prof(entoure):
     def d(skia, c):
         c.clear(skia.Color4f(*B._hex("#fffdf4"), 1))
         _lignes(c, 1200, 800)
-        _penche(skia, c, ("Maman, c'était", "pas moi."), 150, 345, 205, 270, entoure)
+        _penche(skia, c, ("Maman,", "c'était pas", "moi."), 215, 262, 212, 214, entoure)
     return d
 
 
@@ -125,7 +125,7 @@ def _affiche(skia, c):
     c.drawRoundRect(skia.Rect.MakeXYWH(50, 680, w - 100, 420), 40, 40, N._enc("#f7c33c"))
     ligne("À GAGNER", 790, 84, "#7a3b10", "Poppins-Bold")
     ligne("DES FRITES", 925, 130, "#d8342c", maxi=w - 160)
-    ligne("À VIE", 1060, 130, "#d8342c", maxi=w - 160)
+    ligne("À VIE", 1075, 118, "#d8342c", maxi=w - 160)
 
 
 # ---------------- objets ----------------
@@ -312,7 +312,7 @@ def _rayon(b, lot, m, l, cle):
         n = int(l / 1.02)
         for i in range(n):
             x = -l / 2 + l * (i + 0.5) / n
-            _kit(lot, b.m @ T(x, y + 0.08, 0.1) @ R(0, 0.5 * (random(f"{cle}{e}{i}") - 0.5), 0), "food/" + choisir(list(RAYON), f"{cle}p{e}{i // 2}"), 1.02)
+            _kit(lot, b.m @ T(x, y + 0.08, 0.1) @ R(0, 0.5 * (random(f"{cle}{e}{i}") - 0.5), 0), "food/" + choisir(list(RAYON), f"{cle}p{e}{i}"), 1.02)
             if i % 2 == 0:
                 b.bloc((0.4, 0.2, 0.02), (x, y, 0.76), "#ffffff", r=0.01)
     b.pile.pop()
@@ -327,7 +327,6 @@ def supermarche(scene, collection, texte=None, **_):
     for s in (-1, 1):
         for k, z in enumerate((-2.4, 3.4)):
             _rayon(b, d.lot, T(s * 6.1, 0, z) @ R(0, -s * math.pi / 2, 0), 5.4, f"c{s}{k}")
-    B.panneau(d, texte or "RAYON 3", (4.2, 1.05), T(0, 7.55, -5.0), fond="#d8342c", couleur="#ffffff")
     for x in (-3, 3):
         for z in (-2, 5):
             B.plafonnier(b, (x, 8.4, z))
