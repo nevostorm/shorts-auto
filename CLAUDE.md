@@ -307,6 +307,9 @@ Filtre PROPOSÉ par Claude avant tout script (à confirmer) : règle jamais vue 
   **NOUVEAU workflow « Images fixes »** (`images-fixes.yml`) : `scripts/a-planche.txt` (histoire, plans=1,5,12@0.3) + push sur `mixamo` ou `numero2-*` → branche `planche/<histoire>` en ~5 min ; montage : `scripts/planche_fixes.py`.
   Indispensable quand la session tourne sur une machine ARM (`bpy` n'y existe pas). Mouvement vérifié à plusieurs instants par plan, PAS en continu.
   SUITE : validation des planches, puis `histoire=numero2-ep2`, `etape=voix` dans `scripts/a-rendre.txt` (push sur `mixamo`), lire `rapport-voix.json`, caler `vedettes` du plan 37 sur les noms et les plans 24, 27, 32 sur la voix, puis `etape=complet`.
+  **Planches VALIDÉES par Pierre le 29/12, production lancée le 29/12 vers 3 h.** Voix contrôlées AVANT l'image : plans 12 (« neufs » avalé), 15, 29, 35 (« les câlins » déformé), 38 (trop aigu), 43 relus ;
+  bruit parasite à la fin du plan 29 coupé à la main dans `voix/numero2-ep2` (→ ne pas relire ce plan). Plans 23, 24, 27, 32 et 37 calés sur la voix, vérifiés en images fixes aux instants clés.
+  Vérifier un calage AVANT rendu : pousser les props AVEC les mots (`voix_qwen.py assembler`) comme `scripts/<nom>.json` sur une branche `numero2-…` temporaire + `a-planche.txt` → les images fixes ont alors les vraies durées.
 - **SÉRIE MMORPG (idée de Pierre du 28/12, plan validé le 29/12)** : « envoyé dans son MMORPG favori, sans pouvoir et sans argent », le public vote pour le faire évoluer très lentement.
   Recherche TikTok du 28/12 (3 recherches, chiffres = j'aime) : Roblox + magie/RPG en anglais 110 000 à 670 000 (« Everyone has to be a hero. Except me » 672 700) ; en français, réincarnation dans un MMO 14 400 au mieux ;
   histoires à choix en commentaires presque toutes très faibles (16 à 117), sauf « L'Alerte » de « Le Choix » (8 686).

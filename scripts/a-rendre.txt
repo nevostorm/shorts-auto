@@ -6,6 +6,6 @@
 # etape=complet : voix + vidéo → branches voix/<histoire> et rendu/<histoire>
 histoire=numero2-ep2
 moteur=blender
-etape=voix
-relire=12,15,29,35,38,43
-# Le numéro 2, épisode 2 : planches validées par Pierre le 29/12, voix d'abord (contrôle avant l'image)
+etape=complet
+relire=0
+# Le numéro 2, épisode 2 : planches validées par Pierre le 29/12, voix contrôlées et plans calés (relire=0 : garde toutes les voix)

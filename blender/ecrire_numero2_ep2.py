@@ -124,7 +124,7 @@ plan("Première mi-temps : j'ai raté le ballon.", "stade", cam([5.6, 3.6, 2.4],
      [ob("ballon-foot", 2.5, 0.55, -5.7)], r=stade(5.2, 1.6), sons=[son("whoosh", 0.4, 0.5), son("choc-sourd", 0.68, 0.6)])
 plan("Deuxième mi-temps : lui, il ne m'a pas raté.", "stade", cam([3.4, 4.6, 3.4], [2.9, 4.5, 2.2], [0.2, 3.7, -7], None, 50),
      [p("heros", -0.6, -7.0, 40, "idle", "peur", reaction={"a": 0.68, "anim": "tombe", "expression": "ko"})],
-     [ob("ballon-foot", 6.4, 1.6, 4.0, deplacement={"vers": [0.15, 4.75, -6.1], "debut": 0.54, "fin": 0.68, "droit": True, "puis": {"vers": [2.6, 0.55, -8.6], "fin": 0.96, "bond": 2.2}})], r=stade(2.9, 2.2), sons=[son("boing", 0.68, 0.6), son("choc-sourd", 0.80, 0.5)], pauseApres=0.4)
+     [ob("ballon-foot", 6.4, 1.6, 4.0, deplacement={"vers": [0.15, 4.75, -6.1], "debut": 0.54, "fin": 0.68, "droit": True, "puis": {"vers": [2.6, 0.55, -8.6], "fin": 0.96, "bond": 2.2}})], r=stade(2.9, 2.2), sons=[son("boing", 0.68, 0.6), son("choc-sourd", 0.73, 0.5)], pauseApres=0.4)
 plan("Dernière minute. Dans les buts d'en face, il y avait Sarah.", "stade", cam([1.4, 5.8, 1.4], [0.9, 5.5, -1.0], [-0.1, 2.9, -20], None, 50), [p("heros", -0.9, -8.6, 172, "idle", "gene"), p("sarah", 0.8, -18.9, 0, "bras-leves", "determine")],
      [ob("ballon-foot", 0.2, 0.55, -10.2)], r=stade(0.9, -1.0))
 plan("Oh ! Un papillon !", "stade", cam([-0.4, 4.0, -9.6], [-0.2, 4.0, -10.2], [0.3, 3.5, -19], [1.7, 3.6, -19], 52), [p("sarah", -1.0, -18.8, 14, "montre", "surpris", deplacement=vers(5.6, -17.6, 0.5, 1.0), reaction={"a": 0.35, "expression": "content"})],
