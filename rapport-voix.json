@@ -1,0 +1,407 @@
+[
+ {
+  "plan": 0,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Dans cette ville, on naît avec un numéro.",
+  "entendu": "Dans cette ville, on est avec un numéro.",
+  "score": 0.88,
+  "prise": 1
+ },
+ {
+  "plan": 1,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Je suis fils unique. Et j'ai le numéro 2.",
+  "entendu": "Je suis fils unique et j 'ai le numéro 2.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 2,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Dans huit jours, j'ai seize ans. Sans mon numéro 1, on me chasse de la ville.",
+  "entendu": "Dans 8 jours, j 'ai 16 ans. Sans mon numéro 1, on me chasse de la ville.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 3,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Et hier soir, ma mère a craqué.",
+  "entendu": "Et hier soir, ma mère a craqué.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 4,
+  "parlant": "mere",
+  "moteur": "chatterbox",
+  "attendu": "Il existe.",
+  "entendu": "Il existe.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 5,
+  "parlant": "mere",
+  "moteur": "chatterbox",
+  "attendu": "J'étais seule. Je n'avais même pas de quoi le nourrir.",
+  "entendu": "J 'étais seule. Je n 'avais même pas de quoi le nourrir.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 6,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Alors elle l'a confié à quelqu'un, bébé.",
+  "entendu": "Alors, elle l 'a confie à quelqu 'un, bébé.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 7,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Avec une veste tricotée trop grande. Pour qu'elle dure longtemps.",
+  "entendu": "avec une veste tricotée trop grande, pour qu 'elle dure longtemps.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 8,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "J'ai demandé où il était.",
+  "entendu": "J 'ai demandé où il était.",
+  "score": 1.0,
+  "prise": 2
+ },
+ {
+  "plan": 9,
+  "parlant": "mere",
+  "moteur": "chatterbox",
+  "attendu": "Ici. Je le vois tous les jours.",
+  "entendu": "Ici, je le vois tous les jours.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 10,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Mais elle a signé un papier. Si elle dit son nom, il perd tout.",
+  "entendu": "Mais elle a signé un papier. Si elle dit son nom, il perd tout.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 11,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Sous son lit, il y avait deux valises. Une pour moi. Une pour elle.",
+  "entendu": "Sous son lit, il y avait deux valises, une pour moi, une pour elle.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 12,
+  "parlant": "sarah",
+  "moteur": "qwen",
+  "attendu": "Elle le voit tous les jours ? Elle travaille où, ta mère ?",
+  "entendu": "Elle le voit tous les jours, elle travaille où ta mère ?",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 13,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "À la cantine.",
+  "entendu": "À la cantine !",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 14,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Et à la cantine, un seul élève a toujours double ration de frites.",
+  "entendu": "Et à la cantine, un seul élève a toujours double ration de frites.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 15,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Kevin.",
+  "entendu": "Kevin.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 16,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Celui qui se moque de moi depuis la maternelle.",
+  "entendu": "Celui qui se moque de moi depuis la maternelle.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 17,
+  "parlant": "sarah",
+  "moteur": "chatterbox",
+  "attendu": "Oh non.",
+  "entendu": "Oh non.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 18,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Entre frères, quand on se serre dans les bras, les numéros s'allument.",
+  "entendu": "Entre frères, quand on se sert dans les bras, les numéros s 'allument.",
+  "score": 0.92,
+  "prise": 1
+ },
+ {
+  "plan": 19,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Il me fallait donc un câlin de Kevin.",
+  "entendu": "Il me fallait donc un câlin de Kévin.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 20,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Plan A : la photo de classe. « Serrez-vous ! »",
+  "entendu": "Plan A, la photo de classe. Serrez -vous !",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 21,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Kevin est parti se mettre tout au bout.",
+  "entendu": "Kevin est parti se mettre tout au bout.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 22,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Plan B : trébucher devant lui. Il m'a regardé tomber.",
+  "entendu": "Plan B, très bûché devant lui. Il m 'a regardé tomber.",
+  "score": 0.86,
+  "prise": 2
+ },
+ {
+  "plan": 23,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Il restait toujours à un mètre. La longueur exacte de mes bras.",
+  "entendu": "Il restait toujours à un mètre. La longueur exacte de mes bras.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 24,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Plan C : par le haut.",
+  "entendu": "Plancée par le haut.",
+  "score": 0.67,
+  "prise": 2
+ },
+ {
+  "plan": 25,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Sauf que l'échelle a glissé.",
+  "entendu": "Sauf que l 'échelle a glissé.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 26,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "J'ai fermé les yeux.",
+  "entendu": "J 'ai fermé les yeux.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 27,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Et rien.",
+  "entendu": "Et rien !",
+  "score": 1.0,
+  "prise": 2
+ },
+ {
+  "plan": 28,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Kevin tenait l'échelle. À deux mains.",
+  "entendu": "Kevin, tenez l 'échelle. À demain !",
+  "score": 0.62,
+  "prise": 1
+ },
+ {
+  "plan": 29,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Il aurait pu me rattraper, moi. Il a rattrapé l'échelle.",
+  "entendu": "Il aurait pu me rattraper moi. Il a rattrapé l 'échelle.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 30,
+  "parlant": "kevin",
+  "moteur": "chatterbox",
+  "attendu": "T'es malade ? T'aurais pu te tuer !",
+  "entendu": "T 'es malade ? T 'aurais pu te tuer !",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 31,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Pour une fois, il ne se moquait pas.",
+  "entendu": "Pour une fois, il ne se moquez pas.",
+  "score": 0.88,
+  "prise": 1
+ },
+ {
+  "plan": 32,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Alors je lui ai demandé : « Kevin… t'es mon frère ? »",
+  "entendu": "Alors je lui ai demandé, «Kévin, t 'es mon frère ? »",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 33,
+  "parlant": "kevin",
+  "moteur": "qwen",
+  "attendu": "Attends-moi là.",
+  "entendu": "Attends -moi là !",
+  "score": 1.0,
+  "prise": 2
+ },
+ {
+  "plan": 34,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Il est revenu avec son acte de naissance.",
+  "entendu": "Il est revenu avec son acte de naissance.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 35,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "« Kevin. Premier enfant. Fils du maire. »",
+  "entendu": "Kévin, premier enfant, fils du maire.",
+  "score": 1.0,
+  "prise": 2
+ },
+ {
+  "plan": 36,
+  "parlant": "kevin",
+  "moteur": "chatterbox",
+  "attendu": "T'es content ? Maintenant, lâche-moi.",
+  "entendu": "T 'es content ? Maintenant, lâche -moi !",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 37,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "C'était signé. Tamponné. Officiel.",
+  "entendu": "C 'était signé, tamponné, officiel.",
+  "score": 1.0,
+  "prise": 4
+ },
+ {
+  "plan": 38,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Sarah a décroché sa photo. Il en restait trois.",
+  "entendu": "Sarah a décroché sa photo. Il en restait trois.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 39,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Et toi, tu l'aurais décrochée ?",
+  "entendu": "Et toi, tu l 'aurais décroché ?",
+  "score": 0.83,
+  "prise": 1
+ },
+ {
+  "plan": 40,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Cette nuit-là, on a encore sonné à la porte.",
+  "entendu": "Cette nuit -là, on a encore sonné à la porte.",
+  "score": 1.0,
+  "prise": 2
+ },
+ {
+  "plan": 41,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Un deuxième paquet. Dedans, une moitié de photo.",
+  "entendu": "Un deuxième paquet, dedans une moitié de photo.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 42,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Ma mère, toute jeune. Un bébé dans les bras. Un 1 sur la poitrine.",
+  "entendu": "Ma mère, toute jeune, un bébé dans les bras, un un sur la poitrine.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 43,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Son visage était sur l'autre moitié.",
+  "entendu": "Son visage était sur l 'autre moitié.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 44,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Derrière, une phrase : « Le reste est à la mairie. Viens la nuit. »",
+  "entendu": "Derrière, une phrase. Le reste est à la mairie. Viens, la nuit.",
+  "score": 1.0,
+  "prise": 2
+ }
+]
