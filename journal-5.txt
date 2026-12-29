@@ -1,0 +1,26 @@
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+Unable to revert mtime: /usr/share/fonts
+Unable to revert mtime: /usr/share/fonts/truetype
+Unable to revert mtime: /usr/share/fonts/truetype/dejavu
+Unable to revert mtime: /usr/share/fonts/truetype/lato
+Unable to revert mtime: /usr/share/fonts/truetype/liberation
+Unable to revert mtime: /usr/share/fonts/truetype/noto
+00:00.616  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:09.418  render           | Saved: 'fixes/brut-6-43/0043.png.brut.png'
+image 43/85 : 8.8 s
+{"plan": 6, "duree_images": 86, "reglages": {"ech": 8, "res": 0.5, "seuil": 0.01, "rebonds": 6, "foule_figee": false, "sans_persistance": false, "debruiteur": "oidn", "prefiltre": "ACCURATE", "visage": 1024}, "construction_s": 0.33, "temps_s": [8.8]}
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+00:00.858  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:13.822  render           | Saved: 'fixes/brut-18-48/0048.png.brut.png'
+image 48/96 : 12.9 s
+{"plan": 18, "duree_images": 97, "reglages": {"ech": 8, "res": 0.5, "seuil": 0.01, "rebonds": 6, "foule_figee": false, "sans_persistance": false, "debruiteur": "oidn", "prefiltre": "ACCURATE", "visage": 1024}, "construction_s": 0.62, "temps_s": [12.85]}
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+00:02.297  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:10.774  render           | Saved: 'fixes/brut-30-48/0048.png.brut.png'
+image 48/96 : 8.4 s
+{"plan": 30, "duree_images": 97, "reglages": {"ech": 8, "res": 0.5, "seuil": 0.01, "rebonds": 6, "foule_figee": false, "sans_persistance": false, "debruiteur": "oidn", "prefiltre": "ACCURATE", "visage": 1024}, "construction_s": 2.07, "temps_s": [8.43]}
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+00:00.571  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:10.746  render           | Saved: 'fixes/brut-42-27/0027.png.brut.png'
+image 27/53 : 10.2 s
+{"plan": 42, "duree_images": 54, "reglages": {"ech": 8, "res": 0.5, "seuil": 0.01, "rebonds": 6, "foule_figee": false, "sans_persistance": false, "debruiteur": "oidn", "prefiltre": "ACCURATE", "visage": 1024}, "construction_s": 0.35, "temps_s": [10.15]}
