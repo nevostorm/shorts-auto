@@ -313,6 +313,15 @@ Filtre PROPOSÉ par Claude avant tout script (à confirmer) : règle jamais vue 
   **RENDUE le 29/12 à 5 h 30** (run 52426790443 = 2 h 50 ; 2 min 10), contrôlée plan par plan : aucune retouche. Envoyée à Pierre SANS MUSIQUE (son PC était éteint), **À VALIDER ; NE PAS publier sans son accord**.
   Finition : `finaliser.py <dossier de rendu/numero2-ep2> numero2-ep2 <sortie> --etalonner --musique <mix> --titre "MON FRÈRE ?\\nPARTIE 2" --image 93.9 --y 1455` (sans `--garder-sombre` : la chambre du soir gagne à être éclaircie, le noir final reste noir).
   MUSIQUE À AJOUTER (Téléchargements de Pierre) : darkly-playful 475352 jusqu'à 108,7 s (plan 38, il enfile la veste), puis crime-music-box 178199 (+1,5 dB), comme à l'épisode 1. Vérifier l'équilibre avec les silences des plans 33-34 (91,6 à 96,5 s).
+  **Musique ajoutée le 29/12 (18 dB sous la voix, -14 LUFS), VALIDÉE par Pierre le 29/12** : `numero2-ep2-TIKTOK.mp4` + `numero2-ep2-couverture.jpg` dans ses Téléchargements. À PROGRAMMER : samedi 02/01/2027 à 18 h 30.
+  **Épisode 3 « L'échelle » : objets et 45 plans faits le 29/12** : `python blender/ecrire_numero2_ep3.py` → `scripts/numero2-ep3.json` (NE PAS modifier le JSON à la main ; textes identiques au script validé).
+  Planches `blender/controle/numero2/planche-ep3-1.jpg` et `-2.jpg` envoyées à Pierre, À VALIDER avant toute voix ou tout rendu.
+  `blender/decors_numero2_ep3.py` (liste dans l'en-tête) : décor `piece-vide-nuit` (la mère, il y a seize ans) ; `acte-pouce`/`acte-main` (pouce sur « Mère »), `demi-photo`/`demi-verso`, `couffin`, `papier-secret`, `metre`, `lit-haut`,
+  `polaroid-kevin`, `entree` (couloir derrière la porte `seuil`). Photo entière avec le visage du bébé, pour la suite : `blender/images/photo-bebe.png` (`photo_bebe.py`) ; NE PAS la montrer avant la révélation.
+  Ajouts : mur `echelle: {"penche"}` + personnage `"sur": "echelle"` (penche avec elle) ; cantine `attables` ; enquete `decroche` ; geste `s-etale` (s'étale vers l'avant) ; expression `crispe` (yeux fermés, dents serrées).
+  Choix : bébé jamais vu de face, inconnu du plan 7 en silhouette ; signature de l'engagement ≠ signature de l'acte ; plans 6 à 8 avec la mère jeune (cheveux longs), voix off de la mère au 6 (`voixDe`).
+  Leçon : caméra sous le plafond (y < 8,5) dans les pièces. Mouvement vérifié à plusieurs instants, PAS en continu.
+  SUITE : validation des planches, puis `histoire=numero2-ep3`, `etape=voix` dans `scripts/a-rendre.txt` (push sur `mixamo`), lire `rapport-voix.json`, caler les plans 15, 23, 26, 35, 38 et 45 (`noir`, `texteEcranA`) sur la voix, puis `etape=complet`.
 - **SÉRIE MMORPG (idée de Pierre du 28/12, plan validé le 29/12)** : « envoyé dans son MMORPG favori, sans pouvoir et sans argent », le public vote pour le faire évoluer très lentement.
   Recherche TikTok du 28/12 (3 recherches, chiffres = j'aime) : Roblox + magie/RPG en anglais 110 000 à 670 000 (« Everyone has to be a hero. Except me » 672 700) ; en français, réincarnation dans un MMO 14 400 au mieux ;
   histoires à choix en commentaires presque toutes très faibles (16 à 117), sauf « L'Alerte » de « Le Choix » (8 686).
