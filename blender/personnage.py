@@ -84,6 +84,7 @@ class Personnage:
         self._maillage()
 
     # ---------- squelette ----------
+    paleur = 0.0  # 0 = couleurs normales, 1 = gris bleuté (posée par plan.py, champ « couleur » : effacement du « Passant »)
     bascule = None  # rotation ajoutée par un support mobile (échelle qui glisse), posée par plan.py
 
     def _armature(self):
@@ -143,6 +144,10 @@ class Personnage:
             manche = peau if type_haut == "tshirt" else haut
             bloc((0.94, 1.12, 0.94), (0, -0.54, 0), manche, f"{n}Arm", rb, r=0.14)
             bloc((0.932, 1.1, 0.932), (0, -1.03, 0), manche, f"{n}ForeArm", rb, r=0.14)
+            if type_haut == "armure":
+                for t_, q, os_a, c in (((1.22, 0.62, 1.2), (cote * 0.06, -0.12, 0), "Arm", "#c3ccd8"), ((1.1, 0.3, 1.1), (cote * 0.03, -0.5, 0), "Arm", "#9aa5b5"),
+                                       ((1.06, 0.72, 1.06), (0, -1.28, 0), "ForeArm", "#c3ccd8"), ((1.12, 0.14, 1.12), (0, -0.9, 0), "ForeArm", self.tenue.get("liseré", "#e2b23c"))):
+                    lot.ajouter(geo.bloc_arrondi(t_, min(0.18, min(t_) / 2 - 0.001), 4), rb @ T(*q), matiere(c, 0.38, 0.22), f"{n}{os_a}")
             if type_haut == "tshirt":
                 bloc((0.98, 0.6, 0.98), (0, -0.25, 0), haut, f"{n}Arm", rb, r=0.14)
             bloc((0.86, 0.42, 0.86), (0, -1.78, 0), peau, f"{n}Hand", rb, r=0.16)
@@ -272,6 +277,24 @@ class Personnage:
             bloc((0.16, 0.9, 0.05), (0, 0.45, 0.53), "#c62d2d", O, rt, r=0.03)
             bloc((0.5, 1.15, 0.06), (-0.42, 0.4, 0.51), sombre, O, rt, r=0.03, rot=(0, 0, 0.22))
             bloc((0.5, 1.15, 0.06), (0.42, 0.4, 0.51), sombre, O, rt, r=0.03, rot=(0, 0, -0.22))
+        elif type_haut == "tunique":  # village du « Passant » : encolure lacée, ceinture, pan qui descend sur les cuisses
+            bloc((2.12, 0.95, 1.14), (0, -1.12, 0), haut, O, rt, r=0.14, rug=0.95)
+            bloc((2.18, 0.16, 1.2), (0, -1.54, 0), sombre, O, rt, r=0.05, rug=0.95)
+            bloc((2.14, 0.26, 1.16), (0, -0.68, 0), "#5b3a22", O, rt, r=0.06, rug=0.6)
+            bloc((0.36, 0.34, 0.1), (0, -0.68, 0.58), "#d9a93a", O, rt, r=0.05, rug=0.35, )
+            bloc((0.5, 0.62, 0.05), (0, 0.72, 0.5), "#f3e6cc", O, rt, r=0.02, rug=0.95)
+            for y in (0.86, 0.68, 0.52):
+                bloc((0.4, 0.05, 0.04), (0, y, 0.54), "#5b3a22", O, rt, r=0.01, rot=(0, 0, 0.35))
+        elif type_haut == "armure":  # joueurs et garde : plastron, ventrière, épaulières (les bras restent en manches)
+            clair, liseré = "#cfd8e4", self.tenue.get("liseré", "#e2b23c")
+            fer = lambda t_, q, c=clair, r=0.12, rot=(0, 0, 0): self.lot.ajouter(geo.bloc_arrondi(t_, min(r, min(t_) / 2 - 0.001), 4), rt @ T(*q) @ R(*rot), matiere(c, 0.38, 0.22), O)
+            fer((2.1, 1.3, 1.16), (0, 0.38, 0), r=0.24)
+            fer((0.16, 1.1, 0.1), (0, 0.4, 0.58), liseré, 0.04)
+            for i in range(3):
+                fer((2.08 - 0.02 * i, 0.3, 1.12), (0, -0.42 - i * 0.26, 0), clair if i % 2 else "#9aa5b5", 0.08)
+            fer((2.2, 0.2, 1.2), (0, -1.12, 0), liseré, 0.06)
+            for s in (-1, 1):
+                fer((0.72, 0.62, 0.3), (s * 0.62, -1.4, 0.44), clair, 0.1)
         acc = self.tenue.get("accessoires", []) or []
         devant = 0.60 if type_haut in ("sweat", "costume") else 0.70 if type_haut == "vieux-pull" else 0.69 if type_haut == "veste-tricot" else 0.575
         for a in acc:
@@ -372,6 +395,37 @@ class Personnage:
                 for i in range(6 - j):
                     bloc((0.56, 0.2, 0.8), (x, -0.62 + 0.1 * math.sin(i * 1.3 + j * 2), -1.0 - i * 0.6), c if i < 5 - j else "#fafafa",
                          H, rh, r=0.05, rot=(0.21 * math.cos(i * 1.3 + j * 2), 0, 0))
+        elif a.startswith("chapeau-paille"):
+            for (w, h_, y, c) in ((2.5, 0.14, 0.52, "#e3bd62"), (1.46, 0.62, 0.82, "#ecca74"), (1.5, 0.18, 0.62, a.split("-")[-1] if "#" in a else "#b5473c")):
+                bloc((w, h_, w), (0, y, 0), c, H, rh, r=0.12, rug=0.95)
+        elif a.startswith("coiffe-"):  # fichu noué : "coiffe-#couleur"
+            c = a.split("-")[-1]
+            bloc((1.48, 0.62, 1.46), (0, 0.5, -0.06), c, H, rh, r=0.2, rug=0.95)
+            bloc((1.46, 1.0, 0.34), (0, 0.06, -0.62), c, H, rh, r=0.14, rug=0.95)
+            for s in (-1, 1):
+                bloc((0.16, 0.95, 0.7), (s * 0.69, 0.06, -0.28), c, H, rh, r=0.06, rug=0.95)
+        elif a.startswith("capuche-"):  # capuchon et col : "capuche-#couleur"
+            c = a.split("-")[-1]
+            bloc((1.56, 0.5, 1.5), (0, 0.6, -0.05), c, H, rh, r=0.2, rug=0.95)
+            bloc((1.54, 1.3, 0.36), (0, 0.06, -0.64), c, H, rh, r=0.16, rug=0.95)
+            for s in (-1, 1):
+                bloc((0.2, 1.3, 1.2), (s * 0.72, 0.04, -0.1), c, H, rh, r=0.08, rug=0.95)
+            bloc((2.3, 0.4, 1.4), (0, 3.86, 0), assombrir(c, 0.85), "Spine2", T(), r=0.16, rug=0.95)
+        elif a.startswith("casque-fer") or a.startswith("heaume"):
+            # casque-fer = chapeau de fer du garde ; heaume-#panache = casque de joueur, visage dégagé, grand panache
+            def fer(t_, q, c="#c3ccd8", r=0.12, rot=(0, 0, 0)):
+                self.lot.ajouter(geo.bloc_arrondi(t_, min(r, min(t_) / 2 - 0.001), 4), rh @ T(*q) @ R(*rot), matiere(c, 0.38, 0.22), H)
+            fer((1.5, 0.6, 1.5), (0, 0.66, 0), r=0.26)
+            if a.startswith("casque-fer"):
+                fer((2.1, 0.12, 2.1), (0, 0.42, 0), "#9aa5b5", 0.05)
+            else:
+                fer((1.56, 0.2, 1.56), (0, 0.44, 0), "#e2b23c", 0.07)
+                fer((1.5, 1.3, 0.3), (0, 0.0, -0.62), r=0.12)
+                for s in (-1, 1):
+                    fer((0.18, 1.1, 1.15), (s * 0.7, -0.06, -0.12), r=0.07)
+                c = a.split("-")[-1] if "#" in a else "#d8342c"
+                for i in range(6):
+                    bloc((0.26, 0.62 - 0.03 * i, 0.42), (0, 1.16 - 0.03 * i * i, 0.42 - i * 0.28), c if i % 2 else assombrir(c, 0.85), H, rh, r=0.1, rot=(-0.25 - 0.18 * i, 0, 0), rug=0.95)
         elif a == "cartable":
             g = T(0, 3.05, -0.72)
             bloc((1.35, 1.5, 0.6), (0, 0, 0), "#e07a2e", "Spine2", g, r=0.16)
@@ -506,6 +560,9 @@ class Personnage:
         if self.corps.get("transparence") != tr:
             self.corps["transparence"] = tr
             self.corps.update_tag()
+        if self.corps.get("paleur", 0.0) != self.paleur:
+            self.corps["paleur"] = self.paleur
+            self.corps.update_tag()
         g = graine if graine_pose is None else graine_pose
         respire = math.sin((frame + graine * 7) / 12) * 0.025
         rebond = 1 + math.sin((pop / 12) * math.pi) * 0.09 * (1 - pop / 12) if pop < 12 else 1
@@ -546,6 +603,7 @@ class Personnage:
             ob = self._objet(tient, couleur_objet)
             ob.hide_render = False
             ob["transparence"] = self.corps["transparence"]
+            ob["paleur"] = self.paleur
             deux = anim in ("tend", "lit")
             if clip and not deux:
                 # suit la main (point de prise au bout de la main), mais reste droit (téléphone, trophée, ballon…)

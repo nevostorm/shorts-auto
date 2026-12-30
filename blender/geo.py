@@ -201,6 +201,25 @@ def _groupe_brouillard():
     return g
 
 
+def _une_couche(nt, fac):
+    """Objet à moitié transparent : seule la surface la plus proche se voit (sinon on voit tous les blocs du corps
+    empilés, comme aux rayons X). Sans effet sur un objet opaque (fac = 0)."""
+    lp = nt.nodes.new("ShaderNodeLightPath")
+    g = nt.nodes.new("ShaderNodeNewGeometry")
+
+    def calcul(op, x, y):
+        n = nt.nodes.new("ShaderNodeMath")
+        n.operation = op
+        for i, v in enumerate((x, y)):
+            if isinstance(v, (int, float)):
+                n.inputs[i].default_value = v
+            else:
+                nt.links.new(v, n.inputs[i])
+        return n.outputs[0]
+    cache = calcul("MAXIMUM", calcul("GREATER_THAN", lp.outputs["Transparent Depth"], 0.5), g.outputs["Backfacing"])
+    return calcul("MAXIMUM", fac, calcul("MULTIPLY", cache, calcul("GREATER_THAN", fac, 0.002)))
+
+
 def transparence(m):
     """Opacité réglable par objet : propriété « transparence » de l'objet (0 = opaque, 1 = invisible).
     Une matière est partagée entre objets ; chaque objet garde sa propre valeur (opacite / fondu des plans).
@@ -212,12 +231,23 @@ def transparence(m):
     gb.node_tree = _groupe_brouillard()
     nt.links.new(shader, gb.inputs[0])
     shader = gb.outputs[0]
+    # « paleur » (0 à 1) : l'objet perd ses couleurs, vers un gris bleuté (série « Passant » : qui ne sert à rien s'efface)
+    pal = nt.nodes.new("ShaderNodeAttribute")
+    pal.attribute_type = "OBJECT"
+    pal.attribute_name = "paleur"
+    gris = nt.nodes.new("ShaderNodeBsdfDiffuse")
+    gris.inputs["Color"].default_value = (*lineaire("#c9d6ea"), 1)
+    mp = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(pal.outputs["Fac"], mp.inputs["Fac"])
+    nt.links.new(shader, mp.inputs[1])
+    nt.links.new(gris.outputs[0], mp.inputs[2])
+    shader = mp.outputs[0]
     attr = nt.nodes.new("ShaderNodeAttribute")
     attr.attribute_type = "OBJECT"
     attr.attribute_name = "transparence"
     tr = nt.nodes.new("ShaderNodeBsdfTransparent")
     mix = nt.nodes.new("ShaderNodeMixShader")
-    nt.links.new(attr.outputs["Fac"], mix.inputs["Fac"])
+    nt.links.new(_une_couche(nt, attr.outputs["Fac"]), mix.inputs["Fac"])
     nt.links.new(shader, mix.inputs[1])
     nt.links.new(tr.outputs[0], mix.inputs[2])
     nt.links.new(mix.outputs[0], sortie.inputs["Surface"])

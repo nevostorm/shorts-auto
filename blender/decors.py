@@ -440,6 +440,9 @@ def _numero2():
 
 
 DECORS = {
+    "village": lambda s, c, **k: __import__("decors_village").village(s, c, **k),
+    "village-champ": lambda s, c, **k: __import__("decors_village").champ(s, c, **k),
+    "chambre-joueur": lambda s, c, **k: __import__("decors_joueur").chambre_joueur(s, c, **k),
     "bureau-maire": lambda s, c, **k: _numero2().bureau_maire(s, c, **k),
     "porte-ville": lambda s, c, **k: _numero2().porte_ville(s, c, **k),
     "portes": lambda s, c, **k: _numero2().portes(s, c, **k),
@@ -483,7 +486,7 @@ DECORS = {
     "cinema": lambda s, c, **k: _salles().cinema(s, c, **k),
     "cinema-ecran": lambda s, c, **k: _salles().cinema_ecran(s, c, **k),
 }
-NUIT = {"cave", "piece-vide-nuit", "ocean-nuit", "hotte", "salon-noel", "falaises-nuit", "rue-nuit", "mairie-nuit", "place-nuit", "chambre-nuit", "salon-nuit", "cinema", "cinema-ecran"}
+NUIT = {"chambre-joueur", "cave", "piece-vide-nuit", "ocean-nuit", "hotte", "salon-noel", "falaises-nuit", "rue-nuit", "mairie-nuit", "place-nuit", "chambre-nuit", "salon-nuit", "cinema", "cinema-ecran"}
 
 
 def construire(nom, scene, collection, texte=None, n_visage_foule=256, foule_animee=True, numeros=False, humeur_foule=None, appoint=(), passants=(), **k):

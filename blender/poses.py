@@ -257,6 +257,29 @@ def _pose_brute(anim, f, g):
     if anim == "transat":
         # allongé sur un transat, bras le long du corps
         return p(couche=-1.05, y=0.55, avance=0.0, jambeG=0.42, jambeD=0.42, brasG=(0.2, 0.12), brasD=(0.2, 0.12), tete=(0.1, 0, 0))
+    # --- série « Passant » (30/12) ; assis devant l'ordinateur : pieds au sol, assise à 0,7
+    if anim in ("clavier", "menton", "clic", "assis-droit"):
+        a = dict(jambeG=1.5, jambeD=1.5, genouG=1.5, genouD=1.5, y=-0.88)
+        if anim == "clavier":      # deux mains sur le clavier, doigts qui s'agitent
+            return p(**a, brasG=(0.62 + s(0.9, 0.03), 0, 0.28), brasD=(0.62 + s(0.8, 0.03, 2), 0, 0.12), coudeG=0.82, coudeD=0.82, buste=(0.07, 0), tete=(0.0, s(0.05, 0.05), s(0.06, 0.03)))
+        if anim == "menton":       # il s'ennuie : joue dans la main, tête penchée
+            return p(**a, brasG=(0.95, 0, 0.42), coudeG=1.62, brasD=(0.6 + s(0.3, 0.02), 0, 0.12), coudeD=0.8, buste=(0.2, 0.05), tete=(0.1, 0.1, 0.24))
+        if anim == "clic":         # penché vers l'écran, main D sur la souris
+            return p(**a, brasG=(0.62, 0, 0.28), coudeG=0.82, brasD=(0.78, 0.0, -0.05), coudeD=0.72, buste=(0.2, -0.05), tete=(-0.16, -0.04, 0))
+        return p(**a, brasG=(0.62, 0, 0.28), coudeG=0.82, brasD=(0.62, 0, 0.12), coudeD=0.82, buste=(-0.03, 0), tete=(-0.08, 0, 0))
+    if anim == "aspire":           # aspiré par l'écran, à l'horizontale, bras devant, jambes qui battent
+        return p(couche=1.25, y=0.2, brasG=(2.9, 0.12), brasD=(2.75, 0.18), jambeG=-0.25 + s(0.5, 0.3), jambeD=0.15 - s(0.5, 0.3), genouG=0.5, genouD=0.7, tete=(-0.55, 0, 0.1))
+    if anim == "assis-sol":        # assis par terre, jambes devant, mains sur les cuisses (une poule dessus)
+        return p(jambeG=1.5, jambeD=1.5, y=-1.57, brasG=(0.62, 0.02, 0.1), brasD=(0.62, 0.02, 0.1), coudeG=0.3, coudeD=0.3, tete=(0.0, s(0.05, 0.08), 0))
+    if anim == "balaie":           # deux mains sur le manche, va-et-vient
+        c = s(0.13)
+        return p(brasD=(1.05 + 0.18 * c, 0, 0.42), brasG=(0.75 + 0.18 * c, 0, 0.62), coudeD=0.55, coudeG=0.5, buste=(0.14, 0.12 * c), tete=(0.22, 0.05 * c, 0))
+    if anim == "forge":            # frappe l'enclume : le marteau monte lentement et retombe d'un coup
+        k = ((f + g * 7) % 26) / 26
+        h = math.sin(k / 0.7 * math.pi / 2) if k < 0.7 else 1 - ((k - 0.7) / 0.12) if k < 0.82 else 0
+        return p(brasD=(0.95 + 1.55 * h, 0.05, 0.1), coudeD=0.35 + 0.5 * h, brasG=(0.8, 0, 0.25), coudeG=0.45, buste=(0.2 - 0.14 * h, 0.12 * h), tete=(0.18, 0, 0))
+    if anim == "coup-de-pied":     # le joueur donne un coup de pied sans regarder
+        return p(jambeD=1.15, genouD=0.12, jambeG=-0.12, buste=(-0.12, 0.1), brasG=(0.7, 0.3), brasD=(-0.5, 0.3), tete=(-0.1, 0.5, 0))
     if anim == "craie":
         # accroupi, trace au sol de la main D
         return p(jambeG=1.55, jambeD=-1.45, y=-0.95, avance=-0.15, buste=(0.55, -0.1), brasD=(1.0 + s(0.12, 0.08), 0, 0.2), brasG=(0.5, 0.1), tete=(0.1, 0, 0))

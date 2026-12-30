@@ -1,0 +1,1524 @@
+{
+ "titre": "Passant : essais",
+ "echantillons": 4,
+ "personnages": {
+  "heros": {
+   "peau": "#eab892",
+   "haut": "#348ed7",
+   "typeHaut": "sweat",
+   "bas": "#23283c",
+   "cheveux": "#5a3a22",
+   "coiffure": "boucles",
+   "mot": "Passant"
+  },
+  "heros-chambre": {
+   "peau": "#eab892",
+   "haut": "#348ed7",
+   "typeHaut": "sweat",
+   "bas": "#23283c",
+   "cheveux": "#5a3a22",
+   "coiffure": "boucles",
+   "accessoires": [
+    "casque"
+   ]
+  },
+  "ancien": {
+   "peau": "#d9a27c",
+   "haut": "#8d8d4a",
+   "typeHaut": "tunique",
+   "bas": "#5b4632",
+   "chaussures": "#4a3020",
+   "cheveux": "#7a4a26",
+   "coiffure": "bol",
+   "accessoires": [],
+   "mot": "Passant"
+  },
+  "forgeron": {
+   "peau": "#eab892",
+   "haut": "#d9c08a",
+   "typeHaut": "tunique",
+   "bas": "#5b4632",
+   "chaussures": "#4a3020",
+   "cheveux": "#2a1c14",
+   "coiffure": "aucune",
+   "accessoires": [
+    "moustache",
+    "tablier-#8a5534"
+   ],
+   "mot": "Forgeron",
+   "taille": 1.12
+  },
+  "garde": {
+   "peau": "#b97a56",
+   "haut": "#5a6fa0",
+   "typeHaut": "armure",
+   "bas": "#5b4632",
+   "chaussures": "#4a3020",
+   "cheveux": "#2a1c14",
+   "coiffure": "courte",
+   "accessoires": [
+    "casque-fer",
+    "moustache"
+   ],
+   "liseré": "#5a6fa0",
+   "mot": "Garde",
+   "motHaut": 0.1
+  },
+  "boulangere": {
+   "peau": "#f6d2b8",
+   "haut": "#c96f5e",
+   "typeHaut": "tunique",
+   "bas": "#5b4632",
+   "chaussures": "#4a3020",
+   "cheveux": "#c9a15a",
+   "coiffure": "chignon",
+   "accessoires": [
+    "tablier-#f3ead9"
+   ],
+   "mot": "Boulangère"
+  },
+  "passante": {
+   "peau": "#eab892",
+   "haut": "#4d8288",
+   "typeHaut": "tunique",
+   "bas": "#5b4632",
+   "chaussures": "#4a3020",
+   "cheveux": "#a0442b",
+   "coiffure": "aucune",
+   "accessoires": [
+    "coiffe-#f3ead9"
+   ],
+   "mot": "Couturière"
+  },
+  "meunier": {
+   "peau": "#f6d2b8",
+   "haut": "#b98a3e",
+   "typeHaut": "tunique",
+   "bas": "#5b4632",
+   "chaussures": "#4a3020",
+   "cheveux": "#e2c27a",
+   "coiffure": "courte",
+   "accessoires": [
+    "chapeau-paille-#5a6fa0"
+   ],
+   "mot": "Meunier"
+  },
+  "bucheron": {
+   "peau": "#8d5a3b",
+   "haut": "#9c4a3c",
+   "typeHaut": "tunique",
+   "bas": "#5b4632",
+   "chaussures": "#4a3020",
+   "cheveux": "#1a1a1a",
+   "coiffure": "courte",
+   "accessoires": [
+    "capuche-#5d6b3a"
+   ],
+   "mot": "Bûcheron"
+  },
+  "kevin": {
+   "peau": "#eab892",
+   "haut": "#1f9d57",
+   "typeHaut": "armure",
+   "bas": "#4a4f66",
+   "chaussures": "#5c6270",
+   "cheveux": "#3b2a1a",
+   "coiffure": "courte",
+   "accessoires": [
+    "heaume-#1f9d57"
+   ],
+   "mot": "DarkKevin",
+   "motJoueur": true,
+   "motHaut": 0.45
+  },
+  "chevalier": {
+   "peau": "#eab892",
+   "haut": "#348ed7",
+   "typeHaut": "armure",
+   "bas": "#3a4668",
+   "chaussures": "#5c6270",
+   "cheveux": "#5a3a22",
+   "coiffure": "courte",
+   "accessoires": [
+    "heaume-#348ed7"
+   ],
+   "mot": "SirPoulet",
+   "motJoueur": true,
+   "motHaut": 0.45
+  }
+ },
+ "plans": [
+  {
+   "n": "1",
+   "texte": "Dans ce jeu, si tu ne sers à rien, tu t'effaces.",
+   "decor": "village",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0,
+      8.6,
+      27.5
+     ],
+     [
+      0,
+      8.0,
+      24.5
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      7.4,
+      -8
+     ],
+     [
+      0,
+      7.4,
+      -8
+     ]
+    ],
+    "fov": 50
+   },
+   "personnages": [
+    {
+     "id": "forgeron",
+     "position": [
+      -6.5,
+      0,
+      -5.6
+     ],
+     "rotationY": 30,
+     "anim": "forge",
+     "expression": "content",
+     "tient": "marteau"
+    },
+    {
+     "id": "boulangere",
+     "position": [
+      3.95,
+      0,
+      3.2
+     ],
+     "rotationY": -28,
+     "anim": "salut",
+     "expression": "content"
+    },
+    {
+     "id": "meunier",
+     "position": [
+      -3.75,
+      0,
+      4.2
+     ],
+     "rotationY": 30,
+     "anim": "salut",
+     "expression": "content"
+    },
+    {
+     "id": "ancien",
+     "position": [
+      0,
+      0,
+      0.6
+     ],
+     "rotationY": 8,
+     "anim": "balaie",
+     "expression": "triste",
+     "tient": "balai",
+     "couleur": 0.42,
+     "motOpacite": 0.05
+    }
+   ],
+   "reglagesDecor": {},
+   "flash": false
+  },
+  {
+   "n": "2",
+   "texte": "Le forgeron répare les épées. On le voit très bien.",
+   "decor": "village",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -3.2,
+      5.4,
+      4.8
+     ],
+     [
+      -3.7,
+      5.2,
+      3.6
+     ]
+    ],
+    "vers": [
+     [
+      -7.0,
+      4.0,
+      -8
+     ],
+     [
+      -7.0,
+      4.0,
+      -8
+     ]
+    ],
+    "fov": 48
+   },
+   "personnages": [
+    {
+     "id": "forgeron",
+     "position": [
+      -6.9,
+      0,
+      -8.1
+     ],
+     "rotationY": 35,
+     "anim": "forge",
+     "expression": "content",
+     "tient": "marteau"
+    }
+   ],
+   "reglagesDecor": {},
+   "flash": false
+  },
+  {
+   "n": "3",
+   "texte": "Le garde ouvre la porte. Puis il la referme. Il est très demandé.",
+   "decor": "village",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      1.2,
+      5.6,
+      -28.5
+     ],
+     [
+      0.9,
+      5.4,
+      -30.5
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      5.6,
+      -50
+     ],
+     [
+      0,
+      5.6,
+      -50
+     ]
+    ],
+    "fov": 50
+   },
+   "personnages": [
+    {
+     "id": "garde",
+     "position": [
+      -1.9,
+      0,
+      -43.5
+     ],
+     "rotationY": 14,
+     "anim": "idle",
+     "expression": "fier",
+     "tient": "hallebarde"
+    }
+   ],
+   "reglagesDecor": {
+    "porte": {
+     "de": 0,
+     "a": 1,
+     "u": [
+      0.05,
+      0.45
+     ]
+    },
+    "lampe": [
+     3.5,
+     8,
+     -36,
+     55,
+     "#ffe6c0"
+    ]
+   },
+   "flash": false
+  },
+  {
+   "n": "4",
+   "texte": "Même l'épouvantail a du travail.",
+   "decor": "village-champ",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      1.4,
+      4.4,
+      14.6
+     ],
+     [
+      1.1,
+      4.3,
+      13.2
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      5.2,
+      0
+     ],
+     [
+      0,
+      5.2,
+      0
+     ]
+    ],
+    "fov": 50
+   },
+   "personnages": [],
+   "reglagesDecor": {},
+   "flash": false,
+   "objets": [
+    {
+     "type": "corbeau",
+     "position": [
+      -2.6,
+      6.4,
+      0.6
+     ],
+     "rotationY": -40,
+     "taille": 0.95
+    },
+    {
+     "type": "corbeau",
+     "position": [
+      2.4,
+      8.3,
+      -1.0
+     ],
+     "rotationY": 60,
+     "taille": 0.9
+    },
+    {
+     "type": "corbeau",
+     "position": [
+      1.3,
+      10.6,
+      -2.0
+     ],
+     "rotationY": 25,
+     "taille": 0.85
+    }
+   ]
+  },
+  {
+   "n": "5",
+   "texte": "Mais chaque soir, la cloche sonne.",
+   "decor": "village",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      4.6,
+      14.8,
+      -13.5
+     ],
+     [
+      5.2,
+      16.4,
+      -15
+     ]
+    ],
+    "vers": [
+     [
+      9.2,
+      21.0,
+      -27
+     ],
+     [
+      9.2,
+      21.0,
+      -27
+     ]
+    ],
+    "fov": 50
+   },
+   "personnages": [],
+   "reglagesDecor": {
+    "heure": "soir",
+    "cloche": true
+   },
+   "flash": false
+  },
+  {
+   "n": "7",
+   "texte": "Au bout de quelques soirs, il ne reste rien.",
+   "decor": "village",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0.5,
+      4.8,
+      12.4
+     ],
+     [
+      0.4,
+      4.6,
+      11.2
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      3.7,
+      0
+     ],
+     [
+      0,
+      3.7,
+      0
+     ]
+    ],
+    "fov": 48
+   },
+   "personnages": [
+    {
+     "id": "ancien",
+     "position": [
+      0,
+      0,
+      0.4
+     ],
+     "rotationY": 6,
+     "anim": "balaie",
+     "expression": "triste",
+     "motOpacite": 0,
+     "couleur": {
+      "de": 0.42,
+      "a": 0.0,
+      "u": [
+       0.1,
+       0.9
+      ]
+     }
+    }
+   ],
+   "reglagesDecor": {
+    "heure": "soir",
+    "cloche": true
+   },
+   "flash": false,
+   "objets": [
+    {
+     "type": "balai-sol",
+     "position": [
+      0.7,
+      0,
+      2.2
+     ],
+     "rotationY": 62
+    }
+   ]
+  },
+  {
+   "n": "8",
+   "texte": "Et le lendemain, personne ne se souvient de toi.",
+   "decor": "village",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0.6,
+      3.4,
+      11.6
+     ],
+     [
+      0.4,
+      3.2,
+      10.4
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      3.3,
+      0
+     ],
+     [
+      0,
+      3.3,
+      0
+     ]
+    ],
+    "fov": 50
+   },
+   "personnages": [
+    {
+     "id": "passante",
+     "position": [
+      0.2,
+      0,
+      0.6
+     ],
+     "rotationY": 62,
+     "anim": "marche",
+     "expression": "content"
+    }
+   ],
+   "reglagesDecor": {},
+   "flash": false,
+   "objets": [
+    {
+     "type": "balai-sol",
+     "position": [
+      0.5,
+      0,
+      1.6
+     ],
+     "rotationY": 74
+    }
+   ]
+  },
+  {
+   "n": "9",
+   "texte": "Ce jeu, j'y joue tous les soirs depuis six ans.",
+   "decor": "chambre-joueur",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0,
+      5.3,
+      -1.45
+     ],
+     [
+      1.5,
+      6.7,
+      8.6
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      5.3,
+      -5.3
+     ],
+     [
+      0.0,
+      4.4,
+      -5.3
+     ]
+    ],
+    "fov": 50
+   },
+   "personnages": [
+    {
+     "id": "heros-chambre",
+     "position": [
+      0,
+      0,
+      -1.9
+     ],
+     "rotationY": 180,
+     "anim": "clavier",
+     "expression": "content"
+    }
+   ],
+   "reglagesDecor": {
+    "ecran": "coup-de-pied"
+   },
+   "flash": false
+  },
+  {
+   "n": "10",
+   "texte": "J'ai battu tous les monstres. Certains, vingt fois.",
+   "decor": "chambre-joueur",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      1.5,
+      4.7,
+      -4.75
+     ],
+     [
+      1.2,
+      4.65,
+      -4.6
+     ]
+    ],
+    "vers": [
+     [
+      -0.15,
+      3.75,
+      0.2
+     ],
+     [
+      -0.15,
+      3.75,
+      0.2
+     ]
+    ],
+    "fov": 62
+   },
+   "personnages": [
+    {
+     "id": "heros-chambre",
+     "position": [
+      0,
+      0,
+      -0.6
+     ],
+     "rotationY": 180,
+     "anim": "clavier",
+     "expression": "fier"
+    }
+   ],
+   "reglagesDecor": {
+    "recul": 1.3
+   },
+   "flash": false
+  },
+  {
+   "n": "11",
+   "texte": "Ce soir-là, je m'ennuyais.",
+   "decor": "chambre-joueur",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      3.0,
+      4.7,
+      -4.9
+     ],
+     [
+      2.8,
+      4.65,
+      -4.7
+     ]
+    ],
+    "vers": [
+     [
+      -0.25,
+      3.75,
+      -1.2
+     ],
+     [
+      -0.25,
+      3.75,
+      -1.2
+     ]
+    ],
+    "fov": 62
+   },
+   "personnages": [
+    {
+     "id": "heros-chambre",
+     "position": [
+      0,
+      0,
+      -1.2
+     ],
+     "rotationY": 180,
+     "anim": "menton",
+     "expression": "endormi",
+     "reaction": {
+      "a": 0.35,
+      "expression": "fier"
+     }
+    }
+   ],
+   "reglagesDecor": {
+    "ecran": "ennui",
+    "recul": 0.7
+   },
+   "flash": false
+  },
+  {
+   "n": "12",
+   "texte": "Et dans le menu, j'ai vu une option que je n'avais jamais vue.",
+   "decor": "chambre-joueur",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0.0,
+      6.15,
+      2.2
+     ],
+     [
+      0.0,
+      6.05,
+      1.4
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      5.05,
+      -5.3
+     ],
+     [
+      0,
+      5.05,
+      -5.3
+     ]
+    ],
+    "fov": 50
+   },
+   "personnages": [
+    {
+     "id": "heros-chambre",
+     "position": [
+      0,
+      0,
+      -1.9
+     ],
+     "rotationY": 180,
+     "anim": "assis-droit",
+     "expression": "surpris"
+    }
+   ],
+   "reglagesDecor": {
+    "ecran": "option"
+   },
+   "flash": false
+  },
+  {
+   "n": "13",
+   "texte": "« Entrer pour de vrai. »",
+   "decor": "chambre-joueur",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0,
+      5.3,
+      1.0
+     ],
+     [
+      0,
+      5.3,
+      -0.4
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      5.3,
+      -5.3
+     ],
+     [
+      0,
+      5.3,
+      -5.3
+     ]
+    ],
+    "fov": 50
+   },
+   "personnages": [],
+   "reglagesDecor": {
+    "ecran": "seule"
+   },
+   "flash": false
+  },
+  {
+   "n": "14",
+   "texte": "J'ai cru à une blague. J'ai cliqué.",
+   "decor": "chambre-joueur",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      1.5,
+      5.0,
+      6.2
+     ],
+     [
+      1.2,
+      5.0,
+      5.2
+     ]
+    ],
+    "vers": [
+     [
+      0.1,
+      4.7,
+      -3.0
+     ],
+     [
+      0.1,
+      4.7,
+      -3.0
+     ]
+    ],
+    "fov": 54
+   },
+   "personnages": [
+    {
+     "id": "heros-chambre",
+     "position": [
+      0,
+      4.3,
+      -5.5
+     ],
+     "rotationY": 0,
+     "anim": "aspire",
+     "expression": "terrifie"
+    }
+   ],
+   "reglagesDecor": {
+    "ecran": "blanc",
+    "aspire": true,
+    "chaise": 140,
+    "recul": 1.6,
+    "decale": -2.2,
+    "lampe": [
+     1.5,
+     6.5,
+     3.5,
+     14,
+     "#fff0d0"
+    ]
+   },
+   "flash": false,
+   "halo": 0.35
+  },
+  {
+   "n": "15",
+   "texte": "Dans ma chambre, il n'y avait plus personne.",
+   "decor": "chambre-joueur",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      2.7,
+      5.0,
+      8.6
+     ],
+     [
+      2.4,
+      4.7,
+      7.4
+     ]
+    ],
+    "vers": [
+     [
+      0.35,
+      3.3,
+      -4
+     ],
+     [
+      0.35,
+      3.3,
+      -4
+     ]
+    ],
+    "fov": 50
+   },
+   "personnages": [],
+   "reglagesDecor": {
+    "ecran": "village",
+    "chaise": {
+     "de": 60,
+     "a": 330,
+     "u": [
+      0,
+      1
+     ]
+    },
+    "recul": 1.2,
+    "decale": -0.9,
+    "casque": "pendu",
+    "lampe": [
+     2.6,
+     3.0,
+     1.0,
+     8,
+     "#ffe3c0"
+    ]
+   },
+   "flash": false
+  },
+  {
+   "n": "16a",
+   "texte": "Moi, j'étais dans l'écran.",
+   "decor": "chambre-joueur",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0.4,
+      5.6,
+      3.4
+     ],
+     [
+      0,
+      5.3,
+      -1.45
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      5.1,
+      -5.3
+     ],
+     [
+      0,
+      5.3,
+      -5.3
+     ]
+    ],
+    "fov": 50
+   },
+   "personnages": [],
+   "reglagesDecor": {
+    "ecran": "poule",
+    "chaise": 40,
+    "recul": 1.8
+   },
+   "flash": false
+  },
+  {
+   "n": "16b",
+   "texte": "Moi, j'étais dans l'écran.",
+   "decor": "village",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0,
+      8.6,
+      27.5
+     ],
+     [
+      0,
+      8.0,
+      24.5
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      7.4,
+      -8
+     ],
+     [
+      0,
+      7.4,
+      -8
+     ]
+    ],
+    "fov": 50
+   },
+   "personnages": [
+    {
+     "id": "forgeron",
+     "position": [
+      -6.5,
+      0,
+      -5.6
+     ],
+     "rotationY": 30,
+     "anim": "forge",
+     "expression": "content",
+     "tient": "marteau"
+    },
+    {
+     "id": "boulangere",
+     "position": [
+      3.95,
+      0,
+      3.2
+     ],
+     "rotationY": -28,
+     "anim": "salut",
+     "expression": "content"
+    },
+    {
+     "id": "meunier",
+     "position": [
+      -3.75,
+      0,
+      4.2
+     ],
+     "rotationY": 30,
+     "anim": "salut",
+     "expression": "content"
+    },
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      0.4
+     ],
+     "rotationY": 0,
+     "anim": "assis-sol",
+     "expression": "confus",
+     "couleur": 0.6
+    }
+   ],
+   "reglagesDecor": {},
+   "flash": false,
+   "objets": [
+    {
+     "type": "poule-regarde",
+     "position": [
+      0.02,
+      1.02,
+      1.62
+     ],
+     "rotationY": 0,
+     "taille": 0.95
+    }
+   ]
+  },
+  {
+   "n": "19",
+   "texte": "C'était écrit : « Passant ».",
+   "decor": "village",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0.0,
+      4.8,
+      9.6
+     ],
+     [
+      0.0,
+      5.4,
+      7.0
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      4.9,
+      0
+     ],
+     [
+      0,
+      5.7,
+      0
+     ]
+    ],
+    "fov": 46
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotationY": 0,
+     "anim": "idle",
+     "expression": "triste",
+     "couleur": 0.6
+    }
+   ],
+   "reglagesDecor": {},
+   "flash": false
+  },
+  {
+   "n": "21",
+   "texte": "Et on voyait déjà à travers moi.",
+   "decor": "village",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0.3,
+      4.7,
+      11.2
+     ],
+     [
+      0.2,
+      4.6,
+      10.0
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      3.5,
+      0
+     ],
+     [
+      0,
+      3.5,
+      0
+     ]
+    ],
+    "fov": 46
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotationY": 0,
+     "anim": "regarde-bas",
+     "expression": "gene",
+     "couleur": 0.6
+    }
+   ],
+   "reglagesDecor": {},
+   "flash": false,
+   "objets": [
+    {
+     "type": "poule-regarde",
+     "position": [
+      1.75,
+      0,
+      1.9
+     ],
+     "rotationY": -30,
+     "taille": 1.05
+    },
+    {
+     "type": "poule",
+     "position": [
+      -2.3,
+      0,
+      1.2
+     ],
+     "rotationY": 40,
+     "taille": 1.0,
+     "couleur": "#d98a45"
+    }
+   ]
+  },
+  {
+   "n": "25",
+   "texte": "Passer. Passer. Passer.",
+   "decor": "village",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -0.6,
+      5.2,
+      16.0
+     ],
+     [
+      -0.4,
+      5.1,
+      15.0
+     ]
+    ],
+    "vers": [
+     [
+      0.1,
+      4.7,
+      0
+     ],
+     [
+      0.1,
+      4.7,
+      0
+     ]
+    ],
+    "fov": 50
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -2.5,
+      0,
+      -0.3
+     ],
+     "rotationY": 40,
+     "anim": "tend",
+     "expression": "surpris",
+     "couleur": 0.6
+    },
+    {
+     "id": "kevin",
+     "position": [
+      1.7,
+      0.9,
+      0.4
+     ],
+     "rotationY": 10,
+     "anim": "saute",
+     "expression": "malicieux",
+     "tient": "epee-main"
+    }
+   ],
+   "reglagesDecor": {},
+   "flash": false
+  },
+  {
+   "n": "28",
+   "texte": "Il m'en restait un.",
+   "decor": "village",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0,
+      9.4,
+      23
+     ],
+     [
+      0,
+      8.8,
+      20.5
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      5.6,
+      -5
+     ],
+     [
+      0,
+      5.6,
+      -5
+     ]
+    ],
+    "fov": 50
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      0.8
+     ],
+     "rotationY": 0,
+     "anim": "idle",
+     "expression": "triste",
+     "couleur": 0.3
+    }
+   ],
+   "reglagesDecor": {
+    "heure": "soir"
+   },
+   "flash": false
+  },
+  {
+   "n": "35",
+   "texte": "Une pièce.",
+   "decor": "village",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      2.7,
+      5.0,
+      13.4
+     ],
+     [
+      2.8,
+      4.9,
+      12.2
+     ]
+    ],
+    "vers": [
+     [
+      4.1,
+      4.2,
+      -3
+     ],
+     [
+      4.1,
+      4.2,
+      -3
+     ]
+    ],
+    "fov": 50
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      6.1,
+      0,
+      -4.5
+     ],
+     "rotationY": -18,
+     "anim": "tend",
+     "expression": "content",
+     "couleur": 0.5
+    },
+    {
+     "id": "kevin",
+     "position": [
+      1.3,
+      0,
+      1.2
+     ],
+     "rotationY": 118,
+     "anim": "tend",
+     "expression": "content"
+    }
+   ],
+   "reglagesDecor": {
+    "etal": "plumes",
+    "lampe": [
+     4.6,
+     4.3,
+     0.2,
+     9,
+     "#ffe3b8"
+    ]
+   },
+   "flash": false
+  },
+  {
+   "n": "40",
+   "texte": "Sous la table, il restait une pomme.",
+   "decor": "village",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      7.3,
+      1.75,
+      -7.8
+     ],
+     [
+      7.0,
+      1.5,
+      -6.9
+     ]
+    ],
+    "vers": [
+     [
+      5.85,
+      0.75,
+      -2.4
+     ],
+     [
+      5.85,
+      0.75,
+      -2.4
+     ]
+    ],
+    "fov": 46
+   },
+   "personnages": [],
+   "reglagesDecor": {
+    "pomme": true,
+    "heure": "soir",
+    "lampe": [
+     6.6,
+     2.0,
+     -5.4,
+     11,
+     "#ffe3b8"
+    ]
+   },
+   "flash": false
+  },
+  {
+   "n": "44",
+   "texte": "La mine, ou la forêt ? Tu choisis. Je pars demain.",
+   "decor": "village",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0,
+      5.6,
+      17.6
+     ],
+     [
+      0,
+      5.4,
+      16.2
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      5.3,
+      0
+     ],
+     [
+      0,
+      5.3,
+      0
+     ]
+    ],
+    "fov": 50
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      0.8
+     ],
+     "rotationY": 0,
+     "anim": "haussement",
+     "expression": "gene",
+     "couleur": 0.5
+    }
+   ],
+   "reglagesDecor": {
+    "heure": "soir",
+    "lampe": [
+     0,
+     7,
+     8,
+     14,
+     "#ffd9a0"
+    ]
+   },
+   "flash": false,
+   "objets": [
+    {
+     "type": "panneau-chemins",
+     "position": [
+      0,
+      0,
+      -1.6
+     ],
+     "rotationY": 0
+    }
+   ]
+  }
+ ]
+}

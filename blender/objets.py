@@ -12,6 +12,10 @@ def _b(lot, t, p=(0, 0, 0), c="#888888", r=0.04, rot=(0, 0, 0), rug=0.6, m=None,
     lot.ajouter(geo.bloc_arrondi(t, rr, 3), base @ T(*p) @ R(*rot), m or matiere(c, rug))
 
 
+OBJETS_PASSANT = {"balai", "balai-sol", "poule", "poule-regarde", "corbeau", "epouvantail", "plume", "pomme", "piece", "marteau", "hallebarde", "epee-main", "tonneau", "caisse",
+                  "foin", "panneau-chemins", "casque-pendu", "crayon"}
+
+
 def construire(lot, type_, couleur=None, base=None):
     """Ajoute l'objet `type_` au lot, transformé par la matrice `base` (repère three)."""
     base = base if base is not None else T()
@@ -25,6 +29,9 @@ def construire(lot, type_, couleur=None, base=None):
     if type_.startswith("kit:"):  # objets 3D des packs Kenney (voir kits.py)
         import kits
         kits.ajouter(lot, type_[4:], base)
+    elif type_ in OBJETS_PASSANT:  # série « Passant » (decors_village.py)
+        import decors_village
+        decors_village.objet(lot, type_, couleur, base)
     elif type_ == "cadeau":
         c, ruban = couleur or "#e74c3c", "#f6d04d"
         B((0.9, 0.75, 0.9), c=c, r=0.06)

@@ -361,7 +361,22 @@ Filtre PROPOSÉ par Claude avant tout script (à confirmer) : règle jamais vue 
   **Corrections de Pierre (30/12)** : (1) épisode 1 : on VOIT le héros jouer dans sa chambre, scène très soignée et compréhensible sans le son, puis il clique par ennui sur une option jamais vue et se retrouve dans le jeu ;
   (2) les règles des joueurs valent AUSSI pour lui : monstres hostiles, pièges dangereux, jamais de passe-droit ; son seul avantage est de les connaître (un temps d'avance).
   Titre provisoire « Passant » ; règle : servir ou perdre de la couleur chaque soir, effacé = oublié de tous sauf du héros. Épisode 1 = village, puis mine (2) et forêt (3) dans l'ordre du vote (plans [A/B] en deux versions).
-  SUITE : validation des scripts, puis scripts 4 et 5 (champ de bataille, château), casting du forgeron et de la sorcière (3 propositions chacun), chambre et village en images fixes.
+  **Scripts 1 à 3 version 2 VALIDÉS par Pierre le 30/12.** Scripts 4 « Quarante épées » (champ de bataille) et 5 « Le roi » (château) écrits le 30/12, À VALIDER (même fichier) ; monde PAS vérifié sur TikTok (à faire via Chrome).
+  Ils se regardent dans les deux ordres, comme 2 et 3 ; métier « Livreur » ; choix final PROPOSÉ : charrette ou étal. Voix à créer plus tard : le capitaine (4), le roi (5).
+  **Casting fait le 30/12** (branche `voix-casting-passant`, 3 propositions chacun) : forgeron 1 = 82 Hz, 2 = 78 Hz, 3 = 115 Hz ; sorcière 1 = 210 Hz, 2 = 183 Hz, 3 = 213 Hz. Envoyé à Pierre, choix EN ATTENTE
+  (conseil : forgeron 1, sorcière 2 ; seule la 2 est bien comprise par Whisper sur « À me souvenir »). Une fois choisies : copier dans `voix/personnages/forgeron.wav` et `sorciere.wav` + `.json`.
+  **Chambre et village faits le 30/12, 23 images envoyées à Pierre, À VALIDER avant tout rendu** : `blender/decors_village.py` = `village`, `village-champ` ; `blender/decors_joueur.py` = `chambre-joueur` (réglages dans les en-têtes).
+  Plans d'essai : `blender/controle/passant/faire_controle.py` (numéros = plans du script, à reprendre tels quels), puis `images_fixes.py` ; planches : `planche-chambre.jpg`, `planche-village-1.jpg`, `-2.jpg` (montage : `planche.py`).
+  Écran de la chambre = vraies images du village, même caméra que le plan 1 (raccord des plans 9 et 16) : après tout changement du village, relancer `controle/passant/images_ecran.py`.
+  Ajouts : champ de personnage `couleur` (1 à 0, ou {de, a, u}) = effacement (transparent + pâle, une seule couche visible) ; `blender/mots.py` = mots au-dessus des têtes (tenue `mot`, `motJoueur` doré, `motHaut` ; plan `mot`, `motOpacite`, `tailleMots`) ;
+  tenues `typeHaut: "tunique"` / `"armure"` ; accessoires `chapeau-paille`, `coiffe-#`, `capuche-#`, `casque-fer`, `heaume-#` ; gestes `clavier`, `menton`, `clic`, `aspire`, `assis-sol`, `balaie`, `forge`, `coup-de-pied` ;
+  objets `balai(-sol)`, `poule`, `corbeau`, `epouvantail`, `plume`, `pomme`, `piece`, `marteau`, `hallebarde`, `epee-main`, `panneau-chemins`, `casque-pendu`, `crayon`…
+  Choix : le chevalier du héros s'appelle « SirPoulet » ; au plan 9 (et non au 10) on le voit à l'écran donner un coup de pied dans le balai ; au plan 14 il est aspiré les pieds les premiers, visage vers nous.
+  Le héros a le pull bleu des deux côtés de l'écran. Mots des habitants : 3 au plus par plan, sinon illisible.
+  Leçon : deux blocs de même taille tournés de 90° au même endroit = taches noires (`coeur=False`). Coiffe = coiffure « aucune », sinon les cheveux traversent.
+  Temps mesuré : 57-60 s/image à 1080p, 4 éch. (2 cœurs) ; coûts provisoires dans `couts.json`. Mouvement PAS encore vu (cloche, moulin, effacement, chaise, recul et plongée dans l'écran).
+  `bpy` 5.3.1 s'installe désormais aussi sur machine ARM : `uv pip install --find-links /usr/local/share/bpy-wheel bpy==5.3.1` (si ce dossier existe) → images fixes en local, ~10 s en petite taille.
+  SUITE : réponses de Pierre (images, voix, scripts 4 et 5), puis `blender/ecrire_passant_ep1.py` (les 44 plans, textes identiques au script), contrôle du mouvement, planche, voix, production.
 - **Image et son soignés (consigne permanente de Pierre, 22/12)** : luminosité, contraste et équilibre musique/paroles à contrôler sur CHAQUE vidéo avant livraison.
   Commande : `finaliser.py <dossier> <h> <sortie> --etalonner --musique m.mp3 [--ecart 18] [--garder-sombre secondes] [--couper …] [--bruitages … --sons …]`.
   `--etalonner` (`etalonner.py`) éclaircit les plans sombres et renforce les plans pâles, plan par plan (~5 min) ; `--garder-sombre` protège une nuit voulue.

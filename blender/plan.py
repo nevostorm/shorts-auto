@@ -31,6 +31,7 @@ import rendu
 import decors
 import objets
 import fils
+import mots
 from geo import T, R, S
 from hasard import random
 from personnage import Personnage
@@ -312,6 +313,7 @@ class RenduPlan:
                 tenue["accessoires"] = list(tenue.get("accessoires") or []) + sorted(liens)
             self.persos[p["id"]] = Personnage(p["id"], tenue, col,
                                               n_visage=reglages.get("visage", 1024))
+        self.mots_tetes = mots.Mots(self)
         self.fils = [fils.Fil(s, col, self.decor, self.persos) for s in self.plan.get("fils") or []]
         self.cam = rendu.camera(self.scene, (0, 5, 20), (0, 4, 0), fov=50)
         self.cam.data.clip_end = getattr(self.decor, "portee", 300)
@@ -404,6 +406,13 @@ class RenduPlan:
                 opacite = p["fondu"]["de"] + (p["fondu"]["a"] - p["fondu"]["de"]) * k
             else:
                 opacite = p.get("opacite", 1)
+            if "couleur" in p:  # série « Passant » : 1 = normal, 0,3 = presque effacé ; nombre ou {"de", "a", "u"}
+                c = p["couleur"]
+                if isinstance(c, dict):
+                    u0, u1 = c.get("u", (0.2, 0.8))
+                    c = c["de"] + (c["a"] - c["de"]) * lisse(borne((f / duree - u0) / max(1e-6, u1 - u0)))
+                opacite *= 0.25 + 0.75 * c if c >= 0.3 else c / 0.3 * 0.475   # le héros reste lisible, même à 0,3
+                self.persos[p["id"]].paleur = 0.7 * (1 - c)
             reac = p.get("reaction")
             bascule = round(reac["a"] * duree) if reac and reac.get("expression") else None
             expr = reac["expression"] if bascule is not None and f >= bascule else p.get("expression", "neutre")
@@ -431,6 +440,7 @@ class RenduPlan:
                 ob.matrix_world = geo.vers_blender(m @ q.rest["tete"] @ T(0, o.get("haut", 3) * (1 - k), 0))
         for fil in self.fils:
             fil.poser(f, duree)
+        self.mots_tetes.poser(f)
 
     def rendre(self, f, chemin):
         self.poser(f)
