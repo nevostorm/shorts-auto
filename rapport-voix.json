@@ -1,0 +1,398 @@
+[
+ {
+  "plan": 0,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Dans ce jeu, si tu ne sers à rien, tu t'effaces.",
+  "entendu": "Dans ce jeu, si tu ne sers à rien, tu t 'effaces.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 1,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Le forgeron répare les épées. On le voit très bien.",
+  "entendu": "Le forgeron répart les épées. On le voit très bien.",
+  "score": 0.9,
+  "prise": 1
+ },
+ {
+  "plan": 2,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Le garde ouvre la porte. Puis il la referme. Il est très demandé.",
+  "entendu": "Le garde ouvre la porte. Puis il la referme. Il est très demandé.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 3,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Même l'épouvantail a du travail.",
+  "entendu": "Même l 'épouvantail a du travail.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 4,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Mais chaque soir, la cloche sonne.",
+  "entendu": "Mais chaque soir, la cloche sonne !",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 5,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Et si tu n'as servi à personne, tu perds un peu de couleur.",
+  "entendu": "Et si tu n 'as servi à personne, tu perds un peu de couleur.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 6,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Au bout de quelques soirs, il ne reste rien.",
+  "entendu": "Au bout de quelques soirs, il ne reste rien.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 7,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Et le lendemain, personne ne se souvient de toi.",
+  "entendu": "Et le lendemain, personne ne se souvient de toi.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 8,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Ce jeu, j'y joue tous les soirs depuis six ans.",
+  "entendu": "Ce jeu, j 'y joue tous les soirs depuis 6 ans.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 9,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "J'ai battu tous les monstres. Certains, vingt fois.",
+  "entendu": "J 'ai battu tous les monstres. Certains, 20 fois.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 10,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Ce soir-là, je m'ennuyais.",
+  "entendu": "Ce soir -là, je m 'ennuyais.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 11,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Et dans le menu, j'ai vu une option que je n'avais jamais vue.",
+  "entendu": "Et dans le menu, j 'ai vu une option que je n 'avais jamais vue.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 12,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "« Entrer pour de vrai. »",
+  "entendu": "Entrez pour de vrai.",
+  "score": 0.75,
+  "prise": 3
+ },
+ {
+  "plan": 13,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "J'ai cru à une blague. J'ai cliqué.",
+  "entendu": "J 'ai cru à une blague. J 'ai cliqué.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 14,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Dans ma chambre, il n'y avait plus personne.",
+  "entendu": "Dans ma chambre, il n 'y avait plus personne.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 15,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Moi, j'étais dans l'écran.",
+  "entendu": "Moi, j 'étais dans l 'écran.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 16,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "J'ai cherché mon épée, mon armure, mon or. Rien.",
+  "entendu": "J 'ai cherché mon épée, mon armure, mon or, rien !",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 17,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "J'ai levé les yeux pour lire mon métier. J'espérais « Chevalier ».",
+  "entendu": "J 'ai levé les yeux pour lire mon métier. J 'espérais chevalier.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 18,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "C'était écrit : « Passant ».",
+  "entendu": "C 'était écrit... Passant.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 19,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Le type que tu bouscules sans t'excuser.",
+  "entendu": "Le type que tu bouscules, s 'en t 'excuser.",
+  "score": 0.82,
+  "prise": 1
+ },
+ {
+  "plan": 20,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Et on voyait déjà à travers moi.",
+  "entendu": "et on voyait déjà à travers moi.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 21,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "J'ai voulu aider un joueur.",
+  "entendu": "J 'ai voulu aider un joueur !",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 22,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Les joueurs, tu les reconnais. Ils sautent. Sans raison.",
+  "entendu": "Les joueurs, tu les reconnais. Ils sautent. Sans raison.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 23,
+  "parlant": "heros",
+  "moteur": "qwen",
+  "attendu": "Bonjour ! Pour la grotte, il faut…",
+  "entendu": "Bonjour pour la grotte il faut",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 24,
+  "parlant": "kevin",
+  "moteur": "qwen",
+  "attendu": "Passer. Passer. Passer.",
+  "entendu": "Passer! Passer! Passer!",
+  "score": 1.0,
+  "prise": 3
+ },
+ {
+  "plan": 25,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Il a passé mon dialogue. Pendant six ans, j'ai fait pareil.",
+  "entendu": "Il a passé mon dialogue. Pendant six ans, j 'ai fait pareil.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 26,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Deux soirs. Deux coups de cloche.",
+  "entendu": "Deux soir. Deux coups de cloche.",
+  "score": 0.83,
+  "prise": 3
+ },
+ {
+  "plan": 27,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Il m'en restait un.",
+  "entendu": "Il m 'en restait un.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 28,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Alors j'ai réfléchi comme un joueur.",
+  "entendu": "Alors, j 'ai réfléchi comme un joueur.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 29,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Dans ce jeu, pour finir une potion, il manque toujours une plume.",
+  "entendu": "Dans ce jeu, pour finir une potion, il manque toujours une plume.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 30,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Et derrière le moulin, il y avait un poulailler.",
+  "entendu": "Et derrière le moulin, il y avait un poulailler.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 31,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "J'ai ramassé les plumes. Les poules m'ont ramassé, moi.",
+  "entendu": "J 'ai ramassé les plumes. Les poules m 'ont ramassé, moi.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 32,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "J'ai trouvé un étal vide, devant le puits. Et j'ai attendu.",
+  "entendu": "J 'ai trouvé un étal vide devant le puits et j 'ai attendu.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 33,
+  "parlant": "kevin",
+  "moteur": "chatterbox",
+  "attendu": "Une plume ! Il me manque une plume !",
+  "entendu": "Une plume? Il me manque une plume.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 34,
+  "parlant": "heros",
+  "moteur": "qwen",
+  "attendu": "Une pièce.",
+  "entendu": "Une pièce",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 35,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Ma première pièce.",
+  "entendu": "Ma première pièce.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 36,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "J'en ai vendu trois. La cloche a sonné. Et je n'ai rien perdu.",
+  "entendu": "J 'en ai vendu trois, la cloche a sonné, et je n 'ai rien perdu.",
+  "score": 1.0,
+  "prise": 3
+ },
+ {
+  "plan": 37,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Mais avant, à cet étal, il y avait une marchande de pommes. J'y allais à chaque partie.",
+  "entendu": "Mais avant, à cette étale, il y avait une marchande de pommes. J 'y allais à chaque partie.",
+  "score": 0.89,
+  "prise": 1
+ },
+ {
+  "plan": 38,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "J'ai demandé à tout le village. Personne ne l'a jamais vue.",
+  "entendu": "J 'ai demandé à tout le village. Personne ne l 'a jamais vu.",
+  "score": 0.92,
+  "prise": 1
+ },
+ {
+  "plan": 39,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Sous la table, il restait une pomme.",
+  "entendu": "Sous la table, il restait une pomme.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 40,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Le soir, deux personnes sont venues me voir. Moi.",
+  "entendu": "Le soir, deux personnes sont venues me voir. Moi !",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 41,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Le forgeron veut une pierre bleue. Au fond de la mine. Les joueurs y vont à cinq, en armure.",
+  "entendu": "Le forgeron veut une pierre bleue, au fond de la mine, les joueurs y vont à 5 en armure.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 42,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "La sorcière veut une herbe de lune. Au cœur de la forêt. Aucun joueur ne l'a jamais eue.",
+  "entendu": "La sorcière veut une herbe de lune au coeur de la forêt. Aucun joueur ne l 'a jamais eu.",
+  "score": 0.87,
+  "prise": 1
+ },
+ {
+  "plan": 43,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "La mine, ou la forêt ? Tu choisis. Je pars demain.",
+  "entendu": "La mine ou la forêt ? Tu choisis. Je pars demain.",
+  "score": 1.0,
+  "prise": 1
+ }
+]
