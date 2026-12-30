@@ -20,9 +20,9 @@ env:
   # Voix déjà faites, reprises telles quelles (vide = tout refaire)
   REUTILISER_RUN: ""
   # Branche où publier l'écoute (une par casting : la publication écrase la branche)
-  SORTIE: voix-casting-mere
+  SORTIE: voix-casting-passant
   # Voix à (re)faire : « perso:numéros » séparés par des espaces (vide = tous les personnages, 3 propositions)
-  CIBLES: "mere:1,2,3"  # à remplir avant de lancer, ex. "lea:1,2,3 directeur:1,2,3" (vide = TOUS les personnages)
+  CIBLES: "forgeron:1,2,3 sorciere:1,2,3"  # à remplir avant de lancer, ex. "lea:1,2,3 directeur:1,2,3" (vide = TOUS les personnages)
 
 jobs:
   plan:

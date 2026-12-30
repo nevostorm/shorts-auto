@@ -108,6 +108,26 @@ CASTING = {
         "hauteur": (150, 240),
         "repliques": ["C'est une erreur. Ça arrive.", "Arrête de chercher. S'il te plaît.", "Où tu as trouvé ça ?"],
     },
+    "forgeron": {  # série « Passant » : bourru, peu de mots, tendre sans le montrer (il a oublié son apprenti)
+        "ref": "Bon, écoute-moi bien, petit. Le fer, ça ne ment pas. Tu tapes juste, ça tient. Tu tapes de travers, ça casse. Maintenant, pousse-toi, j'ai du travail.",
+        "descriptions": [
+            "French man in his fifties, blacksmith, deep gravelly voice, gruff and blunt, few words, dry humor, normal speaking pace.",
+            "French man in his early fifties, blacksmith, very deep resonant chest voice, calm and heavy, kind underneath a grumpy tone, normal speaking pace.",
+            "French man in his forties, blacksmith, low husky voice, weary and deadpan, warm rough edge, natural conversational tone, normal speaking pace.",
+        ],
+        "hauteur": (70, 145),
+        "repliques": ["Une pierre bleue. Une seule. Et ne meurs pas, ça fait désordre.", "Tu as battu le Géant ?", "Quel petit ?"],
+    },
+    "sorciere": {  # série « Passant » : vieille dame pince-sans-rire, jamais méchante ni criarde ; elle a oublié des gens
+        "ref": "Entre, entre, et ne touche à rien. La marmite, c'est pour ce soir. Le bocal, c'est mon cousin. Non, je plaisante. Enfin, je crois.",
+        "descriptions": [
+            "French woman in her seventies, eccentric old witch, slightly raspy low voice, mischievous dry humor, warm, never shrill, normal pace.",
+            "French woman in her sixties, wise herbalist, low velvety voice, mysterious and calm, subtle irony, never shrill, normal pace.",
+            "French elderly woman, soft slightly trembling voice, absent-minded and tender, deadpan humor, never shrill, normal pace.",
+        ],
+        "hauteur": (130, 235),
+        "repliques": ["C'est simple. Tu tournes à gauche après le grand arbre.", "Pas d'herbe. Mais je te vois beaucoup mieux qu'à l'aller.", "À me souvenir."],
+    },
 }
 
 
