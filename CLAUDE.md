@@ -385,7 +385,11 @@ Filtre PROPOSÉ par Claude avant tout script (à confirmer) : règle jamais vue 
   Mouvement contrôlé à 12 instants sur les plans 6, 7, 8, 14, 16, 20, 25, 26, 31, 32, 36, 41 ; 2 à 3 instants sur 3, 4, 9, 12, 21, 23, 27, 37, 39, 42 ; PAS en continu.
   **Planches VALIDÉES par Pierre le 30/12, sauf plans 6, 20, 32, corrigés le 30/12** : potier pâli mais solide (`opaciteMin` 0,93) ; mot de MaxiBoum plus haut (`motHaut` sur un personnage du plan) ; héros du 32 à 0,85 et poules en V, caméra plus haute.
   Voix contrôlées AVANT l'image : aucune réplique à relire ; silences du plan 25 (« Passer. ») resserrés à la main dans `voix/passant-ep1` → ne PAS relire ce plan. Plans calés sur la voix, 32 instants clés vérifiés en images. Durée 2 min 14.
-  Production lancée le 30/12 vers 21 h 15 (`relire=0`). SUITE : contrôler `rendu/passant-ep1`, musique, vidéo finie à montrer à Pierre, **NE PAS publier sans son accord**.
+  **RENDUE ET FINIE le 31/12 à 0 h 15** (run 52829578188 = 2 h 30 ; 2 min 14, -14 LUFS, musique 18 dB sous la voix), contrôlée plan par plan : aucune retouche. Envoyée à Pierre, **À VALIDER ; NE PAS publier sans son accord**.
+  Finition : `finaliser.py <dossier de rendu/passant-ep1> passant-ep1 <sortie> --etalonner --musique <mix>` (besoin de `opencv-python-headless`) ; mix = magic-forest 473582 de 0 à 37,6 s (le clic), whimsical 608929 de 42,5 à 72,1 s,
+  RIEN pendant les deux soirs (cloche et vent), whimsical (suite, à partir de 29,6 s du morceau) de 77,3 à 104,9 s, darkly-playful 475352 à partir de 104,6 s (la marchande oubliée).
+  Couverture « DANS MON JEU ! / PARTIE 1 » : fond = image 26 du plan 19 (`plan.py`, sans sous-titre), y = 1500 ; avec `--image 53.6` le titre cachait le visage.
+  SUITE : validation de Pierre, date de sortie à fixer (plan : 5 épisodes finis avant la 1re publication, après les stats du « Numéro 2 »), puis épisode 2 (la mine) : décor et images fixes à montrer avant tout rendu.
 - **Image et son soignés (consigne permanente de Pierre, 22/12)** : luminosité, contraste et équilibre musique/paroles à contrôler sur CHAQUE vidéo avant livraison.
   Commande : `finaliser.py <dossier> <h> <sortie> --etalonner --musique m.mp3 [--ecart 18] [--garder-sombre secondes] [--couper …] [--bruitages … --sons …]`.
   `--etalonner` (`etalonner.py`) éclaircit les plans sombres et renforce les plans pâles, plan par plan (~5 min) ; `--garder-sombre` protège une nuit voulue.
