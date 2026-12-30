@@ -1,4 +1,4 @@
-# SÉRIE MMORPG « Passant » (bible VALIDÉE par Pierre le 30/12 ; scripts 1 à 3, version 2 du 30/12, À VALIDER)
+# SÉRIE MMORPG « Passant » (bible et scripts 1 à 3 version 2 VALIDÉS par Pierre le 30/12 ; scripts 4 et 5 À VALIDER)
 **Accroche** : « Dans ce jeu, si tu ne sers à rien, tu t'effaces. Et au-dessus de ma tête, il est écrit : Passant. »
 
 # BIBLE
@@ -26,6 +26,7 @@ Direction : si on lui rend quelqu'un qui se souvient de lui et à qui il manque,
 Seul le héros est toujours là, les autres vont et viennent. Au plus une voix nouvelle par épisode.
 - **DarkKevin**, joueur : voix de Kevin (déjà fixée), en armure, pseudo doré. Il saute partout et passe tous les dialogues. Aucun lien avec « Le numéro 2 ».
 - **Le forgeron** (voix à créer, épisode 2), **la sorcière** (voix à créer, épisode 3). Dans l'épisode 1, le narrateur les cite.
+- **Le capitaine** (voix à créer, épisode 4), **le roi** (voix à créer, épisode 5).
 - **Le Géant de pierre** : ne parle pas, il grogne (son existant).
 ## Lieux (monde médiéval, un grand lieu par épisode, le village comme point de retour)
 1 village et marché ; 2 mine ; 3 forêt la nuit ; 4 et 5 champ de bataille et château.
@@ -38,7 +39,7 @@ Celui du « Numéro 2 » : intéressant même regardé seul, avec sa question et
 ## À NE PAS REPRENDRE (déjà fait ailleurs)
 Niveaux, points bloqués, PNJ qui répète une phrase, maire qui cache quelque chose, chat, « 8 000 heures de jeu », nom ou élément d'un vrai MMORPG.
 ## Couleur du héros (production : 1 = normal, plancher à l'image 0,3 pour qu'on le voie)
-Épisode 1 : 0,6 → 0,45 (1er soir) → 0,3 (2e soir) → 0,5 (trois plumes). Épisodes 2 et 3 : 0,5 → 0,65.
+Épisode 1 : 0,6 → 0,45 (1er soir) → 0,3 (2e soir) → 0,5 (trois plumes). Épisodes 2 et 3 : 0,5 → 0,65. Épisodes 4 et 5 : 0,65 → 0,8 (même principe en version B : la route le ramène de 0,8 à 0,65).
 En version B, la journée de route sans servir personne le ramène de 0,65 à 0,5 : la règle est respectée et les deux ordres partagent les mêmes images.
 
 # SCRIPT DE L'ÉPISODE 1 « Passant »
@@ -206,9 +207,125 @@ Question : va-t-il rapporter l'herbe qu'aucun joueur n'a trouvée ? Réponse : n
 - Couverture : « L'HERBE / OU ELLE ? ».
 - À fabriquer : forêt de nuit, herbe de lune (s'ouvre, se ferme), loups, torche, champignons, lianes, Lulu, cabane, carnet. Voix à créer : la sorcière. Lulu ne parle pas (le narrateur la cite).
 
+# SCRIPT DE L'ÉPISODE 4 « Quarante épées » (écrit le 30/12, À VALIDER)
+Question : à quoi sert un soldat, dans un jeu où les joueurs font tout ? Réponse : à connaître les trous.
+Nouveau ici : une sorte d'effacement à grande échelle (vingt-huit d'un coup), et la première fois que le héros sert à quelqu'un d'autre que lui-même.
+## Le départ
+1. Dans ce jeu, si tu ne sers à rien, tu t'effaces. *(plan large : une plaine immense, deux camps, des bannières, des boulets en feu dans le ciel)*
+2. Ton métier est écrit au-dessus de ta tête. Moi, j'étais « Passant ».
+3. Maintenant, c'est « Livreur ». Toujours zéro pouvoir, mais avec des paquets.
+4. **[A]** Vous avez choisi la bataille. / **[B]** Un jour de route, tout seul : j'ai repâli. Restait la bataille.
+5. Forgeron : Quarante épées pour le capitaine. Avant la cloche. Et ramène-moi la charrette.
+6. Cette bataille, je l'ai faite cent fois. Je la traversais en sautant.
+7. Une charrette, ça ne saute pas. *(elle s'enfonce dans la boue jusqu'aux essieux)*
+## La traversée
+8. Premier danger : les catapultes. Quand une ombre grandit sous tes pieds, tu bouges.
+9. J'ai bougé. *(le boulet s'écrase là où il était ; une épée tombe de la charrette, une seule)*
+10. Mais je connais un secret de joueur. Un boulet ne tombe jamais deux fois dans le même trou.
+11. Alors j'ai avancé de trou en trou. *(vu de haut : la charrette zigzague entre les cratères)*
+12. Kevin : À l'attaque ! *(boum ; il ne reste que son casque, qui tourne)*
+13. Kevin : À l'attaque ! *(boum, un mètre plus loin)*
+14. Lui, il n'avait pas compris, pour les trous. *(troisième boum, hors champ ; le héros ne se retourne même pas)*
+## Le camp
+15. J'ai livré quarante épées. À l'heure. *(ses couleurs remontent, il est fier)*
+16. Le capitaine en a distribué douze.
+17. Héros : Et les vingt-huit autres ?
+18. Capitaine : Quels autres ? On a toujours été douze.
+19. Derrière lui, il y avait quarante lits. *(la caméra recule le long de la tente, les lits n'en finissent pas ; silence)*
+20. Moi, je m'en souvenais. Ils étaient quarante. Je leur passais devant en courant.
+21. Et les douze qui restaient, on voyait déjà à travers.
+22. Ici, les joueurs font tout. Un soldat ne sert plus à personne.
+23. Et la cloche sonnait dans une heure.
+24. Moi, j'étais payé. J'étais livreur, pas général. Je pouvais rentrer.
+25. Toi, tu restes ? *(1 s de silence ; il regarde la route, puis les douze)*
+## Les trous
+26. Il fallait qu'un joueur ait besoin d'un soldat. Un seul joueur.
+27. Kevin : Vingt fois ! Ça fait vingt fois que je meurs !
+28. Héros : Suis le soldat. Il connaît les trous.
+29. Kevin : Passer. *(une ombre ronde grandit sous ses pieds)*
+30. Le soldat l'a attrapé par le col. *(boum, juste à côté)*
+31. Kevin a regardé le trou. Puis le soldat. *(silence)*
+32. Kevin : Un soldat ! Il me faut un soldat !
+33. Cinq minutes plus tard, les joueurs faisaient la queue. *(douze soldats très droits, une file devant chacun)*
+34. La cloche a sonné. Et aucun n'a pâli. *(les douze, en pleine couleur)*
+## La liste
+35. Capitaine : Tous les matins, je fais quarante lits. Je ne sais pas pourquoi. *(silence)*
+36. J'ai retourné le bon de livraison, pour écrire les noms des vingt-huit.
+37. Et j'ai compris un truc. En six ans, je ne leur avais jamais demandé. *(la page reste blanche)*
+38. Alors j'ai écrit « Soldat ». Vingt-huit fois. *(très gros plan sur la page ; silence)*
+39. Toi aussi, tu croises quelqu'un tous les jours. Tu connais son nom ? *(1 s de silence)*
+40. **[A]** Demain, je monte au château. *(noir ; texte : « DEMAIN : LE CHÂTEAU »)*
+40. **[B]** Et demain ? J'ai de quoi m'acheter une charrette, ou un étal à moi. Tu choisis. *(texte : « CHARRETTE ou ÉTAL ? »)*
+## Cohérence vérifiée
+- Les boulets sont dangereux pour le héros comme pour les joueurs ; il s'en sort parce qu'il connaît le truc des trous (temps d'avance). Kevin meurt à trois endroits différents, jamais dans un trou.
+- Les soldats reprennent des couleurs parce qu'ils servent, AVANT la cloche. Les vingt-huit sont oubliés de tous, le capitaine compris : il lui reste une habitude, pas un souvenir.
+- Personne ne remarque que le héros n'a pas dit son propre nom : c'est semé (37), jamais souligné.
+## Publication et production
+- Description : Quarante lits. Douze soldats. Et personne ne trouve ça bizarre. 👇 PARTIE 4 ou 5 selon le vote — Commentaire épinglé : « Écris le prénom de quelqu'un que tu croises tous les jours 👇 » (A) ou « 🛒 CHARRETTE ou 🍎 ÉTAL ? » (B)
+- Couverture : « 40 LITS, / 12 SOLDATS ».
+- À fabriquer : plaine, cratères, catapultes, boulets et leur ombre, charrette, tente aux quarante lits (modèle répété), armures de soldat, bon de livraison. Voix à créer : le capitaine.
+
+# SCRIPT DE L'ÉPISODE 5 « Le roi » (écrit le 30/12, À VALIDER)
+Question : oses-tu dire à un roi qu'il s'efface ? Réponse : non, on lui demande de tenir la porte.
+## Le départ
+1. Dans ce jeu, si tu ne sers à rien, tu t'effaces. *(plan large : un château gigantesque au-dessus des nuages, un escalier sans fin)*
+2. Ton métier est écrit au-dessus de ta tête. Moi, j'étais « Passant ».
+3. Maintenant, c'est « Livreur ». Toujours zéro pouvoir, mais avec des paquets.
+4. **[A]** Vous avez choisi le château. / **[B]** Un jour de route, tout seul : j'ai repâli. Restait le château.
+5. Sorcière : Une potion de bonne mine, pour le roi. Entre nous, c'est de la soupe.
+## Le couloir
+6. Ce château, les joueurs y meurent dans le premier couloir.
+7. Ils courent. Et ici, les armures frappent tout ce qui court.
+8. Kevin : Je fonce ! *(bing ; une botte dorée revient en roulant)*
+9. Moi, j'ai marché. Très, très lentement. *(il avance avec son bol ; les casques tournent sur son passage)*
+10. Au bout, il y a le trône. Et devant le trône, il y a une dalle.
+11. Si le roi se fâche, elle s'ouvre. Dessous, il y a des crocodiles. J'y suis tombé neuf fois.
+## Le roi
+12. Je me suis mis à genoux, pile dessus. Et j'ai levé les yeux.
+13. Il y avait une couronne. Un manteau. Et presque personne dedans. *(silence)*
+14. Toute la cour répétait : « Quelle mine superbe, Majesté ! »
+15. Roi : Dis-moi, livreur. Pourquoi plus personne ne me regarde dans les yeux ?
+16. Parce qu'on ne les trouvait plus.
+17. Avant, c'est lui qui donnait les missions aux joueurs.
+18. Et puis il y a eu une mise à jour. Maintenant, il y a un panneau. *(un panneau de bois ; vingt joueurs devant, qui sautent)*
+19. Même un roi, s'il ne sert à personne, il s'efface. Et personne n'osait le lui dire.
+20. La cloche sonnait dans dix minutes. Pour lui, c'était la dernière.
+21. Si je le dis, il se fâche, et j'ai les crocodiles. Si je me tais, demain, il n'y a jamais eu de roi.
+22. Toi, tu lui dis ? *(1 s de silence)*
+## La porte
+23. Je me suis levé. J'avais les deux mains prises, avec la soupe.
+24. Héros : Majesté… vous pouvez me tenir la porte ?
+25. Toute la cour a arrêté de respirer. *(silence ; sous ses pieds, la dalle grince)*
+26. Roi : On ne m'a jamais demandé ça.
+27. Il est descendu du trône. Et il m'a tenu la porte. *(une manche vide pousse la poignée)*
+28. Et au bout de sa manche, il y avait une main. *(gros plan : elle apparaît, doigt après doigt)*
+29. Il l'a regardée longtemps. *(silence)*
+30. Ensuite, il a débarrassé les tables. Onze assiettes cassées. Il était ravi.
+31. La cloche a sonné. Et on voyait enfin le roi. *(son visage, enfin : un petit vieux tout doux)*
+## Le portrait
+32. Avant que je parte, il m'a montré son portrait. *(un immense tableau : le roi, et une dame à côté)*
+33. Roi : Là, c'est moi. Et la dame, à côté… je ne sais pas.
+34. Moi, je savais. C'était la reine.
+35. C'est elle qui m'avait donné ma toute première mission.
+36. Le panneau l'avait remplacée, elle aussi. Et personne ne lui avait demandé de tenir une porte. *(silence)*
+37. Roi : Elle a l'air gentille.
+38. Héros : Oui. Très. *(silence ; il sourit, les yeux humides)*
+39. Toi, qui est-ce que tu ne voudrais jamais oublier ? *(1 s de silence)*
+40. **[A]** Demain, je pars au champ de bataille. *(noir ; texte : « DEMAIN : LA BATAILLE »)*
+40. **[B]** Et demain ? J'ai de quoi m'acheter une charrette, ou un étal à moi. Tu choisis. *(texte : « CHARRETTE ou ÉTAL ? »)*
+## Cohérence vérifiée
+- Le roi ne cache rien : il est le SEUL à ne pas savoir (différent du « maire qui cache quelque chose », à ne pas reprendre).
+- La soupe ne fait rien : la seule façon de reprendre des couleurs, c'est servir. Il tient la porte, puis débarrasse, AVANT la cloche.
+- La dalle et les armures valent pour le héros comme pour tous : il marche, et il risque vraiment les crocodiles.
+- La reine est oubliée de tous sauf du héros ; un tableau reste, comme le tablier (2) et le carnet (3).
+## Publication et production
+- Description : Tout le monde le voyait disparaître. Personne n'osait le lui dire. 👇 PARTIE 4 ou 5 selon le vote — Commentaire épinglé : « Tu lui dis, ou tu te tais ? » (A) ou « 🛒 CHARRETTE ou 🍎 ÉTAL ? » (B)
+- Couverture : « LE ROI / INVISIBLE ».
+- À fabriquer : château et escalier, couloir aux armures, salle du trône, dalle, panneau des missions, manteau et couronne sans personne dedans, portrait. Voix à créer : le roi (vieux, doux, un peu perdu ; pas la voix du maire).
+
 # DURÉES ESTIMÉES (au débit de l'épisode 3 du « Numéro 2 »)
-Épisode 1 : 2 min 25. Épisode 2 : 2 min 20 (A) ou 2 min 25 (B). Épisode 3 : 2 min 20 (A) ou 2 min 30 (B).
-Si c'est trop long à l'écoute, couper d'abord : épisode 1, l'épouvantail (4) ; épisode 2, les chauves-souris (9-10) ; épisode 3, les lianes (10).
+Épisode 1 : 2 min 25. Épisode 2 : 2 min 20 (A) ou 2 min 25 (B). Épisode 3 : 2 min 20 (A) ou 2 min 30 (B). Épisode 4 : 2 min 15 à 2 min 20. Épisode 5 : 2 min 25 à 2 min 30.
+Si c'est trop long à l'écoute, couper d'abord : épisode 1, l'épouvantail (4) ; épisode 2, les chauves-souris (9-10) ; épisode 3, les lianes (10) ; épisode 4, le troisième boum (14) ; épisode 5, Kevin qui fonce (8).
 
 # VÉRIFICATION TIKTOK DU 29/12 (4 recherches, 3 en français et 1 en anglais, premiers résultats seulement ; chiffres = j'aime)
 - Règle « inutile = on s'efface » : NON trouvée telle quelle. Voisine : « Dans ma ville, quand personne ne te parle, tu deviens transparent » (17/12, 51). Chez nous c'est servir, pas parler : garder cette différence.
