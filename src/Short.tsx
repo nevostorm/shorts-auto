@@ -29,7 +29,7 @@ export const Short: React.FC<{ script: Script; fond?: string }> = ({ script, fon
             {fond ? <FondImages dossier={fond} debut={plan.debut} /> : <Scene plan={plan} script={script} mots={mots} />}
             {plan.texteEcran && (
               <Sequence from={Math.round((plan.texteEcranA ?? 0) * plan.duree)} layout="none">
-                <TexteEcran texte={plan.texteEcran} immediat={i === 0} chute={plan.texteChute} />
+                <TexteEcran texte={plan.texteEcran} immediat={i === 0} chute={plan.texteChute} taille={plan.texteEcranTaille} />
                 {i > 0 && !plan.texteChute && <Audio src={staticFile("sons/pop.wav")} volume={0.5} />}
               </Sequence>
             )}

@@ -41,7 +41,7 @@ FPS = 30
 L, H = 1080, 1920
 
 
-from timeline import timeline  # noqa: E402  (timeline.ts, sans bpy : utilisé aussi par morceau.py decouper)
+from timeline import timeline, vues  # noqa: E402  (timeline.ts, sans bpy : utilisé aussi par morceau.py decouper)
 
 
 # ---------------- personnages : état à chaque image ----------------
@@ -62,7 +62,8 @@ def position_objet(o, f, duree):
     d0 = d.get("debut", 0) * duree
     d1 = d.get("fin", 0.85) * duree
     k = lisse(borne((f - d0) / max(1, d1 - d0)))
-    bond = 0.15 * abs(math.sin(f * 0.55)) if d.get("sautille") and d0 <= f < d1 else 0
+    s = d.get("sautille")                   # True, ou hauteur (décalée selon la place : chaque poule son rythme)
+    bond = (0.15 * abs(math.sin(f * 0.55)) if s is True else s * abs(math.sin(f * 0.5 + p[0] * 2.3 + p[2]))) if s and d0 <= f < d1 else 0
     v = d["vers"]
     if d.get("droit"):                      # vitesse constante (ballon tiré ou qui roule) au lieu d'un départ et d'un arrêt en douceur
         k = borne((f - d0) / max(1, d1 - d0))
@@ -123,6 +124,10 @@ def etat_a(p, f, duree, tous, profondeur=0):
         if autre:
             pa = etat_a(autre, f, duree, tous, 1)["pos"]
             rot = math.atan2(pa[0] - pos[0], pa[2] - pos[2])
+    if p.get("bonds"):                      # "bonds": [hauteur, durée d'un bond en images, décalage] : il saute sur place ou en avançant, raide comme un joueur
+        h, t, d0 = p["bonds"]
+        u = ((f + d0) % t) / t
+        pos = (pos[0], pos[1] + 4 * h * u * (1 - u), pos[2])
     return {"pos": pos, "rotY": rot_mvt if rot_mvt is not None else rot, "anim": anim_mvt or anim_base, "en_mvt": en_mvt}
 
 
@@ -272,10 +277,17 @@ FONDU = 8
 
 
 class RenduPlan:
-    def __init__(self, script, n_plan, reglages):
-        self.script = script
+    def __init__(self, script, n_plan, reglages, vue=None):
+        self.script, self.n_plan = script, n_plan
         self.plans, self.mots = timeline(script)
-        self.plan = self.plans[n_plan - 1]
+        self.vues = vues(self.plans[n_plan - 1])            # coupes dans le plan (champ "coupes") : décor et personnages propres à chaque vue
+        self.vue = vue
+        if vue is None and len(self.vues) > 1:              # construite à la première image demandée
+            self.r, self.plan, self.t_construction = reglages, self.plans[n_plan - 1], 0
+            return
+        self.vue = vue or 0
+        self.plan = self.vues[self.vue]
+        self._anims = {}
         self.r = reglages
         self.scene = rendu.nouvelle_scene()
         col = self.scene.collection
@@ -294,7 +306,7 @@ class RenduPlan:
             lot = geo.Lot("objets")
             for i, o in enumerate(self.plan["objets"]):
                 rs = R(0, math.radians(o.get("rotationY", 0)), 0) @ S(o.get("taille", 1))
-                if o.get("deplacement") or o.get("porteur") or o.get("sur"):
+                if any(o.get(c) for c in ("deplacement", "porteur", "sur", "tourne", "chute", "visible")):
                     l2 = geo.Lot(f"objet-{i}")
                     objets.construire(l2, o["type"], o.get("couleur"), rs)
                     self.mobiles.append((o, l2.objet(col)))
@@ -377,8 +389,27 @@ class RenduPlan:
                 ob.matrix_world = geo.vers_blender(T(*pos) @ R(0, lac, 0))
                 continue
             pos = position_objet(o, f, duree)
+            if o.get("visible"):                # "visible": [u0, u1]
+                ob.hide_render = not o["visible"][0] <= f / duree < o["visible"][1]
+            if o.get("tourne") or o.get("chute"):
+                # "tourne": {"de", "a", "u"} en degrés (s'ajoute à rotationY) ; "chute": {"u", "angle", "haut"} : tombe à plat autour de son pied ("haut" = distance pied-origine)
+                m = T(*pos)
+                if o.get("tourne"):
+                    q = o["tourne"]
+                    m = m @ R(0, math.radians(q["de"] + (q["a"] - q["de"]) * rebondi(borne((f / duree - q["u"][0]) / (q["u"][1] - q["u"][0])))), 0)
+                if o.get("chute"):
+                    q = o["chute"]
+                    k = borne((f / duree - q["u"][0]) / (q["u"][1] - q["u"][0]))
+                    k = k * k if k < 1 else 1 - 0.05 * abs(math.sin((f / duree - q["u"][1]) * duree * 0.35)) * math.exp(-(f - q["u"][1] * duree) / 6)
+                    a = math.radians(q.get("angle", 0))
+                    m = m @ R(0, a, 0) @ R(math.pi / 2 * k, 0, 0) @ R(0, -a, 0) @ T(0, q.get("haut", 0), 0)
+                    m = T(0, 0.2 * k, 0) @ m
+                ob.matrix_world = geo.vers_blender(m)
+                continue
             if o.get("roule"):                  # "roule": rayon → tourne selon la distance parcourue en z
                 ob.matrix_world = geo.vers_blender(T(*pos) @ R((pos[2] - o["position"][2]) / o["roule"], 0, 0))
+            elif isinstance(o.get("bat"), float):  # "bat": 0.3 = amplitude (corbeaux)
+                ob.matrix_world = geo.vers_blender(T(pos[0], pos[1] + 0.2 * math.sin(f * 0.5 + pos[0]), pos[2]) @ S(1 - o["bat"] * abs(math.sin(f * 0.45 + o["position"][0])), 1, 1))
             elif o.get("bat"):                  # "bat" : ailes de papillon (écrasement en x) et petit vol en zigzag
                 ob.matrix_world = geo.vers_blender(T(pos[0], pos[1] + 0.25 * math.sin(f * 0.35), pos[2]) @ S(0.45 + 0.55 * abs(math.sin(f * 0.8)), 1, 1))
             else:
@@ -413,6 +444,8 @@ class RenduPlan:
                     c = c["de"] + (c["a"] - c["de"]) * lisse(borne((f / duree - u0) / max(1e-6, u1 - u0)))
                 opacite *= 0.25 + 0.75 * c if c >= 0.3 else c / 0.3 * 0.475   # le héros reste lisible, même à 0,3
                 self.persos[p["id"]].paleur = 0.7 * (1 - c)
+                if c >= 0.3:                                # "opaciteMin" : lisible devant un décor chargé (la pâleur reste celle de sa couleur)
+                    opacite = max(opacite, p.get("opaciteMin", 0))
             reac = p.get("reaction")
             bascule = round(reac["a"] * duree) if reac and reac.get("expression") else None
             expr = reac["expression"] if bascule is not None and f >= bascule else p.get("expression", "neutre")
@@ -443,6 +476,12 @@ class RenduPlan:
         self.mots_tetes.poser(f)
 
     def rendre(self, f, chemin):
+        if len(self.vues) > 1:                              # f = image du plan entier -> vue, puis image dans la vue
+            d0 = self.vues[0]["debut"]
+            v = max(i for i, q in enumerate(self.vues) if q["debut"] - d0 <= f)
+            if v != self.vue:
+                self.__init__(self.script, self.n_plan, self.r, v)
+            f -= self.vues[v]["debut"] - d0
         self.poser(f)
         tmp = str(chemin) + ".brut.png"
         self.scene.render.filepath = tmp

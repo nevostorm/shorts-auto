@@ -1,4 +1,4 @@
-# SÉRIE MMORPG « Passant » (bible et scripts 1 à 3 version 2 VALIDÉS par Pierre le 30/12 ; scripts 4 et 5 À VALIDER)
+# SÉRIE MMORPG « Passant » (bible et scripts 1 à 5 VALIDÉS par Pierre le 30/12)
 **Accroche** : « Dans ce jeu, si tu ne sers à rien, tu t'effaces. Et au-dessus de ma tête, il est écrit : Passant. »
 
 # BIBLE
@@ -207,7 +207,7 @@ Question : va-t-il rapporter l'herbe qu'aucun joueur n'a trouvée ? Réponse : n
 - Couverture : « L'HERBE / OU ELLE ? ».
 - À fabriquer : forêt de nuit, herbe de lune (s'ouvre, se ferme), loups, torche, champignons, lianes, Lulu, cabane, carnet. Voix à créer : la sorcière. Lulu ne parle pas (le narrateur la cite).
 
-# SCRIPT DE L'ÉPISODE 4 « Quarante épées » (écrit le 30/12, À VALIDER)
+# SCRIPT DE L'ÉPISODE 4 « Quarante épées » (VALIDÉ par Pierre le 30/12)
 Question : à quoi sert un soldat, dans un jeu où les joueurs font tout ? Réponse : à connaître les trous.
 Nouveau ici : une sorte d'effacement à grande échelle (vingt-huit d'un coup), et la première fois que le héros sert à quelqu'un d'autre que lui-même.
 ## Le départ
@@ -265,7 +265,7 @@ Nouveau ici : une sorte d'effacement à grande échelle (vingt-huit d'un coup), 
 - Couverture : « 40 LITS, / 12 SOLDATS ».
 - À fabriquer : plaine, cratères, catapultes, boulets et leur ombre, charrette, tente aux quarante lits (modèle répété), armures de soldat, bon de livraison. Voix à créer : le capitaine.
 
-# SCRIPT DE L'ÉPISODE 5 « Le roi » (écrit le 30/12, À VALIDER)
+# SCRIPT DE L'ÉPISODE 5 « Le roi » (VALIDÉ par Pierre le 30/12)
 Question : oses-tu dire à un roi qu'il s'efface ? Réponse : non, on lui demande de tenir la porte.
 ## Le départ
 1. Dans ce jeu, si tu ne sers à rien, tu t'effaces. *(plan large : un château gigantesque au-dessus des nuages, un escalier sans fin)*

@@ -14,7 +14,8 @@ Réglages (`reglagesDecor`) :
   porte    : ouverture des deux battants, 0 (fermée) à 1, nombre ou {"de", "a", "u"}
   etal     : "vide" (défaut), "plumes" (trois plumes et une pièce), None (pas d'étal)      pomme : True = la pomme oubliée sous la table
   forge    : False pour l'enlever      lampe : [x, y, z, intensité, couleur] ou liste
-Objets (`objets` d'un plan) : balai, balai-sol, poule, poule-regarde, corbeau, epouvantail, plume, piece, marteau, pomme, brouette-foin, tonneau, caisse-pommes, panneau-chemins, casque-pendu, crayon.
+Objets (`objets` d'un plan) : balai, balai-sol, poule, poule-regarde, corbeau, epouvantail, plume, piece, marteau, pomme, brouette-foin, tonneau, caisse-pommes, panneau-chemins, casque-pendu, crayon,
+  recette (la potion à qui il manque une plume), avis-pierre et avis-herbe (dessins tenus par le forgeron et la sorcière), caisse-pommes.
 """
 import math
 
@@ -562,6 +563,53 @@ def objet(lot, type_, c, base):
             _o(lot, (0.16, 0.95, 0.3), q @ T(x * 0.78, 0.06, 0), "#23262e", 0.06)
             _o(lot, (0.34, 0.78, 0.78), q @ T(x * 0.82, -0.36, 0), "#e2382c", 0.14)
             _o(lot, (0.12, 0.5, 0.5), q @ T(x * 1.0, -0.36, 0), "#23262e", 0.05)
+    elif type_ == "recette":                               # l'inventaire d'une potion : deux cases pleines, la troisième (la plume) vide ; face à +z, 5,2 x 6,6
+        _o(lot, (5.2, 6.7, 0.2), base, BOIS2, 0.12)
+        _o(lot, (4.8, 6.3, 0.22), base @ T(0, 0, 0.02), "#4a2f1d", 0.1)
+        for i, y in enumerate((2.05, 0.0, -2.05)):
+            _o(lot, (4.3, 1.8, 0.2), base @ T(0, y, 0.08), "#ecd9ae" if i < 2 else "#8a6a48", 0.1, 0.95)
+            _o(lot, (1.0, 1.0, 0.1), base @ T(1.35, y, 0.2), "#4fae4a" if i < 2 else "#d8483a", 0.08)
+            if i < 2:                                       # coche
+                _o(lot, (0.16, 0.36, 0.06), base @ T(1.17, y - 0.1, 0.27) @ R(0, 0, 0.75), "#ffffff", 0.02)
+                _o(lot, (0.16, 0.68, 0.06), base @ T(1.45, y + 0.02, 0.27) @ R(0, 0, -0.6), "#ffffff", 0.02)
+            else:                                           # croix
+                for a in (-1, 1):
+                    _o(lot, (0.17, 0.76, 0.06), base @ T(1.35, y, 0.27) @ R(0, 0, a * math.pi / 4), "#ffffff", 0.02)
+        q = base @ T(-0.8, 2.05, 0.45)                      # champignon rouge
+        _o(lot, (0.4, 0.75, 0.3), q @ T(0, -0.35, 0), "#fbf1dc", 0.1)
+        _o(lot, (1.3, 0.62, 0.45), q @ T(0, 0.2, 0), "#d8342c", 0.2)
+        for x, y in ((-0.35, 0.18), (0.05, 0.33), (0.38, 0.12)):
+            lot.ajouter(geo.disque(0.11, 16), q @ T(x, y, 0.235), geo.matiere("#ffffff", 0.8))
+        q = base @ T(-0.8, 0.0, 0.45)                       # fiole verte
+        lot.ajouter(geo.sphere(0.56, 24, 16), q @ T(0, -0.15, 0) @ S(1, 1, 0.6), geo.matiere("#58c85a", 0.2))
+        _o(lot, (0.3, 0.5, 0.26), q @ T(0, 0.45, 0), "#bfe9c2", 0.06, 0.2)
+        _o(lot, (0.36, 0.2, 0.32), q @ T(0, 0.72, 0), BOIS3, 0.05)
+        q = base @ T(-0.8, -2.05, 0.22) @ R(0, 0, -0.5) @ S(1.15)   # silhouette de la plume qui manque
+        for i, w in enumerate((0.2, 0.32, 0.38, 0.36, 0.28, 0.14)):
+            for s in (-1, 1):
+                _o(lot, (w, 0.24, 0.04), q @ T(s * w * 0.42 + 0.03 * i, -0.3 + i * 0.19, 0) @ R(0, 0, s * 0.5), "#4a2f1d", 0.02, 0.95)
+        _o(lot, (0.05, 1.5, 0.05), q @ T(0.05, 0, 0) @ R(0, 0, -0.08), "#4a2f1d", 0.02)
+    elif type_ in ("avis-pierre", "avis-herbe"):            # le dessin de ce qu'on lui demande, tenu à deux mains ; face à +z, 1,9 x 2,3
+        base = base @ T(0, -0.72, 0) @ S(0.85)               # tenu par le haut : le visage reste libre
+        _o(lot, (1.9, 2.3, 0.05), base, "#f3e2b8", 0.02, 0.95)
+        _o(lot, (2.05, 0.2, 0.18), base @ T(0, 1.15, 0.02), "#dcc48c", 0.08, 0.95)
+        _o(lot, (2.05, 0.2, 0.18), base @ T(0, -1.15, 0.02), "#dcc48c", 0.08, 0.95)
+        if type_ == "avis-pierre":
+            for x, y, h, a, k in ((0, 0.0, 1.35, 0, "#3f8df0"), (-0.4, -0.18, 0.9, 0.35, "#63b1ff"), (0.4, -0.18, 0.95, -0.35, "#2f6fd6")):
+                _o(lot, (0.42, h, 0.1), base @ T(x, y, 0.06) @ R(0, 0, a), k, 0.04, 0.3, 0.0, k)
+                _o(lot, (0.3, 0.3, 0.1), base @ T(x, y, 0.06) @ R(0, 0, a) @ T(0, h / 2, 0) @ R(0, 0, math.pi / 4), k, 0.03, 0.3, 0.0, k)
+            _o(lot, (1.4, 0.28, 0.1), base @ T(0, -0.68, 0.06), "#6d6a72", 0.05)
+        else:
+            _o(lot, (0.09, 1.0, 0.06), base @ T(0, -0.42, 0.05), "#3f8a4a", 0.02)
+            for s in (-1, 1):
+                _o(lot, (0.55, 0.2, 0.06), base @ T(s * 0.3, -0.5, 0.05) @ R(0, 0, s * 0.6), "#4fa85a", 0.03)
+            for i in range(8):
+                _o(lot, (0.22, 0.62, 0.05), base @ T(0, 0.32, 0.06 + 0.004 * (i % 2)) @ R(0, 0, i * math.pi / 4) @ T(0, 0.36, 0), "#aebfe8" if i % 2 else "#dfe8ff", 0.02, 0.4, 0.0, "#aebfe8" if i % 2 else "#cfdcff")
+            lot.ajouter(geo.disque(0.17, 20), base @ T(0, 0.32, 0.1), geo.matiere("#ffd75a", 0.5))
+    elif type_ == "caisse-pommes":                          # origine posée ; 1,7 x 1,2
+        _o(lot, (1.7, 0.55, 1.2), base @ T(0, 0.28, 0), BOIS3, 0.05, 0.95)
+        for i in range(8):
+            pomme_(lot, base @ T(-0.6 + (i % 4) * 0.4, 0.66, -0.25 + 0.5 * (i // 4)) @ S(0.62), "#d9322b" if i % 3 else "#e8a13a")
     elif type_ == "crayon":
         k = c or "#ffcf3f"
         _o(lot, (0.13, 1.0, 0.13), base, k, 0.03)

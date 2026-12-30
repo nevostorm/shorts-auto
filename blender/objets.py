@@ -13,7 +13,8 @@ def _b(lot, t, p=(0, 0, 0), c="#888888", r=0.04, rot=(0, 0, 0), rug=0.6, m=None,
 
 
 OBJETS_PASSANT = {"balai", "balai-sol", "poule", "poule-regarde", "corbeau", "epouvantail", "plume", "pomme", "piece", "marteau", "hallebarde", "epee-main", "tonneau", "caisse",
-                  "foin", "panneau-chemins", "casque-pendu", "crayon"}
+                  "foin", "panneau-chemins", "casque-pendu", "crayon",
+                  "recette", "avis-pierre", "avis-herbe", "caisse-pommes"}
 
 
 def construire(lot, type_, couleur=None, base=None):

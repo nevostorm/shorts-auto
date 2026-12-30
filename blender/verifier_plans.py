@@ -11,7 +11,7 @@ from pathlib import Path
 
 ICI = Path(__file__).resolve().parent
 sys.path.insert(0, str(ICI))
-from timeline import timeline  # noqa: E402
+from timeline import timeline, vues  # noqa: E402
 
 RACINE = ICI.parent
 script = json.loads(Path(sys.argv[1]).read_text())
@@ -65,12 +65,13 @@ for n, q in enumerate(plans, 1):
             erreurs.append(f"{nom} : bruitage « {s['son']} » introuvable")
     if q["duree"] > 30 * 6.5:
         avis.append(f"{nom} : {q['duree'] / 30:.1f} s sans changer de plan")
-    ids = {p["id"] for p in q["personnages"]}
+    sous = vues(q)
+    ids = {p["id"] for v in sous for p in v["personnages"]}
     if q.get("parlant") not in (None, "foule", "narrateur") and not any(i == q["parlant"] or i.startswith(q["parlant"] + "-") for i in ids):
         erreurs.append(f"{nom} : « {q['parlant']} » parle mais n'est pas à l'image")
-    elif q.get("parlant") in script["personnages"] and q["parlant"] not in ids and not any(p.get("parle") for p in q["personnages"]):
+    elif q.get("parlant") in script["personnages"] and q["parlant"] not in ids and not any(p.get("parle") for v in sous for p in v["personnages"]):
         erreurs.append(f"{nom} : la variante de « {q['parlant']} » à l'image ne bouge pas la bouche (ajouter \"parle\": true)")
-    for p in q["personnages"]:
+    for q, p in [(v, p) for v in sous for p in v["personnages"]]:
         if p["id"] not in script["personnages"]:
             erreurs.append(f"{nom} : personnage « {p['id']} » non défini")
         r = p.get("reaction") or {}

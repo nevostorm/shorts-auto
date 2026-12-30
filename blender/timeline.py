@@ -30,3 +30,13 @@ def timeline(script):
         plans.append({**plan, "debut": curseur, "duree": duree})
         curseur += duree
     return plans, mots
+
+
+def vues(plan):
+    """Coupes dans un plan : "coupes": [{"a": 0.5, "camera", "personnages", "decor", "reglagesDecor", "objets", …}] = nouvelle image à 50 % de la réplique,
+    même voix. Rend la liste des sous-plans (le premier = le plan lui-même), chacun avec ses propres debut et duree."""
+    cs = plan.get("coupes") or []
+    bornes = [0] + [round(c["a"] * plan["duree"]) for c in cs] + [plan["duree"]]
+    base = {k: v for k, v in plan.items() if k != "coupes"}
+    return [{**base, **({"objets": [], "reglagesDecor": {}, "personnages": []} if i else {}), **({k: v for k, v in cs[i - 1].items() if k != "a"} if i else {}),
+             "debut": plan["debut"] + bornes[i], "duree": max(1, bornes[i + 1] - bornes[i])} for i in range(len(bornes) - 1)]

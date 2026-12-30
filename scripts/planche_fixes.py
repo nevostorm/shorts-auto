@@ -13,7 +13,7 @@ for k,p in enumerate(fs):
     im=Image.open(p).convert('RGB').resize((w,h),Image.LANCZOS)
     if q.get('noir') and u/100>=q['noir'][1]: im=Image.new('RGB',(w,h))
     if q.get('texteEcran') and u/100>=q.get('texteEcranA',0):
-        ImageDraw.Draw(im).text((w/2,h*.22),q['texteEcran'],font=F('Black',52*e),fill='#ff4d40',stroke_width=int(5*e),stroke_fill='white',anchor='mm')
+        ImageDraw.Draw(im).text((w/2,h*.22),q['texteEcran'],font=F('Black',q.get('texteEcranTaille',187)/3.6*e),fill='#ff4d40',stroke_width=int(5*e),stroke_fill='white',anchor='mm')
     P.paste(im,(x,y+top)); l=['']
     for m in f"{n}. {q['texte']}".split():
         t=(l[-1]+' '+m).strip()

@@ -80,7 +80,7 @@ export const SousTitresGroupes: React.FC<{ mots: MotCalcule[]; motActif?: boolea
 };
 
 /** Gros texte d'effet ("BOUH", "MINUIT") qui apparaît avec un rebond. */
-export const TexteEcran: React.FC<{ texte: string; immediat?: boolean; chute?: boolean }> = ({ texte, immediat, chute }) => {
+export const TexteEcran: React.FC<{ texte: string; immediat?: boolean; chute?: boolean; taille?: number }> = ({ texte, immediat, chute, taille }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   // immediat (1er plan) : déjà visible à l'image 0 (petite pulsation), sinon il « pousse » avec un ressort
@@ -95,7 +95,8 @@ export const TexteEcran: React.FC<{ texte: string; immediat?: boolean; chute?: b
         style={{
           fontFamily: POLICE,
           fontWeight: 900,
-          fontSize: 170,
+          fontSize: taille ?? 170,
+          whiteSpace: taille ? "nowrap" : undefined, // taille choisie = une seule ligne
           color: "#ff4a3d",
           WebkitTextStroke: "16px white",
           paintOrder: "stroke fill",

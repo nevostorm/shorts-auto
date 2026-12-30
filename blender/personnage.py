@@ -398,6 +398,12 @@ class Personnage:
         elif a.startswith("chapeau-paille"):
             for (w, h_, y, c) in ((2.5, 0.14, 0.52, "#e3bd62"), (1.46, 0.62, 0.82, "#ecca74"), (1.5, 0.18, 0.62, a.split("-")[-1] if "#" in a else "#b5473c")):
                 bloc((w, h_, w), (0, y, 0), c, H, rh, r=0.12, rug=0.95)
+        elif a.startswith("chapeau-sorciere"):  # large bord, pointe cassée, ruban : "chapeau-sorciere-#ruban"
+            c, c2 = "#4a3270", "#3c2860"
+            bloc((2.7, 0.14, 2.6), (0, 0.5, 0), c, H, rh, r=0.06, rug=0.95)
+            bloc((1.5, 0.24, 1.46), (0, 0.66, 0), a.split("-")[-1] if "#" in a else "#9ad14f", H, rh, r=0.06, rug=0.95)
+            for i, (w, x) in enumerate(((1.42, 0), (1.12, 0.03), (0.82, 0.1), (0.52, 0.26), (0.3, 0.5))):
+                bloc((w, 0.52, w), (x, 0.92 + i * 0.4, -0.04 * i), c if i % 2 else c2, H, rh, r=0.14, rot=(0, 0, -0.09 * i), rug=0.95)
         elif a.startswith("coiffe-"):  # fichu noué : "coiffe-#couleur"
             c = a.split("-")[-1]
             bloc((1.48, 0.62, 1.46), (0, 0.5, -0.06), c, H, rh, r=0.2, rug=0.95)

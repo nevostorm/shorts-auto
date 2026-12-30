@@ -83,6 +83,7 @@ export type Plan = {
   cibleObjet?: number; // cadrage "objet" : index de l'objet filmé en gros plan
   personnages: PersonnageDansPlan[];
   texteEcran?: string; // gros texte d'effet : "BOUH", "MINUIT"...
+  texteEcranTaille?: number; // taille du texteEcran en pixels (défaut 170) ; 105 = une quinzaine de lettres sur une ligne
   texteEcranA?: number; // moment où le texteEcran apparaît (0..1 du plan, défaut 0)
   noir?: [number, number]; // fondu au noir de l'image (part du plan), Blender seulement ; les textes restent visibles
   texteChute?: boolean; // le texteEcran, déjà affiché au plan d'avant, se décroche et tombe

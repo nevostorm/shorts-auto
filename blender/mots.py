@@ -101,7 +101,7 @@ class Mots:
             loc = (geo.CONV @ geo.Vector((*pos, 1))).to_3d()
             d = (loc - cam.location).length
             e = self.r.plan.get("tailleMots", 1) * max(0.72, 0.034 * d)
-            k = 1 - min(4.0, 0.3 * d) / d                    # un peu avancé vers la caméra (même taille à l'image) : un toit ne le cache pas
+            k = 1 - min(5.0, 0.3 * d) / d                    # un peu avancé vers la caméra (même taille à l'image) : un toit ne le cache pas
             loc, e = cam.location + (loc - cam.location) * k, e * k
             ob["opacite"] = float(opacite)
             ob.update_tag()
