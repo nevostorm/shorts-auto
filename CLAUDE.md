@@ -383,7 +383,9 @@ Filtre PROPOSÉ par Claude avant tout script (à confirmer) : règle jamais vue 
   `opaciteMin` (héros pâle mais lisible) ; objets `tourne`, `chute`, `visible`, `bat: 0.3`, `sautille: 0.45` ; `texteEcranTaille` (105 = une ligne) ; objets `recette`, `avis-pierre`, `avis-herbe`, `caisse-pommes` ; accessoire `chapeau-sorciere-#`.
   Choix : plan 6 = un potier perd un peu de couleur (l'ancien Passant était trop pâle pour qu'on voie la perte) ; plan 26 = SirPoulet saute devant l'ancien Passant sans répondre (indice du mystère) ; couleur du héros 0,6 → 0,45 → 0,3 → 0,5.
   Mouvement contrôlé à 12 instants sur les plans 6, 7, 8, 14, 16, 20, 25, 26, 31, 32, 36, 41 ; 2 à 3 instants sur 3, 4, 9, 12, 21, 23, 27, 37, 39, 42 ; PAS en continu.
-  SUITE : validation des planches, puis `histoire=passant-ep1`, `etape=voix` dans `scripts/a-rendre.txt` (push sur `mixamo`), lire `rapport-voix.json`, caler les coupes et les gestes sur la voix (3, 7, 12, 14, 20, 25, 27, 31, 32, 37, 42), puis `etape=complet`.
+  **Planches VALIDÉES par Pierre le 30/12, sauf plans 6, 20, 32, corrigés le 30/12** : potier pâli mais solide (`opaciteMin` 0,93) ; mot de MaxiBoum plus haut (`motHaut` sur un personnage du plan) ; héros du 32 à 0,85 et poules en V, caméra plus haute.
+  Voix contrôlées AVANT l'image : aucune réplique à relire ; silences du plan 25 (« Passer. ») resserrés à la main dans `voix/passant-ep1` → ne PAS relire ce plan. Plans calés sur la voix, 32 instants clés vérifiés en images. Durée 2 min 14.
+  Production lancée le 30/12 vers 21 h 15 (`relire=0`). SUITE : contrôler `rendu/passant-ep1`, musique, vidéo finie à montrer à Pierre, **NE PAS publier sans son accord**.
 - **Image et son soignés (consigne permanente de Pierre, 22/12)** : luminosité, contraste et équilibre musique/paroles à contrôler sur CHAQUE vidéo avant livraison.
   Commande : `finaliser.py <dossier> <h> <sortie> --etalonner --musique m.mp3 [--ecart 18] [--garder-sombre secondes] [--couper …] [--bruitages … --sons …]`.
   `--etalonner` (`etalonner.py`) éclaircit les plans sombres et renforce les plans pâles, plan par plan (~5 min) ; `--garder-sombre` protège une nuit voulue.

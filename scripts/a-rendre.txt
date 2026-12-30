@@ -6,5 +6,6 @@
 # etape=complet : voix + vidéo → branches voix/<histoire> et rendu/<histoire>
 histoire=passant-ep1
 moteur=blender
-etape=voix
-# Passant, épisode 1 : planches validées le 30/12, voix à contrôler avant l'image
+etape=complet
+relire=0
+# Passant, épisode 1 : voix contrôlées et plans calés le 30/12 (relire=0 : garde toutes les voix)
