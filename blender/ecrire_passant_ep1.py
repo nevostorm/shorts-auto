@@ -70,7 +70,7 @@ CORB = [ob("corbeau", -2.0, 5.6, 1.0, -60, taille=0.95, bat=0.3, deplacement={"v
 essai("4", objets=CORB, sons=[son("whoosh", 0.12, 0.3)])
 essai("5", sons=[son("cloche", 0.1, 0.8), son("cloche", 0.55, 0.8)])
 plan("Et si tu n'as servi à personne, tu perds un peu de couleur.", "village", cam([-3.6, 5.4, 11.6], [-2.9, 5.1, 10.2], [0.3, 4.2, 0], None, 48),
-     [p("potier", 0, 0.4, -10, "idle", "content", couleur={"de": 1.0, "a": 0.7, "u": [0.42, 0.8]}, reaction={"a": 0.55, "anim": "regarde-bas", "expression": "gene"}),
+     [p("potier", 0, 0.4, -10, "idle", "content", couleur={"de": 1.0, "a": 0.7, "u": [0.42, 0.8]}, opaciteMin=0.93, reaction={"a": 0.55, "anim": "regarde-bas", "expression": "gene"}),
       p("meunier", -5.6, -7.4, 90, "marche", "content", deplacement=vers(5.4, -8.6, 0, 1.0), mot="")], r={**SOIR, "cloche": True}, sons=[son("cloche", 0.05, 0.4)])
 essai("7", personnages=[p("ancien", 0, 0.4, 6, "balaie", "triste", motOpacite=0, couleur={"de": 0.42, "a": 0.0, "u": [0.05, 0.62]})],
       objets=[ob("balai", 0.75, 0, 1.7, 0, chute={"u": [0.6, 0.76], "angle": -58, "haut": 2.15})], sons=[son("choc-bois", 0.75, 0.7)], pauseApres=0.4)
@@ -97,7 +97,7 @@ plan("J'ai cherché mon épée, mon armure, mon or. Rien.", "village", cam([0.8,
 plan("J'ai levé les yeux pour lire mon métier. J'espérais « Chevalier ».", "village", cam([1.4, 9.2, 5.6], [1.0, 9.3, 5.0], [0, 4.4, 0], None, 46), [hero(0, 0, 12, "regarde-haut", "content", mot="")])
 essai("19", pauseApres=1.0, sons=[son("bong", 0.45, 0.4)])
 plan("Le type que tu bouscules sans t'excuser.", "village", cam([0.8, 5.3, 16.8], [0.6, 5.0, 15.6], [-0.2, 3.9, 0], [1.1, 3.7, 0], 50),
-     [hero(-0.9, 0.2, -48, "idle", "neutre", reaction={"a": 0.4, "anim": "trebuche", "expression": "surpris"}), p("joueur-rouge", -9.0, 1.9, 90, "court", "fier", deplacement=vers(9.5, 2.3, 0.05, 0.85, "court"))],
+     [hero(-0.9, 0.2, -48, "idle", "neutre", reaction={"a": 0.4, "anim": "trebuche", "expression": "surpris"}), p("joueur-rouge", -9.0, 1.9, 90, "court", "fier", motHaut=1.35, deplacement=vers(9.5, 2.3, 0.05, 0.85, "court"))],
      sons=[son("pas-beton", 0.12, 0.4), son("choc-sourd", 0.4, 0.7)])
 essai("21", objets=[ob("poule-regarde", 1.75, 0, 1.9, 0, taille=1.05, tourne={"de": -72, "a": -150, "u": [0.5, 0.62]}), ob("poule", -2.3, 0, 1.2, 40, taille=1.0, couleur="#d98a45")], pauseApres=0.3)
 # ---------------------------------------------------------------- servir à quelqu'un
@@ -126,10 +126,12 @@ TEINTES = ["#ffffff", "#d98a45", "#fbf1dc"]
 plan("Et derrière le moulin, il y avait un poulailler.", "village-champ", cam([5.6, 5.6, 8.6], [5.7, 4.6, 6.4], [5.9, 2.4, -5], None, 50), (),
      [ob("poule", x, 0, z, 0, couleur=TEINTES[i % 3], taille=1.1, tourne={"de": 150 + (i * 67) % 90, "a": 360 - 2 * (x - 5.7), "u": [0.62, 0.68]}) for i, (x, z) in enumerate(POULES)],
      r={**JOUR, "mot": False}, pauseApres=0.5, sons=[son("faux", 0.66, 0.35)])
-plan("J'ai ramassé les plumes. Les poules m'ont ramassé, moi.", "village-champ", cam([7.0, 5.2, 5.6], [6.8, 4.9, 4.6], [5.5, 2.3, -5], None, 48), [hero(5.4, -4.4, 20, "agenouille", "content", 0.3, tient="plume")],
+MEUTE = [(3.1, 0.2), (8.0, 0.0), (2.6, -2.0), (8.6, -2.2), (4.2, -2.6), (7.0, -2.8), (5.6, -3.4), (3.0, -4.6), (8.2, -4.8), (4.7, -5.4), (6.6, -5.6), (5.6, -7.6)]   # en V autour de lui : on les voit de chaque côté
+NET = {"opaciteMin": 0.85}                                      # plan 32 : le décor chargé (poules, champ) mangeait le héros
+plan("J'ai ramassé les plumes. Les poules m'ont ramassé, moi.", "village-champ", cam([7.0, 5.2, 5.6], [6.8, 4.9, 4.6], [5.5, 2.3, -5], None, 48), [hero(5.4, -4.4, 20, "agenouille", "content", 0.3, tient="plume") | NET],
      [ob("plume", 7.0, 0.25, -2.6, 20, taille=0.9), ob("plume", 4.3, 0.25, -2.4, -40, taille=0.9), ob("poule", 7.9, 0, -8.6, -30, taille=1.1), ob("poule", 4.0, 0, -9.4, 25, taille=1.1, couleur="#d98a45")], r={**JOUR, "mot": False},
-     coupes=[coupe(0.45, cam([5.2, 4.6, 7.0], [5.2, 4.8, 17.4], [5.4, 3.4, -4], [5.4, 3.4, 5], 52), [hero(5.4, -5.2, 0, "court", "terrifie", 0.3, tient="plume", deplacement=vers(5.4, 6.6, 0, 1.0, "court"))],
-                   [ob("poule", x, 0, z - 8.6, 0, couleur=TEINTES[i % 3], taille=1.1, deplacement={"vers": [x, 0, z + 3.9], "debut": 0, "fin": 1.0, "sautille": 0.45}) for i, (x, z) in enumerate(POULES)], r={**JOUR, "mot": False})],
+     coupes=[coupe(0.45, cam([5.6, 7.6, 7.4], [5.6, 7.8, 17.8], [5.6, 2.9, -5], [5.6, 2.9, 4], 52), [hero(5.4, -5.2, 0, "court", "terrifie", 0.3, tient="plume", deplacement=vers(5.4, 6.6, 0, 1.0, "court")) | NET],
+                   [ob("poule", x, 0, z - 8.6, 0, couleur=TEINTES[i % 3], taille=1.2, deplacement={"vers": [x, 0, z + 3.9], "debut": 0, "fin": 1.0, "sautille": 0.45}) for i, (x, z) in enumerate(MEUTE)], r={**JOUR, "mot": False})],
      sons=[son("tissu", 0.1, 0.4), son("pas-herbe", 0.5, 0.5), son("pas-herbe", 0.7, 0.5)])
 PLUMES = {**JOUR, "etal": "plumes", "lampe": [[4.6, 4.3, 0.2, 9, "#ffe3b8"], [5.0, 4.9, -2.2, 9, "#fff0d6"]]}
 plan("J'ai trouvé un étal vide, devant le puits. Et j'ai attendu.", "village", cam([1.6, 5.8, 11.8], [2.0, 5.6, 10.6], [4.6, 4.2, -3.4], None, 50), [{**hero(6.1, -4.5, -18, "idle", "neutre", 0.3), "opaciteMin": 0.66}], r=PLUMES, pauseApres=0.3, sons=[son("tictac-lent", 0.55, 0.4)])

@@ -1,5 +1,5 @@
 """Mots au-dessus des têtes (série « Passant ») : métier en blanc (habitants), pseudo doré (joueurs). Toujours face à la caméra.
-Tenue : "mot": "Forgeron" (+ "motJoueur": True = doré ; "motHaut": décalage vertical) ; dans un plan, le champ "mot" du personnage remplace celui de la tenue ("" = aucun).
+Tenue : "mot": "Forgeron" (+ "motJoueur": True = doré ; "motHaut": décalage vertical) ; dans un plan, le champ "mot" du personnage remplace celui de la tenue ("" = aucun) et "motHaut" aussi (deux mots qui se croisent).
 Décor : d.mots = [(texte, (x, y, z), doré)]. La taille grandit un peu avec la distance pour rester lisible sur un téléphone."""
 import bpy
 
@@ -62,7 +62,7 @@ class Mots:
             q = r.persos[p["id"]]
             t = p.get("mot", q.tenue.get("mot"))
             if t:
-                self._ajouter(t, q.tenue.get("motJoueur"), lambda q=q, p=p: (self._tete(q), 0 if q.corps.hide_render else self._opacite(q, p)))
+                self._ajouter(t, q.tenue.get("motJoueur"), lambda q=q, p=p: (self._tete(q, p.get("motHaut")), 0 if q.corps.hide_render else self._opacite(q, p)))
         for q in (r.decor.foule.persos if r.decor.foule else []):
             if q.tenue.get("mot"):
                 self._ajouter(q.tenue["mot"], q.tenue.get("motJoueur"), lambda q=q: (self._tete(q), 1))
@@ -76,11 +76,11 @@ class Mots:
         return min(1, 0.25 + 0.95 * (1 - q.corps["transparence"]))        # le mot reste lisible plus longtemps que le corps
 
     @staticmethod
-    def _tete(q):
+    def _tete(q, haut=None):
         m = geo.CONV_INV @ q.arm.matrix_world @ q.pose_mat["Head"] @ q.os_rest["Head"].inverted() @ geo.CONV
         e = q.tenue.get("taille", 1) or 1
         x, y, z = (m @ geo.T(0, 4.72, 0)).translation
-        return x, y + 1.15 * e + 0.42 + q.tenue.get("motHaut", 0), z
+        return x, y + 1.15 * e + 0.42 + (q.tenue.get("motHaut", 0) if haut is None else haut), z
 
     def _ajouter(self, texte, dore, etat):
         image, ratio = _image(texte, bool(dore))
