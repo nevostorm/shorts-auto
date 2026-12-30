@@ -1,0 +1,24 @@
+forgeron-1-r1	4.8s	Une pierre bleue, une seule et ne meurt pas, ça fait désordre.
+forgeron-1-r2	1.5s	Tu as battu le géant ?
+forgeron-1-r3	0.9s	Quel petit.
+forgeron-1	12.8s	Bon, écoute-moi bien petit. Le fer, ça ne ment pas. Tu tapes juste sa tiens. Tu tapes de travers. Ça casse. Maintenant, pousse-toi. J'ai du travail.
+forgeron-2-r1	4.9s	Une pierre bleue, une seule et ne meurt pas, ça fait des ordres.
+forgeron-2-r2	1.0s	Tu as battu le géant ?
+forgeron-2-r3	0.6s	Quelle petite.
+forgeron-2	13.7s	Bon, écoute-moi bien petit, le faire, ça ne ment pas. Tu tapes juste, ça tient. Tu tapes de travers, ça casse. Maintenant, pousse-toi, j'ai du travail.
+forgeron-3-r1	4.7s	Une pierre bleue, une seule, et ne meurt pas, ça fait des ordres.
+forgeron-3-r2	1.8s	Tu as battu le géant ?
+forgeron-3-r3	0.8s	Quel petit.
+forgeron-3	12.1s	Bon, écoute-moi bien petit. Le faire, ça ne ment pas. Tu tapes juste, ça tient. Tu tapes de travers, ça casse. Maintenant, pousse-toi. J'ai du travail.
+sorciere-1-r1	4.2s	C'est simple. Tu tournes à gauche après le grand arbre.
+sorciere-1-r2	4.0s	Pas derbe, mais je te vois beaucoup mieux qu'à l'aller.
+sorciere-1-r3	1.2s	à mes souvenirs
+sorciere-1	12.5s	entre, entre, et ne touche à rien. La marmite est beau ce soir. Le bocal, c'est mon cousin. Non, je plaisante. Enfin, je crois.
+sorciere-2-r1	3.1s	C'est simple. Tu tournes à gauche après le grand arbre.
+sorciere-2-r2	3.7s	Pas derbe. Mais je te vois beaucoup mieux qu'à l'aller.
+sorciere-2-r3	1.2s	À me souvenir.
+sorciere-2	8.9s	entre eux ne touche à rien. La marmite, c'est pour ce soir. Le bocal, c'est mon cousin. Non, je plaisante. Enfin, je crois.
+sorciere-3-r1	4.6s	C'est simple. Tu tournes à gauche après le grand arbre.
+sorciere-3-r2	3.4s	Pas d'herbe, mais je te vois beaucoup mieux qu'à l'aller.
+sorciere-3-r3	1.3s	À mes souvenirs.
+sorciere-3	16.3s	entre, entre, et ne touche à rien. La marmite, c'est pour ce soir. Le vocal, c'est mon cousin. Non, je plaisante. Enfin je crois.

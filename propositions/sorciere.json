@@ -1,0 +1,23 @@
+{
+ "personnage": "sorciere",
+ "hauteur_hz": {
+  "1": 210,
+  "2": 183,
+  "3": 213
+ },
+ "ref": "Entre, entre, et ne touche à rien. La marmite, c'est pour ce soir. Le bocal, c'est mon cousin. Non, je plaisante. Enfin, je crois.",
+ "descriptions": [
+  "French woman in her seventies, eccentric old witch, slightly raspy low voice, mischievous dry humor, warm, never shrill, normal pace.",
+  "French woman in her sixties, wise herbalist, low velvety voice, mysterious and calm, subtle irony, never shrill, normal pace.",
+  "French elderly woman, soft slightly trembling voice, absent-minded and tender, deadpan humor, never shrill, normal pace."
+ ],
+ "hauteur": [
+  130,
+  235
+ ],
+ "repliques": [
+  "C'est simple. Tu tournes à gauche après le grand arbre.",
+  "Pas d'herbe. Mais je te vois beaucoup mieux qu'à l'aller.",
+  "À me souvenir."
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "personnage": "forgeron",
+ "hauteur_hz": {
+  "1": 82,
+  "2": 78,
+  "3": 115
+ },
+ "ref": "Bon, écoute-moi bien, petit. Le fer, ça ne ment pas. Tu tapes juste, ça tient. Tu tapes de travers, ça casse. Maintenant, pousse-toi, j'ai du travail.",
+ "descriptions": [
+  "French man in his fifties, blacksmith, deep gravelly voice, gruff and blunt, few words, dry humor, normal speaking pace.",
+  "French man in his early fifties, blacksmith, very deep resonant chest voice, calm and heavy, kind underneath a grumpy tone, normal speaking pace.",
+  "French man in his forties, blacksmith, low husky voice, weary and deadpan, warm rough edge, natural conversational tone, normal speaking pace."
+ ],
+ "hauteur": [
+  70,
+  145
+ ],
+ "repliques": [
+  "Une pierre bleue. Une seule. Et ne meurs pas, ça fait désordre.",
+  "Tu as battu le Géant ?",
+  "Quel petit ?"
+ ]
+}
