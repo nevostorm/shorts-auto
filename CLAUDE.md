@@ -392,7 +392,7 @@ Filtre PROPOSÉ par Claude avant tout script (à confirmer) : règle jamais vue 
   Couverture « MA VIE DANS UN JEU / PARTIE 1 » (31/12, demandée par Pierre) : `python scripts/couverture_serie.py <fond> <numéro> <sortie>`, MÊME modèle pour tous les épisodes ; fond de l'épisode 1 = `blender/controle/passant/fond-couverture-ep1.jpg`
   (image 26 du plan 19, `plan.py`, sans sous-titre). Ne pas utiliser `finaliser.py --titre` pour cette série (les lignes se chevauchent).
   SUITE : validation de Pierre, date de sortie à fixer (plan : 5 épisodes finis avant la 1re publication, après les stats du « Numéro 2 »), puis épisode 2 (la mine) : décor et images fixes à montrer avant tout rendu.
-- **« Ma vie dans un jeu », ÉPISODE 2 « La mine » (EN COURS)** : décor et objets faits le 31/12, 20 images envoyées à Pierre, **À VALIDER avant d'écrire tous les plans et avant tout rendu**.
+- **« Ma vie dans un jeu », ÉPISODE 2 « La mine » (EN COURS)** : décor et objets faits le 31/12, 20 images VALIDÉES par Pierre le 31/12.
   `blender/decors_mine.py` (réglages dans l'en-tête) : décors `mine-entree`, `mine-gouffre`, `mine-couloir` (`genre` "bois" ou "dalles"), `mine-salle`, `forge-mur` ;
   le Géant = réglage `geant` de `mine-salle` : poses `debout`, `menace`, `frappe`, `court`, `terre`, `oeil`, et `{"de": "terre", "a": "debout", "u"}` = il se remonte morceau par morceau (vu, réussi) ;
   `yeux`, `humeur` (0 doux à 1 fâché), `regard`, `epee`, `mot` ; couché, son dos est à y = 8,6 (danseurs et héros à y = 8,7).
@@ -401,6 +401,15 @@ Filtre PROPOSÉ par Claude avant tout script (à confirmer) : règle jamais vue 
   Choix : douze casques cabossés de SirPoulet à l'entrée = « j'y suis mort douze fois » ; anneau orange = dalle piégée ; le Géant endormi a les sourcils doux ; héros `opaciteMin` 0,86 (sinon illisible dans la mine).
   Leçons : un couloir fermé ne reçoit pas le ciel → lampes d'appoint ; jamais deux plaques au même niveau (taches noires) ; caméra de `mine-salle` à moins de 34 du centre ; chauves-souris : `chauves` ≤ 0,36 quand le héros est de face.
   Mouvement vérifié à plusieurs instants (le Géant se remonte, court ; nuée), PAS en continu. Coûts provisoires dans `couts.json`.
+  **Décor de la mine VALIDÉ par Pierre le 31/12 (son message laissait « [sauf plans …] » vide : aucun plan exclu). Tous les plans écrits le 31/12** : `python blender/ecrire_passant_ep2.py` → `scripts/passant-ep2.json`
+  (39 plans, version A) et `scripts/passant-ep2-b.json` (SEULEMENT les plans 4 et 39 de la version B, à rendre à part puis à monter à leur place). NE PAS modifier les JSON à la main ; textes identiques au script validé.
+  Planches avec le ton de chaque réplique : `blender/controle/mine/planche-plans-1.jpg`, `-2`, `-3`, `-B`, envoyées à Pierre, **À VALIDER avant toute voix et tout rendu**.
+  Tons (dictionnaire `TONS`) : tendu 10, 14, 19, 25, 26, 28 ; joie 20, 30 ; ému 23, 24, 27, 35, 36 (héros), 38 ; surexcité 16 (Kevin) ; troublé 37 (forgeron) ; voix habituelle ailleurs (dont 29, exprès : chute à froid).
+  Ajouts : Géant `pos` animé et pose `souple` (lève le poing, frappe sans se démonter) ; couloir `fleches: {"devant": z}` (visage dégagé) ; objets `potion`, `panneau-guerre` ; personnage `apprenti` ;
+  `scripts/planche_tons.py` (instants, puis montage avec tons). Images fixes en local sur machine x86 : 60 images en ~12 min (2 cœurs, --res 0.45 --ech 6).
+  Gags et indices ajoutés à l'image : SirPoulet meurt et réapparaît (7), quatre casques sur la dalle de gauche (11), SirPoulet écrasé (14) puis dansant sur le Géant (24), l'apprenti qui chante (35).
+  À CALER sur la voix (coupes provisoires) : 7, 10, 11, 14, 17, 25, 26 (coupe juste après « Un », la chute dure ~1,3 s), 29, 30, 35, 39B. Mouvement vérifié à 2-4 instants par plan animé, PAS en continu.
+  SUITE : validation des planches, puis `histoire=passant-ep2`, `etape=voix` dans `scripts/a-rendre.txt` (sans `relire`), lire `rapport-voix.json`, caler les coupes, puis `etape=complet` ; même chose ensuite pour `passant-ep2-b`.
 - **TONS DES VOIX (demande de Pierre, 31/12 : voix trop plates)** : cause = le clonage copie le ton de l'unique extrait. `scripts/tons_voix.py` + `tons-voix.yml` (push sur `mixamo`) fabriquent des extraits par ton
   (narrateur : chuchote, peur, emu, joie ; héros : emu ; kevin : surexcite ; forgeron : trouble) : Qwen VoiceDesign joue l'émotion, Chatterbox remet le timbre de la voix fixée → branche `voix-tons` (extraits, essais, répliques avant/après).
   **Retour de Pierre (31/12) : la peur est RATÉE (ne pas l'utiliser), les autres sont mieux → fixés** dans `voix/personnages/` : `narrateur-joie`, `narrateur-emu`, `narrateur-tendu`, `heros-emu`, `kevin-surexcite`, `forgeron-trouble`.

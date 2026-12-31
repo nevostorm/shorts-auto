@@ -1,0 +1,692 @@
+{
+ "titre": "Épisode 2, version B : plans 4 et 39 seulement",
+ "sousTitres": "groupes",
+ "echantillons": 4,
+ "personnages": {
+  "heros": {
+   "peau": "#eab892",
+   "haut": "#348ed7",
+   "typeHaut": "sweat",
+   "bas": "#23283c",
+   "cheveux": "#5a3a22",
+   "coiffure": "boucles",
+   "mot": "Passant"
+  },
+  "heros-chambre": {
+   "peau": "#eab892",
+   "haut": "#348ed7",
+   "typeHaut": "sweat",
+   "bas": "#23283c",
+   "cheveux": "#5a3a22",
+   "coiffure": "boucles",
+   "accessoires": [
+    "casque"
+   ]
+  },
+  "ancien": {
+   "peau": "#d9a27c",
+   "haut": "#8d8d4a",
+   "typeHaut": "tunique",
+   "bas": "#5b4632",
+   "chaussures": "#4a3020",
+   "cheveux": "#7a4a26",
+   "coiffure": "bol",
+   "accessoires": [],
+   "mot": "Passant"
+  },
+  "forgeron": {
+   "peau": "#eab892",
+   "haut": "#d9c08a",
+   "typeHaut": "tunique",
+   "bas": "#5b4632",
+   "chaussures": "#4a3020",
+   "cheveux": "#2a1c14",
+   "coiffure": "aucune",
+   "accessoires": [
+    "moustache",
+    "tablier-#8a5534"
+   ],
+   "mot": "Forgeron",
+   "taille": 1.12
+  },
+  "garde": {
+   "peau": "#b97a56",
+   "haut": "#5a6fa0",
+   "typeHaut": "armure",
+   "bas": "#5b4632",
+   "chaussures": "#4a3020",
+   "cheveux": "#2a1c14",
+   "coiffure": "courte",
+   "accessoires": [
+    "casque-fer",
+    "moustache"
+   ],
+   "liseré": "#5a6fa0",
+   "mot": "Garde",
+   "motHaut": 0.1
+  },
+  "boulangere": {
+   "peau": "#f6d2b8",
+   "haut": "#c96f5e",
+   "typeHaut": "tunique",
+   "bas": "#5b4632",
+   "chaussures": "#4a3020",
+   "cheveux": "#c9a15a",
+   "coiffure": "chignon",
+   "accessoires": [
+    "tablier-#f3ead9"
+   ],
+   "mot": "Boulangère"
+  },
+  "passante": {
+   "peau": "#eab892",
+   "haut": "#4d8288",
+   "typeHaut": "tunique",
+   "bas": "#5b4632",
+   "chaussures": "#4a3020",
+   "cheveux": "#a0442b",
+   "coiffure": "aucune",
+   "accessoires": [
+    "coiffe-#f3ead9"
+   ],
+   "mot": "Couturière"
+  },
+  "meunier": {
+   "peau": "#f6d2b8",
+   "haut": "#b98a3e",
+   "typeHaut": "tunique",
+   "bas": "#5b4632",
+   "chaussures": "#4a3020",
+   "cheveux": "#e2c27a",
+   "coiffure": "courte",
+   "accessoires": [
+    "chapeau-paille-#5a6fa0"
+   ],
+   "mot": "Meunier"
+  },
+  "bucheron": {
+   "peau": "#8d5a3b",
+   "haut": "#9c4a3c",
+   "typeHaut": "tunique",
+   "bas": "#5b4632",
+   "chaussures": "#4a3020",
+   "cheveux": "#1a1a1a",
+   "coiffure": "courte",
+   "accessoires": [
+    "capuche-#5d6b3a"
+   ],
+   "mot": "Bûcheron"
+  },
+  "kevin": {
+   "peau": "#eab892",
+   "haut": "#1f9d57",
+   "typeHaut": "armure",
+   "bas": "#4a4f66",
+   "chaussures": "#5c6270",
+   "cheveux": "#3b2a1a",
+   "coiffure": "courte",
+   "accessoires": [
+    "heaume-#1f9d57"
+   ],
+   "mot": "DarkKevin",
+   "motJoueur": true,
+   "motHaut": 0.45
+  },
+  "chevalier": {
+   "peau": "#eab892",
+   "haut": "#348ed7",
+   "typeHaut": "armure",
+   "bas": "#3a4668",
+   "chaussures": "#5c6270",
+   "cheveux": "#5a3a22",
+   "coiffure": "courte",
+   "accessoires": [
+    "heaume-#348ed7"
+   ],
+   "mot": "SirPoulet",
+   "motJoueur": true,
+   "motHaut": 0.45
+  },
+  "joueur-rouge": {
+   "peau": "#8d5a3b",
+   "haut": "#d8483a",
+   "typeHaut": "armure",
+   "bas": "#4a4f66",
+   "chaussures": "#5c6270",
+   "cheveux": "#1a1a1a",
+   "coiffure": "courte",
+   "accessoires": [
+    "heaume-#d8483a"
+   ],
+   "mot": "MaxiBoum",
+   "motJoueur": true,
+   "motHaut": 0.45
+  },
+  "joueur-violet": {
+   "peau": "#f6d2b8",
+   "haut": "#8a5bd0",
+   "typeHaut": "armure",
+   "bas": "#4a4f66",
+   "chaussures": "#5c6270",
+   "cheveux": "#c9a15a",
+   "coiffure": "courte",
+   "accessoires": [
+    "heaume-#8a5bd0"
+   ],
+   "mot": "Zouzou77",
+   "motJoueur": true,
+   "motHaut": 0.45
+  },
+  "joueur-orange": {
+   "peau": "#d9a27c",
+   "haut": "#e58a2c",
+   "typeHaut": "armure",
+   "bas": "#4a4f66",
+   "chaussures": "#5c6270",
+   "cheveux": "#2a1c14",
+   "coiffure": "courte",
+   "accessoires": [
+    "heaume-#e58a2c"
+   ],
+   "mot": "TartineDuSoir",
+   "motJoueur": true,
+   "motHaut": 0.45
+  },
+  "joueur-rose": {
+   "peau": "#eab892",
+   "haut": "#e06a9c",
+   "typeHaut": "armure",
+   "bas": "#4a4f66",
+   "chaussures": "#5c6270",
+   "cheveux": "#a0442b",
+   "coiffure": "courte",
+   "accessoires": [
+    "heaume-#e06a9c"
+   ],
+   "mot": "PatateDouce",
+   "motJoueur": true,
+   "motHaut": 0.45
+  },
+  "apprenti": {
+   "peau": "#f6d2b8",
+   "haut": "#7fa6c9",
+   "typeHaut": "tunique",
+   "bas": "#5b4632",
+   "chaussures": "#4a3020",
+   "cheveux": "#c9772c",
+   "coiffure": "bol",
+   "accessoires": [
+    "tablier-#d08a4c"
+   ],
+   "taille": 0.72,
+   "mot": "Apprenti"
+  },
+  "sorciere": {
+   "peau": "#e6c3a4",
+   "haut": "#5c4a86",
+   "typeHaut": "tunique",
+   "bas": "#3a2f55",
+   "chaussures": "#4a3020",
+   "cheveux": "#d9d6e0",
+   "coiffure": "longue",
+   "accessoires": [
+    "chapeau-sorciere-#9ad14f"
+   ],
+   "mot": "Sorcière",
+   "motHaut": 1.7
+  }
+ },
+ "plans": [
+  {
+   "texte": "Un jour de marche, tout seul : j'ai repâli. Restait la mine.",
+   "decor": "village-champ",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      -3.4,
+      5.4,
+      17.6
+     ],
+     [
+      -2.6,
+      5.2,
+      16.8
+     ]
+    ],
+    "vers": [
+     [
+      -1.6,
+      4.6,
+      0
+     ],
+     [
+      -0.4,
+      4.6,
+      0
+     ]
+    ],
+    "fov": 50
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      -4.0,
+      0,
+      5.2
+     ],
+     "rotationY": 90,
+     "anim": "marche",
+     "expression": "triste",
+     "couleur": {
+      "de": 0.65,
+      "a": 0.5,
+      "u": [
+       0.2,
+       0.8
+      ]
+     },
+     "opaciteMin": 0.86,
+     "deplacement": {
+      "vers": [
+       0.6,
+       0,
+       5.2
+      ],
+      "debut": 0,
+      "fin": 1.0,
+      "anim": "marche"
+     }
+    }
+   ],
+   "reglagesDecor": {
+    "heure": "soir",
+    "mot": false
+   },
+   "flash": false,
+   "halo": 0.3,
+   "coupes": [
+    {
+     "a": 0.62,
+     "objets": [],
+     "decor": "mine-entree",
+     "camera": {
+      "de": [
+       [
+        -1.4,
+        6.6,
+        24
+       ],
+       [
+        -1.2,
+        6.4,
+        22.4
+       ]
+      ],
+      "vers": [
+       [
+        0.4,
+        7.4,
+        -7
+       ],
+       [
+        0.4,
+        7.4,
+        -7
+       ]
+      ],
+      "fov": 50
+     },
+     "personnages": [
+      {
+       "id": "heros",
+       "position": [
+        -0.6,
+        0,
+        9.0
+       ],
+       "rotationY": 180,
+       "anim": "marche",
+       "expression": "gene",
+       "couleur": 0.5,
+       "opaciteMin": 0.86,
+       "deplacement": {
+        "vers": [
+         -0.6,
+         0,
+         5.5
+        ],
+        "debut": 0,
+        "fin": 0.7,
+        "anim": "marche"
+       }
+      }
+     ],
+     "reglagesDecor": {}
+    }
+   ],
+   "sons": [
+    {
+     "son": "pas-herbe",
+     "a": 0.1,
+     "volume": 0.35
+    },
+    {
+     "son": "pas-herbe",
+     "a": 0.4,
+     "volume": 0.35
+    }
+   ]
+  },
+  {
+   "texte": "Et demain ? Des épées à livrer au champ de bataille, ou une potion au château. Tu choisis.",
+   "decor": "village",
+   "cadrage": "large",
+   "mouvement": "avant",
+   "camera": {
+    "de": [
+     [
+      0,
+      5.4,
+      14.8
+     ],
+     [
+      0,
+      5.3,
+      13.8
+     ]
+    ],
+    "vers": [
+     [
+      0,
+      4.3,
+      0
+     ],
+     [
+      0,
+      4.3,
+      0
+     ]
+    ],
+    "fov": 48
+   },
+   "personnages": [
+    {
+     "id": "heros",
+     "position": [
+      0,
+      0,
+      1.6
+     ],
+     "rotationY": 0,
+     "anim": "haussement",
+     "expression": "gene",
+     "couleur": 0.65,
+     "opaciteMin": 0.86
+    }
+   ],
+   "reglagesDecor": {
+    "heure": "soir",
+    "lampe": [
+     0,
+     6,
+     8,
+     26,
+     "#ffd9a0"
+    ]
+   },
+   "flash": false,
+   "halo": 0.3,
+   "coupes": [
+    {
+     "a": 0.12,
+     "camera": {
+      "de": [
+       [
+        -3.0,
+        5.0,
+        11.8
+       ],
+       [
+        -2.8,
+        4.9,
+        11.0
+       ]
+      ],
+      "vers": [
+       [
+        0,
+        3.9,
+        0
+       ],
+       [
+        0,
+        3.9,
+        0
+       ]
+      ],
+      "fov": 46
+     },
+     "personnages": [
+      {
+       "id": "forgeron",
+       "position": [
+        0.6,
+        0,
+        0.4
+       ],
+       "rotationY": -12,
+       "anim": "salut",
+       "expression": "content"
+      }
+     ],
+     "objets": [
+      {
+       "type": "caisse",
+       "position": [
+        -2.4,
+        0,
+        2.4
+       ],
+       "rotationY": 14,
+       "taille": 1.3
+      },
+      {
+       "type": "epee-main",
+       "position": [
+        -2.8,
+        1.7,
+        2.3
+       ],
+       "rotationY": 0,
+       "taille": 0.95
+      },
+      {
+       "type": "epee-main",
+       "position": [
+        -2.38,
+        1.7,
+        2.3
+       ],
+       "rotationY": 12,
+       "taille": 0.95
+      },
+      {
+       "type": "epee-main",
+       "position": [
+        -1.96,
+        1.7,
+        2.3
+       ],
+       "rotationY": 24,
+       "taille": 0.95
+      }
+     ],
+     "reglagesDecor": {
+      "heure": "soir",
+      "lampe": [
+       0,
+       6,
+       8,
+       26,
+       "#ffd9a0"
+      ]
+     }
+    },
+    {
+     "a": 0.55,
+     "camera": {
+      "de": [
+       [
+        2.2,
+        5.0,
+        12.4
+       ],
+       [
+        2.0,
+        4.9,
+        11.6
+       ]
+      ],
+      "vers": [
+       [
+        0,
+        4.2,
+        0
+       ],
+       [
+        0,
+        4.2,
+        0
+       ]
+      ],
+      "fov": 46
+     },
+     "personnages": [
+      {
+       "id": "sorciere",
+       "position": [
+        0,
+        0,
+        0
+       ],
+       "rotationY": 10,
+       "anim": "tend",
+       "expression": "malicieux",
+       "tient": "potion"
+      }
+     ],
+     "objets": [],
+     "reglagesDecor": {
+      "heure": "soir",
+      "lampe": [
+       0,
+       6,
+       8,
+       26,
+       "#ffd9a0"
+      ]
+     }
+    },
+    {
+     "a": 0.82,
+     "camera": {
+      "de": [
+       [
+        0,
+        6.4,
+        21.6
+       ],
+       [
+        0,
+        6.3,
+        20.4
+       ]
+      ],
+      "vers": [
+       [
+        0,
+        6.5,
+        0
+       ],
+       [
+        0,
+        6.5,
+        0
+       ]
+      ],
+      "fov": 50
+     },
+     "personnages": [
+      {
+       "id": "heros",
+       "position": [
+        0,
+        0,
+        1.2
+       ],
+       "rotationY": 0,
+       "anim": "haussement",
+       "expression": "gene",
+       "couleur": 0.65,
+       "opaciteMin": 0.86
+      }
+     ],
+     "objets": [
+      {
+       "type": "panneau-guerre",
+       "position": [
+        0,
+        0,
+        -1.6
+       ],
+       "rotationY": 0
+      }
+     ],
+     "reglagesDecor": {
+      "heure": "soir",
+      "lampe": [
+       0,
+       6,
+       8,
+       26,
+       "#ffd9a0"
+      ]
+     }
+    }
+   ],
+   "texteEcran": "BATAILLE ou CHÂTEAU ?",
+   "texteEcranTaille": 76,
+   "texteEcranA": 0.82,
+   "pauseApres": 1.2,
+   "sons": [
+    {
+     "son": "choc-metal",
+     "a": 0.2,
+     "volume": 0.4
+    },
+    {
+     "son": "verre",
+     "a": 0.6,
+     "volume": 0.3
+    },
+    {
+     "son": "question",
+     "a": 0.84,
+     "volume": 0.3
+    }
+   ]
+  }
+ ],
+ "ambiances": [
+  {
+   "fichier": "sons/nuit.wav",
+   "dePlan": 2,
+   "aPlan": 2,
+   "volume": 0.08,
+   "boucle": true
+  }
+ ]
+}

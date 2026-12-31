@@ -11,8 +11,9 @@ Réglages (`reglagesDecor`) :
   entree  : casques (12 ; 0 = aucun), heure
   gouffre : ponts (4)
   couloir : genre "bois" (chauves-souris) ou "dalles" (flèches) ; lanternes True/False ; noir True (lanterne soufflée : lueur bleue, yeux des chauves-souris) ;
-            chauves : avancée de la nuée, 0 (au fond) à 1 (passée derrière la caméra), nombre ou {"de","a","u"} ; enfonce : "gauche"/"droite" (dalle cliquée) ; fleches : True = elles volent
-  salle   : geant : None ou {"pose": nom | {"de","a","u"}, "pos": [x, z], "rot", "yeux": 0 à 1, "humeur": 0 doux à 1 fâché, "regard": [x, y], "epee": True, "mot": True}
+            chauves : avancée de la nuée, 0 (au fond) à 1 (passée derrière la caméra), nombre ou {"de","a","u"} ; enfonce : "gauche"/"droite" (dalle cliquée) ; fleches : True = elles volent, {"devant": z} = visage du héros dégagé
+  salle   : geant : None ou {"pose": nom | {"de","a","u"}, "pos": [x, z], "rot", "yeux": 0 à 1 (ou {"de","a","u"}), "humeur": 0 doux à 1 fâché, "regard": [x, y], "epee": True, "mot": True}
+            pos aussi en {"de": [x, z], "a": [x, z], "u"} (il court vers nous) ; pose {"de","a","u","souple": True ou "chute"} = geste d'un bloc, sans se démonter
             poses : debout, menace, frappe, court (animée), terre (en morceaux, à plat ventre, tête vers +z), oeil (penché, l'œil à la porte)
             or_ : True = tas d'or ; vides : cristal déjà pris ; lampe : [x, y, z, intensité, couleur] ou liste (tous décors)
   forge   : petit : False = le petit tablier est décroché ; heure
@@ -317,8 +318,12 @@ class Geant:
         if isinstance(p, dict):                              # {"de", "a", "u"} : les morceaux se rassemblent (ou s'écroulent) l'un après l'autre
             A, C = self.pose(p["de"], f), self.pose(p["a"], f)
             a, z = p.get("u", (0.1, 0.9))
-            ordre = ["bassin", "cuisseG", "tibiaG", "cuisseD", "tibiaD", "torse", "brasG", "brasD", "avantG", "avantD", "tete"]
-            m = {}
+            if p.get("souple"):                              # d'un bloc, sans se démonter (lever le poing, frapper) ; "chute" : départ lent, arrivée sèche
+                k = max(0.0, min(1.0, (u - a) / max(1e-6, z - a)))
+                k = k ** 3 if p["souple"] == "chute" else k * k * (3 - 2 * k)
+                m = {n: _entre(A[n], C[n], k) for n in A}
+            ordre = [] if p.get("souple") else ["bassin", "cuisseG", "tibiaG", "cuisseD", "tibiaD", "torse", "brasG", "brasD", "avantG", "avantD", "tete"]
+            m = m if p.get("souple") else {}
             for i, n in enumerate(ordre):
                 r = 0.45 * i / (len(ordre) - 1)
                 k = max(0.0, min(1.0, ((u - a) / max(1e-6, z - a) - r) / 0.55))
@@ -328,7 +333,7 @@ class Geant:
                 m[n] = T(pos.x, pos.y + 2.5 * math.sin(math.pi * k), pos.z) @ qa.slerp(qc, k).to_matrix().to_4x4()
         else:
             m = self.pose(p, f)
-        x, z = g.get("pos", (0, 0))
+        x, z = g.get("pos", (0, 0)) if not isinstance(g.get("pos"), dict) else [valeur({**g["pos"], "de": g["pos"]["de"][i], "a": g["pos"]["a"][i]}, u) for i in (0, 1)]
         base = T(x, 0, z) @ R(0, math.radians(g.get("rot", 0)), 0)
         yeux, humeur, (rx, ry) = valeur(g.get("yeux", 1.0), u), valeur(g.get("humeur", 1.0), u), g.get("regard", (0, 0))
         if yeux > 0.3 and (f + 20) % 97 < 5:
@@ -433,6 +438,10 @@ def tablier(lot, m, e=1.0, c="#a8683a"):
     _o(lot, (1.56, 0.14, 0.12), m @ T(0, -2.88, 0.16), "#f0d9a0", 0.03)
     for (x, y) in ((-0.85, -4.0), (0.7, -4.1), (0.2, -1.9)):                                 # brûlures d'étincelles
         lot.ajouter(geo.disque(0.11, 10), m @ T(x, y, 0.17), geo.matiere("#3a2415", 1.0))
+
+
+def _entre(A, C, k):
+    return T(*A.translation.lerp(C.translation, k)) @ A.to_quaternion().slerp(C.to_quaternion(), k).to_matrix().to_4x4()
 
 
 def objet(lot, type_, c, base):
@@ -671,6 +680,9 @@ def couloir(scene, collection, genre="bois", lanternes=True, noir=False, chauves
     if fleches:
         mod = _modele(col, "fl", lambda q: fleche(q.lot, q.m))
         volee = [(_instance(col, mod, T(0, -500, 0)), 1 if i % 2 else -1, 1.6 + 4.2 * random(f"fy{i}"), 4 - 4.5 * (i % 7) + 0.8 * (random(f"fz{i}") - 0.5), random(f"fd{i}")) for i in range(18)]
+
+        if isinstance(fleches, dict):                       # {"devant": z} : devant lui, elles passent au ras du sol ou au-dessus de sa tête (visage libre)
+            volee = [(ob, s, (1.0 if i % 4 < 2 else 7.2) if z > fleches["devant"] else y, z, dd) for i, (ob, s, y, z, dd) in enumerate(volee)]
 
         def tirer(f):
             for ob, s, y, z, dd in volee:

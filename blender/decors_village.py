@@ -546,10 +546,14 @@ def objet(lot, type_, c, base):
         _o(lot, (2.4, 1.5, 1.6), base @ T(0, 0.75, 0), "#e3bd62", 0.2, 1.0)
         for x in (-0.6, 0.6):
             _o(lot, (0.12, 1.54, 1.64), base @ T(x, 0.75, 0), "#b5473c", 0.04, 1.0)
-    elif type_ == "panneau-chemins":                       # MINE à gauche, FORÊT à droite
+    elif type_ == "potion":                                # fiole violette bouchée, tenue à la main ou posée (origine au goulot)
+        lot.ajouter(geo.sphere(0.62, 24, 16), base @ T(0, -0.75, 0), geo.matiere("#a45ae0", 0.18, 0.0, "#a45ae0", 0.5))
+        _o(lot, (0.34, 0.6, 0.34), base @ T(0, -0.1, 0), "#d9c4f2", 0.08, 0.2)
+        _o(lot, (0.44, 0.24, 0.44), base @ T(0, 0.28, 0), BOIS3, 0.06)
+    elif type_ in ("panneau-chemins", "panneau-guerre"):   # MINE à gauche, FORÊT à droite (épisode 1) ; BATAILLE et CHÂTEAU (épisode 2 ou 3, version B)
         import mots  # noqa: F401
         _o(lot, (0.4, 10.4, 0.4), base @ T(0, 5.2, 0), BOIS, 0.08)
-        for s, y, t in ((-1, 9.6, "MINE"), (1, 8.3, "FORÊT")):
+        for s, y, t in ((-1, 9.6, "MINE"), (1, 8.3, "FORÊT")) if type_ == "panneau-chemins" else ((-1, 9.6, "BATAILLE"), (1, 8.3, "CHÂTEAU")):
             q = base @ T(s * 1.35, y, 0.25)
             _o(lot, (3.0, 1.0, 0.2), q, BOIS3, 0.06, 0.95)
             _o(lot, (0.72, 0.72, 0.19), q @ T(s * 1.5, 0, 0) @ R(0, 0, math.pi / 4), BOIS3, 0.05, 0.95)
