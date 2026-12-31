@@ -405,8 +405,8 @@ Filtre PROPOSÉ par Claude avant tout script (à confirmer) : règle jamais vue 
   (narrateur : chuchote, peur, emu, joie ; héros : emu ; kevin : surexcite ; forgeron : trouble) : Qwen VoiceDesign joue l'émotion, Chatterbox remet le timbre de la voix fixée → branche `voix-tons` (extraits, essais, répliques avant/après).
   **Retour de Pierre (31/12) : la peur est RATÉE (ne pas l'utiliser), les autres sont mieux → fixés** dans `voix/personnages/` : `narrateur-joie`, `narrateur-emu`, `narrateur-tendu`, `heros-emu`, `kevin-surexcite`, `forgeron-trouble`.
   Dans un plan : `"ton": "joie"` (`voix_qwen.py`, voix habituelle si le ton n'existe pas).
-  **Chuchotement (demandé par Pierre à la place de la peur)** : `scripts/chuchoter.py`, sans IA (enveloppe gardée, vibration remplacée par du souffle, vocodeur WORLD) ; champ de plan `"chuchote": 0` (pur) à `0.6` (murmure).
-  Mots compris par Whisper sur les 3 répliques d'essai (plans 10, 14, 29). Vidéo d'écoute envoyée, dosage **À VALIDER**. Pas encore passé dans une vraie production.
+  **Chuchotement : ABANDONNÉ (Pierre, 31/12 : « font voix de monstres »)**, code retiré. Deux méthodes ratées : joué par l'IA (timbre perdu, mots déformés), puis souffle calculé (vocodeur WORLD). Ne pas réessayer ainsi.
+  Épisode 2 : `"ton": "tendu"` aux plans 10 et 14, voix habituelle au 29 (choix de Claude).
   Choix des extraits strict (texte ≥ 0,98, timbre ≥ 0,85) : fonction `garder` de `tons_voix.py`. Pistes : écho de la mine au mixage, volume par ton (`charger` met tout au même niveau). Jamais de clonage d'un vrai comédien sans son accord.
 - **Image et son soignés (consigne permanente de Pierre, 22/12)** : luminosité, contraste et équilibre musique/paroles à contrôler sur CHAQUE vidéo avant livraison.
   Commande : `finaliser.py <dossier> <h> <sortie> --etalonner --musique m.mp3 [--ecart 18] [--garder-sombre secondes] [--couper …] [--bruitages … --sons …]`.
