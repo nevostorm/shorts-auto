@@ -1,0 +1,59 @@
+{
+ "personnage": "forgeron",
+ "fixe": {
+  "hz": 81.96241540526373,
+  "amplitude_hz": 28.945347204101964
+ },
+ "tons": {
+  "trouble": {
+   "garde": "joue-1",
+   "essais": [
+    {
+     "nom": "joue-1",
+     "timbre": 0.943,
+     "texte": 1.0,
+     "hz": 500,
+     "amplitude_hz": 70,
+     "duree": 8.4,
+     "entendu": "Je ne sais pas. C'est bizarre. J'ai l'impression d'avoir oublié quelque chose, quelque chose d'important."
+    },
+    {
+     "nom": "joue-2",
+     "timbre": 0.908,
+     "texte": 1.0,
+     "hz": 433,
+     "amplitude_hz": 411,
+     "duree": 8.0,
+     "entendu": "Je ne sais pas. C'est bizarre. J'ai l'impression d'avoir oublié quelque chose. Quelque chose d'important."
+    },
+    {
+     "nom": "joue-3",
+     "timbre": 0.925,
+     "texte": 1.0,
+     "hz": 108,
+     "amplitude_hz": 411,
+     "duree": 10.1,
+     "entendu": "Je ne sais pas. C'est bizarre. J'ai l'impression d'avoir oublié quelque chose... quelque chose... d'important."
+    },
+    {
+     "nom": "chatterbox-1",
+     "timbre": 0.924,
+     "texte": 1.0,
+     "hz": 89,
+     "amplitude_hz": 16,
+     "duree": 5.5,
+     "entendu": "Je ne sais pas, c'est bizarre. J'ai l'impression d'avoir oublié quelque chose, quelque chose d'important."
+    },
+    {
+     "nom": "chatterbox-2",
+     "timbre": 0.949,
+     "texte": 0.95,
+     "hz": 149,
+     "amplitude_hz": 404,
+     "duree": 7.3,
+     "entendu": "Tu ne sais pas, c'est bizarre. J'ai l'impression d'avoir oublié quelque chose. Quelque chose d'important."
+    }
+   ]
+  }
+ }
+}

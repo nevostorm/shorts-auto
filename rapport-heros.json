@@ -1,0 +1,59 @@
+{
+ "personnage": "heros",
+ "fixe": {
+  "hz": 175.69028351347504,
+  "amplitude_hz": 80.99098012341882
+ },
+ "tons": {
+  "emu": {
+   "garde": "joue-1",
+   "essais": [
+    {
+     "nom": "joue-1",
+     "timbre": 0.904,
+     "texte": 1.0,
+     "hz": 154,
+     "amplitude_hz": 341,
+     "duree": 8.7,
+     "entendu": "Attends... Tu ne te souviens vraiment pas de lui ? Il était là tous les jours. Il t'aimait beaucoup tu sais."
+    },
+    {
+     "nom": "joue-2",
+     "timbre": 0.944,
+     "texte": 0.95,
+     "hz": 160,
+     "amplitude_hz": 66,
+     "duree": 6.1,
+     "entendu": "Attends, tu me te souviens vraiment pas de lui ? Il était là tous les jours. Il t'aimait beaucoup, tu sais."
+    },
+    {
+     "nom": "joue-3",
+     "timbre": 0.902,
+     "texte": 1.0,
+     "hz": 144,
+     "amplitude_hz": 64,
+     "duree": 6.5,
+     "entendu": "Attends, tu ne te souviens vraiment pas de lui ? Il était là tous les jours. Il t'aimait beaucoup, tu sais."
+    },
+    {
+     "nom": "chatterbox-1",
+     "timbre": 0.934,
+     "texte": 1.0,
+     "hz": 154,
+     "amplitude_hz": 55,
+     "duree": 4.9,
+     "entendu": "Attends, tu ne te souviens vraiment pas de lui ? Il était là tous les jours. Il t'aimait beaucoup, tu sais."
+    },
+    {
+     "nom": "chatterbox-2",
+     "timbre": 0.949,
+     "texte": 1.0,
+     "hz": 167,
+     "amplitude_hz": 78,
+     "duree": 5.5,
+     "entendu": "Attends, tu ne te souviens vraiment pas de lui, il était là tous les jours, il t'aimait beaucoup tu sais ?"
+    }
+   ]
+  }
+ }
+}

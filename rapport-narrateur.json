@@ -1,0 +1,209 @@
+{
+ "personnage": "narrateur",
+ "fixe": {
+  "hz": 175.69028351347504,
+  "amplitude_hz": 115.8490320484644
+ },
+ "tons": {
+  "chuchote": {
+   "garde": "chatterbox-2",
+   "essais": [
+    {
+     "nom": "joue-1",
+     "timbre": 0.898,
+     "texte": 0.67,
+     "hz": 131,
+     "amplitude_hz": 406,
+     "duree": 7.1,
+     "entendu": "Chou, n'a fait pas de bruit, il est juste là derrière, si je se retourne maintenant on est chichu."
+    },
+    {
+     "nom": "joue-2",
+     "timbre": 0.913,
+     "texte": 0.68,
+     "hz": 131,
+     "amplitude_hz": 50,
+     "duree": 6.5,
+     "entendu": "Pst, il n'a fait pas de gory, il est juste là à derrière, s'il se retourne maintenant, on est fichu."
+    },
+    {
+     "nom": "joue-3",
+     "timbre": 0.701,
+     "texte": 0.87,
+     "hz": 143,
+     "amplitude_hz": 402,
+     "duree": 9.8,
+     "entendu": "Chut, n'a fait pas de bruit. Il est juste là, derrière. S'il se retourne maintenant, on est fichus."
+    },
+    {
+     "nom": "chatterbox-1",
+     "timbre": 0.936,
+     "texte": 0.89,
+     "hz": 227,
+     "amplitude_hz": 71,
+     "duree": 5.0,
+     "entendu": "Chut. Ne fais pas de bruit. Il est juste là derrière. Si il se retourne maintenant, on est fichu."
+    },
+    {
+     "nom": "chatterbox-2",
+     "timbre": 0.935,
+     "texte": 0.95,
+     "hz": 216,
+     "amplitude_hz": 251,
+     "duree": 5.8,
+     "entendu": "Chut, ne fais pas de bruit, il est juste là derrière. S'il se retourne maintenant, on est fichu."
+    }
+   ]
+  },
+  "peur": {
+   "garde": "chatterbox-2",
+   "essais": [
+    {
+     "nom": "joue-1",
+     "timbre": 0.839,
+     "texte": 0.96,
+     "hz": 332,
+     "amplitude_hz": 254,
+     "duree": 7.5,
+     "entendu": "Il arrive, il est juste derrière moi, il court ! Mais qu'est-ce que je fais là moi ? Litte, la porte, la porte !"
+    },
+    {
+     "nom": "joue-2",
+     "timbre": 0.912,
+     "texte": 0.89,
+     "hz": 271,
+     "amplitude_hz": 206,
+     "duree": 7.3,
+     "entendu": "Yaribe, il était juste derrière moi, il court. Mais qu'est-ce que je fais là, moi ? Vite, la porte, la porte !"
+    },
+    {
+     "nom": "joue-3",
+     "timbre": 0.841,
+     "texte": 0.77,
+     "hz": 339,
+     "amplitude_hz": 217,
+     "duree": 6.2,
+     "entendu": "Il arrive. Il est juste tellement éco. Mais qu'est-ce que je fais là moi ? Vite, la botte, la botte !"
+    },
+    {
+     "nom": "chatterbox-1",
+     "timbre": 0.95,
+     "texte": 1.0,
+     "hz": 207,
+     "amplitude_hz": 92,
+     "duree": 5.6,
+     "entendu": "Il arrive, il est juste derrière moi, il court, mais qu'est-ce que je fais là moi ? Vite, la porte, la porte !"
+    },
+    {
+     "nom": "chatterbox-2",
+     "timbre": 0.957,
+     "texte": 1.0,
+     "hz": 237,
+     "amplitude_hz": 137,
+     "duree": 6.8,
+     "entendu": "Il arrive ! Il est juste derrière moi ! Il court ! Mais qu'est-ce que je fais là, moi ? Vite ! La porte, la porte !"
+    }
+   ]
+  },
+  "emu": {
+   "garde": "joue-1",
+   "essais": [
+    {
+     "nom": "joue-1",
+     "timbre": 0.862,
+     "texte": 1.0,
+     "hz": 188,
+     "amplitude_hz": 391,
+     "duree": 9.6,
+     "entendu": "Je m'en souviens, moi. Il chantait faux tous les matins, et aujourd'hui, plus personne ne sait qu'il a existé."
+    },
+    {
+     "nom": "joue-2",
+     "timbre": 0.754,
+     "texte": 0.95,
+     "hz": 178,
+     "amplitude_hz": 394,
+     "duree": 10.8,
+     "entendu": "Je m'en souviens, bras, il chantait faux, tous les matins, et aujourd'hui, plus personne ne sait qu'il a existé."
+    },
+    {
+     "nom": "joue-3",
+     "timbre": 0.779,
+     "texte": 1.0,
+     "hz": 143,
+     "amplitude_hz": 382,
+     "duree": 9.3,
+     "entendu": "Je m'en souviens, moi. Il chantait faux, tous les matins. Et aujourd'hui, plus personne ne sait qu'il a existé."
+    },
+    {
+     "nom": "chatterbox-1",
+     "timbre": 0.958,
+     "texte": 0.89,
+     "hz": 185,
+     "amplitude_hz": 83,
+     "duree": 6.8,
+     "entendu": "Je m'en souviens moi, il chante et fout tous les matins et aujourd'hui, plus personne ne sait qu'il a existé."
+    },
+    {
+     "nom": "chatterbox-2",
+     "timbre": 0.929,
+     "texte": 0.93,
+     "hz": 202,
+     "amplitude_hz": 150,
+     "duree": 6.2,
+     "entendu": "Je m'en souviens un mois. Il chantait faux, tous les matins, et aujourd'hui, plus personne ne sait qu'il a existé."
+    }
+   ]
+  },
+  "joie": {
+   "garde": "chatterbox-2",
+   "essais": [
+    {
+     "nom": "joue-1",
+     "timbre": 0.886,
+     "texte": 0.9,
+     "hz": 301,
+     "amplitude_hz": 134,
+     "duree": 5.5,
+     "entendu": "Je l'ai laissie, tu te rends compte, tout le monde disait que c'était impossible et moi je l'ai fait du premier coup !"
+    },
+    {
+     "nom": "joue-2",
+     "timbre": 0.914,
+     "texte": 0.88,
+     "hz": 247,
+     "amplitude_hz": 127,
+     "duree": 5.9,
+     "entendu": "J'ai réussi, tu t'en comptes ? Tout le monde disait que c'était impossible et moi je l'ai fait du premier coup."
+    },
+    {
+     "nom": "joue-3",
+     "timbre": 0.926,
+     "texte": 0.86,
+     "hz": 228,
+     "amplitude_hz": 140,
+     "duree": 5.8,
+     "entendu": "J'ai réussi ! Tu te rends compte ? Tout le monde disait que c'était impossible, et moi je l'ai fait ! Tu prends les coups !"
+    },
+    {
+     "nom": "chatterbox-1",
+     "timbre": 0.929,
+     "texte": 0.98,
+     "hz": 236,
+     "amplitude_hz": 249,
+     "duree": 6.6,
+     "entendu": "J'ai réussi. Tu te rends compte ? Tout le monde disait que c'était impossible, et moi je l'ai fait. Du premier coup. Ah !"
+    },
+    {
+     "nom": "chatterbox-2",
+     "timbre": 0.942,
+     "texte": 1.0,
+     "hz": 254,
+     "amplitude_hz": 283,
+     "duree": 6.4,
+     "entendu": "J'ai réussi, tu te rends compte ? Tout le monde disait que c'était impossible et moi je l'ai fait du premier coup !"
+    }
+   ]
+  }
+ }
+}

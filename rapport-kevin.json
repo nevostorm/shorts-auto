@@ -1,0 +1,59 @@
+{
+ "personnage": "kevin",
+ "fixe": {
+  "hz": 196.06985438893196,
+  "amplitude_hz": 337.49053765632993
+ },
+ "tons": {
+  "surexcite": {
+   "garde": "chatterbox-1",
+   "essais": [
+    {
+     "nom": "joue-1",
+     "timbre": 0.889,
+     "texte": 0.9,
+     "hz": 320,
+     "amplitude_hz": 223,
+     "duree": 7.2,
+     "entendu": "Hein ? Allez, allez, on y va ! Je prends le gros, tu prends les petits ! Trop facile ! René les meilleurs, les gars !"
+    },
+    {
+     "nom": "joue-2",
+     "timbre": 0.896,
+     "texte": 0.9,
+     "hz": 285,
+     "amplitude_hz": 96,
+     "duree": 7.4,
+     "entendu": "Allez ! Allez ! On y va ! Je prends le gros, tu prends le petit ! Trop facile ! On est les meilleurs, les gars !"
+    },
+    {
+     "nom": "joue-3",
+     "timbre": 0.88,
+     "texte": 0.82,
+     "hz": 328,
+     "amplitude_hz": 120,
+     "duree": 6.0,
+     "entendu": "Allez ! Allez ! Où il va ? Je prends le gros, tu prends les tirs, il est trop facile ! On est les meilleurs, les gars !"
+    },
+    {
+     "nom": "chatterbox-1",
+     "timbre": 0.925,
+     "texte": 1.0,
+     "hz": 211,
+     "amplitude_hz": 249,
+     "duree": 7.1,
+     "entendu": "Allez, allez, on y va ! Je prends le gros, tu prends les petits. Trop facile, on est les meilleurs, les gars !"
+    },
+    {
+     "nom": "chatterbox-2",
+     "timbre": 0.917,
+     "texte": 0.9,
+     "hz": 269,
+     "amplitude_hz": 79,
+     "duree": 7.1,
+     "entendu": "Allez, allez, on y va ! Je prends le gros, tu prends le petit. Trop facile, on est les meilleurs, les gars !"
+    }
+   ]
+  }
+ }
+}
