@@ -16,6 +16,9 @@ OBJETS_PASSANT = {"balai", "balai-sol", "poule", "poule-regarde", "corbeau", "ep
                   "foin", "panneau-chemins", "casque-pendu", "crayon",
                   "recette", "avis-pierre", "avis-herbe", "caisse-pommes"}
 
+OBJETS_MINE = {"lanterne-mine", "lanterne-eteinte", "fromage", "fromage-fleche", "pierre-bleue", "cristaux", "epee-geant", "epee-sol", "tablier-grand", "tablier-petit", "tablier-petit-tenu",
+               "fleche", "chauve-souris", "casque-bleu", "rocher", "eboulis", "wagonnet", "pioche", "bourse"}
+
 
 def construire(lot, type_, couleur=None, base=None):
     """Ajoute l'objet `type_` au lot, transformé par la matrice `base` (repère three)."""
@@ -30,6 +33,9 @@ def construire(lot, type_, couleur=None, base=None):
     if type_.startswith("kit:"):  # objets 3D des packs Kenney (voir kits.py)
         import kits
         kits.ajouter(lot, type_[4:], base)
+    elif type_ in OBJETS_MINE:     # épisode 2, la mine (decors_mine.py)
+        import decors_mine
+        decors_mine.objet(lot, type_, couleur, base)
     elif type_ in OBJETS_PASSANT:  # série « Passant » (decors_village.py)
         import decors_village
         decors_village.objet(lot, type_, couleur, base)

@@ -37,6 +37,7 @@
  "village": 1.5,
  "village-champ": 1.5,
  "chambre-joueur": 1.6,
+ "mine-entree": 1.4, "mine-gouffre": 1.6, "mine-couloir": 1.6, "mine-salle": 1.8, "forge-mur": 1.4,
  "ocean-matin": 1.9,
  "ocean-soir": 1.9,
  "ocean-nuit": 1.7

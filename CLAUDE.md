@@ -386,12 +386,24 @@ Filtre PROPOSÉ par Claude avant tout script (à confirmer) : règle jamais vue 
   Mouvement contrôlé à 12 instants sur les plans 6, 7, 8, 14, 16, 20, 25, 26, 31, 32, 36, 41 ; 2 à 3 instants sur 3, 4, 9, 12, 21, 23, 27, 37, 39, 42 ; PAS en continu.
   **Planches VALIDÉES par Pierre le 30/12, sauf plans 6, 20, 32, corrigés le 30/12** : potier pâli mais solide (`opaciteMin` 0,93) ; mot de MaxiBoum plus haut (`motHaut` sur un personnage du plan) ; héros du 32 à 0,85 et poules en V, caméra plus haute.
   Voix contrôlées AVANT l'image : aucune réplique à relire ; silences du plan 25 (« Passer. ») resserrés à la main dans `voix/passant-ep1` → ne PAS relire ce plan. Plans calés sur la voix, 32 instants clés vérifiés en images. Durée 2 min 14.
-  **RENDUE ET FINIE le 31/12 à 0 h 15** (run 52829578188 = 2 h 30 ; 2 min 14, -14 LUFS, musique 18 dB sous la voix), contrôlée plan par plan : aucune retouche. Envoyée à Pierre, **À VALIDER ; NE PAS publier sans son accord**.
+  **RENDUE ET FINIE le 31/12 à 0 h 15** (run 52829578188 = 2 h 30 ; 2 min 14, -14 LUFS, musique 18 dB sous la voix), contrôlée plan par plan : aucune retouche. **VIDÉO ET COUVERTURE VALIDÉES par Pierre le 31/12, EN RÉSERVE : ne pas publier sans son accord**.
   Finition : `finaliser.py <dossier de rendu/passant-ep1> passant-ep1 <sortie> --etalonner --musique <mix>` (besoin de `opencv-python-headless`) ; mix = magic-forest 473582 de 0 à 37,6 s (le clic), whimsical 608929 de 42,5 à 72,1 s,
   RIEN pendant les deux soirs (cloche et vent), whimsical (suite, à partir de 29,6 s du morceau) de 77,3 à 104,9 s, darkly-playful 475352 à partir de 104,6 s (la marchande oubliée).
   Couverture « MA VIE DANS UN JEU / PARTIE 1 » (31/12, demandée par Pierre) : `python scripts/couverture_serie.py <fond> <numéro> <sortie>`, MÊME modèle pour tous les épisodes ; fond de l'épisode 1 = `blender/controle/passant/fond-couverture-ep1.jpg`
   (image 26 du plan 19, `plan.py`, sans sous-titre). Ne pas utiliser `finaliser.py --titre` pour cette série (les lignes se chevauchent).
   SUITE : validation de Pierre, date de sortie à fixer (plan : 5 épisodes finis avant la 1re publication, après les stats du « Numéro 2 »), puis épisode 2 (la mine) : décor et images fixes à montrer avant tout rendu.
+- **« Ma vie dans un jeu », ÉPISODE 2 « La mine » (EN COURS)** : décor et objets faits le 31/12, 20 images envoyées à Pierre, **À VALIDER avant d'écrire tous les plans et avant tout rendu**.
+  `blender/decors_mine.py` (réglages dans l'en-tête) : décors `mine-entree`, `mine-gouffre`, `mine-couloir` (`genre` "bois" ou "dalles"), `mine-salle`, `forge-mur` ;
+  le Géant = réglage `geant` de `mine-salle` : poses `debout`, `menace`, `frappe`, `court`, `terre`, `oeil`, et `{"de": "terre", "a": "debout", "u"}` = il se remonte morceau par morceau (vu, réussi) ;
+  `yeux`, `humeur` (0 doux à 1 fâché), `regard`, `epee`, `mot` ; couché, son dos est à y = 8,6 (danseurs et héros à y = 8,7).
+  Objets : `lanterne-mine`, `lanterne-eteinte`, `fromage`, `fromage-fleche`, `pierre-bleue`, `epee-geant`, `epee-sol`, `tablier-grand`, `tablier-petit`, `tablier-petit-tenu`, `fleche`, `chauve-souris`, `casque-bleu`, `rocher`, `eboulis`, `wagonnet`, `pioche`, `bourse`.
+  Plans d'essai à reprendre tels quels : `blender/controle/mine/faire_controle.py` (numéros = plans du script) ; planches `planche-mine-1.jpg`, `-2.jpg`.
+  Choix : douze casques cabossés de SirPoulet à l'entrée = « j'y suis mort douze fois » ; anneau orange = dalle piégée ; le Géant endormi a les sourcils doux ; héros `opaciteMin` 0,86 (sinon illisible dans la mine).
+  Leçons : un couloir fermé ne reçoit pas le ciel → lampes d'appoint ; jamais deux plaques au même niveau (taches noires) ; caméra de `mine-salle` à moins de 34 du centre ; chauves-souris : `chauves` ≤ 0,36 quand le héros est de face.
+  Mouvement vérifié à plusieurs instants (le Géant se remonte, court ; nuée), PAS en continu. Coûts provisoires dans `couts.json`.
+- **TONS DES VOIX (demande de Pierre, 31/12 : voix trop plates)** : cause = le clonage copie le ton de l'unique extrait. `scripts/tons_voix.py` + `tons-voix.yml` (push sur `mixamo`) fabriquent des extraits par ton
+  (narrateur : chuchote, peur, emu, joie ; héros : emu ; kevin : surexcite ; forgeron : trouble) : Qwen VoiceDesign joue l'émotion, Chatterbox remet le timbre de la voix fixée → branche `voix-tons` (extraits, essais, répliques avant/après).
+  Une fois validés : copier `<perso>-<ton>.wav` + `.json` dans `voix/personnages/`, puis `"ton": "peur"` dans un plan (`voix_qwen.py`, sans effet si le ton n'existe pas). Jamais de clonage d'un vrai comédien sans son accord.
 - **Image et son soignés (consigne permanente de Pierre, 22/12)** : luminosité, contraste et équilibre musique/paroles à contrôler sur CHAQUE vidéo avant livraison.
   Commande : `finaliser.py <dossier> <h> <sortie> --etalonner --musique m.mp3 [--ecart 18] [--garder-sombre secondes] [--couper …] [--bruitages … --sons …]`.
   `--etalonner` (`etalonner.py`) éclaircit les plans sombres et renforce les plans pâles, plan par plan (~5 min) ; `--garder-sombre` protège une nuit voulue.

@@ -8,6 +8,7 @@ Voix off avec les voix FIXÉES des personnages (voix/personnages/<perso>.wav), �
 - « lignes » : lit chaque réplique en clonant la voix fixée du personnage qui parle (`parlant`, défaut narrateur).
   * qwen : répliques normales (clonage Qwen3 Base) ;
   * chatterbox : répliques marquées `"emotion": 0.3-1.0` dans le script (clonage Chatterbox + réglage d'émotion).
+  `"ton": "peur"` dans un plan = extrait de ce ton (voix/personnages/<perso>-<ton>.wav, fabriqué par tons_voix.py).
   Chaque réplique est lue jusqu'à PRISES_MAX fois ; on garde la première prise bien comprise par Whisper
   (sinon la meilleure). Résultat : <dossier>/<n°plan>.wav + <n°plan>.json (transcription, score).
 - « assembler » : même mise en place que voix.py (pauses, durée minimale, `pauseApres`, horodatage des mots)
@@ -65,6 +66,15 @@ def couper_ajout(a, sr, mots, attendu):
     return a, " ".join(x[0].strip() for x in mots), False
 
 
+def extrait(qui: str, plan: dict) -> str:
+    """Nom de l'extrait à cloner : « narrateur-peur » si le plan demande `"ton": "peur"` et que ce ton existe, sinon la voix fixée (« narrateur »)."""
+    ton = plan.get("ton")
+    if ton and not (VOIX / f"{qui}-{ton}.wav").exists():
+        print(f"ATTENTION : pas de ton « {ton} » pour {qui}, voix habituelle", flush=True)
+        ton = None
+    return f"{qui}-{ton}" if ton else qui
+
+
 def ecart_hauteur(a, sr, qui) -> float:
     """Écart de hauteur (en octaves, au-delà d'un quart d'octave) entre une prise et la voix fixée : une prise trop grave ou trop
     aiguë s'entend comme un autre personnage (numéro 2, plan 9 : 99 Hz au lieu de 180, texte pourtant parfait)."""
@@ -114,6 +124,7 @@ def lignes(script_path: str, moteur: str, dossier: str, tranche: str | None = No
         m = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-Base", device_map="cpu", dtype=torch.float32)
         invites = {}
         def lire(qui, texte, plan):
+            qui = extrait(qui, plan)
             if qui not in invites:
                 ref = json.loads((VOIX / f"{qui}.json").read_text())
                 invites[qui] = m.create_voice_clone_prompt(ref_audio=str(VOIX / f"{qui}.wav"), ref_text=ref["texte_ref"])
@@ -123,7 +134,7 @@ def lignes(script_path: str, moteur: str, dossier: str, tranche: str | None = No
         from chatterbox.mtl_tts import ChatterboxMultilingualTTS
         m = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
         def lire(qui, texte, plan):
-            w = m.generate(texte, language_id="fr", audio_prompt_path=str(VOIX / f"{qui}.wav"),
+            w = m.generate(texte, language_id="fr", audio_prompt_path=str(VOIX / f"{extrait(qui, plan)}.wav"),
                            exaggeration=float(plan["emotion"]), cfg_weight=0.4)
             return w.squeeze(0).numpy(), m.sr
 
@@ -154,7 +165,7 @@ def lignes(script_path: str, moteur: str, dossier: str, tranche: str | None = No
             if coupe:
                 print(f"plan {i} : mots ajoutés par la voix, coupés", flush=True)
             s = score(plan["texte"], entendu)
-            ecart = ecart_hauteur(a, sr, qui)
+            ecart = ecart_hauteur(a, sr, extrait(qui, plan))
             note = s - ecart
             print(f"plan {i} ({qui}) prise {prise} : {s:.2f} (hauteur : -{ecart:.2f}) « {entendu} »", flush=True)
             if meilleure is None or note > meilleure[0]:
