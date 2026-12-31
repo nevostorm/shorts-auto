@@ -4,7 +4,7 @@
 # relire=12,23   : (facultatif) ne relit que ces plans, reprend les autres voix de la branche voix/<histoire>
 # relire=0       : ne relit RIEN (toutes les voix déjà contrôlées sont gardées telles quelles)
 # etape=complet : voix + vidéo → branches voix/<histoire> et rendu/<histoire>
-histoire=passant-ep2
+histoire=passant-ep2-b
 moteur=blender
 etape=voix
-# Ma vie dans un jeu, épisode 2 (version A) : voix à contrôler avant l'image
+# Ma vie dans un jeu, épisode 2 (version B, plans 4 et 39) : voix à contrôler
