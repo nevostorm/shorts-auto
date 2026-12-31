@@ -1,0 +1,20 @@
+[
+ {
+  "plan": 0,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Un jour de marche, tout seul : j'ai repâli. Restait la mine.",
+  "entendu": "Un jour de marche, tout seul, j 'ai repali. Restait la mine.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 1,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Et demain ? Des épées à livrer au champ de bataille, ou une potion au château. Tu choisis.",
+  "entendu": "Et demain, des épées à livrer aux champs de bataille ou une potion au château, tu choisis.",
+  "score": 0.88,
+  "prise": 1
+ }
+]
