@@ -389,7 +389,8 @@ Filtre PROPOSÉ par Claude avant tout script (à confirmer) : règle jamais vue 
   **RENDUE ET FINIE le 31/12 à 0 h 15** (run 52829578188 = 2 h 30 ; 2 min 14, -14 LUFS, musique 18 dB sous la voix), contrôlée plan par plan : aucune retouche. Envoyée à Pierre, **À VALIDER ; NE PAS publier sans son accord**.
   Finition : `finaliser.py <dossier de rendu/passant-ep1> passant-ep1 <sortie> --etalonner --musique <mix>` (besoin de `opencv-python-headless`) ; mix = magic-forest 473582 de 0 à 37,6 s (le clic), whimsical 608929 de 42,5 à 72,1 s,
   RIEN pendant les deux soirs (cloche et vent), whimsical (suite, à partir de 29,6 s du morceau) de 77,3 à 104,9 s, darkly-playful 475352 à partir de 104,6 s (la marchande oubliée).
-  Couverture « DANS MON JEU ! / PARTIE 1 » : fond = image 26 du plan 19 (`plan.py`, sans sous-titre), y = 1500 ; avec `--image 53.6` le titre cachait le visage.
+  Couverture « MA VIE DANS UN JEU / PARTIE 1 » (31/12, demandée par Pierre) : `python scripts/couverture_serie.py <fond> <numéro> <sortie>`, MÊME modèle pour tous les épisodes ; fond de l'épisode 1 = `blender/controle/passant/fond-couverture-ep1.jpg`
+  (image 26 du plan 19, `plan.py`, sans sous-titre). Ne pas utiliser `finaliser.py --titre` pour cette série (les lignes se chevauchent).
   SUITE : validation de Pierre, date de sortie à fixer (plan : 5 épisodes finis avant la 1re publication, après les stats du « Numéro 2 »), puis épisode 2 (la mine) : décor et images fixes à montrer avant tout rendu.
 - **Image et son soignés (consigne permanente de Pierre, 22/12)** : luminosité, contraste et équilibre musique/paroles à contrôler sur CHAQUE vidéo avant livraison.
   Commande : `finaliser.py <dossier> <h> <sortie> --etalonner --musique m.mp3 [--ecart 18] [--garder-sombre secondes] [--couper …] [--bruitages … --sons …]`.
