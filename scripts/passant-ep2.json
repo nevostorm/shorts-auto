@@ -1861,7 +1861,7 @@
     {
      "son": "grogne",
      "a": 0.05,
-     "volume": 0.5
+     "volume": 0.14
     },
     {
      "son": "choc-sourd",
@@ -4108,7 +4108,7 @@
     {
      "son": "grogne",
      "a": 0.22,
-     "volume": 0.6
+     "volume": 0.16
     },
     {
      "son": "choc-sourd",
@@ -4209,7 +4209,7 @@
     {
      "son": "grogne",
      "a": 0.35,
-     "volume": 0.5
+     "volume": 0.13
     }
    ],
    "coupes": [

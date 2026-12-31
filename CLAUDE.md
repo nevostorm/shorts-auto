@@ -415,7 +415,13 @@ Filtre PROPOSÉ par Claude avant tout script (à confirmer) : règle jamais vue 
   Finition : `scripts/montage_passant_ep2.py` (musiques des deux versions + montage de la version B ; répartition des morceaux dans `PISTES`), puis `finaliser.py … --etalonner --musique mix-A.wav` (ou B).
   Couverture : `python scripts/couverture_serie.py blender/controle/mine/fond-couverture-ep2.jpg 2 <sortie>` (image 52 du plan 29, héros poursuivi par le Géant).
   Outil : `planche_tons.py` + `images_fixes.py <props assemblés>` = images aux vraies durées, en local.
-  SUITE : contrôler les rendus plan par plan, finir A et B, envoyer à Pierre, **À VALIDER ; NE PAS publier sans son accord**.
+  **RENDUES ET FINIES le 31/12 vers 21 h 45** (A 2 min 15, B 2 min 20, -14 LUFS, musique 18 dB sous la voix), envoyées à Pierre avec la couverture, **À VALIDER ; NE PAS publier sans son accord**.
+  Retouche (run 53027340745, 30 min avec `morceaux=18`) des plans 2 (sous-titre sur le visage), 11 (« : » seul à la ligne, corrigé dans `Overlays.tsx` pour toutes les vidéos), 14 et 28 (mot « Passant » masqué ou coupé),
+  17 (0,6 s de noir : la caméra partait derrière le mur de `mine-salle`). Leçon : après tout rendu, `blackdetect` sur la moitié haute, et vérifier la PREMIÈRE image de chaque coupe.
+  Son `grogne` : fichier très fort (-6 dB en moyenne), il couvrait la voix à 0,5 → 0,13 à 0,16 au plus. Corrigé après rendu par `scripts/baisser_son.py` (soustrait un bruitage déjà mélangé, sans recalcul).
+  Refaire : `baisser_son.py <video de rendu/passant-ep2> <v.mp4> grogne 0.27 46.04 100.34 104.42`, puis `montage_passant_ep2.py`, puis `finaliser.py … --etalonner --garder-sombre 33.9,34.2,34.6,34.9,35.2 --musique mix-A.wav`
+  (B : `--garder-sombre 36.2,36.5,36.9,37.2,37.5 --musique mix-B.wav`).
+  SUITE : validation de Pierre, puis épisode 3 (la forêt) : décor et images fixes à montrer avant tout rendu.
 - **TONS DES VOIX (demande de Pierre, 31/12 : voix trop plates)** : cause = le clonage copie le ton de l'unique extrait. `scripts/tons_voix.py` + `tons-voix.yml` (push sur `mixamo`) fabriquent des extraits par ton
   (narrateur : chuchote, peur, emu, joie ; héros : emu ; kevin : surexcite ; forgeron : trouble) : Qwen VoiceDesign joue l'émotion, Chatterbox remet le timbre de la voix fixée → branche `voix-tons` (extraits, essais, répliques avant/après).
   **Retour de Pierre (31/12) : la peur est RATÉE (ne pas l'utiliser), les autres sont mieux → fixés** dans `voix/personnages/` : `narrateur-joie`, `narrateur-emu`, `narrateur-tendu`, `heros-emu`, `kevin-surexcite`, `forgeron-trouble`.

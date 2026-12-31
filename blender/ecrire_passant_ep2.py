@@ -98,7 +98,7 @@ G14 = E["14"]["reglagesDecor"]["geant"]
 essai("14", personnages=[H(3.4, 22.6, 190, "accroupi", "peur", mot="")], reglagesDecor={"geant": {**G14, "pose": {"de": "debout", "a": "menace", "u": [0.1, 0.85], "souple": True}}, "lampe": E["14"]["reglagesDecor"]["lampe"]},
       coupes=[coupe(0.51, cam([3.0, 9.0, 32.5], [2.8, 8.4, 31.0], [-0.6, 7.6, 0], None, 58), [p("chevalier", -3.4, 12.0, 40, "s-etale", "ko", mot="")], [ob("eboulis", 4.6, 0, 8.4, 0, visible=[0.33, 1.1])],
                     r={"geant": {"pose": {"de": "menace", "a": "frappe", "u": [0.0, 0.34], "souple": "chute"}, "pos": [-1.5, -8.6], "rot": 0}, "lampe": [2, 9, 26, 90, "#ffd9b0"]}, mouvement="choc")],
-      sons=[son("grogne", 0.05, 0.5), son("choc-sourd", 0.68, 1.0), son("pierre", 0.71, 0.6)], pauseApres=0.4)
+      sons=[son("grogne", 0.05, 0.14), son("choc-sourd", 0.68, 1.0), son("pierre", 0.71, 0.6)], pauseApres=0.4)
 CACHE = [ob("rocher", 3.0, 0, 19.2, 0)]
 plan("Moi, je ne peux pas le battre. Mais je sais qui vient tous les jours à cette heure-ci.", SALLE, cam([1.2, 6.6, 11.4], [1.5, 6.3, 12.4], [3.2, 4.3, 22], None, 46), [H(3.3, 22.6, 190, "idle", "peur", reaction={"a": 0.4, "anim": "regarde-poignet", "expression": "malicieux"})], CACHE,
      r={"lampe": [[1, 9, 15, 230, "#ffe6c8"]]}, sons=[son("tictac", 0.5, 0.35)])
@@ -144,8 +144,8 @@ plan("Et il m'a couru après. C'est son métier.", SALLE, cam([-3.4, 5.4, 31.6],
      r={"geant": {"pose": {"de": "terre", "a": "debout", "u": [0.0, 0.95]}, "yeux": 1, "humeur": {"de": 0, "a": 1, "u": [0.3, 0.9]}, "epee": False}, "lampe": [2, 10, 26, 70, "#ffd9b0"]},
      coupes=[coupe(0.31, cam([-3.2, 4.4, 27.0], [-3.0, 4.2, 32.6], [-0.8, 6.8, 6], [-0.6, 7.4, 12], 64), [H2(-2.6, 17.0, 0, "court", "terrifie", mot="", deplacement=vers(-2.4, 23.4, 0, 1.0, "court"))], r={"vides": True, "geant": {"pose": "court", "pos": {"de": [-0.6, -20], "a": [-0.6, -6], "u": [0, 1]}, "epee": False}, "lampe": [1, 8, 28, 50, "#ffd9b0"]}),
              vue("29", 0.66)],
-     sons=[son("pierre", 0.05, 0.6), son("grogne", 0.22, 0.6), son("choc-sourd", 0.36, 0.6), son("choc-sourd", 0.51, 0.7), son("choc-sourd", 0.67, 1.0)], pauseApres=1.0)
-essai("30", texte="Heureusement, la porte est trop petite pour lui. Ça, je le savais.", sons=[son("choc-sourd", 0.05, 0.9), son("grogne", 0.35, 0.5)],
+     sons=[son("pierre", 0.05, 0.6), son("grogne", 0.22, 0.16), son("choc-sourd", 0.36, 0.6), son("choc-sourd", 0.51, 0.7), son("choc-sourd", 0.67, 1.0)], pauseApres=1.0)
+essai("30", texte="Heureusement, la porte est trop petite pour lui. Ça, je le savais.", sons=[son("choc-sourd", 0.05, 0.9), son("grogne", 0.35, 0.13)],
       coupes=[coupe(0.61, cam([1.0, 4.4, 57.6], [0.9, 4.2, 56.4], [0.0, 3.3, 40], None, 46), [H2(-0.3, 46.4, 6, "assis-sol", "malicieux", mot="")], r={**E["30"]["reglagesDecor"], "lampe": [2, 7, 53, 60, "#ffd9b0"]})])
 # ---------------------------------------------------------------- le petit tablier
 FOYER = cam([3.2, 5.4, 13.0], [2.9, 5.3, 12.0], [-3.6, 4.6, 0], None, 48)
