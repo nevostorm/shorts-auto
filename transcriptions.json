@@ -1,0 +1,110 @@
+{
+ "chuchote-1-apres1-leger": {
+  "attendu": "Trois. Deux. Un. J'ai soufflé ma lanterne.",
+  "entendu": "3, 2, 1, j'ai soufflé ma lanterne."
+ },
+ "chuchote-1-apres1-murmure": {
+  "attendu": "Trois. Deux. Un. J'ai soufflé ma lanterne.",
+  "entendu": "3, 2, 1, j'ai soufflé ma lanterne."
+ },
+ "chuchote-1-apres1-pur": {
+  "attendu": "Trois. Deux. Un. J'ai soufflé ma lanterne.",
+  "entendu": "3, 2, 1, j'ai soufflé ma lanterne."
+ },
+ "chuchote-1-apres2-leger": {
+  "attendu": "Trois. Deux. Un. J'ai soufflé ma lanterne.",
+  "entendu": "3, 2, 1, j'ai soufflé ma lanterne."
+ },
+ "chuchote-1-apres2-murmure": {
+  "attendu": "Trois. Deux. Un. J'ai soufflé ma lanterne.",
+  "entendu": "3, 2, 1, j'ai soufflé ma lanterne."
+ },
+ "chuchote-1-apres2-pur": {
+  "attendu": "Trois. Deux. Un. J'ai soufflé ma lanterne.",
+  "entendu": "3, 2, 1, j'ai soufflé ma lanterne."
+ },
+ "chuchote-1-avant1-leger": {
+  "attendu": "Trois. Deux. Un. J'ai soufflé ma lanterne.",
+  "entendu": "3, 2, 1, j'ai soufflé mal interne."
+ },
+ "chuchote-1-avant1-murmure": {
+  "attendu": "Trois. Deux. Un. J'ai soufflé ma lanterne.",
+  "entendu": "3, 2, 1, j'ai soufflé mal interne."
+ },
+ "chuchote-1-avant1-pur": {
+  "attendu": "Trois. Deux. Un. J'ai soufflé ma lanterne.",
+  "entendu": "3, 2, 1, j'ai soufflé mal interne."
+ },
+ "peur-1-apres1-leger": {
+  "attendu": "Et il m'a couru après. C'est son métier.",
+  "entendu": "Et il m'a couru après. C'est son métier."
+ },
+ "peur-1-apres1-murmure": {
+  "attendu": "Et il m'a couru après. C'est son métier.",
+  "entendu": "Et il m'a couru après. C'est son métier."
+ },
+ "peur-1-apres1-pur": {
+  "attendu": "Et il m'a couru après. C'est son métier.",
+  "entendu": "Et il m'a couru après. C'est son métier."
+ },
+ "peur-1-apres2-leger": {
+  "attendu": "Et il m'a couru après. C'est son métier.",
+  "entendu": "Il m'a couru après. C'est son métier."
+ },
+ "peur-1-apres2-murmure": {
+  "attendu": "Et il m'a couru après. C'est son métier.",
+  "entendu": "Il m'a couru après. C'est son métier."
+ },
+ "peur-1-apres2-pur": {
+  "attendu": "Et il m'a couru après. C'est son métier.",
+  "entendu": "Il m'a couru après. C'est son métier."
+ },
+ "peur-1-avant1-leger": {
+  "attendu": "Et il m'a couru après. C'est son métier.",
+  "entendu": "Et il m'a couru après. C'est son métier."
+ },
+ "peur-1-avant1-murmure": {
+  "attendu": "Et il m'a couru après. C'est son métier.",
+  "entendu": "Et il m'a couru après. C'est son métier."
+ },
+ "peur-1-avant1-pur": {
+  "attendu": "Et il m'a couru après. C'est son métier.",
+  "entendu": "Et il m'a couru après. C'est son métier."
+ },
+ "peur-2-apres1-leger": {
+  "attendu": "Tout au fond, il y a le Géant de pierre. Un coup de poing, et c'est fini.",
+  "entendu": "Tout au fond, il y a le géant de Pierre. Un coup de poing et c'est fini."
+ },
+ "peur-2-apres1-murmure": {
+  "attendu": "Tout au fond, il y a le Géant de pierre. Un coup de poing, et c'est fini.",
+  "entendu": "Tout au fond, il y a le géant de pierre. Un coup de poing et c'est fini."
+ },
+ "peur-2-apres1-pur": {
+  "attendu": "Tout au fond, il y a le Géant de pierre. Un coup de poing, et c'est fini.",
+  "entendu": "Trop au fond, il y a le géant de pierre. Un coup de poing et c'est fini."
+ },
+ "peur-2-apres2-leger": {
+  "attendu": "Tout au fond, il y a le Géant de pierre. Un coup de poing, et c'est fini.",
+  "entendu": "Tout au fond, il y a le géant de Pierre. Un coup de poing et c'est fini."
+ },
+ "peur-2-apres2-murmure": {
+  "attendu": "Tout au fond, il y a le Géant de pierre. Un coup de poing, et c'est fini.",
+  "entendu": "Tout au fond, il y a le géant de pierre. Un coup de poing et c'est fini."
+ },
+ "peur-2-apres2-pur": {
+  "attendu": "Tout au fond, il y a le Géant de pierre. Un coup de poing, et c'est fini.",
+  "entendu": "Tout au fond, il y a le géant de Pierre. Un coup de poing et c'est fini."
+ },
+ "peur-2-avant1-leger": {
+  "attendu": "Tout au fond, il y a le Géant de pierre. Un coup de poing, et c'est fini.",
+  "entendu": "Tout au fond il y a le gère de pierre, un coup de poing et c'est fini."
+ },
+ "peur-2-avant1-murmure": {
+  "attendu": "Tout au fond, il y a le Géant de pierre. Un coup de poing, et c'est fini.",
+  "entendu": "Tout au fond il y a le gère de pierre, un coup de poing et c'est fini."
+ },
+ "peur-2-avant1-pur": {
+  "attendu": "Tout au fond, il y a le Géant de pierre. Un coup de poing, et c'est fini.",
+  "entendu": "Tout au fond il y a le gère de pierre, un coup de poing et c'est fini."
+ }
+}
