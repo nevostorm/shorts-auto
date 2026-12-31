@@ -6,6 +6,6 @@
 # etape=complet : voix + vidéo → branches voix/<histoire> et rendu/<histoire>
 histoire=passant-ep2
 moteur=blender
-etape=voix
-relire=31
-# Ma vie dans un jeu, épisode 2 : la question du forgeron (31) sonnait comme une affirmation
+etape=complet
+relire=0
+# Épisode 2, version A : voix contrôlées, plans calés le 31/12 (relire=0 : garde toutes les voix)
