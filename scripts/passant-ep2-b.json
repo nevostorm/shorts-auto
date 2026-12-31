@@ -284,8 +284,8 @@
       "de": 0.65,
       "a": 0.5,
       "u": [
-       0.2,
-       0.8
+       0.35,
+       0.95
       ]
      },
      "opaciteMin": 0.86,
@@ -309,7 +309,7 @@
    "halo": 0.3,
    "coupes": [
     {
-     "a": 0.62,
+     "a": 0.69,
      "objets": [],
      "decor": "mine-entree",
      "camera": {
@@ -441,7 +441,7 @@
    "halo": 0.3,
    "coupes": [
     {
-     "a": 0.12,
+     "a": 0.127,
      "camera": {
       "de": [
        [
@@ -536,7 +536,7 @@
      }
     },
     {
-     "a": 0.55,
+     "a": 0.45,
      "camera": {
       "de": [
        [
@@ -591,7 +591,7 @@
      }
     },
     {
-     "a": 0.82,
+     "a": 0.69,
      "camera": {
       "de": [
        [
@@ -659,22 +659,22 @@
    ],
    "texteEcran": "BATAILLE ou CHÂTEAU ?",
    "texteEcranTaille": 76,
-   "texteEcranA": 0.82,
+   "texteEcranA": 0.69,
    "pauseApres": 1.2,
    "sons": [
     {
      "son": "choc-metal",
-     "a": 0.2,
+     "a": 0.16,
      "volume": 0.4
     },
     {
      "son": "verre",
-     "a": 0.6,
+     "a": 0.5,
      "volume": 0.3
     },
     {
      "son": "question",
-     "a": 0.84,
+     "a": 0.71,
      "volume": 0.3
     }
    ]

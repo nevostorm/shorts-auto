@@ -356,7 +356,7 @@
      "opaciteMin": 0.86,
      "tient": "lanterne-mine",
      "reaction": {
-      "a": 0.62,
+      "a": 0.65,
       "anim": "idle",
       "expression": "gene"
      }
@@ -376,7 +376,7 @@
    "sons": [
     {
      "son": "bong",
-     "a": 0.72,
+     "a": 0.78,
      "volume": 0.3
     }
    ]
@@ -740,7 +740,7 @@
    "halo": 0.3,
    "coupes": [
     {
-     "a": 0.27,
+     "a": 0.21,
      "camera": {
       "de": [
        [
@@ -790,7 +790,7 @@
      "reglagesDecor": {}
     },
     {
-     "a": 0.46,
+     "a": 0.5,
      "camera": {
       "de": [
        [
@@ -845,12 +845,12 @@
     },
     {
      "son": "pop",
-     "a": 0.27,
+     "a": 0.21,
      "volume": 0.5
     },
     {
      "son": "boing",
-     "a": 0.3,
+     "a": 0.24,
      "volume": 0.25
     }
    ]
@@ -1109,7 +1109,7 @@
    "halo": 0.3,
    "coupes": [
     {
-     "a": 0.5,
+     "a": 0.56,
      "objets": [],
      "decor": "mine-couloir",
      "camera": {
@@ -1179,27 +1179,27 @@
    "sons": [
     {
      "son": "tic",
-     "a": 0.04,
+     "a": 0.02,
      "volume": 0.5
     },
     {
      "son": "tic",
-     "a": 0.18,
+     "a": 0.15,
      "volume": 0.5
     },
     {
      "son": "tic",
-     "a": 0.32,
+     "a": 0.26,
      "volume": 0.5
     },
     {
      "son": "whoosh",
-     "a": 0.5,
+     "a": 0.56,
      "volume": 0.4
     },
     {
      "son": "whoosh",
-     "a": 0.75,
+     "a": 0.78,
      "volume": 0.6
     }
    ],
@@ -1260,7 +1260,7 @@
    "halo": 0.3,
    "coupes": [
     {
-     "a": 0.68,
+     "a": 0.69,
      "camera": {
       "de": [
        [
@@ -1351,7 +1351,7 @@
     },
     {
      "son": "choc-metal",
-     "a": 0.7,
+     "a": 0.71,
      "volume": 0.35
     }
    ]
@@ -1586,7 +1586,7 @@
    "halo": 0.3,
    "coupes": [
     {
-     "a": 0.52,
+     "a": 0.5,
      "objets": [],
      "decor": "mine-couloir",
      "camera": {
@@ -1670,7 +1670,7 @@
     },
     {
      "son": "choc-bois",
-     "a": 0.52,
+     "a": 0.5,
      "volume": 0.7
     },
     {
@@ -1679,7 +1679,7 @@
      "volume": 0.4
     }
    ],
-   "pauseApres": 0.3
+   "pauseApres": 0.6
   },
   {
    "texte": "Tout au fond, il y a le Géant de pierre. Un coup de poing, et c'est fini.",
@@ -1770,7 +1770,7 @@
    ],
    "coupes": [
     {
-     "a": 0.6,
+     "a": 0.51,
      "camera": {
       "de": [
        [
@@ -1863,12 +1863,12 @@
     },
     {
      "son": "choc-sourd",
-     "a": 0.73,
+     "a": 0.68,
      "volume": 1.0
     },
     {
      "son": "pierre",
-     "a": 0.76,
+     "a": 0.71,
      "volume": 0.6
     }
    ],
@@ -1921,7 +1921,7 @@
      "couleur": 0.5,
      "opaciteMin": 0.86,
      "reaction": {
-      "a": 0.44,
+      "a": 0.4,
       "anim": "regarde-poignet",
       "expression": "malicieux"
      }
@@ -2216,7 +2216,7 @@
    "objets": [],
    "coupes": [
     {
-     "a": 0.5,
+     "a": 0.51,
      "objets": [],
      "decor": "mine-salle",
      "camera": {
@@ -2298,7 +2298,7 @@
      }
     },
     {
-     "a": 0.8,
+     "a": 0.79,
      "camera": {
       "de": [
        [
@@ -3246,7 +3246,7 @@
    "halo": 0.3,
    "coupes": [
     {
-     "a": 0.34,
+     "a": 0.29,
      "camera": {
       "de": [
        [
@@ -3319,7 +3319,7 @@
      }
     },
     {
-     "a": 0.67,
+     "a": 0.535,
      "objets": [],
      "decor": "mine-salle",
      "camera": {
@@ -3387,12 +3387,12 @@
     },
     {
      "son": "pierre",
-     "a": 0.4,
+     "a": 0.35,
      "volume": 0.4
     },
     {
      "son": "grince",
-     "a": 0.72,
+     "a": 0.6,
      "volume": 0.4
     }
    ],
@@ -3466,7 +3466,7 @@
    "halo": 0.3,
    "coupes": [
     {
-     "a": 0.72,
+     "a": 0.515,
      "camera": {
       "de": [
        [
@@ -3560,27 +3560,27 @@
    "sons": [
     {
      "son": "tic",
-     "a": 0.05,
+     "a": 0.025,
      "volume": 0.6
     },
     {
      "son": "tic",
-     "a": 0.28,
+     "a": 0.217,
      "volume": 0.6
     },
     {
      "son": "tic",
-     "a": 0.51,
+     "a": 0.433,
      "volume": 0.6
     },
     {
      "son": "choc-metal",
-     "a": 0.72,
+     "a": 0.515,
      "volume": 0.9
     },
     {
      "son": "whoosh",
-     "a": 0.74,
+     "a": 0.53,
      "volume": 0.5
     }
    ],
@@ -3666,7 +3666,7 @@
    "halo": 0.3,
    "coupes": [
     {
-     "a": 0.5,
+     "a": 0.47,
      "camera": {
       "de": [
        [
@@ -3935,7 +3935,7 @@
    "halo": 0.3,
    "coupes": [
     {
-     "a": 0.4,
+     "a": 0.31,
      "camera": {
       "de": [
        [
@@ -4020,7 +4020,7 @@
      }
     },
     {
-     "a": 0.68,
+     "a": 0.66,
      "objets": [
       {
        "type": "eboulis",
@@ -4104,26 +4104,26 @@
     },
     {
      "son": "grogne",
-     "a": 0.3,
+     "a": 0.22,
      "volume": 0.6
     },
     {
      "son": "choc-sourd",
-     "a": 0.45,
+     "a": 0.36,
      "volume": 0.6
     },
     {
      "son": "choc-sourd",
-     "a": 0.57,
+     "a": 0.51,
      "volume": 0.7
     },
     {
      "son": "choc-sourd",
-     "a": 0.69,
+     "a": 0.67,
      "volume": 1.0
     }
    ],
-   "pauseApres": 0.5
+   "pauseApres": 1.0
   },
   {
    "texte": "Heureusement, la porte est trop petite pour lui. Ça, je le savais.",
@@ -4211,7 +4211,7 @@
    ],
    "coupes": [
     {
-     "a": 0.68,
+     "a": 0.61,
      "camera": {
       "de": [
        [
@@ -4351,6 +4351,7 @@
    "flash": true,
    "halo": 0.3,
    "parlant": "forgeron",
+   "prononciation": "Tu as battu le Géant ?!",
    "sons": [
     {
      "son": "choc-metal",
@@ -4483,7 +4484,7 @@
    "halo": 0.3,
    "coupes": [
     {
-     "a": 0.4,
+     "a": 0.35,
      "camera": {
       "de": [
        [
@@ -4637,7 +4638,7 @@
    "halo": 0.3,
    "coupes": [
     {
-     "a": 0.33,
+     "a": 0.34,
      "camera": {
       "de": [
        [
@@ -4707,7 +4708,7 @@
    "sons": [
     {
      "son": "faux",
-     "a": 0.72,
+     "a": 0.89,
      "volume": 0.4
     },
     {
