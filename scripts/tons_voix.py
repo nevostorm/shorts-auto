@@ -9,6 +9,7 @@ Aucune voix de comédien réel n'est copiée : tout part de nos voix fixées, cr
   python scripts/tons_voix.py convertir <perso> <dossier>   2. Chatterbox remet chaque prise dans le timbre de la voix fixée ; il en propose aussi
                                                                une lue par lui (émotion poussée) ; la meilleure est gardée (timbre + texte compris)
   python scripts/tons_voix.py lire      <perso> <dossier>   3. Qwen Base lit de vraies répliques AVANT (voix fixée) et APRÈS (ton)
+  python scripts/tons_voix.py choisir   <perso> <dossier>   refait le choix à partir des essais déjà faits
   python scripts/tons_voix.py liste
 """
 import json, sys
@@ -50,6 +51,28 @@ TONS = {
                     "repliques": ["Quel petit ?"]},
     },
 }
+
+
+def garder(essais):
+    """Meilleur extrait : tous les mots d'abord (Qwen reçoit le texte exact : un mot déformé abîme toutes les répliques), même timbre ensuite,
+    puis l'émotion JOUÉE plutôt que lue. 1re règle (31/12) trop souple : elle gardait un chuchoté au timbre étranger (0,70)."""
+    for texte, timbre in ((0.98, 0.85), (0.93, 0.85), (0.93, 0.8), (0, 0)):
+        bons = [e for e in essais if e["texte"] >= texte and e["timbre"] >= timbre]
+        if bons:
+            return max(bons, key=lambda e: (e["nom"].startswith("joue"), e["timbre"]))
+
+
+def choisir(perso, d):
+    """Refait le choix à partir des essais déjà faits (branche voix-tons), sans rien recalculer."""
+    import shutil
+    rapport = json.loads((d / f"rapport-{perso}.json").read_text())
+    for ton, t in rapport["tons"].items():
+        n = garder(t["essais"])
+        print(ton, ":", t["garde"], "->", n["nom"], n["timbre"], n["texte"], flush=True)
+        t["garde"] = n["nom"]
+        shutil.copy(d / f"essai-{perso}-{ton}-{n['nom']}.wav", d / f"{perso}-{ton}.wav")
+        (d / f"{perso}-{ton}.json").write_text(json.dumps({"personnage": perso, "ton": ton, "texte_ref": TONS[perso][ton]["ref"], "source": n["nom"], "timbre": n["timbre"]}, ensure_ascii=False, indent=1))
+    (d / f"rapport-{perso}.json").write_text(json.dumps(rapport, ensure_ascii=False, indent=1))
 
 
 def jouer(perso, d):
@@ -104,9 +127,8 @@ def convertir(perso, d):
             sf.write(str(d / f"essai-{perso}-{ton}-{nom}.wav"), a, sr)
             notes.append((n, a, sr))
             print(ton, n, flush=True)
-        # on veut l'émotion JOUÉE (« joue ») ; Chatterbox seulement si aucune prise jouée ne garde le texte
-        bons = [x for x in notes if x[0]["texte"] >= SCORE_MIN and x[0]["nom"].startswith("joue")] or [x for x in notes if x[0]["texte"] >= SCORE_MIN] or notes
-        n, a, sr = max(bons, key=lambda x: x[0]["timbre"] + 0.3 * x[0]["texte"])
+        n = garder([x[0] for x in notes])
+        a, sr = next((x[1], x[2]) for x in notes if x[0]["nom"] == n["nom"])
         sf.write(str(d / f"{perso}-{ton}.wav"), a, sr)
         (d / f"{perso}-{ton}.json").write_text(json.dumps({"personnage": perso, "ton": ton, "texte_ref": t["ref"], "source": n["nom"], "timbre": n["timbre"]}, ensure_ascii=False, indent=1))
         rapport["tons"][ton] = {"garde": n["nom"], "essais": [x[0] for x in notes]}
@@ -137,4 +159,4 @@ if __name__ == "__main__":
         sys.path.insert(0, str(Path(__file__).parent))
         d = Path(sys.argv[3])
         d.mkdir(parents=True, exist_ok=True)
-        {"jouer": jouer, "convertir": convertir, "lire": lire}[sys.argv[1]](sys.argv[2], d)
+        {"choisir": choisir, "jouer": jouer, "convertir": convertir, "lire": lire}[sys.argv[1]](sys.argv[2], d)

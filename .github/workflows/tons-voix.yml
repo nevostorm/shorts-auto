@@ -10,17 +10,20 @@ on:
 permissions:
   contents: write
 env:
+  # "oui" = reprendre les essais de la branche voix-tons et ne refaire que le choix et les répliques (jobs jouer et convertir sautés)
+  REPRENDRE: "oui"
   TORCH_CPU: https://download.pytorch.org/whl/cpu
 jobs:
   plan:
     runs-on: ubuntu-latest
-    outputs: { persos: "${{ steps.p.outputs.persos }}" }
+    outputs: { persos: "${{ steps.p.outputs.persos }}", reprendre: "${{ env.REPRENDRE }}" }
     steps:
       - uses: actions/checkout@v4
       - id: p
         run: echo "persos=$(python3 scripts/tons_voix.py liste)" >> $GITHUB_OUTPUT
   jouer:
     needs: plan
+    if: needs.plan.outputs.reprendre != 'oui'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy: { fail-fast: false, matrix: { perso: "${{ fromJSON(needs.plan.outputs.persos) }}" } }
@@ -54,6 +57,7 @@ jobs:
         with: { name: "tons-${{ matrix.perso }}", path: tons, retention-days: 3 }
   lire:
     needs: [plan, convertir]
+    if: ${{ !failure() && !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy: { fail-fast: false, matrix: { perso: "${{ fromJSON(needs.plan.outputs.persos) }}" } }
@@ -64,7 +68,13 @@ jobs:
       - uses: actions/cache@v4
         with: { path: ~/.cache/huggingface, key: qwen3-tts-base-1.7b }
       - uses: actions/download-artifact@v4
+        if: env.REPRENDRE != 'oui'
         with: { name: "tons-${{ matrix.perso }}", path: tons }
+      - if: env.REPRENDRE == 'oui'
+        run: |
+          git clone -q --depth 1 --branch voix-tons https://github.com/${{ github.repository }} /tmp/vt
+          mkdir -p tons && cp /tmp/vt/*-${{ matrix.perso }}-*.wav /tmp/vt/${{ matrix.perso }}-*.* /tmp/vt/rapport-${{ matrix.perso }}.json tons/
+          python scripts/tons_voix.py choisir ${{ matrix.perso }} tons
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq sox > /dev/null
           pip install -q torch torchaudio --index-url $TORCH_CPU
