@@ -1,0 +1,353 @@
+[
+ {
+  "plan": 0,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Dans ce jeu, si tu ne sers à rien, tu t'effaces.",
+  "entendu": "Dans ce jeu, si tu ne sers à rien, tu t 'effaces.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 1,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Ton métier est écrit au-dessus de ta tête. Moi, c'est « Passant ».",
+  "entendu": "Ton métier est écrit au -dessus de ta tête. Moi, c 'est passant.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 2,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Zéro pouvoir. Et on voit à travers moi.",
+  "entendu": "zéro pouvoir, et on voit à travers moi.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 3,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Vous avez choisi la mine.",
+  "entendu": "Vous avez choisi la mine.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 4,
+  "parlant": "forgeron",
+  "moteur": "qwen",
+  "attendu": "Une pierre bleue. Une seule. Et ne meurs pas, ça fait désordre.",
+  "entendu": "Une pierre bleue, une seule, et ne meurt pas, ça fait désordre.",
+  "score": 0.92,
+  "prise": 3
+ },
+ {
+  "plan": 5,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Cette mine, je la connais par cœur. En tant que joueur, j'y suis mort douze fois.",
+  "entendu": "Cette mine, je la connais par cœur. En tant que joueur, j 'y suis mort 12 fois.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 6,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Un joueur qui meurt recommence. Moi, je préfère ne pas essayer.",
+  "entendu": "Un joueur qui meurt recommence. Moi, je préfère ne pas essayer.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 7,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Alors j'ai pris une lanterne, un fromage, et mes souvenirs.",
+  "entendu": "Alors, j 'ai pris une lanterne, un fromage et mes souvenirs.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 8,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Premier couloir : les chauves-souris. Elles foncent sur la lumière.",
+  "entendu": "Premier couloir, les chauves -souris. Elles foncent sur la lumière.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 9,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Trois. Deux. Un. J'ai soufflé ma lanterne.",
+  "entendu": "3, 2, 1, j 'ai soufflé ma lanterne.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 10,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Deuxième couloir : les flèches. La dalle de gauche est piégée. J'y suis mort quatre fois.",
+  "entendu": "Deuxième couloir. Les flèches. La dalle de gauche est piégée. J 'y suis mort quatre fois.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 11,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "J'ai sauté à droite.",
+  "entendu": "J 'ai sauté à droite.",
+  "score": 1.0,
+  "prise": 2
+ },
+ {
+  "plan": 12,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Il y avait eu une mise à jour.",
+  "entendu": "Il y avait eu une mise à jour.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 13,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Tout au fond, il y a le Géant de pierre. Un coup de poing, et c'est fini.",
+  "entendu": "tout au fond, il y a le géant de pierre. Un coup de poing et c 'est fini.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 14,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Moi, je ne peux pas le battre. Mais je sais qui vient tous les jours à cette heure-ci.",
+  "entendu": "Moi, je ne peux pas le battre, mais je sais qu 'il vient tous les jours à cette heure -ci.",
+  "score": 0.92,
+  "prise": 1
+ },
+ {
+  "plan": 15,
+  "parlant": "kevin",
+  "moteur": "qwen",
+  "attendu": "On le tape, on prend l'or, on danse !",
+  "entendu": "On le tape, on prend l 'or, on danse !",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 16,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "En deux minutes, le Géant était par terre. Ils ont dansé sur lui. Ils sont partis.",
+  "entendu": "En deux minutes, le géant était par terre. Ils ont dansé sur lui. Ils sont partis.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 17,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Et ça aussi, je le sais : il se relève au bout d'une minute.",
+  "entendu": "Et ça aussi, je le sais, il se relève au bout d 'une minute.",
+  "score": 1.0,
+  "prise": 2
+ },
+ {
+  "plan": 18,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Une minute, pour attraper une pierre bleue.",
+  "entendu": "une minute pour attraper une pierre bleue.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 19,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "À trente, je l'avais.",
+  "entendu": "A 30, je l 'avais.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 20,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Et là, j'ai vu son dos. Une épée était restée plantée dedans.",
+  "entendu": "Et là, j 'ai vu son dos. Une épée était restée plantée dedans.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 21,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Au-dessus de sa tête, c'était écrit : « Monstre ». C'est son métier.",
+  "entendu": "Au -dessus de sa tête, c 'était écrit « monstre ». C 'est son métier.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 22,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Tomber quarante fois par jour, pour que les autres soient des héros.",
+  "entendu": "tomber 40 fois par jour pour que les autres soient des héros",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 23,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Moi aussi, je l'avais battu. Moi aussi, j'avais dansé.",
+  "entendu": "Moi aussi, je l 'avais battu. Moi aussi, j 'avais dansé.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 24,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Vingt secondes. J'ai grimpé. J'ai tiré.",
+  "entendu": "20 secondes, j 'ai grimpé, j 'ai tiré.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 25,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Trois. Deux. Un.",
+  "entendu": "3, 2, 1.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 26,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Mes couleurs sont revenues. Même un monstre, c'est quelqu'un.",
+  "entendu": "Mes couleurs sont revenus, même un monstre, c 'est quelqu 'un.",
+  "score": 0.91,
+  "prise": 1
+ },
+ {
+  "plan": 27,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Le Géant a ouvert les yeux. Il m'a regardé. Longtemps.",
+  "entendu": "Le géant a ouvert les yeux. Il m 'a regardé. Longtemps.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 28,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Et il m'a couru après. C'est son métier.",
+  "entendu": "Et il m 'a couru après. C 'est son métier.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 29,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Heureusement, la porte est trop petite pour lui. Ça, je le savais.",
+  "entendu": "Heureusement, la porte est trop petite pour lui ! Ça, je le savais !",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 30,
+  "parlant": "forgeron",
+  "moteur": "qwen",
+  "attendu": "Tu as battu le Géant ?",
+  "entendu": "Tu as battu le géant ?",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 31,
+  "parlant": "heros",
+  "moteur": "qwen",
+  "attendu": "Non. J'ai couru.",
+  "entendu": "Non, j 'ai couru.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 32,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Il m'a donné dix pièces. Et là, sur son mur, j'ai vu deux tabliers.",
+  "entendu": "Il m 'a donné dix pièces et là, sur son mur, j 'ai vu deux tablier.",
+  "score": 0.94,
+  "prise": 1
+ },
+ {
+  "plan": 33,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Un grand. Et un tout petit.",
+  "entendu": "Un grand et un tout petit.",
+  "score": 1.0,
+  "prise": 2
+ },
+ {
+  "plan": 34,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Je m'en souvenais, moi. Il avait un apprenti. Un gamin qui chantait faux.",
+  "entendu": "Je m 'en souvenais moi, il avait un apprenti, un gamin qui chantait faux.",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 35,
+  "parlant": "heros",
+  "moteur": "qwen",
+  "attendu": "Il est à qui, le petit ?",
+  "entendu": "Il est à qui le petit ?",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 36,
+  "parlant": "forgeron",
+  "moteur": "qwen",
+  "attendu": "Quel petit ?",
+  "entendu": "Quel petit.",
+  "score": 1.0,
+  "prise": 2
+ },
+ {
+  "plan": 37,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Et toi, tu lui dirais ?",
+  "entendu": "Et toi, tu lui dirais...",
+  "score": 1.0,
+  "prise": 1
+ },
+ {
+  "plan": 38,
+  "parlant": "narrateur",
+  "moteur": "qwen",
+  "attendu": "Demain, je pars en forêt.",
+  "entendu": "Demain, je pars en forêt.",
+  "score": 1.0,
+  "prise": 1
+ }
+]
