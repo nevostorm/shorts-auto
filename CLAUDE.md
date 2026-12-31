@@ -409,7 +409,13 @@ Filtre PROPOSÉ par Claude avant tout script (à confirmer) : règle jamais vue 
   `scripts/planche_tons.py` (instants, puis montage avec tons). Images fixes en local sur machine x86 : 60 images en ~12 min (2 cœurs, --res 0.45 --ech 6).
   Gags et indices ajoutés à l'image : SirPoulet meurt et réapparaît (7), quatre casques sur la dalle de gauche (11), SirPoulet écrasé (14) puis dansant sur le Géant (24), l'apprenti qui chante (35).
   À CALER sur la voix (coupes provisoires) : 7, 10, 11, 14, 17, 25, 26 (coupe juste après « Un », la chute dure ~1,3 s), 29, 30, 35, 39B. Mouvement vérifié à 2-4 instants par plan animé, PAS en continu.
-  SUITE : validation des planches, puis `histoire=passant-ep2`, `etape=voix` dans `scripts/a-rendre.txt` (sans `relire`), lire `rapport-voix.json`, caler les coupes, puis `etape=complet` ; même chose ensuite pour `passant-ep2-b`.
+  **Planches VALIDÉES par Pierre le 31/12 (« [sauf plans …] » laissé vide : aucun plan exclu). Voix A et B contrôlées AVANT l'image** : tout est compris (score ≥ 0,88) ; plan 31 relu (`prononciation` « ?! » : la question sonnait
+  comme une affirmation). Coupes et sons calés sur la voix, 51 images vérifiées aux instants clés. Durée : A 2 min 15, B 2 min 20.
+  **Rendus lancés le 31/12 vers 17 h 40** : A = run 53001258480 → `rendu/passant-ep2` ; B (plans 4 et 39) = run 53001368910 → `rendu/passant-ep2-b`.
+  Finition : `scripts/montage_passant_ep2.py` (musiques des deux versions + montage de la version B ; répartition des morceaux dans `PISTES`), puis `finaliser.py … --etalonner --musique mix-A.wav` (ou B).
+  Couverture : `python scripts/couverture_serie.py blender/controle/mine/fond-couverture-ep2.jpg 2 <sortie>` (image 52 du plan 29, héros poursuivi par le Géant).
+  Outil : `planche_tons.py` + `images_fixes.py <props assemblés>` = images aux vraies durées, en local.
+  SUITE : contrôler les rendus plan par plan, finir A et B, envoyer à Pierre, **À VALIDER ; NE PAS publier sans son accord**.
 - **TONS DES VOIX (demande de Pierre, 31/12 : voix trop plates)** : cause = le clonage copie le ton de l'unique extrait. `scripts/tons_voix.py` + `tons-voix.yml` (push sur `mixamo`) fabriquent des extraits par ton
   (narrateur : chuchote, peur, emu, joie ; héros : emu ; kevin : surexcite ; forgeron : trouble) : Qwen VoiceDesign joue l'émotion, Chatterbox remet le timbre de la voix fixée → branche `voix-tons` (extraits, essais, répliques avant/après).
   **Retour de Pierre (31/12) : la peur est RATÉE (ne pas l'utiliser), les autres sont mieux → fixés** dans `voix/personnages/` : `narrateur-joie`, `narrateur-emu`, `narrateur-tendu`, `heros-emu`, `kevin-surexcite`, `forgeron-trouble`.
