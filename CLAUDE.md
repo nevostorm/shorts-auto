@@ -403,6 +403,8 @@ Filtre PROPOSÉ par Claude avant tout script (à confirmer) : règle jamais vue 
   Mouvement vérifié à plusieurs instants (le Géant se remonte, court ; nuée), PAS en continu. Coûts provisoires dans `couts.json`.
 - **TONS DES VOIX (demande de Pierre, 31/12 : voix trop plates)** : cause = le clonage copie le ton de l'unique extrait. `scripts/tons_voix.py` + `tons-voix.yml` (push sur `mixamo`) fabriquent des extraits par ton
   (narrateur : chuchote, peur, emu, joie ; héros : emu ; kevin : surexcite ; forgeron : trouble) : Qwen VoiceDesign joue l'émotion, Chatterbox remet le timbre de la voix fixée → branche `voix-tons` (extraits, essais, répliques avant/après).
+  1er essai fait le 31/12, vidéo d'écoute avant/après (9 répliques) envoyée à Pierre, **À VALIDER**. Mesures : Kevin 143 → 271 Hz ; narrateur ému plus grave, joie et peur plus aiguës. Le « chuchote » n'est PAS un vrai chuchotement (seulement plus grave) :
+  les prises vraiment chuchotées perdaient le timbre (0,70). Choix des extraits strict (texte ≥ 0,98, timbre ≥ 0,85) : fonction `garder`. Piste suivante : écho de la mine et voix étouffée au mixage, volume par ton (`charger` met tout au même niveau).
   Une fois validés : copier `<perso>-<ton>.wav` + `.json` dans `voix/personnages/`, puis `"ton": "peur"` dans un plan (`voix_qwen.py`, sans effet si le ton n'existe pas). Jamais de clonage d'un vrai comédien sans son accord.
 - **Image et son soignés (consigne permanente de Pierre, 22/12)** : luminosité, contraste et équilibre musique/paroles à contrôler sur CHAQUE vidéo avant livraison.
   Commande : `finaliser.py <dossier> <h> <sortie> --etalonner --musique m.mp3 [--ecart 18] [--garder-sombre secondes] [--couper …] [--bruitages … --sons …]`.
