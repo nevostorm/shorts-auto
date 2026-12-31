@@ -1,7 +1,27 @@
-passe-b|Passe, passe, passe !
-passe-c|Passe-la ! Passe-la ! Passe-la !
-passe-d|Passse ! Passse ! Passse !
-passe-e|Fais la passe ! Passe ! Passe !
-garde-b|Chut. Garde-les, pour plus tard.
-garde-c|Chut. Tu les gardes pour plus tard.
-garde-d|Chut… Garde-les pour plus tard.
+chuchote-1-avant1-pur|Trois. Deux. Un. J'ai soufflé ma lanterne.
+chuchote-1-avant1-leger|Trois. Deux. Un. J'ai soufflé ma lanterne.
+chuchote-1-avant1-murmure|Trois. Deux. Un. J'ai soufflé ma lanterne.
+chuchote-1-apres1-pur|Trois. Deux. Un. J'ai soufflé ma lanterne.
+chuchote-1-apres1-leger|Trois. Deux. Un. J'ai soufflé ma lanterne.
+chuchote-1-apres1-murmure|Trois. Deux. Un. J'ai soufflé ma lanterne.
+chuchote-1-apres2-pur|Trois. Deux. Un. J'ai soufflé ma lanterne.
+chuchote-1-apres2-leger|Trois. Deux. Un. J'ai soufflé ma lanterne.
+chuchote-1-apres2-murmure|Trois. Deux. Un. J'ai soufflé ma lanterne.
+peur-1-avant1-pur|Et il m'a couru après. C'est son métier.
+peur-1-avant1-leger|Et il m'a couru après. C'est son métier.
+peur-1-avant1-murmure|Et il m'a couru après. C'est son métier.
+peur-1-apres1-pur|Et il m'a couru après. C'est son métier.
+peur-1-apres1-leger|Et il m'a couru après. C'est son métier.
+peur-1-apres1-murmure|Et il m'a couru après. C'est son métier.
+peur-1-apres2-pur|Et il m'a couru après. C'est son métier.
+peur-1-apres2-leger|Et il m'a couru après. C'est son métier.
+peur-1-apres2-murmure|Et il m'a couru après. C'est son métier.
+peur-2-avant1-pur|Tout au fond, il y a le Géant de pierre. Un coup de poing, et c'est fini.
+peur-2-avant1-leger|Tout au fond, il y a le Géant de pierre. Un coup de poing, et c'est fini.
+peur-2-avant1-murmure|Tout au fond, il y a le Géant de pierre. Un coup de poing, et c'est fini.
+peur-2-apres1-pur|Tout au fond, il y a le Géant de pierre. Un coup de poing, et c'est fini.
+peur-2-apres1-leger|Tout au fond, il y a le Géant de pierre. Un coup de poing, et c'est fini.
+peur-2-apres1-murmure|Tout au fond, il y a le Géant de pierre. Un coup de poing, et c'est fini.
+peur-2-apres2-pur|Tout au fond, il y a le Géant de pierre. Un coup de poing, et c'est fini.
+peur-2-apres2-leger|Tout au fond, il y a le Géant de pierre. Un coup de poing, et c'est fini.
+peur-2-apres2-murmure|Tout au fond, il y a le Géant de pierre. Un coup de poing, et c'est fini.
