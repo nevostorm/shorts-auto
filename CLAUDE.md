@@ -335,7 +335,7 @@ Filtre PROPOSÉ par Claude avant tout script (à confirmer) : règle jamais vue 
   Description : « Et si mon numéro 1, c'était celui qui se moque de moi ? 👇 PARTIE 3 » + #histoire #fratrie #filsunique #storytime #villeimpossible.
   À FAIRE à la sortie : épingler « Regardez bien le papier de Kevin. 👀 ».
   SUITE : stats des trois épisodes, puis décision de continuer ou non la série.
-- **SÉRIE MMORPG (idée de Pierre du 28/12, plan validé le 29/12)** : « envoyé dans son MMORPG favori, sans pouvoir et sans argent », le public vote pour le faire évoluer très lentement.
+- **SÉRIE MMORPG « Ma vie dans un jeu » (idée de Pierre du 28/12, plan validé le 29/12)** : « envoyé dans son MMORPG favori, sans pouvoir et sans argent », le public vote pour le faire évoluer très lentement.
   Recherche TikTok du 28/12 (3 recherches, chiffres = j'aime) : Roblox + magie/RPG en anglais 110 000 à 670 000 (« Everyone has to be a hero. Except me » 672 700) ; en français, réincarnation dans un MMO 14 400 au mieux ;
   histoires à choix en commentaires presque toutes très faibles (16 à 117), sauf « L'Alerte » de « Le Choix » (8 686).
   Précision de Pierre (28/12 au soir) : le héros n'est pas FAIBLE, il est INSIGNIFIANT ; il peut commencer comme PNJ.
@@ -360,7 +360,8 @@ Filtre PROPOSÉ par Claude avant tout script (à confirmer) : règle jamais vue 
   **Bible courte + scripts des épisodes 1 à 3 écrits le 29/12** → `scripts/brouillons/serie-mmorpg.md`, bible VALIDÉE par Pierre le 30/12, scripts version 2 VALIDÉS le 30/12.
   **Corrections de Pierre (30/12)** : (1) épisode 1 : on VOIT le héros jouer dans sa chambre, scène très soignée et compréhensible sans le son, puis il clique par ennui sur une option jamais vue et se retrouve dans le jeu ;
   (2) les règles des joueurs valent AUSSI pour lui : monstres hostiles, pièges dangereux, jamais de passe-droit ; son seul avantage est de les connaître (un temps d'avance).
-  Titre provisoire « Passant » ; règle : servir ou perdre de la couleur chaque soir, effacé = oublié de tous sauf du héros. Épisode 1 = village, puis mine (2) et forêt (3) dans l'ordre du vote (plans [A/B] en deux versions).
+  **Titre de la série : « Ma vie dans un jeu »** (Pierre, 31/12 ; avant : « Passant »). « Passant » reste le MOT au-dessus de la tête du héros et son métier dans les scripts : ne pas le remplacer.
+  Les noms techniques gardent `passant` (`passant-ep1`, `controle/passant`, branches `voix/` et `rendu/`) : les renommer casserait les liens. Règle : servir ou perdre de la couleur chaque soir, effacé = oublié de tous sauf du héros. Épisode 1 = village, puis mine (2) et forêt (3) dans l'ordre du vote (plans [A/B] en deux versions).
   **Scripts 1 à 3 version 2 VALIDÉS par Pierre le 30/12.** Scripts 4 « Quarante épées » (champ de bataille) et 5 « Le roi » (château) écrits et VALIDÉS par Pierre le 30/12 (même fichier) ; monde PAS vérifié sur TikTok (à faire via Chrome).
   Ils se regardent dans les deux ordres, comme 2 et 3 ; métier « Livreur » ; choix final PROPOSÉ : charrette ou étal. Voix à créer plus tard : le capitaine (4), le roi (5).
   **Casting fait le 30/12** (branche `voix-casting-passant`, 3 propositions chacun) : forgeron 1 = 82 Hz, 2 = 78 Hz, 3 = 115 Hz ; sorcière 1 = 210 Hz, 2 = 183 Hz, 3 = 213 Hz. Choix de Pierre : forgeron 1, sorcière 2

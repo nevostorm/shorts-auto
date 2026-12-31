@@ -1,4 +1,4 @@
-"""Écrit scripts/passant-ep1.json (les 44 plans de l'épisode 1 de « Passant »). `python blender/ecrire_passant_ep1.py`
+"""Écrit scripts/passant-ep1.json (les 44 plans de l'épisode 1 de « Ma vie dans un jeu »). `python blender/ecrire_passant_ep1.py`
 Script validé le 30/12 : scripts/brouillons/serie-mmorpg.md. Les plans d'essai validés par Pierre viennent tels quels de controle/passant/faire_controle.py (E["n"]).
 Lumière : le jeu au matin (1 à 4, 8), la cloche au soir (5 à 7), la chambre la nuit (9 à 16), Passant le matin (16 à 26), deux soirs (27, 28), un jour (29 à 36), le dernier soir (37 à 44).
 Couleur du héros : 0,6 (16 à 27) -> 0,45 -> 0,3 (27, 28 et suivants) -> 0,4 à la première pièce (36) -> 0,5 (37 à 44).
