@@ -9,6 +9,7 @@ Voix off avec les voix FIXÉES des personnages (voix/personnages/<perso>.wav), �
   * qwen : répliques normales (clonage Qwen3 Base) ;
   * chatterbox : répliques marquées `"emotion": 0.3-1.0` dans le script (clonage Chatterbox + réglage d'émotion).
   `"ton": "peur"` dans un plan = extrait de ce ton (voix/personnages/<perso>-<ton>.wav, fabriqué par tons_voix.py).
+  `"chuchote": 0` (pur) à 0.6 (murmure) = réplique chuchotée, sans IA (chuchoter.py) ; se combine avec `"ton": "tendu"`.
   Chaque réplique est lue jusqu'à PRISES_MAX fois ; on garde la première prise bien comprise par Whisper
   (sinon la meilleure). Résultat : <dossier>/<n°plan>.wav + <n°plan>.json (transcription, score).
 - « assembler » : même mise en place que voix.py (pauses, durée minimale, `pauseApres`, horodatage des mots)
@@ -173,6 +174,9 @@ def lignes(script_path: str, moteur: str, dossier: str, tranche: str | None = No
             if note >= (0.95 if relecture else SCORE_OK):
                 break
         _, s, a, sr, entendu, prise = meilleure
+        if "chuchote" in plan:                              # 0 = chuchoté pur, 0.6 = murmure (chuchoter.py) ; après le choix de la prise
+            from chuchoter import chuchoter
+            a = chuchoter(a, sr, float(plan["chuchote"]))
         sf.write(str(sortie / f"{i}.wav"), a, sr)
         json.dump({"plan": i, "parlant": qui, "moteur": moteur, "attendu": plan["texte"], "entendu": entendu,
                    "score": round(s, 2), "prise": prise}, open(sortie / f"{i}.json", "w"), ensure_ascii=False)

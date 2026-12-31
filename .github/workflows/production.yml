@@ -82,7 +82,7 @@ jobs:
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq sox > /dev/null
           pip install -q torch torchaudio --index-url $TORCH_CPU
-          pip install -q qwen-tts soundfile faster-whisper num2words
+          pip install -q qwen-tts soundfile faster-whisper num2words pyworld scipy
       - run: python scripts/voix_qwen.py lignes scripts/$HISTOIRE.json qwen lignes ${{ matrix.tranche }}
       - uses: actions/upload-artifact@v4
         with: { name: "lignes-qwen-${{ strategy.job-index }}", path: lignes, retention-days: 3, if-no-files-found: ignore }
@@ -101,7 +101,7 @@ jobs:
         with: { python-version: "3.11" }
       - run: |
           pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url $TORCH_CPU
-          pip install -q chatterbox-tts soundfile faster-whisper num2words
+          pip install -q chatterbox-tts soundfile faster-whisper num2words pyworld scipy
       - run: python scripts/voix_qwen.py lignes scripts/$HISTOIRE.json chatterbox lignes
       - uses: actions/upload-artifact@v4
         with: { name: lignes-chatterbox, path: lignes, retention-days: 3, if-no-files-found: ignore }
