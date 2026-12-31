@@ -42,7 +42,7 @@ Niveaux, points bloqués, PNJ qui répète une phrase, maire qui cache quelque c
 Épisode 1 : 0,6 → 0,45 (1er soir) → 0,3 (2e soir) → 0,5 (trois plumes). Épisodes 2 et 3 : 0,5 → 0,65. Épisodes 4 et 5 : 0,65 → 0,8 (même principe en version B : la route le ramène de 0,8 à 0,65).
 En version B, la journée de route sans servir personne le ramène de 0,65 à 0,5 : la règle est respectée et les deux ordres partagent les mêmes images.
 
-# « Ma vie dans un jeu » — SCRIPT DE L'ÉPISODE 1 « Passant »
+# SCRIPT DE L'ÉPISODE 1 « Passant »
 Question : à quoi peut servir quelqu'un qui ne sert à rien ? Réponse : à vendre des plumes.
 ## Le jeu
 1. Dans ce jeu, si tu ne sers à rien, tu t'effaces. *(plan large : le village au lever du soleil, un mot blanc au-dessus de chaque tête ; au milieu de la place, un homme à moitié transparent)*
