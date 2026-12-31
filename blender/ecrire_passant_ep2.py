@@ -64,7 +64,7 @@ TERRE = {"pose": "terre", "yeux": 0}
 COUCHE = {"geant": TERRE, "lampe": [2, 20, 16, 160, "#ffe6c8"]}
 # ---------------------------------------------------------------- le départ
 essai("1", sons=[son("vent", 0.0, 0.35), son("bois-grince", 0.35, 0.3)])
-plan("Ton métier est écrit au-dessus de ta tête. Moi, c'est « Passant ».", "mine-gouffre", cam([0.5, 5.2, 9.6], [0.2, 5.7, 7.2], [0, 4.6, 0], [0, 5.5, 0], 46),
+plan("Ton métier est écrit au-dessus de ta tête. Moi, c'est « Passant ».", "mine-gouffre", cam([0.5, 5.2, 9.6], [0.2, 5.7, 7.2], [0, 4.6, 0], [0, 4.4, 0], 46),
      [H(0, 0, 0, "regarde-haut", "neutre", tient="lanterne-mine", reaction={"a": 0.65, "anim": "idle", "expression": "gene"})], r={"lampe": [2, 7, 8, 90, "#ffe0b0"]}, sons=[son("bong", 0.78, 0.3)])
 plan("Zéro pouvoir. Et on voit à travers moi.", "mine-gouffre", cam([2.8, 4.9, 11.6], [3.0, 4.8, 10.6], [3.6, 3.9, 0], None, 46), [H(3.6, 0, 0, "tend", "determine", mot="", reaction={"a": 0.34, "anim": "idle", "expression": "gene"}, opaciteMin=0.78)],
      [ob("chauve-souris", -1.6, 2.9, -2.6, 0, taille=1.15, bat=0.3, deplacement={"vers": [9.5, 3.5, -2.6], "debut": 0.36, "fin": 1.0, "droit": True})], r={"lampe": [[4.5, 5.5, 9, 150, "#ffe0b0"], [3.6, 3.6, -5, 60, "#7fb4ff"]]}, sons=[son("faux", 0.24, 0.3), son("whoosh", 0.55, 0.25)])
@@ -84,7 +84,7 @@ plan("Trois. Deux. Un. J'ai soufflé ma lanterne.", "mine-couloir", cam([0.7, 4.
      r={"chauves": {"de": 0.2, "a": 0.36, "u": [0, 1]}, "lampe": [[1.2, 3.4, 6.2, 30, "#ffb45e"], [1.5, 6, 10, 50, "#ffe0b8"]]},
      coupes=[vue("10", 0.56, reglagesDecor={"noir": True, "chauves": {"de": 0.36, "a": 0.72, "u": [0.2, 1.0]}, "lampe": [1.5, 5, 9, 30, "#9fb6ff"]})],
      sons=[son("tic", 0.02, 0.5), son("tic", 0.15, 0.5), son("tic", 0.26, 0.5), son("whoosh", 0.56, 0.4), son("whoosh", 0.78, 0.6)], pauseApres=0.8)
-essai("11", texte="Deuxième couloir : les flèches. La dalle de gauche est piégée. J'y suis mort quatre fois.",
+essai("11", refaire=1, texte="Deuxième couloir : les flèches. La dalle de gauche est piégée. J'y suis mort quatre fois.",
       coupes=[coupe(0.69, cam([-1.6, 7.0, 9.6], [-1.8, 6.4, 8.2], [-2.4, 0.9, 1.4], None, 48), (), [ob("casque-bleu", x, 0.42, z, a, taille=0.86) for x, z, a in ((-3.6, 2.7, -20), (-1.3, 2.6, 25), (-3.5, 0.3, 40), (-1.4, 0.2, -50))],
                     r={"genre": "dalles", "lampe": [-1, 6, 8, 50, "#ffe6c8"]})], sons=[son("pierre", 0.4, 0.3), son("choc-metal", 0.71, 0.35)])
 plan("J'ai sauté à droite.", "mine-couloir", cam([4.4, 8.2, 13.4], [4.4, 8.0, 12.9], [0.8, 2.6, 2.4], None, 50), [H(-0.8, 3.4, 20, "bras-leves", "determine", y=0.9, mot="", rotationFixe=True, deplacement=vers(2.4, 1.2, 0.0, 1.0, "bras-leves", 1.5))], r={"genre": "dalles", "lampe": [3, 4, 8, 40, "#ffe6c8"]},
@@ -95,7 +95,7 @@ plan("Il y avait eu une mise à jour.", "mine-couloir", cam([0.5, 4.8, 9.6], [0.
      sons=[son("whoosh", 0.05, 0.4), son("whoosh", 0.25, 0.4), son("choc-bois", 0.5, 0.7), son("whoosh", 0.7, 0.4)], pauseApres=0.6)
 # ---------------------------------------------------------------- le Géant
 G14 = E["14"]["reglagesDecor"]["geant"]
-essai("14", reglagesDecor={"geant": {**G14, "pose": {"de": "debout", "a": "menace", "u": [0.1, 0.85], "souple": True}}, "lampe": E["14"]["reglagesDecor"]["lampe"]},
+essai("14", personnages=[H(3.4, 22.6, 190, "accroupi", "peur", mot="")], reglagesDecor={"geant": {**G14, "pose": {"de": "debout", "a": "menace", "u": [0.1, 0.85], "souple": True}}, "lampe": E["14"]["reglagesDecor"]["lampe"]},
       coupes=[coupe(0.51, cam([3.0, 9.0, 32.5], [2.8, 8.4, 31.0], [-0.6, 7.6, 0], None, 58), [p("chevalier", -3.4, 12.0, 40, "s-etale", "ko", mot="")], [ob("eboulis", 4.6, 0, 8.4, 0, visible=[0.33, 1.1])],
                     r={"geant": {"pose": {"de": "menace", "a": "frappe", "u": [0.0, 0.34], "souple": "chute"}, "pos": [-1.5, -8.6], "rot": 0}, "lampe": [2, 9, 26, 90, "#ffd9b0"]}, mouvement="choc")],
       sons=[son("grogne", 0.05, 0.5), son("choc-sourd", 0.68, 1.0), son("pierre", 0.71, 0.6)], pauseApres=0.4)
@@ -110,7 +110,7 @@ D17 = E["17"]["personnages"]
 essai("17", texte="En deux minutes, le Géant était par terre. Ils ont dansé sur lui. Ils sont partis.", camera=cam([7, 9.0, 32.0], [6.4, 8.6, 30.6], [0, 15.0, -2], [0, 8.4, 0], 68), objets=[], mouvement="avant",
       personnages=[p("kevin", 1.4, 15.5, 184, "lance", "determine", tient="epee-main", mot=""), p("joueur-rouge", -5.4, 13.0, 160, "victoire", "content", mot=""), p("joueur-violet", 6.2, 14.8, 205, "victoire", "content", mot="")],
       reglagesDecor={"geant": {"pose": {"de": "debout", "a": "terre", "u": [0.12, 0.8]}, "yeux": {"de": 1, "a": 0, "u": [0.1, 0.5]}, "humeur": 0.4, "epee": False}, "lampe": [2, 14, 24, 160, "#ffe6c8"]},
-      coupes=[vue("17", 0.51), coupe(0.79, cam([3.4, 6.2, 17.4], [3.2, 6.0, 18.6], [0, 4.6, 34], None, 48), [p(i, x, z, 0, "court", "content", mot="", deplacement=vers(x * 0.4, z + 12, 0, 1.0, "court")) for i, x, z in (("kevin", 0.4, 27.5), ("joueur-rouge", -3.4, 25.4), ("joueur-violet", 3.2, 25.0))],
+      coupes=[vue("17", 0.51, camera=cam([7.3, 17.9, 32.6], [6.8, 17.2, 31.2], [0, 7.2, 2], None, 53)), coupe(0.79, cam([3.4, 6.2, 17.4], [3.2, 6.0, 18.6], [0, 4.6, 34], None, 48), [p(i, x, z, 0, "court", "content", mot="", deplacement=vers(x * 0.4, z + 12, 0, 1.0, "court")) for i, x, z in (("kevin", 0.4, 27.5), ("joueur-rouge", -3.4, 25.4), ("joueur-violet", 3.2, 25.0))],
                                        r={**COUCHE, "lampe": [0, 9, 20, 90, "#ffe6c8"]})],
       sons=[son("choc-metal", 0.05, 0.5), son("pierre", 0.2, 0.7), son("choc-sourd", 0.36, 0.9), son("boing", 0.55, 0.25), son("boing", 0.68, 0.25), son("pas-beton", 0.84, 0.4)])
 plan("Et ça aussi, je le sais : il se relève au bout d'une minute.", SALLE, cam([5.8, 6.0, 28.6], [5.2, 5.8, 27.6], [0.6, 3.5, 10], None, 52), [H(4.6, 20.8, 18, "regarde-poignet", "malicieux", mot="", reaction={"a": 0.45, "anim": "idle", "expression": "determine"})],
@@ -139,7 +139,7 @@ plan("Mes couleurs sont revenues. Même un monstre, c'est quelqu'un.", SALLE, ca
      coupes=[coupe(0.47, cam([3.4, 6.6, 33.0], [2.8, 6.4, 31.6], [-1.4, 5.4, 10], None, 52), [H2(-1.5, 21.4, 40, "idle", "content", mot="")], [ob("epee-sol", -8.4, 0, 21.6, 40, taille=0.8)], r={"geant": {**TERRE, "epee": False, "humeur": 0, "mot": True, "motHaut": 6.4}, "lampe": [[3, 12, 24, 70, "#ffe6c8"]]}, tailleMots=1.3)],
      sons=[son("vrai", 0.12, 0.4)])
 G28 = E["28"]["reglagesDecor"]
-essai("28", reglagesDecor={**G28, "geant": {**G28["geant"], "yeux": {"de": 0.0, "a": 0.85, "u": [0.08, 0.3]}}}, sons=[son("pierre", 0.1, 0.5)], pauseApres=1.4)
+essai("28", personnages=[H(-5.4, 21.0, 140, "idle", "surpris", couleur=0.65, mot="")], reglagesDecor={**G28, "geant": {**G28["geant"], "yeux": {"de": 0.0, "a": 0.85, "u": [0.08, 0.3]}}}, sons=[son("pierre", 0.1, 0.5)], pauseApres=1.4)
 plan("Et il m'a couru après. C'est son métier.", SALLE, cam([-3.4, 5.4, 31.6], [-3.0, 5.4, 31.0], [-0.6, 9.0, 2], [-0.6, 14.0, -2], 60), [H2(-4.2, 23.6, 150, "idle", "surpris", mot="", reaction={"a": 0.45, "expression": "terrifie"})],
      r={"geant": {"pose": {"de": "terre", "a": "debout", "u": [0.0, 0.95]}, "yeux": 1, "humeur": {"de": 0, "a": 1, "u": [0.3, 0.9]}, "epee": False}, "lampe": [2, 10, 26, 70, "#ffd9b0"]},
      coupes=[coupe(0.31, cam([-3.2, 4.4, 27.0], [-3.0, 4.2, 32.6], [-0.8, 6.8, 6], [-0.6, 7.4, 12], 64), [H2(-2.6, 17.0, 0, "court", "terrifie", mot="", deplacement=vers(-2.4, 23.4, 0, 1.0, "court"))], r={"vides": True, "geant": {"pose": "court", "pos": {"de": [-0.6, -20], "a": [-0.6, -6], "u": [0, 1]}, "epee": False}, "lampe": [1, 8, 28, 50, "#ffd9b0"]}),

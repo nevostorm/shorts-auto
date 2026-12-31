@@ -335,7 +335,7 @@
      ],
      [
       0,
-      5.5,
+      4.4,
       0
      ]
     ],
@@ -1258,6 +1258,7 @@
    },
    "flash": false,
    "halo": 0.3,
+   "refaire": 1,
    "coupes": [
     {
      "a": 0.69,
@@ -1725,7 +1726,8 @@
      "anim": "accroupi",
      "expression": "peur",
      "couleur": 0.5,
-     "opaciteMin": 0.86
+     "opaciteMin": 0.86,
+     "mot": ""
     }
    ],
    "reglagesDecor": {
@@ -2222,14 +2224,14 @@
      "camera": {
       "de": [
        [
-        8,
-        18.5,
-        35
+        7.3,
+        17.9,
+        32.6
        ],
        [
-        7.2,
-        17.6,
-        32.5
+        6.8,
+        17.2,
+        31.2
        ]
       ],
       "vers": [
@@ -2244,7 +2246,7 @@
         2
        ]
       ],
-      "fov": 50
+      "fov": 53
      },
      "personnages": [
       {
@@ -3797,7 +3799,8 @@
      "anim": "idle",
      "expression": "surpris",
      "couleur": 0.65,
-     "opaciteMin": 0.86
+     "opaciteMin": 0.86,
+     "mot": ""
     }
    ],
    "reglagesDecor": {

@@ -1,4 +1,4 @@
-histoire=numero2-ep3
-run=52523811366
-morceaux=6
-# plan 39 : le sous-titre couvrait le visage de Sarah (caméra visée plus bas)
+histoire=passant-ep2
+run=53001258480
+morceaux=18
+# 17 : caméra derrière le mur (0,6 s de noir) ; 2 : sous-titre sur le visage ; 11 : « : » seul à la ligne ; 14, 28 : mot « Passant » masqué ou coupé

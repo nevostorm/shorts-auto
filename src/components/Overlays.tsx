@@ -48,7 +48,7 @@ export const SousTitresGroupes: React.FC<{ mots: MotCalcule[]; motActif?: boolea
   const colles: MotCalcule[] = [];
   mots.forEach((m) => {
     const p = colles[colles.length - 1];
-    if (p && /^»[.,?!…]*$/.test(m.mot)) colles[colles.length - 1] = { ...p, mot: `${p.mot}\u00a0${m.mot}`, duree: m.debut + m.duree - p.debut };
+    if (p && /^(?:»[.,?!…]*|[:;?!])$/.test(m.mot)) colles[colles.length - 1] = { ...p, mot: `${p.mot}\u00a0${m.mot}`, duree: m.debut + m.duree - p.debut };
     else colles.push(m);
   });
   const long = (t: string) => t.replace(/\s*».*$/, "").length;
