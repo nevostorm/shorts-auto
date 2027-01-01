@@ -293,6 +293,8 @@ Filtre PROPOSÉ par Claude avant tout script (à confirmer) : règle jamais vue 
   Description : « Je suis fils unique… et j'ai le numéro 2. C'est qui, à ton avis ? 👇 PARTIE 1 » + #histoire #fratrie #filsunique #storytime #villeimpossible (ce dernier non proposé par TikTok, resté en texte simple).
   Compte : nom et bio gardés, photo de profil = visage du héros devant le mur (image à 29,1 s, carré de 690 px à x 165, y 190).
   À FAIRE à la sortie : épingler « Kevin, la factrice, le prof, la fleuriste ou Hugo ? Et toi, t'es quel numéro ? ».
+  **PUBLIÉE le 01/01 à 18 h 30, toujours 0 VUE à 22 h 30.** Contrôlé : publique, compte public, lisible sans compte, ni « en cours d'examen » ni retrait dans les données de la page, aucune infraction dans les notifications du site.
+  Cause inconnue (probable : examen ou compte neuf). Commentaire PAS encore épinglé. À revérifier le 02/01 vers 17 h ; si encore 0, PROPOSER à Pierre de repousser les épisodes 2 et 3 (ne rien déplacer sans son accord).
 - **« Le numéro 2 », ÉPISODES 2 ET 3** : scripts VALIDÉS par Pierre le 29/12 → `scripts/brouillons/serie-numero-2.md`. Sorties visées : samedi 02/01 puis dimanche 03/01, 18 h 30.
   Aucune voix nouvelle (le prof est cité par le narrateur). « maire » et « mère » se prononcent pareil : ne jamais mélanger les deux dans une phrase.
   Méthode : épisode 2 d'abord = `blender/ecrire_numero2_ep2.py` (modèle : `ecrire_numero2_ep1.py`), objets à fabriquer (liste sous le script), planche des plans à montrer à Pierre AVANT le rendu,
